@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye Etnik Haritası — Kütüğe Göre İnteraktif Atlas</title>
+  <meta name="description" content="Kütüğe göre Türkiye Etnik Haritası için etkileşimli dijital atlas: 16 topluluk filtresi, renk ayrıştırma, büyüteç, 81 il arama ve bölgesel keşif rotaları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Üst Başlık / Masthead -->
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <button class="icon-btn mobile-only" id="btnToggleLegendMobile" aria-label="Lejantı aç veya kapat" title="Lejant">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.4" opacity="0.45"/>
+          <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2.5" opacity="0.5"/>
+          <path d="M16 4L18.6 13.4L28 16L18.6 18.6L16 28L13.4 18.6L4 16L13.4 13.4L16 4Z" fill="currentColor" opacity="0.16"/>
+          <path d="M16 4L18.2 14L16 16L13.8 14L16 4Z" fill="#9E2A2B"/>
+          <path d="M16 28L18.2 18L16 16L13.8 18L16 28Z" fill="currentColor" opacity="0.65"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <h1>Türkiye Etnik Haritası</h1>
+          <span class="subtitle-pill">Kütüğe Göre</span>
+        </div>
+        <p class="brand-sub">İnteraktif Vektör Atlas · 16 Topluluk · 81 İl · 973 İlçe</p>
+      </div>
+    </div>
+
+    <!-- Birleşik Arama Çubuğu -->
+    <div class="search-wrap" role="search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input
+        type="text"
+        id="globalSearch"
+        class="search-input"
+        placeholder="İl, topluluk veya bölge ara... (örn. Tunceli, Lazlar, Midyat)"
+        autocomplete="off"
+        aria-label="İl, topluluk veya bölge ara"
+      />
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      <button class="search-clear hidden" id="btnClearSearch" aria-label="Aramayı temizle">×</button>
+      <div class="search-dropdown hidden" id="searchDropdown" role="listbox"></div>
+    </div>
+
+    <!-- Sağ Araç Çubuğu -->
+    <div class="topbar-actions">
+      <button class="tool-btn" id="btnLoupeTop" title="Optik Büyüteç (L)" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <span>Büyüteç</span>
+      </button>
+      <button class="tool-btn" id="btnAnalytics" title="Alan Analizi ve Metodoloji">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+        <span>Analiz &amp; Metodoloji</span>
+      </button>
+      <button class="tool-btn" id="btnExportPng" title="Güncel harita görünümünü PNG olarak indir">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="hide-md">PNG</span>
+      </button>
+      <button class="icon-btn" id="btnTheme" title="Açık / Koyu Atlas Teması" aria-label="Tema değiştir">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Ana Çalışma Alanı -->
+  <main class="workspace">
+    <!-- Sol Lejant ve Filtre Rayı -->
+    <aside class="legend-rail" id="legendRail" aria-label="Harita Lejantı ve Katman Filtreleri">
+      <div class="rail-header">
+        <div class="rail-title-group">
+          <h2>Harita Lejantı</h2>
+          <span class="rail-count" id="activeCountBadge">16 / 16</span>
+        </div>
+        <button class="text-btn hidden" id="btnResetSelection" title="Tüm grupları göster (Esc)">Tümünü Göster</button>
+      </div>
+
+      <!-- Görüntüleme Modu Seçici -->
+      <div class="mode-switcher" role="group" aria-label="Harita vurgulama modu">
+        <button class="mode-btn active" data-mode="highlight" title="Seçili grupları canlı, diğerlerini soluk göster">
+          Vurgula
+        </button>
+        <button class="mode-btn" data-mode="beacon" title="Küçük yerleşim kümelerini parlak halka ile işaretle">
+          Küme Odak
+        </button>
+        <button class="mode-btn" data-mode="original" title="Filtresiz orijinal harita">
+          Orijinal
+        </button>
+      </div>
+
+      <p class="rail-hint">
+        Bir topluluğa <strong>tıklayarak</strong> haritada izole edin; birden fazla grup seçerek yan yana karşılaştırın.
+      </p>
+
+      <!-- 16 Etnik Grup Listesi -->
+      <div class="legend-list" id="legendList" role="list"></div>
+
+      <!-- Alt Özet Şeridi -->
+      <div class="rail-footer">
+        <div class="rail-footer-note">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Yüzdeler haritadaki <strong>görsel yüzey alanını</strong> gösterir; nüfus oranı değildir.</span>
+        </div>
+        <div class="rail-source">
+          <span>Etnik harita kaynağı:</span>
+          <a class="source-link" href="https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey" target="_blank" rel="noopener noreferrer">r/MapPorn (Reddit)</a>
+          <span aria-hidden="true">·</span>
+          <span>Sınırlar:</span>
+          <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Etkileşimli Harita Sahnesi -->
+    <section class="map-stage" id="mapStage" aria-label="Etkileşimli Türkiye Etnik Haritası">
+      <canvas id="mapCanvas" aria-label="Türkiye Etnik Haritası interaktif tuvali"></canvas>
+
+      <!-- Üst Sol Aktif Filtre Çipleri -->
+      <div class="active-filters-bar hidden" id="activeFiltersBar">
+        <div class="filter-chips" id="filterChips"></div>
+        <button class="chip-reset-btn" id="btnClearFiltersStage" title="Seçimi sıfırla (Esc)">
+          <span>Sıfırla</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Sağ Dikey Harita Kontrolleri -->
+      <div class="map-controls" role="toolbar" aria-label="Harita yakınlaştırma ve katman araçları">
+        <button class="map-ctrl-btn" id="btnZoomIn" title="Yakınlaştır (+)" aria-label="Yakınlaştır">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="map-ctrl-btn" id="btnZoomOut" title="Uzaklaştır (-)" aria-label="Uzaklaştır">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="map-ctrl-btn" id="btnResetView" title="Tüm Türkiye görünümüne dön (0)" aria-label="Haritayı sıfırla">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+        </button>
+        <div class="ctrl-divider"></div>
+        <button class="map-ctrl-btn" id="btnTogglePins" title="81 İl İşaretçilerini Göster / Gizle (P)" aria-pressed="false" aria-label="İl işaretçileri">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </button>
+        <button class="map-ctrl-btn" id="btnLayers" title="Vektör Harita Katmanları (İl & İlçe Sınırları, Nehirler, Koordinat Ağı)" aria-pressed="false" aria-label="Harita katmanları">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </button>
+        <button class="map-ctrl-btn" id="btnLoupeMap" title="Optik Büyüteç Lensi (L)" aria-pressed="false" aria-label="Büyüteç">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="map-ctrl-btn" id="btnFullscreen" title="Tam Ekran Harita" aria-label="Tam ekran">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+
+      <!-- Vektör Katmanları Açılır Paneli -->
+      <div class="layers-popover hidden" id="layersPopover" role="dialog" aria-label="Harita Katmanları">
+        <div class="layers-popover-title">Vektör Katmanları</div>
+        <label class="layer-toggle">
+          <input type="checkbox" data-layer="provinces" checked />
+          <span>İl Sınırları (81 İl)</span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" data-layer="districts" checked />
+          <span>İlçe Sınırları (973 İlçe)</span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" data-layer="rivers" checked />
+          <span>Ana Akarsular (14 Nehir)</span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" data-layer="graticule" checked />
+          <span>Koordinat Ağı (Enlem/Boylam)</span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" data-layer="labels" checked />
+          <span>Türkçe İl &amp; İlçe Adları</span>
+        </label>
+      </div>
+
+      <!-- Optik Büyüteç (Loupe) Katmanı -->
+      <div class="loupe-lens hidden" id="loupeLens" aria-hidden="true">
+        <canvas id="loupeCanvas" width="184" height="184"></canvas>
+        <div class="loupe-crosshair"></div>
+        <div class="loupe-tag" id="loupeTag">—</div>
+      </div>
+
+      <!-- Alt Bölgesel Keşif Rotaları + Canlı Telemetri -->
+      <div class="stage-bottom-bar">
+        <div class="tours-strip" id="toursStrip" aria-label="Bölgesel Keşif Rotaları">
+          <span class="tours-label">Keşif Rotaları</span>
+          <div class="tours-scroll" id="toursScroll"></div>
+        </div>
+
+        <div class="telemetry-bar" id="telemetryBar" aria-live="polite">
+          <div class="telemetry-group" id="telemetryGroup">
+            <span class="swatch-dot" id="telemetrySwatch"></span>
+            <span class="telemetry-group-name" id="telemetryName">Harita üzerinde gezinin</span>
+          </div>
+          <span class="telemetry-sep">·</span>
+          <span class="telemetry-city" id="telemetryCity">Türkiye Geneli</span>
+          <span class="telemetry-sep hide-sm">·</span>
+          <span class="telemetry-coords hide-sm" id="telemetryCoords">39.00°K, 35.20°D</span>
+          <span class="telemetry-sep">·</span>
+          <span class="telemetry-zoom" id="telemetryZoom">100%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sağ Bağlamsal Bilgi Çekmecesi (Topluluk Profili / İl İnceleyici / Bölge Notu) -->
+    <aside class="inspector-drawer hidden" id="inspectorDrawer" aria-label="Detaylı Bilgi Paneli">
+      <div class="drawer-header">
+        <span class="drawer-kicker" id="drawerKicker">Topluluk Profili</span>
+        <button class="icon-btn small" id="btnCloseDrawer" aria-label="Paneli kapat" title="Kapat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </main>
+
+  <!-- Analiz ve Metodoloji Modalı -->
+  <div class="modal-backdrop hidden" id="analyticsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Kartografik Veri &amp; Metodoloji</span>
+          <h2 id="modalTitle">Harita Alan Dağılımı ve Kütük Metodolojisi</h2>
+        </div>
+        <button class="icon-btn" id="btnCloseModal" aria-label="Pencereyi kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-grid">
+          <div class="modal-section">
+            <h3>Harita Yüzey Alanı Dağılımı (16 Grup)</h3>
+            <p class="modal-lead">
+              Özel olarak yeniden çizilen saf vektörel Türkiye etnik haritasının kara sınırları içindeki kaplama oranlarıdır. Herhangi bir çubuğa tıklayarak o topluluğu haritada anında izole edebilirsiniz.
+            </p>
+            <div class="analytics-bars" id="analyticsBars"></div>
+          </div>
+
+          <div class="modal-section methodology-col">
+            <h3>“Kütüğe Göre” Harita Nasıl Okunmalı?</h3>
+            <div class="method-card">
+              <h4>1. Kütük Esaslı Tarihsel Dağılım</h4>
+              <p>Bu harita, bireylerin güncel ikamet adreslerini değil, ailelerin tarihsel nüfus kütüğü kayıtlarının coğrafi kökenini yansıtır. İstanbul, Ankara veya İzmir gibi büyükşehirlerdeki son 70 yıllık iç göç mozaiği kırsal kütük renklerine yansımaz.</p>
+            </div>
+            <div class="method-card">
+              <h4>2. Yüzey Alanı ≠ Nüfus Oranı</h4>
+              <p>Yüksek rakımlı veya seyrek nüfuslu kırsal alanlarda geniş görünen bir renk bloğu, yoğun nüfuslu kentsel havzalarla eşit nüfus ağırlığına sahip değildir. Gösterilen yüzdeler kesinlikle <em>nüfus tahmini değil</em>, yalnızca haritanın boyalı piksel alanı oranıdır.</p>
+            </div>
+            <div class="method-card">
+              <h4>3. Saf Vektörel Kartografi ve İdari Sınırlar</h4>
+              <p>Haritanın kıyı şeritleri, komşu ülkeleri, 81 il ve 973 ilçe sınırı, 14 ana akarsuyu, gölleri ve 16 etnik grup poligonu hazır resim kullanmadan tamamen vektörel olarak üretilmiştir. Yakınlaştırdıkça ilçe sınırları ve 973 ilçe adı otomatik olarak netleşir.</p>
+            </div>
+            <div class="method-card source-card">
+              <h4>4. Kaynakça ve Uygulama Hakkında</h4>
+              <p>Bu web sitesi ve interaktif harita yazılımı yalnızca <strong>program / görselleştirme aracı</strong> olarak geliştirilmiştir; etnik dağılım verileri bu proje kapsamında üretilmemiştir.</p>
+              <ul class="source-list">
+                <li><strong>Etnik Harita Kaynağı:</strong> <a class="source-link" href="https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey" target="_blank" rel="noopener noreferrer">Reddit — r/MapPorn: Ethnic map of Turkey</a></li>
+                <li><strong>81 İl &amp; 973 İlçe Sınırları:</strong> <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries (William &amp; Mary geoLab, CC BY 4.0)</a></li>
+              </ul>
+            </div>
+            <div class="shortcuts-box">
+              <h4>Klavye Kısayolları</h4>
+              <div class="shortcut-grid">
+                <div><kbd>/</kbd> İl / grup ara</div>
+                <div><kbd>L</kbd> Büyüteç aç/kapat</div>
+                <div><kbd>P</kbd> 81 İl işaretçileri</div>
+                <div><kbd>+</kbd> / <kbd>-</kbd> Yakınlaştır</div>
+                <div><kbd>0</kbd> Görünümü sıfırla</div>
+                <div><kbd>Esc</kbd> Filtreyi temizle</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Mobil Lejant Arka Planı -->
+  <div class="mobile-scrim hidden" id="mobileScrim"></div>
+
+  <!-- Saf Vektör Veri & Kartografi Motoru (file:// ve http:// uyumlu) -->
+  <script src="js/vectorMapData.js"></script>
+  <script src="js/maskData.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/mapEngine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
