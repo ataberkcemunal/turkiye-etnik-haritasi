@@ -161,3 +161,9 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 
 **Doğrulama:** 1600×860 görünümde kare süresi kaydırmada ~4,8 ms, yakınlaştırmada ~4,4 ms; önbellek yenilemesi ~19 ms
 (yalnızca kenar payı aşılınca ya da hareket bitince). `node --test` 11/11.
+
+## 2026-12-06 — Alan çubukları ortak doğrusal ölçekte
+
+- PR #6 lejant ve Veri & Yöntem alan çubuklarını ortak doğrusal ölçeğe döndürür. `index.html` içindeki CSS ve uygulama JavaScript dosyalarının sürüm sorguları yenilendi.
+- `node --test` 14/14 ve `node --check js/app.js` geçti. Chrome’da 1440 px masaüstü ve 375 px mobil görünümde lejant ve analiz çubuklarının sıralaması ve ölçeği doğrulandı.
+- Sonraki adım GitHub Pages yayınını doğrulamak. Yerel kontrolde açık sorun görülmedi.
