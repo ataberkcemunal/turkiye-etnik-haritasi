@@ -9,6 +9,7 @@
   const meta = window.MAP_META;
   const stats = window.ATLAS_STATS;
   const SOURCES = window.SOURCES;
+  const ETNO = window.ETNOGRAFYA || { kaynakNotu: '', iller: {}, ilceler: {} };
   const groupById = new Map(groups.map((g) => [g.id, g]));
   const gstat = (id) => meta.groupStats[String(id)] || { km2: 0, pct: 0, clusters: [], topProvinces: [], topDistricts: [] };
 
@@ -30,6 +31,7 @@
     return normalizeTr(str).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
+  const nf2 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
   const nf1 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
   const nf0 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
 
@@ -38,6 +40,29 @@
     if (!val) return '%0';
     if (val < 0.1) return '<%0,1';
     return `%${nf1.format(val)}`;
+  }
+
+  /** Resmi 1965 sayımı yüzdesi: 2 ondalığa kadar kesin değer. */
+  function formatCensusPct(val) {
+    if (!val) return '%0';
+    if (val < 0.01) return '<%0,01';
+    return `%${nf2.format(val)}`;
+  }
+
+  function isDarkTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+
+  function groupColor(g) {
+    if (!g) return 'transparent';
+    return isDarkTheme() && g.darkColor ? g.darkColor : g.color;
+  }
+
+  function syncThemeColors() {
+    document.querySelectorAll('[data-gid-bg]').forEach((el) => {
+      const g = groupById.get(Number(el.dataset.gidBg));
+      if (g) el.style.background = groupColor(g);
+    });
   }
 
   function formatKm2(v) {
@@ -158,14 +183,14 @@
       row.setAttribute('role', 'listitem');
       row.innerHTML = `
         <button type="button" class="legend-main" aria-pressed="${sel}" title="${esc(g.name)} grubunu haritada ${sel ? 'gizle' : 'göster'}">
-          <span class="legend-swatch" style="background:${g.color}" aria-hidden="true"></span>
+          <span class="legend-swatch" data-gid-bg="${g.id}" style="background:${groupColor(g)}" aria-hidden="true"></span>
           <span class="legend-body">
             <span class="legend-top">
               <span class="legend-name">${esc(g.name)}</span>
               <span class="legend-pct">${formatPct(st.pct)}</span>
             </span>
             <span class="legend-bar-track" aria-hidden="true">
-              <span class="legend-bar-fill" style="width:${barW.toFixed(2)}%; background:${g.color}"></span>
+              <span class="legend-bar-fill" data-gid-bg="${g.id}" style="width:${barW.toFixed(2)}%; background:${groupColor(g)}"></span>
             </span>
           </span>
         </button>
@@ -246,7 +271,7 @@
       const g = groupById.get(id);
       const chip = document.createElement('span');
       chip.className = 'filter-chip';
-      chip.innerHTML = `<span class="swatch-dot" style="background:${g.color}"></span><span>${esc(g.name)}</span><button type="button" aria-label="${esc(g.name)} filtresini kaldır">×</button>`;
+      chip.innerHTML = `<span class="swatch-dot" data-gid-bg="${g.id}" style="background:${groupColor(g)}"></span><span>${esc(g.name)}</span><button type="button" aria-label="${esc(g.name)} filtresini kaldır">×</button>`;
       chip.querySelector('button').addEventListener('click', () => toggleGroupSelection(id));
       els.filterChips.appendChild(chip);
     }
@@ -283,10 +308,10 @@
         return `
         <button type="button" class="comp-item" data-comp-gid="${id}" title="${esc(g.name)} grubunu haritada vurgula">
           <span class="comp-head">
-            <span class="comp-head-left"><span class="swatch-dot" style="background:${g.color}"></span><span>${esc(g.name)}</span></span>
+            <span class="comp-head-left"><span class="swatch-dot" data-gid-bg="${g.id}" style="background:${groupColor(g)}"></span><span>${esc(g.name)}</span></span>
             <span class="comp-pct">${formatPct(pct)} · ${formatKm2(km2)}</span>
           </span>
-          <span class="comp-track"><span class="comp-fill" style="width:${Math.max(0.8, pct).toFixed(2)}%; background:${g.color}"></span></span>
+          <span class="comp-track"><span class="comp-fill" data-gid-bg="${g.id}" style="width:${Math.max(0.8, pct).toFixed(2)}%; background:${groupColor(g)}"></span></span>
         </button>`;
       })
       .join('');
@@ -329,7 +354,7 @@
       b.className = 'tour-pill';
       b.dataset.tourId = t.id;
       b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = `<span class="tour-dots" aria-hidden="true">${t.groups.slice(0, 4).map((id) => `<span style="background:${groupById.get(id).color}"></span>`).join('')}</span><span>${esc(t.title)}</span>`;
+      b.innerHTML = `<span class="tour-dots" aria-hidden="true">${t.groups.slice(0, 4).map((id) => `<span data-gid-bg="${id}" style="background:${groupColor(groupById.get(id))}"></span>`).join('')}</span><span>${esc(t.title)}</span>`;
       b.addEventListener('click', () => activateTour(t));
       els.toursScroll.appendChild(b);
     }
@@ -397,7 +422,9 @@
       if (info.lat !== undefined) els.telemetryCoords.textContent = formatCoord(info.lat, info.lon);
       return;
     }
-    els.telemetrySwatch.style.background = info.group ? info.group.color : 'transparent';
+    els.telemetrySwatch.style.background = info.group ? groupColor(info.group) : 'transparent';
+    if (info.group) els.telemetrySwatch.dataset.gidBg = String(info.group.id);
+    else delete els.telemetrySwatch.dataset.gidBg;
     els.telemetryName.textContent = info.group ? info.group.name : 'Göl / veri yok';
     els.telemetryCity.textContent = districtLabel(info.district);
     els.telemetryCoords.textContent = formatCoord(info.lat, info.lon);
@@ -455,13 +482,13 @@
     const compare = (g.compareWith || [])
       .map((cid) => {
         const o = groupById.get(cid);
-        return `<button type="button" class="action-chip" data-compare-id="${cid}"><span class="swatch-dot" style="background:${o.color}"></span><span>+ ${esc(o.name)}</span></button>`;
+        return `<button type="button" class="action-chip" data-compare-id="${cid}"><span class="swatch-dot" data-gid-bg="${o.id}" style="background:${groupColor(o)}"></span><span>+ ${esc(o.name)}</span></button>`;
       })
       .join('');
 
     openDrawer('Grup Profili', `
       <div class="profile-hero">
-        <div class="profile-swatch-lg" style="background:${g.color}"></div>
+        <div class="profile-swatch-lg" data-gid-bg="${g.id}" style="background:${groupColor(g)}"></div>
         <div>
           <h3 class="profile-title">${esc(g.name)}</h3>
           <p class="profile-family">${esc(g.family)}</p>
@@ -476,14 +503,32 @@
         <button type="button" class="primary-btn" id="btnDrawerIsolate">${solo ? 'Tüm haritayı göster' : 'Haritada yalnızca bunu göster'}</button>
         ${clusters.length ? '<button type="button" class="secondary-btn" id="btnDrawerBeacon">En büyük kümeye git</button>' : ''}
       </div>` : ''}
-      <div class="drawer-section"><h4>Genel bakış</h4><p>${esc(g.summary)}</p>${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}</div>
+      <div class="drawer-section">
+        <h4>Genel bakış</h4>
+        <p>${esc(g.summary)}</p>
+        ${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}
+      </div>
+      ${g.subgroups ? `<div class="drawer-section"><h4>Alt gruplar ve kollar</h4><p>${esc(g.subgroups)}</p></div>` : ''}
+      ${g.census1965 ? `<div class="drawer-section">
+        <div class="etno-card">
+          <div class="etno-card-head"><h4>1965 Resmi Anadil Sayımı</h4><span class="etno-badge">DİE 1965</span></div>
+          <p>${esc(g.census1965)}</p>
+        </div>
+      </div>` : ''}
+      ${g.history ? `<div class="drawer-section"><h4>Tarihsel yerleşme ve göç</h4><p>${esc(g.history)}</p></div>` : ''}
+      ${g.mapNote ? `<div class="drawer-section">
+        <div class="etno-note-callout">
+          <h4>Harita doğrulama notu</h4>
+          <p>${esc(g.mapNote)}</p>
+        </div>
+      </div>` : ''}
       ${provRows ? `<div class="drawer-section"><h4>En geniş alan kapladığı iller</h4>
         <table class="data-table"><thead><tr><th scope="col">İl</th><th scope="col">Alan</th><th scope="col">İlin payı</th></tr></thead><tbody>${provRows}</tbody></table></div>` : ''}
       ${distRows ? `<div class="drawer-section"><h4>En geniş alan kapladığı ilçeler</h4>
         <table class="data-table"><thead><tr><th scope="col">İlçe</th><th scope="col">Alan</th><th scope="col">İlçenin payı</th></tr></thead><tbody>${distRows}</tbody></table></div>` : ''}
       ${focus ? `<div class="drawer-section"><h4>En büyük kümeler (${st.kumeSayisi} küme)</h4><div class="focus-btn-list">${focus}</div></div>` : ''}
       ${compare ? `<div class="drawer-section"><h4>Birlikte karşılaştır</h4><div class="chip-wrap">${compare}</div></div>` : ''}
-      <p class="muted small">Alanlar kaynak haritadan ölçülmüştür; nüfus değil, haritada boyanan yüzeydir.</p>`);
+      <p class="muted small">Alanlar 3580×1504 kayıpsız kaynak haritadan ölçülmüştür; nüfus değil, boyanan yüzeydir. Akademik kaynaklar: DİE 1965, Andrews (1989/2002), Nişanyan Yeradları, KONDA (2006).</p>`);
 
     const iso = $('btnDrawerIsolate');
     if (iso) iso.addEventListener('click', () => {
@@ -515,6 +560,29 @@
     );
   }
 
+  function census1965Html(c1965, { compact = false, provName = '' } = {}) {
+    if (!c1965 || !c1965.diller || !c1965.diller.length) return '';
+    const rows = c1965.diller.slice(0, compact ? 5 : 12)
+      .map(([lang, count, pct]) => `<tr><th scope="row">${esc(lang)}</th><td>${nf0.format(count)}</td><td>${formatCensusPct(pct)}</td></tr>`)
+      .join('');
+    const title = compact ? `1965 İl Anadil Referansı (${provName})` : '1965 Resmi Nüfus Sayımı — Anadil';
+    const sub = compact
+      ? `Resmi anadil sayımı il düzeyindedir (1965 toplam: ${nf0.format(c1965.nufus)} kişi).`
+      : `Toplam 1965 nüfusu: ${nf0.format(c1965.nufus)} kişi (anadil verilerinin yayımlandığı son resmi sayım).`;
+    return `
+      <div class="drawer-section">
+        <div class="etno-card census-box">
+          <div class="etno-card-head"><h4>${esc(title)}</h4><span class="etno-badge">DİE 1965</span></div>
+          <p class="muted small">${esc(sub)}</p>
+          ${c1965.not ? `<p class="census-note">${esc(c1965.not)}</p>` : ''}
+          <table class="data-table census-table">
+            <thead><tr><th scope="col">Anadil</th><th scope="col">Kişi</th><th scope="col">Oran</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
   function selectProvince(prov, { fly = true } = {}) {
     if (!prov) return;
     state.activeProvince = prov;
@@ -526,13 +594,14 @@
     if (fly) engine.flyToBounds(...prov.bb);
 
     const st = stats.provinces[prov.index];
+    const pe = ETNO.iller[prov.name];
     const provDistricts = districts.map((d, k) => ({ d, k })).filter((o) => o.d.p === prov.name)
       .sort((a, b) => (b.d.m ? 1 : 0) - (a.d.m ? 1 : 0) || a.d.n.localeCompare(b.d.n, 'tr'));
     const distRows = provDistricts.map(({ d, k }) => {
       const comp = stats.districts[k];
       const top = comp[0] ? groupById.get(comp[0][0]) : null;
       return `<tr><th scope="row"><button type="button" class="link-btn" data-district-idx="${k}">${esc(d.m ? `${d.n} (merkez)` : d.n)}</button></th>
-        <td>${top ? `<span class="swatch-dot" style="background:${top.color}"></span> ${esc(top.name)} ${formatPct(comp[0][1])}` : '—'}</td></tr>`;
+        <td>${top ? `<span class="swatch-dot" data-gid-bg="${top.id}" style="background:${groupColor(top)}"></span> ${esc(top.name)} ${formatPct(comp[0][1])}` : '—'}</td></tr>`;
     }).join('');
 
     openDrawer('İl', `
@@ -545,10 +614,19 @@
         <p class="muted small">İl sınırları içindeki boyalı alanın eşit alanlı (km²) dağılımı. Satıra tıklayarak grubu haritada vurgulayın.</p>
         ${compositionHtml(st.comp)}
       </div>
+      ${pe && pe.ozet ? `<div class="drawer-section"><h4>Etnografik ve tarihsel profil</h4><p>${esc(pe.ozet)}</p></div>` : ''}
+      ${pe && pe.c1965 ? census1965Html(pe.c1965) : ''}
+      ${pe && pe.haritaNotu ? `<div class="drawer-section">
+        <div class="etno-note-callout">
+          <h4>Kaynak harita doğrulama notu</h4>
+          <p>${esc(pe.haritaNotu)}</p>
+        </div>
+      </div>` : ''}
       <div class="drawer-section">
         <h4>İlçeler ve baskın renk</h4>
         <table class="data-table"><thead><tr><th scope="col">İlçe</th><th scope="col">En geniş grup</th></tr></thead><tbody>${distRows}</tbody></table>
       </div>
+      <p class="muted small">Etnografik notlar: DİE 1965 Genel Nüfus Sayımı, P. A. Andrews (1989/2002), Nişanyan Yeradları, KONDA (2006).</p>
       <div class="drawer-cta-row"><button type="button" class="secondary-btn" id="btnProvReset">Tüm Türkiye</button></div>`);
     bindCompositionRows();
     bindProvinceChips();
@@ -571,17 +649,55 @@
     renderActiveChips();
     if (fly) engine.flyTo(d.x, d.y, Math.max(3.5, Math.min(8, 60 / Math.sqrt(Math.max(d.a, 30)) * 2.2)));
 
+    const dKey = `${d.p}/${d.n}`;
+    const distNote = ETNO.ilceler[dKey];
+    const pe = ETNO.iller[d.p];
+    const comp = stats.districts[k];
+    const isHomogeneousTurkish = comp.length === 1 && comp[0][0] === 1;
+    const districtEtnoHtml = distNote
+      ? `<div class="drawer-section">
+          <div class="etno-card">
+            <div class="etno-card-head"><h4>İlçe etnografik notu</h4><span class="etno-badge">Araştırma</span></div>
+            <p>${esc(distNote)}</p>
+          </div>
+        </div>`
+      : pe && pe.ozet
+        ? `<div class="drawer-section">
+            <div class="etno-card">
+              <div class="etno-card-head"><h4>İlçe ve il etnografik bağlamı</h4><span class="etno-badge">${esc(d.p)}</span></div>
+              <p>${esc(isHomogeneousTurkish
+                ? 'Kaynak harita bu ilçeyi kırsal yüzey olarak bütünüyle Türkler renginde gösterir; il genelindeki tarihsel ve etnografik çerçeve aşağıdadır.'
+                : 'Bu ilçenin kaynak haritadaki alan dağılımı yukarıda verilmiştir; il genelindeki tarihsel ve etnografik çerçeve aşağıdadır.')}</p>
+              <p class="muted">${esc(pe.ozet)}</p>
+            </div>
+          </div>`
+        : '';
+
     openDrawer('İlçe', `
       <div class="profile-hero">
         <div class="profile-swatch-lg plate-badge">${esc(d.pl)}</div>
         <div><h3 class="profile-title">${esc(d.m ? `${d.n} (merkez)` : d.n)}</h3><p class="profile-family">${esc(d.p)} · ${formatKm2(d.a)}</p></div>
       </div>
-      <div class="drawer-section"><h4>Haritadaki alan dağılımı</h4>${compositionHtml(stats.districts[k])}</div>
+      <div class="drawer-section"><h4>Haritadaki alan dağılımı</h4>${compositionHtml(comp)}</div>
+      ${districtEtnoHtml}
+      ${pe && pe.c1965 ? census1965Html(pe.c1965, { compact: true, provName: d.p }) : ''}
+      ${pe && pe.haritaNotu ? `<div class="drawer-section">
+        <div class="etno-note-callout">
+          <h4>${esc(d.p)} — harita doğrulama notu</h4>
+          <p>${esc(pe.haritaNotu)}</p>
+        </div>
+      </div>` : ''}
       <div class="drawer-cta-row">
         <button type="button" class="primary-btn" data-prov-name="${esc(d.p)}">${esc(d.p)} ilini incele</button>
+        <button type="button" class="secondary-btn" id="btnDistReset">Tüm Türkiye</button>
       </div>`);
     bindCompositionRows();
     bindProvinceChips();
+    $('btnDistReset').addEventListener('click', () => {
+      clearSelection();
+      renderActiveChips();
+      engine.resetView(true);
+    });
   }
 
   // ------------------------------------------------------------------ arama
@@ -594,7 +710,7 @@
   }
 
   const searchIndex = {
-    groups: groups.map((g) => ({ g, n: normalizeTr(g.name), f: normalizeTr(g.family) })),
+    groups: groups.map((g) => ({ g, n: normalizeTr(g.name), f: normalizeTr(g.family), s: normalizeTr(g.subgroups || '') })),
     provinces: provinces.map((p) => ({ p, n: normalizeTr(p.name), r: normalizeTr(p.region) })),
     districts: districts.map((d, k) => ({ d, k, n: normalizeTr(d.n), full: normalizeTr(`${d.p} ${d.n}`) })),
     tours: tours.map((t) => ({ t, n: normalizeTr(`${t.title} ${t.subtitle}`) }))
@@ -610,9 +726,9 @@
     const plate = /^\d{1,2}$/.test(q) ? q.padStart(2, '0') : null;
     const take = (list, n) => list.filter((o) => o.rank >= 0).sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label, 'tr')).slice(0, n);
 
-    const mGroups = take(searchIndex.groups.map(({ g, n, f }) => {
+    const mGroups = take(searchIndex.groups.map(({ g, n, f, s }) => {
       const r = rankName(n, q);
-      return { type: 'group', item: g, label: g.name, rank: r >= 0 ? r : f.includes(q) ? 4 : -1 };
+      return { type: 'group', item: g, label: g.name, rank: r >= 0 ? r : f.includes(q) ? 4 : s.includes(q) ? 5 : -1 };
     }), 5);
     const mProv = take(searchIndex.provinces.map(({ p, n, r }) => ({
       type: 'province', item: p, label: p.name,
@@ -669,7 +785,7 @@
       }
     };
     section('İller', mProv, (e) => `<span class="search-item-left"><span class="search-plate">${e.item.plate}</span><span>${esc(e.item.name)}</span></span><span class="search-item-meta">${esc(e.item.region)}</span>`);
-    section('Gruplar', mGroups, (e) => `<span class="search-item-left"><span class="swatch-dot" style="background:${e.item.color}"></span><span>${esc(e.item.name)}</span></span><span class="search-item-meta">${formatPct(gstat(e.item.id).pct)}</span>`);
+    section('Gruplar', mGroups, (e) => `<span class="search-item-left"><span class="swatch-dot" data-gid-bg="${e.item.id}" style="background:${groupColor(e.item)}"></span><span>${esc(e.item.name)}</span></span><span class="search-item-meta">${formatPct(gstat(e.item.id).pct)}</span>`);
     section('İlçeler', mDist, (e) => `<span class="search-item-left"><span class="search-plate">${e.item.pl}</span><span>${esc(e.item.n)}</span></span><span class="search-item-meta">${esc(e.item.p)}</span>`);
     section('Keşif rotaları', mTours, (e) => `<span class="search-item-left"><span>${esc(e.item.title)}</span></span><span class="search-item-meta">Rota</span>`);
     updateSearchHighlight();
@@ -807,6 +923,7 @@
   function applyTheme(theme, persist) {
     els.html.setAttribute('data-theme', theme);
     engine.setTheme(theme);
+    syncThemeColors();
     const dark = theme === 'dark';
     els.btnTheme.querySelector('.icon-moon').classList.toggle('hidden', dark);
     els.btnTheme.querySelector('.icon-sun').classList.toggle('hidden', !dark);
@@ -846,8 +963,8 @@
       row.disabled = !st.km2;
       row.title = st.km2 ? `${g.name} grubunu haritada göster` : 'Haritada alan bulunamadı';
       row.innerHTML = `
-        <span class="an-label"><span class="swatch-dot" style="background:${g.color}"></span><span>${esc(g.name)}</span></span>
-        <span class="an-track" aria-hidden="true"><span class="an-fill" style="width:${st.pct ? Math.max(0.5, (st.pct / maxPct) * 100).toFixed(2) : 0}%; background:${g.color}"></span></span>
+        <span class="an-label"><span class="swatch-dot" data-gid-bg="${g.id}" style="background:${groupColor(g)}"></span><span>${esc(g.name)}</span></span>
+        <span class="an-track" aria-hidden="true"><span class="an-fill" data-gid-bg="${g.id}" style="width:${st.pct ? Math.max(0.5, (st.pct / maxPct) * 100).toFixed(2) : 0}%; background:${groupColor(g)}"></span></span>
         <span class="an-val">${formatPct(st.pct)}</span>`;
       row.addEventListener('click', () => {
         closeModal();

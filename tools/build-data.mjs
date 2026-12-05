@@ -198,7 +198,7 @@ const grown = classes.slice();
   const dist = new Uint8Array(W * H);
   let frontier = [];
   for (let i = 0; i < W * H; i++) if (grown[i]) frontier.push(i);
-  for (let step = 1; step <= 4; step++) {
+  for (let step = 1; step <= Math.round(4 * S / 1.953); step++) {
     const nextF = [];
     for (const p of frontier) {
       const x = p % W;
@@ -214,13 +214,14 @@ const grown = classes.slice();
 }
 const groupPaths = {};
 const mask = new Uint8Array(W * H);
+const simpScale = S / (2000 / MAP_W);
 for (const c of classIds) {
   if (c === 1) continue;
   for (let i = 0; i < W * H; i++) mask[i] = grown[i] === c ? 1 : 0;
   const rings = traceMask(mask, W, H)
-    .map((r) => simplifyRing(r, 0.7))
+    .map((r) => simplifyRing(r, 0.7 * simpScale))
     .filter((r) => r.length >= 3)
-    .map((r) => simplifyRing(chaikin(r, 1), 0.2).map(([x, y]) => [x / S, y / S]));
+    .map((r) => simplifyRing(chaikin(r, 1), 0.2 * simpScale).map(([x, y]) => [x / S, y / S]));
   groupPaths[c] = ringsToPath(rings, 1);
 }
 
