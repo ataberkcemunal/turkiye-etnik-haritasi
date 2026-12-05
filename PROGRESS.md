@@ -129,3 +129,13 @@
 
 **Doğrulama**
 - `node --check` (tüm `.js`/`.mjs`) ve `node --test` (13/13) geçti; GitHub Actions (`test`, `reproducible-data`), GitHub Pages yayını ve canlı site tarayıcıda doğrulandı.
+
+## 2026-12-05 — Lejantlı PNG dışa aktarma, büyükten küçüğe lejant sıralaması ve GitHub bağlantısı
+
+**Değişiklikler**
+- **Lejantlı poster PNG dışa aktarma (`js/mapEngine.js`, `js/app.js`):** İndirilen PNG artık yalnızca haritayı değil; başlık/rozet + GitHub adresi, ölçek çubuğu köşeye hizalanmış harita, alt bölümde 3 sütun × 5 satır **büyükten küçüğe sıralı 15 gruplu lejant** (renk karesi, grup adı, orantılı çubuk, yüzde, km² ve aktif filtre vurgusu) ve çift satırlı kaynakça/lisans şeridini içerir. Dar mobil ekranlarda da en az `1120px` (`2240px` @2x) dengeli yatay poster üretir.
+- **Lejant sıralaması (`js/app.js`):** Sol harita lejantı (ve PNG lejantı) grupların haritadaki alanına göre en yüksekten en düşüğe sıralandı (`Türkler` → `Kürtler` → `Zazalar` → `Araplar` → `Kuzey Kafkas halkları` → … → `Ulahlar/Karakaçanlar`).
+- **GitHub bağlantısı (`index.html`, `css/styles.css`):** `github.com/ataberkcemunal/turkiye-etnik-haritasi` bağlantısı üst araç çubuğuna, anasayfa lejant altındaki kaynak kutusuna ve `Veri & Yöntem` kaynakça bölümüne eklendi (375 px mobil üst çubukta sıfır taşma korunarak).
+
+**Doğrulama**
+- `node --check` ve `node --test` (13/13) geçti; GitHub Actions, GitHub Pages ve canlı sitede (masaüstü, 375 px mobil, `Veri & Yöntem` araştırma dizini, sıralı lejant, GitHub bağlantıları ve indirilen PNG görselinin bizzat incelenmesi) doğrulandı.

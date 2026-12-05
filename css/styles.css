@@ -378,6 +378,10 @@ html, body {
   border-color: var(--border-strong);
 }
 
+.github-btn {
+  text-decoration: none;
+}
+
 .tool-btn[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
@@ -1728,18 +1732,23 @@ html, body {
     flex-wrap: wrap;
     align-content: center;
     padding: 7px 10px;
-    gap: 6px 8px;
+    gap: 6px 6px;
   }
   .brand {
     flex: 1 1 0;
     min-width: 0;
-    gap: 7px;
+    gap: 6px;
   }
   .brand h1 {
-    font-size: 0.95rem;
+    font-size: 0.88rem;
   }
   .topbar-actions {
-    gap: 4px;
+    gap: 3px;
+  }
+  .topbar .tool-btn,
+  .topbar .icon-btn {
+    width: 30px;
+    height: 30px;
   }
   .search-wrap {
     order: 3;
@@ -1948,6 +1957,18 @@ html, body {
 
 .numbered-sources li {
   margin-bottom: 6px;
+}
+
+.modal-github-row {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--accent-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
 }
 
 .research-directory {

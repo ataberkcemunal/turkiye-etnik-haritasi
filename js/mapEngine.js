@@ -475,7 +475,7 @@
     _render(ctx, offsetX, offsetY, scale, viewW, viewH, now, opts = {}) {
       const pal = MAP_THEMES[this.theme];
       const activeSet = opts.activeSet !== undefined ? opts.activeSet : this._getActiveFilterSet();
-      const relZoom = scale / this.fitScale;
+      const relZoom = scale / (opts.fitScale || this.fitScale);
       const isLoupe = !!opts.isLoupe;
       const isExport = !!opts.isExport;
       const pulse = this.reducedMotion || isExport ? 0.5 : 0.5 + 0.5 * Math.sin(now * 0.0042);
@@ -703,7 +703,7 @@
         ctx.restore();
       }
 
-      if (!isLoupe) this._drawScale(ctx, scale, offsetY, pal, viewW, viewH);
+      if (!isLoupe) this._drawScale(ctx, scale, offsetY, pal, viewW, viewH, isExport);
     }
 
     _drawLabels(ctx, toScreen, scale, relZoom, pal, isLoupe, isExport, viewW, viewH) {
@@ -846,7 +846,7 @@
     }
 
     /** Ölçek çubuğu: görünümün orta enlemindeki gerçek km/piksel değerine göre (Mercator). */
-    _drawScale(ctx, scale, offsetY, pal, viewW, viewH) {
+    _drawScale(ctx, scale, offsetY, pal, viewW, viewH, isExport = false) {
       const midMapY = (viewH / 2 - offsetY) / scale;
       const lat = Math.max(34, Math.min(43, this.mapToLatLon(0, midMapY).lat));
       const kmPerPx = (KM_PER_DEG * Math.cos((lat * Math.PI) / 180)) / (this.meta.proj.ax * scale);
@@ -855,7 +855,7 @@
       for (const k of nice) if (k / kmPerPx >= 58) { km = k; break; }
       const barW = km / kmPerPx;
       const bx = 22;
-      const by = viewH - 96;
+      const by = isExport ? viewH - 22 : viewH - 96;
       if (by < 40) return;
       ctx.save();
       ctx.fillStyle = pal.scaleBg;
@@ -1033,38 +1033,250 @@
     }
 
     // ---------------------------------------------------------------- dışa aktarma
-    /** Ekrandaki görünümü (seçimler ve katmanlarla) başlık ve kaynak notuyla PNG olarak döndürür. */
-    exportViewPng(title, subtitle, footer) {
+    /** Ekrandaki görünümü (seçimler, katmanlar ve sıralı 15 gruplu lejantla) PNG olarak döndürür. */
+    exportViewPng(optsOrTitle, subtitleArg = '', footerArg = '') {
+      const opts = typeof optsOrTitle === 'string'
+        ? { title: optsOrTitle, subtitle: subtitleArg, footer: footerArg }
+        : (optsOrTitle || {});
+      const title = opts.title || 'Türkiye Etnik Haritası';
+      const badge = opts.badge || '';
+      const subtitle = opts.subtitle || '';
+      const footer = opts.footer || '';
+      const legendNote = opts.legendNote || '';
+      const hasFilter = !!opts.hasFilter;
+      const legendItems = Array.isArray(opts.legendItems) && opts.legendItems.length
+        ? opts.legendItems
+        : [...this.groups]
+            .sort((a, b) => (this.meta.groupStats[String(b.id)]?.km2 || 0) - (this.meta.groupStats[String(a.id)]?.km2 || 0))
+            .map((g) => {
+              const st = this.meta.groupStats[String(g.id)] || { pct: 0, km2: 0 };
+              return {
+                id: g.id,
+                name: g.name,
+                color: this._groupColor(g),
+                pct: st.pct,
+                pctText: st.pct < 0.1 ? '<%0,1' : `%${st.pct.toFixed(1).replace('.', ',')}`,
+                km2Text: `${Math.round(st.km2).toLocaleString('tr-TR')} km²`,
+                selected: this.selectedGroups.has(g.id)
+              };
+            });
+
       const mult = 2;
-      const headerH = 76, footerH = 46;
-      const w = this.viewW, h = this.viewH;
+      const dark = this.theme === 'dark';
+      const padX = 24;
+
+      // Dar mobil ekranlarda da okunaklı ve dengeli bir poster boyutu üret
+      const wideEnough = this.viewW >= 960;
+      const mw = wideEnough ? this.viewW : 1120;
+      const mh = wideEnough ? this.viewH : 620;
+      let ex = this.offsetX;
+      let ey = this.offsetY;
+      let es = this.scale;
+      let eFit = this.fitScale;
+      if (!wideEnough) {
+        const cx = (this.viewW / 2 - this.offsetX) / this.scale;
+        const cy = (this.viewH / 2 - this.offsetY) / this.scale;
+        const rel = this.fitScale > 0 ? this.scale / this.fitScale : 1;
+        eFit = Math.max(0.2, Math.min((mw - 48) / this.mapW, (mh - 56) / this.mapH));
+        es = eFit * Math.max(1, rel);
+        ex = mw / 2 - cx * es;
+        ey = mh / 2 - cy * es;
+        const { x0, y0, x1, y1 } = this.extent;
+        const clamp = (off, view, a, b) => {
+          const lo = view - b * es;
+          const hi = -a * es;
+          return lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, off));
+        };
+        ex = clamp(ex, mw, x0, x1);
+        ey = clamp(ey, mh, y0, y1);
+      }
+
+      const cols = 3;
+      const rows = Math.ceil(legendItems.length / cols);
+      const headerH = 74;
+      const legendTopPad = 36;
+      const rowH = 30;
+      const legendH = legendTopPad + rows * rowH + 16;
+      const footerLines = footer ? footer.split('\n') : [];
+      const footerH = Math.max(46, 18 + footerLines.length * 16);
+      const totalH = headerH + mh + legendH + footerH;
+
       const canvas = document.createElement('canvas');
-      canvas.width = w * mult;
-      canvas.height = (h + headerH + footerH) * mult;
+      canvas.width = mw * mult;
+      canvas.height = totalH * mult;
       const ctx = canvas.getContext('2d');
       ctx.scale(mult, mult);
-      const dark = this.theme === 'dark';
-      ctx.fillStyle = dark ? '#141921' : '#FBF8F2';
-      ctx.fillRect(0, 0, w, headerH);
-      ctx.fillStyle = dark ? '#F2EDE4' : '#1B1815';
-      ctx.font = `700 24px ${FONT_SERIF}`;
-      ctx.fillText(title, 20, 34);
-      ctx.fillStyle = dark ? '#B7AFA3' : '#534D46';
-      ctx.font = `600 13px ${FONT_SANS}`;
-      ctx.fillText(subtitle, 20, 58);
+
+      const bgSurface = dark ? '#141921' : '#FBF8F2';
+      const bgSubtle = dark ? '#1D2430' : '#EAE3D5';
+      const inkPrimary = dark ? '#F2EDE4' : '#1B1815';
+      const inkSecondary = dark ? '#B7AFA3' : '#534D46';
+      const inkMuted = dark ? '#827B72' : '#7C746B';
+      const accent = dark ? '#E06062' : '#9E2A2B';
+      const accentSoft = dark ? 'rgba(224, 96, 98, 0.16)' : 'rgba(158, 42, 43, 0.10)';
+      const accentBorder = dark ? 'rgba(224, 96, 98, 0.42)' : 'rgba(158, 42, 43, 0.34)';
+      const hairline = dark ? 'rgba(242, 237, 228, 0.12)' : 'rgba(27, 24, 21, 0.12)';
+
+      // 1. Üst Başlık
+      ctx.fillStyle = bgSurface;
+      ctx.fillRect(0, 0, mw, headerH);
+      ctx.fillStyle = inkPrimary;
+      ctx.font = `700 22px ${FONT_SERIF}`;
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'left';
+      ctx.fillText(title, padX, 34);
+      const titleW = ctx.measureText(title).width;
+
+      if (badge) {
+        ctx.font = `700 9.5px ${FONT_SANS}`;
+        const bw = ctx.measureText(badge).width + 14;
+        const bx = padX + titleW + 10;
+        ctx.fillStyle = accentSoft;
+        ctx.strokeStyle = accentBorder;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bx, 18, bw, 19, 9.5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = accent;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badge, bx + 7, 27.5);
+        ctx.textBaseline = 'alphabetic';
+      }
+
+      ctx.fillStyle = inkSecondary;
+      ctx.font = `600 12.5px ${FONT_SANS}`;
+      ctx.fillText(subtitle, padX, 57);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = inkMuted;
+      ctx.font = `600 11px ${FONT_SANS}`;
+      ctx.fillText('Etkileşimli atlas · 15 grup · 81 il · 973 ilçe', mw - padX, 31);
+      ctx.font = `500 10.5px ${FONT_MONO}`;
+      ctx.fillText('github.com/ataberkcemunal/turkiye-etnik-haritasi', mw - padX, 53);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = hairline;
+      ctx.fillRect(0, headerH - 1, mw, 1);
+
+      // 2. Harita Sahnesi
       ctx.save();
       ctx.translate(0, headerH);
       ctx.beginPath();
-      ctx.rect(0, 0, w, h);
+      ctx.rect(0, 0, mw, mh);
       ctx.clip();
-      this._render(ctx, this.offsetX, this.offsetY, this.scale, w, h, performance.now(), { isExport: true });
+      this._render(ctx, ex, ey, es, mw, mh, performance.now(), { isExport: true, fitScale: eFit });
       ctx.restore();
+
+      // 3. Sıralı 15 Gruplu Harita Lejantı
+      const ly = headerH + mh;
+      ctx.fillStyle = bgSurface;
+      ctx.fillRect(0, ly, mw, legendH);
+      ctx.fillStyle = hairline;
+      ctx.fillRect(0, ly, mw, 1);
+
+      ctx.font = `700 10.5px ${FONT_SANS}`;
+      ctx.fillStyle = accent;
+      ctx.fillText('HARİTA LEJANTI', padX, ly + 22);
+      const lhW = ctx.measureText('HARİTA LEJANTI').width;
+      ctx.font = `600 10.5px ${FONT_SANS}`;
+      ctx.fillStyle = inkMuted;
+      ctx.fillText(` · ${legendItems.length} grup (büyükten küçüğe alan payı)`, padX + lhW, ly + 22);
+
+      if (legendNote) {
+        ctx.textAlign = 'right';
+        ctx.font = `500 10.5px ${FONT_SANS}`;
+        ctx.fillStyle = inkMuted;
+        ctx.fillText(legendNote, mw - padX, ly + 22);
+        ctx.textAlign = 'left';
+      }
+
+      const colGap = 22;
+      const colW = (mw - padX * 2 - colGap * (cols - 1)) / cols;
+      const maxPct = Math.max(...legendItems.map((it) => it.pct || 0), 1);
+
+      legendItems.forEach((it, idx) => {
+        const col = Math.floor(idx / rows);
+        const row = idx % rows;
+        const x = padX + col * (colW + colGap);
+        const y = ly + legendTopPad + row * rowH;
+
+        ctx.save();
+        if (hasFilter && it.selected) {
+          ctx.fillStyle = accentSoft;
+          ctx.strokeStyle = accentBorder;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(x - 6, y - 2, colW + 12, rowH - 3, 6);
+          ctx.fill();
+          ctx.stroke();
+        } else if (hasFilter) {
+          ctx.globalAlpha = 0.4;
+        }
+
+        // Renk karesi
+        const sw = 13;
+        ctx.fillStyle = it.color;
+        ctx.beginPath();
+        ctx.roundRect(x, y + 4, sw, sw, 3.5);
+        ctx.fill();
+        ctx.strokeStyle = dark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.24)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        // Grup adı ve sağda yüzde + km²
+        const textX = x + sw + 8;
+        const statText = `${it.pctText} · ${it.km2Text}`;
+        ctx.font = `500 10px ${FONT_MONO}`;
+        const statW = ctx.measureText(statText).width;
+        ctx.fillStyle = inkMuted;
+        ctx.textAlign = 'right';
+        ctx.fillText(statText, x + colW, y + 13);
+
+        ctx.textAlign = 'left';
+        ctx.font = `${it.selected || !hasFilter ? 600 : 500} 11.5px ${FONT_SANS}`;
+        ctx.fillStyle = inkPrimary;
+        const maxNameW = Math.max(40, colW - sw - 14 - statW);
+        let label = it.name;
+        while (label.length > 3 && ctx.measureText(label).width > maxNameW) {
+          label = label.slice(0, -2) + '…';
+        }
+        ctx.fillText(label, textX, y + 13.5);
+
+        // Orantılı alan çubuğu
+        const trackW = colW - sw - 8;
+        const barY = y + 19;
+        ctx.fillStyle = bgSubtle;
+        ctx.beginPath();
+        ctx.roundRect(textX, barY, trackW, 3, 1.5);
+        ctx.fill();
+        const fillW = it.pct > 0 ? Math.max(3, (it.pct / maxPct) * trackW) : 0;
+        if (fillW > 0) {
+          ctx.fillStyle = it.color;
+          ctx.beginPath();
+          ctx.roundRect(textX, barY, fillW, 3, 1.5);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      // 4. Alt Kaynak & Lisans Şeridi
+      const fy = ly + legendH;
       ctx.fillStyle = dark ? '#0E1217' : '#1B1815';
-      ctx.fillRect(0, headerH + h, w, footerH);
+      ctx.fillRect(0, fy, mw, footerH);
       ctx.fillStyle = 'rgba(251, 248, 242, 0.9)';
-      ctx.font = `500 11px ${FONT_SANS}`;
-      const lines = footer.split('\n');
-      lines.forEach((line, i) => ctx.fillText(line, 20, headerH + h + 19 + i * 15));
+      ctx.font = `500 10.5px ${FONT_SANS}`;
+      ctx.textAlign = 'left';
+      footerLines.forEach((line, i) => {
+        let fsz = 10.5;
+        ctx.font = `500 ${fsz}px ${FONT_SANS}`;
+        while (fsz > 8 && ctx.measureText(line).width > mw - padX * 2) {
+          fsz -= 0.5;
+          ctx.font = `500 ${fsz}px ${FONT_SANS}`;
+        }
+        ctx.fillText(line, padX, fy + 19 + i * 16);
+      });
+
       return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
     }
   }
