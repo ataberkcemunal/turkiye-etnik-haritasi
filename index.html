@@ -76,10 +76,14 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
         <span>Veri &amp; Yöntem</span>
       </button>
-      <button type="button" class="tool-btn" id="btnExportPng" title="Ekrandaki görünümü PNG olarak indir">
+      <button type="button" class="tool-btn" id="btnExportPng" title="Lejantlı görünümü PNG olarak indir">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span class="hide-md">PNG</span>
       </button>
+      <a class="tool-btn github-btn" id="btnGithubTop" href="https://github.com/ataberkcemunal/turkiye-etnik-haritasi" target="_blank" rel="noopener noreferrer" title="GitHub deposu (ataberkcemunal)" aria-label="GitHub deposu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.57 7.18 9.96.53.1.72-.23.72-.5 0-.25-.01-.91-.01-1.78-2.92.63-3.54-1.41-3.54-1.41-.48-1.21-1.17-1.53-1.17-1.53-.95-.65.07-.64.07-.64 1.05.07 1.61 1.08 1.61 1.08.94 1.6 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.26-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.26-.47-1.33.1-2.78 0 0 .88-.28 2.89 1.08a10.04 10.04 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.22 2.52.11 2.78.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.72.97.72 1.95 0 1.41-.01 2.55-.01 2.89 0 .28.19.61.73.5A10.51 10.51 0 0 0 22.5 12C22.5 6.2 17.8 1.5 12 1.5z"/></svg>
+        <span class="hide-md">GitHub</span>
+      </a>
       <button type="button" class="icon-btn" id="btnTheme" title="Açık / koyu tema" aria-label="Koyu tema" aria-pressed="false">
         <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -131,6 +135,10 @@
           <div class="rail-source-row rail-source-foot">
             <span><span class="rail-source-label">Sınırlar:</span> <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a></span>
             <button type="button" class="source-more-btn" id="btnOpenSourcesModal">Tüm kaynaklar →</button>
+          </div>
+          <div class="rail-source-row">
+            <span class="rail-source-label">GitHub:</span>
+            <a class="source-link" href="https://github.com/ataberkcemunal/turkiye-etnik-haritasi" target="_blank" rel="noopener noreferrer">ataberkcemunal/turkiye-etnik-haritasi</a>
           </div>
         </div>
       </div>
@@ -308,6 +316,12 @@
                 <li><strong>Sayım metodolojisi ve azınlık kayıtları:</strong> Fuat Dündar, <em>Türkiye Nüfus Sayımlarında Azınlıklar</em> (İstanbul: Doz / Çiviyazıları, 1999) — 1927–1965 sayımlarındaki anadil kodlama pratiklerinin ve eksik kayıtların (Zazaca, Hemşince, Çerkesçe, Pomakça vb.) değerlendirilmesi.</li>
                 <li><strong>Anadolu Arapçası diyalektolojisi:</strong> Otto Jastrow — <em>Die mesopotamisch-arabischen qǝltu-Dialekte</em> (1978/1981) ve Anadolu <em>Kıltu (Qeltu)</em> Arapçası çalışmaları — Mardin, Siirt, Batman (Sason–Kozluk), Bitlis (Mutki–Güroymak), Muş (Hasköy) ve Diyarbakır (Lice/Oyuklu) kırsal Arapça yerleşimlerinin dilbilimsel doğrulaması.</li>
               </ol>
+              <div class="modal-github-row">
+                <span><strong>Proje deposu &amp; geliştirici:</strong></span>
+                <a class="source-link" href="https://github.com/ataberkcemunal/turkiye-etnik-haritasi" target="_blank" rel="noopener noreferrer">github.com/ataberkcemunal/turkiye-etnik-haritasi</a>
+                <span aria-hidden="true">·</span>
+                <a class="source-link" href="https://github.com/ataberkcemunal" target="_blank" rel="noopener noreferrer">@ataberkcemunal</a>
+              </div>
             </div>
             <div class="shortcuts-box">
               <h4>Klavye kısayolları</h4>

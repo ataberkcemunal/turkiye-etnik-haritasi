@@ -174,11 +174,13 @@
   new ResizeObserver(() => engine.resize(false)).observe(els.mapStage);
 
   // ------------------------------------------------------------------ lejant
+  const groupsByArea = [...groups].sort((a, b) => gstat(b.id).km2 - gstat(a.id).km2 || a.id - b.id);
+
   function renderLegend() {
     els.legendList.innerHTML = '';
-    const maxPct = Math.max(...groups.map((g) => gstat(g.id).pct), 1);
+    const maxPct = Math.max(...groupsByArea.map((g) => gstat(g.id).pct), 1);
     const hasSel = state.selectedGroups.size > 0;
-    for (const g of groups) {
+    for (const g of groupsByArea) {
       const st = gstat(g.id);
       const sel = state.selectedGroups.has(g.id);
       // Doğrusal ölçek: çubuk uzunlukları birbirleriyle doğrudan karşılaştırılabilir
@@ -906,9 +908,29 @@
   els.btnExportPng.addEventListener('click', async () => {
     const names = [...state.selectedGroups].map((id) => groupById.get(id).name);
     const where = state.activeDistrict >= 0 ? districtLabel(districts[state.activeDistrict]) : state.activeProvince ? state.activeProvince.name : '';
-    const subtitle = [names.length ? `Seçili: ${names.join(', ')}` : 'Tüm gruplar', where].filter(Boolean).join(' · ');
-    const footer = `Alanlar haritada boyanan yüzeydir, nüfus oranı değildir. Etnik harita: ${SOURCES.map.short}, uyarlanmıştır — commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png\nSınırlar: geoBoundaries (CC BY 4.0) · Bu görüntü CC BY-SA 4.0 lisanslıdır · github.com/ataberkcemunal/turkiye-etnik-haritasi`;
-    const blob = await engine.exportViewPng('Türkiye Etnik Haritası (kaynak: “kütüğe göre”)', subtitle, footer);
+    const subtitle = [names.length ? `Seçili: ${names.join(', ')}` : 'Tüm gruplar (15 grup)', where].filter(Boolean).join(' · ');
+    const footer = `Etnik harita: ${SOURCES.map.short} (3580×1504, uyarlanmıştır) · Önceki sürümler: Metin Can Babahan (2019), Martin J. Brabham / Haritaları Seviyorum (2020)\nSınırlar: geoBoundaries (CC BY 4.0) · Araştırma: DİE 1965, Andrews (1989/2002), Nişanyan, KONDA (2006) · GitHub: github.com/ataberkcemunal/turkiye-etnik-haritasi`;
+    const legendItems = groupsByArea.map((g) => {
+      const st = gstat(g.id);
+      return {
+        id: g.id,
+        name: g.name,
+        color: groupColor(g),
+        pct: st.pct,
+        pctText: formatPct(st.pct),
+        km2Text: formatKm2(st.km2),
+        selected: state.selectedGroups.has(g.id)
+      };
+    });
+    const blob = await engine.exportViewPng({
+      title: 'Türkiye Etnik Haritası',
+      badge: 'KAYNAK: “KÜTÜĞE GÖRE”',
+      subtitle,
+      legendItems,
+      hasFilter: state.selectedGroups.size > 0 && state.mode !== 'original',
+      legendNote: 'Yüzdeler haritada boyanan eşit alanlı yüzeyin (km²) payıdır; nüfus oranı değildir.',
+      footer
+    });
     if (!blob) {
       showToast('PNG oluşturulamadı');
       return;
@@ -921,7 +943,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    showToast('Görünüm PNG olarak indirildi');
+    showToast('Lejantlı görünüm PNG olarak indirildi');
   });
 
   // Tema: ilk değer <head> içindeki betikle (kayıtlı tercih veya sistem teması) atanır
