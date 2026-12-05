@@ -330,7 +330,11 @@
         this._clampView();
       }
       this._emitTelemetry(this.lastMouse);
-      this.invalidate();
+      if (this._raf) {
+        cancelAnimationFrame(this._raf);
+        this._raf = 0;
+      }
+      this._frame(performance.now());
     }
 
     resetView(animate = true) {

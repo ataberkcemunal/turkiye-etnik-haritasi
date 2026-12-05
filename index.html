@@ -119,12 +119,19 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           <span>Yüzdeler haritada boyanan <strong>eşit alanlı yüzeyin</strong> (km²) payıdır; <strong>nüfus oranı değildir</strong>.</span>
         </div>
-        <div class="rail-source">
-          <span>Etnik harita kaynağı:</span>
-          <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny / Wikimedia Commons</a> (<a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)
-          <span aria-hidden="true">·</span>
-          <span>Sınırlar:</span>
-          <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a>
+        <div class="rail-source" aria-label="Kaynak özeti">
+          <div class="rail-source-row">
+            <span class="rail-source-label">Harita:</span>
+            <span><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny / Wikimedia Commons</a> <span class="nowrap">(<a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)</span></span>
+          </div>
+          <div class="rail-source-row">
+            <span class="rail-source-label">Araştırma:</span>
+            <span>DİE 1965 · Andrews (1989/2002) · <a class="source-link" href="https://www.nisanyanmap.com/" target="_blank" rel="noopener noreferrer">Nişanyan</a> · KONDA · Dündar · Jastrow</span>
+          </div>
+          <div class="rail-source-row rail-source-foot">
+            <span><span class="rail-source-label">Sınırlar:</span> <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a></span>
+            <button type="button" class="source-more-btn" id="btnOpenSourcesModal">Tüm kaynaklar →</button>
+          </div>
         </div>
       </div>
     </aside>
@@ -235,16 +242,22 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <div>
-          <span class="modal-kicker">Veri &amp; yöntem</span>
-          <h2 id="modalTitle">Alan dağılımı ve yöntem</h2>
+          <span class="modal-kicker">Veri, araştırma &amp; yöntem</span>
+          <h2 id="modalTitle">Alan dağılımı, il/ilçe araştırmaları ve kaynakça</h2>
         </div>
         <button type="button" class="icon-btn" id="btnCloseModal" aria-label="Pencereyi kapat">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div class="modal-content">
+      <nav class="modal-jump-bar" aria-label="Pencere içi bölümler">
+        <button type="button" class="modal-jump-btn" data-modal-jump="secAreas">Alan dağılımı</button>
+        <button type="button" class="modal-jump-btn" data-modal-jump="secMethodology">Yöntem &amp; çapraz doğrulama</button>
+        <button type="button" class="modal-jump-btn" data-modal-jump="secSources">Tüm kaynaklar (11)</button>
+        <button type="button" class="modal-jump-btn" data-modal-jump="secResearch">81 İl &amp; 683 İlçe araştırması</button>
+      </nav>
+      <div class="modal-content" id="modalContent">
         <div class="modal-grid">
-          <div class="modal-section">
+          <div class="modal-section" id="secAreas">
             <h3>Grupların haritadaki alanı</h3>
             <p class="modal-lead">
               Kaynak haritada her grubun boyadığı yüzey, il ve ilçe poligonlarıyla kesiştirilerek eşit alanlı (km²) hesaplanmıştır. Çubuklar doğrusal ölçektedir. Bir satıra tıklayarak grubu haritada gösterebilirsiniz.
@@ -253,37 +266,48 @@
             <div class="table-scroll">
               <table class="data-table analytics-table" id="analyticsTable"></table>
             </div>
+
+            <div class="method-card cross-check-card">
+              <h4>Çapraz doğrulama özeti (Harita ↔ 1965 Sayımı &amp; Literatür)</h4>
+              <ul class="method-list">
+                <li><strong>3580×1504 kayıpsız yükseltmeyle temizlenen hatalar:</strong> Önceki 2000×840 sürümdeki Trabzon/Maçka, Gümüşhane, Antalya/Muratpaşa, Samsun/Terme–Asarcık ve İran/Irak sınır gölgesi sahte <em>Araplar</em>; Düzce/Yığılca, Balıkesir/Gönen ve İstanbul/Silivri sahte <em>Kürtler</em>; Giresun/Çanakçı sahte <em>Pomaklar</em>; Samsun/Bafra sahte <em>Arnavutlar</em> ve Rize/İkizdere sahte <em>Boşnaklar</em> temizlendi.</li>
+                <li><strong>Kurtarılan gerçek yerleşimler:</strong> <em>Rumlar/Yunanlar</em> (6 → 25 küme; Gökçeada, Silivri/Çatalca, Kuşadası/Germencik, Bodrum, Muratpaşa, Trabzon/Maçka), <em>Ermeniler/Hemşinliler</em> (4 → 32 küme; Hatay/Samandağ Vakıflı, Hopa–Kemalpaşa–Borçka Doğu Hemşinlileri, Düzce/Sakarya 93 Harbi Hemşinlileri, Kastamonu/Taşköprü, Yozgat/Sarıkaya), <em>Arnavutlar</em> (9 → 37), <em>Boşnaklar</em> (34 → 50), <em>Çingeneler/Romanlar</em> (10 → 40; Roman, Dom, Lom/Poşa), <em>Süryaniler</em> (13 → 15; Adıyaman/Gerger), <em>Ulahlar/Karakaçanlar</em> (1 → 4; Havsa + Tekirdağ Şarköy/Süleymanpaşa) ve Kilis/Elbeyli <em>Araplar</em>.</li>
+                <li><strong>Şaşırtıcı görünüp kaynaklarla doğrulanan noktalar:</strong> Bitlis (Mutki, Güroymak), Muş (Hasköy), Batman (Sason, Kozluk) ve Diyarbakır/Lice (<em>Oyuklu/Sûni</em>) Anadolu <em>Kıltu</em> Arapçası köyleri (1965 sayımı + Jastrow + Andrews); Erzurum/İspir–Tortum Hemşinli yaylaları; Kastamonu/Taşköprü (<em>Kapaklı/Tütenli</em> — 1965 Kastamonu’da 849 Ermenice konuşuru) ve Yozgat/Sarıkaya (<em>Burunkışla/Terzili</em> — 1965’te 118).</li>
+                <li><strong>Kaynak haritada boyalı olup literatürle örtüşmeyen / ihtiyatla okunacak noktalar:</strong> Gümüşhane/Torul ve Bayburt’taki <em>Lazlar</em> işaretleri (1965’te tüm Gümüşhane+Bayburt’ta 17 Lazca konuşuru), Hatay/Dörtyol–Payas <em>Gürcüler</em> ve Erzin <em>Rumlar</em> noktaları, Eskişehir/Seyitgazi tekil <em>Araplar</em> işareti ile Çukurova (Adana/Mersin) ve Manavgat’taki 5 küçük gri (<em>“Diğer”</em>; Afro-Türk/Giritli/yerel iz) nokta haritaya keyfi müdahale edilmeden ilgili il/ilçe notlarında açıkça uyarılmıştır.</li>
+                <li><strong>Kırsal haritada görünmeyen boyutlar:</strong> İstanbul, İzmir, Ankara, Adana, Mersin, Antalya, Bursa, Kocaeli ve Gaziantep gibi metropollerdeki milyonluk kentsel göçmen nüfus ile <em>Türkler</em> renginde birleşen Yörük/Türkmen, Manav, Çepni, Tahtacı, Azeri, Karapapak/Terekeme, Ahıska Türkü, Kırım/Nogay Tatarı ve Balkan Türkü alt toplulukları il/ilçe metinlerinde ayrıca açıklanmıştır.</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="modal-section methodology-col">
+          <div class="modal-section methodology-col" id="secMethodology">
             <h3>Bu harita nasıl okunmalı?</h3>
             <div class="method-card">
-              <h4>1. Kaynak ve “kütüğe göre” ifadesi</h4>
-              <p>Etnik dağılım, Wikimedia Commons kullanıcısı <strong>Chepny</strong>’nin 17 Kasım 2021’de CC BY-SA 4.0 lisansıyla yüklediği “Türkiye Etnik Haritası (kütüğe göre)” görselinden alınmıştır. Yapılan arşiv incelemesinde aynı köy tabanlı haritanın daha önce Haziran 2019’da <strong>Metin Can Babahan</strong> imzasıyla, “kütüğe göre” başlıklı güncellenmiş sürümünün ise 24 Şubat 2020’de Facebook’taki <strong>Haritaları Seviyorum</strong> sayfasında <strong>Martin J. Brabham</strong> adına paylaşıldığı görülmektedir (2022’deki Reddit r/MapPorn gönderisi yalnızca yeniden paylaşımdır). Bu atlasta gruplar kaynaktaki renklerle değil, bayrak ya da sembol renkleriyle gösterilir. Wikimedia sayfasında kaynak olarak Nisanyanmap.com ve Türkiye’nin tüm illerindeki köylülerin ifadeleri belirtilir; ayrıntılı yöntem ve köy düzeyinde kaynakça yayımlanmamıştır. “Kütüğe göre” ifadesi haritanın kendi başlığıdır; nüfus kütüğünde etnik köken bilgisi tutulmadığı için bu iddia bu proje tarafından doğrulanamaz. Bu site yalnızca etkileşimli bir görselleştirme aracıdır; resmi ya da bilimsel bir veri seti değildir.</p>
+              <h4>1. Kaynak haritanın arşiv izi ve “kütüğe göre” ifadesi</h4>
+              <p>Etnik katman, Wikimedia Commons kullanıcısı <strong>Chepny</strong>’nin 17 Kasım 2021’de CC BY-SA 4.0 lisansıyla yüklediği 3580×1504 PNG (“Türkiye Etnik Haritası — kütüğe göre”) görselinden türetilmiştir. Arşiv incelemesinde aynı köy tabanlı haritanın bilinen en eski sürümünün Haziran 2019’da <strong>Metin Can Babahan</strong> filigranıyla, “kütüğe göre” başlıklı güncellenmiş sürümünün ise 24 Şubat 2020’de Facebook’taki <strong>Haritaları Seviyorum</strong> sayfasında <strong>Martin J. Brabham</strong> adına paylaşıldığı saptanmıştır (Aralık 2022’deki Reddit <code>r/MapPorn</code> gönderisi yalnızca küçültülmüş yeniden paylaşımdır). Wikimedia sayfasında kaynak olarak Nisanyanmap.com ve köylü ifadeleri belirtilir; ayrıntılı yöntem yayımlanmamıştır. “Kütüğe göre” ifadesi haritanın kendi başlığıdır; resmi nüfus kütüğünde etnik köken tutulmaz. Bu atlasta gruplar kaynaktaki renklerle değil, bayrak/sembol renkleriyle gösterilir.</p>
             </div>
             <div class="method-card">
-              <h4>2. Alan ≠ nüfus</h4>
-              <p>Gösterilen yüzdeler boyalı yüzeyin payıdır. Seyrek nüfuslu dağlık bir ilçe ile milyonluk bir kent aynı alan ağırlığına sahip olabilir; kentlerdeki karma nüfus ve iç göç bu tür bir yerleşim haritasında görünmez. Bu ayrımı görünür kılmak için her il ve ilçe çekmecesinde haritadaki alan dağılımının yanında <strong>1965 Genel Nüfus Sayımı anadil verileri</strong> ve akademik etnografik notlar (Andrews 1989/2002, Nişanyan Yeradları, KONDA 2006) birlikte sunulur.</p>
+              <h4>2. Alan ≠ nüfus ve 1965 resmi sayımı</h4>
+              <p>Haritadaki yüzdeler boyalı yüzeyin (km²) payıdır; nüfus oranı değildir. Bu ayrımı görünür kılmak için her il ve ilçe çekmecesinde haritadaki alan dağılımının yanında, Türkiye’de anadil verilerinin il düzeyinde yayımlandığı son resmi sayım olan <strong>24 Ekim 1965 Genel Nüfus Sayımı</strong> tabloları (toplam 31.391.421 kişi; 1989–1999 arasında ayrılan 14 yeni ilde eski ana il verisi ve ayrılma notuyla) ile akademik etnografik notlar sunulur. 1965 sayımında Zazaca, Hemşince, Süryanice ve Roman/Lom/Dom konuşurlarının eksik kayıt sorunları (Dündar 1999; Andrews 1989) ilgili profillerde not edilmiştir.</p>
             </div>
             <div class="method-card">
-              <h4>3. Görselden veriye (3580×1504 kayıpsız kaynak)</h4>
-              <p>Wikimedia Commons’taki asıl yüksek çözünürlüklü PNG (3580×1504 piksel; kayıpsız WebP olarak depoda saklanır) her piksel için Lab renk uzayı ve RGB kanal farkı kurallarıyla en yakın lejant tonuna sınıflandırıldı. İki rengin sınırındaki karışım tonları (ör. kırmızı+sarı = turuncu) ve yazı gölgeleri elendi; küçük gruplar (Rumlar, Arnavutlar, Boşnaklar, Romanlar, Süryaniler, Ulahlar) ile sınır vakaları 4×–8× büyütmede tek tek gözle doğrulandı. Kayıpsız kaynağa geçişle önceki düşük çözünürlüklü sürümdeki sahte noktalar (Trabzon/Gümüşhane/Antalya Araplar, Balıkesir/Düzce Kürtler, Giresun Pomaklar, Rize Boşnaklar vb.) temizlendi ve Gökçeada Rumları, Hatay/Vakıflı ile Doğu Hemşinlileri, Tekirdağ Ulahları ve Adıyaman/Gerger Süryanileri yeniden görünür oldu. Kaynak 3580×1504 görselde Çukurova ve Manavgat’ta yer alan 5 küçük gri (“Diğer”) işaret arayüzdeki 15 grup lejantına dahil edilmemiş (0 km²), ilgili il ve ilçe notlarında ayrıca belirtilmiştir. Kararlar <code>data/manuel-inceleme.json</code> dosyasındadır.</p>
+              <h4>3. Görselden veriye ve sınır hesabı</h4>
+              <p>3580×1504 kayıpsız görsel (1 piksel ≈ 0,35 km²) Lab renk uzayı ve RGB kanal farkı kurallarıyla sınıflandırıldı; sınır karışım tonları ve altlık yazı çizgileri elendi; küçük gruplar 4×–8× büyütmede gözle doğrulandı (<code>data/manuel-inceleme.json</code>). 81 il ve 973 ilçe geoBoundaries ADM2 verisinden 22 resmi ad/sınır düzeltmesiyle (<code>data/ilce-duzeltmeleri.json</code>) kurulur; Web Mercator cos² düzeltmeli toplam alan 782.973 km²’dir (resmi 783.562 km² ile %0,1 içinde tutarlı).</p>
             </div>
-            <div class="method-card">
-              <h4>4. Sınırlar, alan hesabı ve 1965 sayımı</h4>
-              <p>81 il ve 973 ilçe geoBoundaries ADM2 verisinden kurulur; il ve ilçe sayıları resmi sayılarla test edilir. Alanlar Web Mercator piksellerinin enleme göre (cos²) düzeltilmesiyle hesaplanır (782.973 km²; resmi 783.562 km² ile %0,1 içinde tutarlı, piksel başına ~0,35 km²). İl çekmecelerindeki anadil tabloları, Türkiye’de anadil verilerinin yayımlandığı son resmi sayım olan <strong>24 Ekim 1965 Genel Nüfus Sayımı</strong> sonuçlarıdır; 1989–1999 arasında ayrılan 14 yeni ilde, o tarihte bağlı oldukları ana il verisi ayrılma notuyla birlikte gösterilir.</p>
-            </div>
-            <div class="method-card source-card">
-              <h4>Kaynaklar</h4>
-              <ul class="source-list">
-                <li><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny, “Ethnic Structure of Turkish Republic”, Wikimedia Commons (17 Kasım 2021, 3580×1504 PNG)</a> — <a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (beyan edilen kaynak: Nisanyanmap.com ve köylü ifadeleri). Bu sitedeki etnik katman bu görselden türetilmiştir (yeniden sınıflandırma, bayrak/sembol renkleri, elle düzeltme, il/ilçe eşleştirme) ve aynı lisansla paylaşılır.</li>
-                <li><a class="source-link" href="https://www.facebook.com/haritalariseviyorum/posts/yeni-bir-g%C3%BCncelleme-ile-t%C3%BCrkiye-etnisite-haritas%C4%B1-harita-i%C3%A7in-martin-j-brabham-t/206106744110237/" target="_blank" rel="noopener noreferrer">Haritaları Seviyorum (Facebook, 24 Şubat 2020 — Martin J. Brabham)</a> — aynı haritanın “kütüğe göre” başlıklı bilinen en eski yayını; ilk filigranlı temel sürüm: Metin Can Babahan (Haziran 2019).</li>
-                <li><a class="source-link" href="https://en.wikipedia.org/wiki/1965_Turkish_census" target="_blank" rel="noopener noreferrer">Devlet İstatistik Enstitüsü (DİE / TÜİK), 24 Ekim 1965 Genel Nüfus Sayımı</a> — il düzeyinde resmi anadil istatistikleri.</li>
-                <li>P. A. Andrews (ed.), <em>Ethnic Groups in the Republic of Turkey</em>, Wiesbaden: Reichert, 1989 (ve 2002 Supplement) — grup, il ve ilçe etnografik tanımları için.</li>
-                <li><a class="source-link" href="https://www.nisanyanmap.com/" target="_blank" rel="noopener noreferrer">Sevan Nişanyan, Türkiye Yerleşim Birimleri Envanteri (Nişanyan Yeradları)</a> — yerleşim düzeyinde tarihsel/etnografik doğrulama için.</li>
-                <li><a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries — Türkiye ADM1/ADM2 (CC BY 4.0)</a></li>
-                <li><a class="source-link" href="https://konda.com.tr/report/97/who-are-we-social-structure-survey" target="_blank" rel="noopener noreferrer">KONDA, Toplumsal Yapı Araştırması (Biz Kimiz, 2006)</a></li>
-              </ul>
+            <div class="method-card source-card" id="secSources">
+              <h4>Tüm Kaynaklar (11)</h4>
+              <ol class="source-list numbered-sources">
+                <li><strong>Etnik harita (asıl dosya):</strong> <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny, “Ethnic Structure of Turkish Republic”, Wikimedia Commons (17 Kasım 2021, 3580×1504 PNG)</a> — <a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (beyan edilen kaynak: Nisanyanmap.com ve köylü ifadeleri). Bu sitedeki etnik katman bu görselden türetilmiştir (yeniden sınıflandırma, bayrak/sembol renkleri, elle düzeltme, il/ilçe eşleştirme) ve aynı lisansla paylaşılır.</li>
+                <li><strong>Daha eski sürüm (2020):</strong> <a class="source-link" href="https://www.facebook.com/haritalariseviyorum/posts/yeni-bir-g%C3%BCncelleme-ile-t%C3%BCrkiye-etnisite-haritas%C4%B1-harita-i%C3%A7in-martin-j-brabham-t/206106744110237/" target="_blank" rel="noopener noreferrer">Haritaları Seviyorum (Facebook, 24 Şubat 2020 — Martin J. Brabham)</a> — “kütüğe göre” başlıklı güncellenmiş sürümün bilinen en eski yayını.</li>
+                <li><strong>İlk temel sürüm (2019):</strong> Metin Can Babahan (Haziran 2019) — aynı köy tabanlı haritanın <code>METİN CAN BABAHAN YAPIMIDIR</code> filigranlı bilinen en eski sürümü.</li>
+                <li><strong>Yeniden paylaşım notu (2022):</strong> Reddit <code>r/MapPorn</code> (<code>zdetyl</code>, Aralık 2022) — Wikimedia Commons görselinin küçültülmüş yeniden paylaşımı olduğu doğrulandığından birincil kaynak olarak kullanılmaz.</li>
+                <li><strong>Resmi anadil istatistikleri:</strong> <a class="source-link" href="https://en.wikipedia.org/wiki/1965_Turkish_census" target="_blank" rel="noopener noreferrer">Devlet İstatistik Enstitüsü (DİE / TÜİK), 24 Ekim 1965 Genel Nüfus Sayımı — Nüfusun Sosyal ve Ekonomik Nitelikleri</a> — 67 ilin resmi anadil/ikinci dil verileri (1989–1999 arası ayrılan 14 yeni il ana illeriyle eşleştirilmiştir).</li>
+                <li><strong>İdari sınırlar ve resmi sayılar:</strong> <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries — Türkiye ADM1/ADM2 (CC BY 4.0)</a> ile İçişleri Bakanlığı / TÜİK resmi 81 il, 973 ilçe ve 783.562 km² yüzölçümü kayıtları.</li>
+                <li><strong>Akademik etnografya (ana başvuru):</strong> <a class="source-link" href="https://cir.nii.ac.jp/crid/1130000794971856384?lang=en" target="_blank" rel="noopener noreferrer">P. A. Andrews (ed.), <em>Ethnic Groups in the Republic of Turkey</em></a>, Wiesbaden: Dr. Ludwig Reichert Verlag, 1989 (TAVO Beiheft B 60) ve <em>2002 Supplement and Index</em> — 47 alt topluluk, il/ilçe köy envanteri ve 19.–20. yüzyıl göç/iskân tarihçesi.</li>
+                <li><strong>Köy ve yerleşim envanteri:</strong> <a class="source-link" href="https://www.nisanyanmap.com/" target="_blank" rel="noopener noreferrer">Sevan Nişanyan, <em>Türkiye Yerleşim Birimleri Envanteri</em> (Index Anatolicus / Nişanyan Yeradları)</a> — tekil köy ve ilçe yerleşimlerinin tarihsel/etnografik doğrulaması.</li>
+                <li><strong>Modern nüfus ve öz-kimlik ölçeği:</strong> <a class="source-link" href="https://konda.com.tr/report/97/who-are-we-social-structure-survey" target="_blank" rel="noopener noreferrer">KONDA Araştırma ve Danışmanlık, <em>Toplumsal Yapı Araştırması: Biz Kimiz?</em> (2006)</a> — kentsel göç sonrası güncel nüfus dağılımı ve <em>alan ≠ nüfus</em> karşılaştırması.</li>
+                <li><strong>Sayım metodolojisi ve azınlık kayıtları:</strong> Fuat Dündar, <em>Türkiye Nüfus Sayımlarında Azınlıklar</em> (İstanbul: Doz / Çiviyazıları, 1999) — 1927–1965 sayımlarındaki anadil kodlama pratiklerinin ve eksik kayıtların (Zazaca, Hemşince, Çerkesçe, Pomakça vb.) değerlendirilmesi.</li>
+                <li><strong>Anadolu Arapçası diyalektolojisi:</strong> Otto Jastrow — <em>Die mesopotamisch-arabischen qǝltu-Dialekte</em> (1978/1981) ve Anadolu <em>Kıltu (Qeltu)</em> Arapçası çalışmaları — Mardin, Siirt, Batman (Sason–Kozluk), Bitlis (Mutki–Güroymak), Muş (Hasköy) ve Diyarbakır (Lice/Oyuklu) kırsal Arapça yerleşimlerinin dilbilimsel doğrulaması.</li>
+              </ol>
             </div>
             <div class="shortcuts-box">
               <h4>Klavye kısayolları</h4>
@@ -300,6 +324,29 @@
             </div>
           </div>
         </div>
+
+        <!-- 81 İl ve 683 İlçe Araştırma Dizini -->
+        <section class="research-directory" id="secResearch" aria-labelledby="researchDirTitle">
+          <div class="research-dir-head">
+            <div>
+              <h3 id="researchDirTitle">81 İl ve 683 İlçe Etnografik Araştırma Dizini</h3>
+              <p class="modal-lead">
+                Aşağıda her il için kaynak harita alanı, 1965 resmi anadil sayımı, tarihsel/etnografik profil, harita doğrulama notu ve o ildeki ilçe bazlı araştırmalar bir arada yer alır. Herhangi bir il veya ilçeye tıklayarak haritada inceleyebilirsiniz.
+              </p>
+            </div>
+            <div class="research-filter-wrap">
+              <input
+                type="search"
+                id="researchFilterInput"
+                class="research-filter-input"
+                placeholder="İl, ilçe veya konu ara (ör. Mardin, Gökçeada, Kıltu, Hemşin…)"
+                aria-label="81 il ve 683 ilçe araştırmalarında ara"
+              />
+              <span class="research-filter-count" id="researchFilterCount">81 il · 683 ilçe</span>
+            </div>
+          </div>
+          <div class="research-list" id="researchDirectoryList"></div>
+        </section>
       </div>
     </div>
   </div>
