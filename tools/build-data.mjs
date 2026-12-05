@@ -30,7 +30,7 @@ const palette = rd('data/renk-paleti.json');
 const curation = rd('data/manuel-inceleme.json');
 
 const MAP_W = 1024, MAP_H = 430;
-const PROJ = { ax: 51.590959, bx: -1302.162119, cy: -52.043615, dy: 2423.807586 };
+const PROJ = { ax: 51.936551, bx: -1316.074890, cy: -52.027192, dy: 2422.620879 };
 const R_KM_PER_DEG = (Math.PI / 180) * 6371.0088;
 
 // ---------------------------------------------------------------------------

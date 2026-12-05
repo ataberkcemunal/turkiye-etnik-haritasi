@@ -116,6 +116,18 @@
 - `node --check` tüm `.js` / `.mjs` dosyalarında, `node --test` tüm testlerde geçti.
 - GitHub Actions (`test`, `reproducible-data`), GitHub Pages yayını ve canlı site (1440×900 açık/koyu + 375×812 mobil + 375→1440 yeniden boyutlandırma) doğrulandı.
 
+## 2026-12-05 — Topolojik yüksek çözünürlüklü il/ilçe sınırları, boşluksuz komşu altlığı ve gerçek Natural Earth 10m göl/barajlar
+
+**Değişiklikler**
+- **Gerçek göl ve baraj poligonları (`data/basemap.json`):** Eski `extraLakes` içindeki 9 adet 4–6 köşeli kaba dikdörtgen/yamuk (Atatürk Barajı, Keban Barajı, Hazar Gölü, İznik, Sapanca, Manyas, Uluabat, Bafa, Çıldır) tamamen kaldırıldı (`extraLakes: []`) ve yerine Natural Earth 10m (Kamu Malı) verisinden **43 gerçek Türkiye gölü ve baraj gölü** (Keban 273 nokta, Van 243 nokta, Atatürk 120 nokta, Tuz 75 nokta, Karakaya 61 nokta, Beyşehir, Eğirdir, Hirfanlı, İznik, Uluabat, Manyas, Bafa, Çıldır, Hazar, Sapanca vb.) ile 110 komşu göl eklendi.
+- **Boşluksuz komşu ülke kara sınırları (`data/basemap.json`):** Eski 30–43 noktalık kaba komşu ülke çizimi Natural Earth 10m çözülmüş kara kütleleriyle (91 kara/ada poligonu, 10.644 nokta; Kıbrıs, Girit ve tüm Ege adaları dahil) değiştirildi. Türkiye’nin Trakya (Rezovo–Enez) ve Anadolu (Sarp–Yayladağı) kara sınırları doğrudan geoBoundaries sınır yaylarıyla birleştirilerek Hatay–Suriye ve diğer 7 kara sınırındaki deniz rengi boşluklar tamamen giderildi.
+- **Topolojik ilçe/il sınırları ve kesin projeksiyon (`data/basemap.json`, `tools/build-data.mjs`):** Tam çözünürlüklü geoBoundaries TUR ADM2 (575.143 nokta) ortak yaylar üzerinden topolojik olarak sadeleştirildi (`3.062` ortak yay, `0,01` hassasiyet / 2 ondalık; ilçe başına ortalama 92 nokta). 81 il sınırı ve kıyı çizgisi (`51` temiz kara halkası) doğrudan bu ortak kenarlardan türetildiğinden yüksek yakınlaştırmada (`%1400`) çift çizgi veya üçgen yarık oluşmuyor. `tools/build-data.mjs` içindeki `PROJ` katsayıları altlıkla birebir örtüşecek şekilde güncellendi (`ax: 51.936551`, `bx: -1316.074890`, `cy: -52.027192`, `dy: 2422.620879`).
+- **Testler ve belgeler (`test/veri.test.mjs`, `index.html`, `README.md`):** Gerçek göller ve yüksek çözünürlüklü komşular için yeni birim testi eklendi (14/14); Natural Earth 10m kaynağı ve yöntem güncellendi.
+
+**Doğrulama**
+- `node tools/build-data.mjs` iki kez çalıştırılıp sıfır uyarı ve birebir determinizm doğrulandı; `node --test` 14/14 geçti.
+- GitHub Actions (`test`, `reproducible-data`), GitHub Pages yayını ve canlı sitede Hatay (`%1400`) ve Elazığ/Keban/Atatürk (`%400`) yakınlaştırmaları doğrulandı.
+
 ## 2026-12-05 — Veri & Yöntem araştırma dizini, 11 maddelik kaynakça ve anasayfa kaynak düzenlemesi
 
 **Değişiklikler**
