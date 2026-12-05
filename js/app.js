@@ -36,18 +36,6 @@
   const nf0 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
 
   /** Yüzde: en fazla 1 ondalık; 0,1'in altı "<%0,1". */
-  // Çubuk ölçeği: Türkler (%75) tüm alana göre gerçek oranında çizilir; kalan gruplar kendi
-  // aralarında en büyükleri olan Kürtlere göre doğrusal ölçeklenir. Böylece hem her çubuk doğrusal
-  // kalır hem de küçük gruplar Türk çubuğunun gölgesinde kaybolmaz.
-  function restMaxPct() {
-    return Math.max(...groups.filter((g) => g.id !== 1).map((g) => gstat(g.id).pct), 0.1);
-  }
-  function barWidth(g, pct, restMax) {
-    if (!(pct > 0)) return 0;
-    if (g.id === 1) return Math.min(100, pct);
-    return Math.max(0.8, (pct / restMax) * 100);
-  }
-
   function formatPct(val) {
     if (!val) return '%0';
     if (val < 0.1) return '<%0,1';
@@ -190,13 +178,13 @@
 
   function renderLegend() {
     els.legendList.innerHTML = '';
+    const maxPct = Math.max(...groupsByArea.map((g) => gstat(g.id).pct), 1);
     const hasSel = state.selectedGroups.size > 0;
-    const restMax = restMaxPct();
     for (const g of groupsByArea) {
       const st = gstat(g.id);
       const sel = state.selectedGroups.has(g.id);
-      // Türkler tüm alana göre, diğerleri Kürtlere göre (bkz. barWidth)
-      const barW = barWidth(g, st.pct, restMax);
+      // Doğrusal ölçek: çubuk uzunlukları birbirleriyle doğrudan karşılaştırılabilir
+      const barW = st.pct > 0 ? Math.max(0.8, (st.pct / maxPct) * 100) : 0;
       const row = document.createElement('div');
       row.className = 'legend-row' + (sel ? ' selected' : hasSel ? ' dimmed' : '') + (st.km2 ? '' : ' empty');
       row.setAttribute('role', 'listitem');
@@ -1079,9 +1067,8 @@
 
   function renderAnalytics() {
     const sorted = [...groups].sort((a, b) => gstat(b.id).km2 - gstat(a.id).km2);
+    const maxPct = gstat(sorted[0].id).pct || 1;
     els.analyticsBars.innerHTML = '';
-    const restMax = restMaxPct();
-    const restLeader = sorted.find((g) => g.id !== 1);
     for (const g of sorted) {
       const st = gstat(g.id);
       const row = document.createElement('button');
@@ -1091,7 +1078,7 @@
       row.title = st.km2 ? `${g.name} grubunu haritada göster` : 'Haritada alan bulunamadı';
       row.innerHTML = `
         <span class="an-label"><span class="swatch-dot" data-gid-bg="${g.id}" style="background:${groupColor(g)}"></span><span>${esc(g.name)}</span></span>
-        <span class="an-track" aria-hidden="true"><span class="an-fill" data-gid-bg="${g.id}" style="width:${barWidth(g, st.pct, restMax).toFixed(2)}%; background:${groupColor(g)}"></span></span>
+        <span class="an-track" aria-hidden="true"><span class="an-fill" data-gid-bg="${g.id}" style="width:${st.pct ? Math.max(0.5, (st.pct / maxPct) * 100).toFixed(2) : 0}%; background:${groupColor(g)}"></span></span>
         <span class="an-val">${formatPct(st.pct)}</span>`;
       row.addEventListener('click', () => {
         closeModal();
@@ -1099,12 +1086,6 @@
         openGroupDrawer(g.id);
       });
       els.analyticsBars.appendChild(row);
-      if (g.id === 1 && restLeader) {
-        const note = document.createElement('div');
-        note.className = 'an-scale-note';
-        note.textContent = `Aşağıdaki çubuklar ${restLeader.name} (${formatPct(gstat(restLeader.id).pct)}) = tam çubuk ölçeğindedir`;
-        els.analyticsBars.appendChild(note);
-      }
     }
     els.analyticsTable.innerHTML = `
       <caption>Grupların kaynak haritadaki alanı (eşit alanlı hesap; toplam kara alanı ${formatKm2(meta.landKm2)}, göller hariç)</caption>
