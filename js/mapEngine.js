@@ -358,6 +358,7 @@
 
     zoomBy(factor, ax = this.viewW / 2, ay = this.viewH / 2) {
       this.flight = null;
+      this._lastZoomT = performance.now();
       const next = Math.min(this.maxScale, Math.max(this.minScale, this.scale * factor));
       const r = next / this.scale;
       this.offsetX = ax - (ax - this.offsetX) * r;
@@ -464,7 +465,9 @@
       ctx.save();
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       ctx.clearRect(0, 0, this.viewW, this.viewH);
-      this._render(ctx, this.offsetX, this.offsetY, this.scale, this.viewW, this.viewH, now);
+      const zooming = animating || this.pointers.size > 1 || now - (this._lastZoomT || 0) < 180;
+      this._drawBaseCached(ctx, zooming, now);
+      this._render(ctx, this.offsetX, this.offsetY, this.scale, this.viewW, this.viewH, now, { skipBase: true });
       ctx.restore();
       if (this.loupeActive && this.lastMouse) this._updateLoupe(this.lastMouse.sx, this.lastMouse.sy);
       // Nabız animasyonu yalnızca küme halkaları görünürken ve hareket azaltma kapalıyken sürer
@@ -480,6 +483,174 @@
       const isExport = !!opts.isExport;
       const pulse = this.reducedMotion || isExport ? 0.5 : 0.5 + 0.5 * Math.sin(now * 0.0042);
 
+      if (!opts.skipBase) this._renderBase(ctx, offsetX, offsetY, scale, viewW, viewH, pal, activeSet, relZoom, isLoupe, isExport);
+
+      // Üzerine gelme ve seçili il/ilçe vurgusu (önbelleğe alınmaz)
+      ctx.save();
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(scale, scale);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      if (!isExport && this.hoverDistrictIdx >= 0 && relZoom >= 1.4 && !isLoupe) {
+        ctx.save();
+        ctx.clip(this.paths.turkeyLand, 'nonzero');
+        ctx.strokeStyle = pal.hover;
+        ctx.lineWidth = 1.4 / scale;
+        ctx.stroke(this.paths.districtShapes[this.hoverDistrictIdx]);
+        ctx.restore();
+      }
+      if (this.activeProvince && !isLoupe) {
+        const p = this.paths.provinceShapes[this.activeProvince.index];
+        ctx.strokeStyle = pal.selectHalo;
+        ctx.lineWidth = 4.5 / scale;
+        ctx.stroke(p);
+        ctx.strokeStyle = pal.select;
+        ctx.lineWidth = 2 / scale;
+        ctx.stroke(p);
+        if (this.activeDistrict !== null) {
+          const d = this.paths.districtShapes[this.activeDistrict];
+          ctx.setLineDash([3 / scale, 2 / scale]);
+          ctx.lineWidth = 1.6 / scale;
+          ctx.stroke(d);
+          ctx.setLineDash([]);
+        }
+      }
+      ctx.restore();
+
+      const toScreen = (mx, my) => ({ x: offsetX + mx * scale, y: offsetY + my * scale });
+
+      if (this.layers.graticule && !isLoupe) {
+        ctx.save();
+        ctx.font = `500 10px ${FONT_MONO}`;
+        ctx.fillStyle = pal.graticuleText;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let lon = 22; lon <= 48; lon += 2) {
+          const sx = offsetX + this.latLonToMap(39, lon).x * scale;
+          if (sx > 44 && sx < viewW - 70) ctx.fillText(`${lon}°D`, sx, 6);
+        }
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        for (let lat = 34; lat <= 44; lat += 2) {
+          const sy = offsetY + this.latLonToMap(lat, 35).y * scale;
+          if (sy > 32 && sy < viewH - 120) ctx.fillText(`${lat}°K`, 6, sy);
+        }
+        ctx.restore();
+      }
+
+      // Küçük grupların kümelerini halka ile işaretle
+      if (activeSet && this.mode !== 'original' && !isLoupe) {
+        ctx.save();
+        for (const cid of activeSet) {
+          const st = this.meta.groupStats[String(cid)];
+          if (!st || !st.clusters || !st.clusters.length) continue;
+          if (!(this.mode === 'beacon' ? st.pct < 20 : st.pct < 1.2)) continue;
+          const g = this.groupById.get(cid);
+          for (const cl of st.clusters.slice(0, this.mode === 'beacon' ? 12 : 6)) {
+            const pt = toScreen(cl.x, cl.y);
+            const baseR = Math.max(7, Math.min(26, (Math.max(cl.w, cl.h) * scale) / 2 + 5));
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, baseR + pulse * 5, 0, Math.PI * 2);
+            ctx.strokeStyle = this.theme === 'dark' ? 'rgba(255, 250, 235, 0.85)' : 'rgba(24, 20, 16, 0.72)';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, baseR * 0.72, 0, Math.PI * 2);
+            ctx.strokeStyle = this._groupColor(g);
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      if (this.layers.labels || this.showPins) this._drawLabels(ctx, toScreen, scale, relZoom, pal, isLoupe, isExport, viewW, viewH);
+
+      if (this.activeProvince && !isLoupe) {
+        const pt = toScreen(this.activeProvince.x, this.activeProvince.y);
+        const label = this.activeDistrict !== null
+          ? `${this.activeProvince.name} · ${this.districts[this.activeDistrict].n}`
+          : `${this.activeProvince.plate} · ${this.activeProvince.name}`;
+        ctx.save();
+        ctx.font = `700 12px ${FONT_SANS}`;
+        const tw = ctx.measureText(label).width;
+        ctx.fillStyle = 'rgba(15, 20, 28, 0.92)';
+        ctx.beginPath();
+        ctx.roundRect(pt.x - tw / 2 - 8, pt.y - 33, tw + 16, 21, 6);
+        ctx.fill();
+        ctx.fillStyle = '#FBF8F2';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, pt.x, pt.y - 22.5);
+        ctx.restore();
+      }
+
+      if (!isLoupe) this._drawScale(ctx, scale, offsetY, pal, viewW, viewH, isExport);
+    }
+
+    /**
+     * Ağır taban katmanını (gruplar, sınırlar) görünümden kenar payıyla büyük bir ara tuvale bir kez çizer;
+     * kaydırmada bu tuval yalnızca kaydırılarak kopyalanır, yakınlaştırma sürerken ölçeklenir.
+     * Hareket durunca (ya da kenar payı aşılınca) tam kalitede yeniden çizilir.
+     */
+    _drawBaseCached(ctx, zooming, now) {
+      const pal = MAP_THEMES[this.theme];
+      const activeSet = this._getActiveFilterSet();
+      const key = [this.theme, this.mode, activeSet ? [...activeSet].sort((a, b) => a - b).join(',') : '*',
+        JSON.stringify(this.layers), this.viewW, this.viewH, this.dpr].join('|');
+      const c = this._baseCache;
+      const s = this.scale;
+      const dpr = this.dpr;
+      let usable = false;
+      if (c && c.key === key) {
+        const k = s / c.s;
+        // Önbellekteki tuvalin ekranda kapladığı alan (CSS pikseli)
+        const x0 = this.offsetX - c.ox * k, y0 = this.offsetY - c.oy * k;
+        const covers = x0 <= 0.5 && y0 <= 0.5 && x0 + (c.w * k) >= this.viewW - 0.5 && y0 + (c.h * k) >= this.viewH - 0.5;
+        if (Math.abs(k - 1) < 1e-6) usable = covers;
+        else usable = zooming && k > 0.4 && k < 2.5;
+        if (usable) {
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          if (!covers) {
+            ctx.fillStyle = pal.outside;
+            ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+          }
+          ctx.imageSmoothingEnabled = Math.abs(k - 1) >= 1e-6;
+          ctx.setTransform(k, 0, 0, k, Math.round(x0 * dpr), Math.round(y0 * dpr));
+          ctx.drawImage(c.canvas, 0, 0);
+          ctx.restore();
+          if (Math.abs(k - 1) >= 1e-6) {
+            // Yakınlaştırma durunca keskin çizim
+            clearTimeout(this._settleTimer);
+            this._settleTimer = setTimeout(() => this.invalidate(), 200);
+          }
+          return;
+        }
+      }
+      // Yeniden çiz: görünümün her yanında ekranın %40ı kadar kenar payı
+      const padX = Math.round(this.viewW * 0.4), padY = Math.round(this.viewH * 0.4);
+      const w = this.viewW + padX * 2, h = this.viewH + padY * 2;
+      let cv = c && c.canvas;
+      if (!cv) cv = document.createElement('canvas');
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr);
+        cv.height = Math.round(h * dpr);
+      }
+      const cctx = cv.getContext('2d');
+      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cctx.clearRect(0, 0, w, h);
+      const ox = this.offsetX + padX, oy = this.offsetY + padY;
+      this._renderBase(cctx, ox, oy, s, w, h, pal, activeSet, s / this.fitScale, false, false);
+      this._baseCache = { canvas: cv, key, s, ox, oy, w, h };
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(cv, -Math.round(padX * dpr), -Math.round(padY * dpr));
+      ctx.restore();
+    }
+
+    /** Görünümden bağımsız, önbelleğe alınabilen katmanlar: deniz, komşular, gruplar, sınırlar, göller. */
+    _renderBase(ctx, offsetX, offsetY, scale, viewW, viewH, pal, activeSet, relZoom, isLoupe, isExport) {
       const sea = ctx.createLinearGradient(0, 0, 0, viewH);
       sea.addColorStop(0, pal.seaTop);
       sea.addColorStop(1, pal.seaBottom);
@@ -605,105 +776,12 @@
       ctx.stroke(this.paths.inlandLakes);
       for (const el of this.paths.extraLakes) { ctx.fill(el); ctx.stroke(el); }
 
-      // İlçe üzerine gelme ve seçili il/ilçe vurgusu
-      if (!isExport && this.hoverDistrictIdx >= 0 && relZoom >= 1.4 && !isLoupe) {
-        ctx.strokeStyle = pal.hover;
-        ctx.lineWidth = 1.4 / scale;
-        ctx.stroke(this.paths.districtShapes[this.hoverDistrictIdx]);
-      }
       ctx.restore(); // kırpma sonu
-
-      if (this.activeProvince && !isLoupe) {
-        const p = this.paths.provinceShapes[this.activeProvince.index];
-        ctx.strokeStyle = pal.selectHalo;
-        ctx.lineWidth = 4.5 / scale;
-        ctx.stroke(p);
-        ctx.strokeStyle = pal.select;
-        ctx.lineWidth = 2 / scale;
-        ctx.stroke(p);
-        if (this.activeDistrict !== null) {
-          const d = this.paths.districtShapes[this.activeDistrict];
-          ctx.setLineDash([3 / scale, 2 / scale]);
-          ctx.lineWidth = 1.6 / scale;
-          ctx.stroke(d);
-          ctx.setLineDash([]);
-        }
-      }
 
       ctx.strokeStyle = pal.turkeyBorder;
       ctx.lineWidth = 1.15 / scale;
       ctx.stroke(this.paths.turkeyLand);
       ctx.restore(); // harita uzayı sonu
-
-      const toScreen = (mx, my) => ({ x: offsetX + mx * scale, y: offsetY + my * scale });
-
-      if (this.layers.graticule && !isLoupe) {
-        ctx.save();
-        ctx.font = `500 10px ${FONT_MONO}`;
-        ctx.fillStyle = pal.graticuleText;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        for (let lon = 22; lon <= 48; lon += 2) {
-          const sx = offsetX + this.latLonToMap(39, lon).x * scale;
-          if (sx > 44 && sx < viewW - 70) ctx.fillText(`${lon}°D`, sx, 6);
-        }
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        for (let lat = 34; lat <= 44; lat += 2) {
-          const sy = offsetY + this.latLonToMap(lat, 35).y * scale;
-          if (sy > 32 && sy < viewH - 120) ctx.fillText(`${lat}°K`, 6, sy);
-        }
-        ctx.restore();
-      }
-
-      // Küçük grupların kümelerini halka ile işaretle
-      if (activeSet && this.mode !== 'original' && !isLoupe) {
-        ctx.save();
-        for (const cid of activeSet) {
-          const st = this.meta.groupStats[String(cid)];
-          if (!st || !st.clusters || !st.clusters.length) continue;
-          if (!(this.mode === 'beacon' ? st.pct < 20 : st.pct < 1.2)) continue;
-          const g = this.groupById.get(cid);
-          for (const cl of st.clusters.slice(0, this.mode === 'beacon' ? 12 : 6)) {
-            const pt = toScreen(cl.x, cl.y);
-            const baseR = Math.max(7, Math.min(26, (Math.max(cl.w, cl.h) * scale) / 2 + 5));
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, baseR + pulse * 5, 0, Math.PI * 2);
-            ctx.strokeStyle = this.theme === 'dark' ? 'rgba(255, 250, 235, 0.85)' : 'rgba(24, 20, 16, 0.72)';
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, baseR * 0.72, 0, Math.PI * 2);
-            ctx.strokeStyle = this._groupColor(g);
-            ctx.lineWidth = 2;
-            ctx.stroke();
-          }
-        }
-        ctx.restore();
-      }
-
-      if (this.layers.labels || this.showPins) this._drawLabels(ctx, toScreen, scale, relZoom, pal, isLoupe, isExport, viewW, viewH);
-
-      if (this.activeProvince && !isLoupe) {
-        const pt = toScreen(this.activeProvince.x, this.activeProvince.y);
-        const label = this.activeDistrict !== null
-          ? `${this.activeProvince.name} · ${this.districts[this.activeDistrict].n}`
-          : `${this.activeProvince.plate} · ${this.activeProvince.name}`;
-        ctx.save();
-        ctx.font = `700 12px ${FONT_SANS}`;
-        const tw = ctx.measureText(label).width;
-        ctx.fillStyle = 'rgba(15, 20, 28, 0.92)';
-        ctx.beginPath();
-        ctx.roundRect(pt.x - tw / 2 - 8, pt.y - 33, tw + 16, 21, 6);
-        ctx.fill();
-        ctx.fillStyle = '#FBF8F2';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(label, pt.x, pt.y - 22.5);
-        ctx.restore();
-      }
-
-      if (!isLoupe) this._drawScale(ctx, scale, offsetY, pal, viewW, viewH, isExport);
     }
 
     _drawLabels(ctx, toScreen, scale, relZoom, pal, isLoupe, isExport, viewW, viewH) {
