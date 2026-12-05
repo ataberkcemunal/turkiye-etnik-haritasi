@@ -31,7 +31,7 @@ window.SOURCES = {
 window.ETHNIC_GROUPS = [
   {
     id: 1,
-    name: 'Türk halkları',
+    name: 'Türkler',
     color: '#DE1A24',
     family: 'Türk dilleri (ağırlıkla Oğuz kolu)',
     summary: 'Kaynak haritada Anadolu ve Trakya’nın büyük bölümünü kaplayan ana renktir. Yörük, Türkmen, Manav, Balkan ve Kafkas muhaciri Türk toplulukları ile Tatar, Karapapak/Terekeme, Ahıska Türkleri gibi Türk dilli toplulukları birlikte gösterir; kaynak harita bu alt grupları ayırmaz.',

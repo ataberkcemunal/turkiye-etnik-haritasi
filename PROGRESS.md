@@ -52,3 +52,15 @@
 **Açık sorunlar / sonraki adım**
 - Commons'taki asıl dosya 3580×1504 (bizim kopya 2000×840). Daha yüksek çözünürlükten yeniden türetmek
   doğruluğu artırabilir, ancak elle doğrulama koordinatları ve eşikler yeniden ayarlanmalıdır.
+
+## 2026-12-05 — "Türkler" adı ve harita dışının sınırlanması (dal: `kaynak-wikimedia`)
+
+**Değişiklikler**
+- 1 numaralı grubun adı "Türk halkları" yerine "Türkler" (`js/data.js`, `data/renk-paleti.json`, yeniden üretilen `data/uretilen-ozet.json`).
+- Harita motoru görünümü komşu ülke altlığının kapsadığı kutunun (yaklaşık 18°D–49°K) içinde tutuyor; önceden
+  bu kutunun dışına kaydırılınca boş alan deniz rengiyle görünüyordu. Kutu görünümden küçükse (ör. dar dikey ekran)
+  ortalanıyor ve dışı nötr zeminle boyanıyor.
+
+**Doğrulama:** `node --test` 11/11; 1900×950 görünümde en uç kaydırmalarda deniz renkli boşluk kalmadığı tarayıcıda denendi.
+
+**Açık:** grup renkleri için iki öneri (A: kaynağa yakın, çakışmalar giderilmiş; B: dil ailelerine göre) kullanıcı onayı bekliyor.
