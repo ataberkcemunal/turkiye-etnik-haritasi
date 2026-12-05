@@ -5,3 +5,7 @@ Desktop.ini
 *.log
 .vscode/
 .idea/
+build/
+source/*.webp
+source/*.png
+source/*.jpg
