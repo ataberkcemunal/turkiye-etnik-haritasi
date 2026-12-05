@@ -2148,3 +2148,11 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+.an-scale-note {
+  margin: 6px 0 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border, rgba(0,0,0,.15));
+  font-size: 11px;
+  color: var(--text-muted, #7a7266);
+}
