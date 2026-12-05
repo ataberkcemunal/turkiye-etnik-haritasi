@@ -1,0 +1,599 @@
+{
+ "_aciklama": "Kaynak haritadaki en küçük gruplar için elle (8x büyütmede) yapılan doğrulama. Modlar: 'yalnizKabul' = bu sınıfın otomatik bulunan bileşenleri silinir, yalnızca 'kabul' listesindeki noktalarda ham rasterdeki bileşen tutulur ('sinif' verilirse o sınıfa boyanır, 'kaynakSiniflar' ham rasterde hangi sınıfların aranacağını genişletir); 'redYerine' = elenen küçük kompakt noktalar çevrelerindeki baskın sınıfa göre yeniden sınıflanır (bulanıklaşmış küçük noktalar için). 'duzelt' = otomatik sonuç korunur, 'red' noktaları silinir. Koordinatlar kaynak görsel pikselidir (2000x840). İnceleme aracı: tools/review-sheet.mjs.",
+ "siniflar": {
+  "9": {
+   "ad": "Rumlar/Yunanlar",
+   "mod": "yalnizKabul",
+   "not": "Gerçek zeytin yeşili Rum alanları yalnızca Trabzon'un güney ilçelerinde. Kırmızı içindeki küçük zeytin tonlu noktalar, bulanıklaşmış yeşil Kafkas noktalarıdır.",
+   "kabul": [
+    {
+     "x": 1507,
+     "y": 192,
+     "yer": "Trabzon/Dernekpazarı"
+    },
+    {
+     "x": 1523,
+     "y": 206,
+     "yer": "Trabzon/Çaykara"
+    },
+    {
+     "x": 1456,
+     "y": 200,
+     "yer": "Trabzon/Maçka"
+    },
+    {
+     "x": 1509,
+     "y": 210,
+     "yer": "Trabzon/Çaykara"
+    },
+    {
+     "x": 1453,
+     "y": 180,
+     "yer": "Trabzon/Maçka"
+    },
+    {
+     "x": 1414,
+     "y": 168,
+     "yer": "Trabzon/Tonya"
+    },
+    {
+     "x": 1106,
+     "y": 250,
+     "yer": "Tokat/Pazar",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 1747,
+     "y": 247,
+     "yer": "Kars/Sarıkamış",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 278,
+     "y": 318,
+     "yer": "Balıkesir/Susurluk",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 299,
+     "y": 581,
+     "yer": "Aydın/Bozdoğan",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 1162,
+     "y": 126,
+     "yer": "Samsun/Çarşamba",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 1166,
+     "y": 133,
+     "yer": "Samsun/Çarşamba",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 593,
+     "y": 184,
+     "yer": "Düzce/Düzce",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 512,
+     "y": 322,
+     "yer": "Eskişehir/Tepebaşı",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 527,
+     "y": 176,
+     "yer": "Sakarya/Söğütlü",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 594,
+     "y": 177,
+     "yer": "Düzce/Düzce",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 1056,
+     "y": 256,
+     "yer": "Tokat/Zile",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 1254,
+     "y": 318,
+     "yer": "Sivas/Zara",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 1173,
+     "y": 126,
+     "yer": "Samsun/Terme",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 1006,
+     "y": 141,
+     "yer": "Samsun/Vezirköprü",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    },
+    {
+     "x": 573,
+     "y": 181,
+     "yer": "Düzce/Gölyaka",
+     "sinif": 5,
+     "kaynakSiniflar": [
+      9
+     ]
+    }
+   ]
+  },
+  "10": {
+   "ad": "Arnavutlar",
+   "mod": "yalnizKabul",
+   "kabul": [
+    {
+     "x": 1062,
+     "y": 694,
+     "yer": "Adana/Ceyhan"
+    },
+    {
+     "x": 138,
+     "y": 168,
+     "yer": "Edirne/Keşan"
+    },
+    {
+     "x": 224,
+     "y": 33,
+     "yer": "Kırklareli/Demirköy"
+    },
+    {
+     "x": 129,
+     "y": 508,
+     "yer": "İzmir/Urla"
+    },
+    {
+     "x": 163,
+     "y": 146,
+     "yer": "Tekirdağ/Malkara"
+    },
+    {
+     "x": 1071,
+     "y": 74,
+     "yer": "Samsun/Bafra"
+    },
+    {
+     "x": 151,
+     "y": 131,
+     "yer": "Edirne/Uzunköprü"
+    },
+    {
+     "x": 135,
+     "y": 179,
+     "yer": "Edirne/Keşan"
+    },
+    {
+     "x": 381,
+     "y": 238,
+     "yer": "Bursa/Gemlik"
+    }
+   ],
+   "not": "Lacivert noktalar (Boşnak) bu sınıfa alınmaz; bkz. 11."
+  },
+  "11": {
+   "ad": "Boşnaklar",
+   "mod": "yalnizKabul",
+   "kabul": [
+    {
+     "x": 236,
+     "y": 50,
+     "yer": "Kırklareli/Demirköy"
+    },
+    {
+     "x": 637,
+     "y": 344,
+     "yer": "Eskişehir/Sivrihisar"
+    },
+    {
+     "x": 411,
+     "y": 293,
+     "yer": "Bursa/İnegöl"
+    },
+    {
+     "x": 978,
+     "y": 508,
+     "yer": "Kayseri/Yeşilhisar"
+    },
+    {
+     "x": 705,
+     "y": 377,
+     "yer": "Ankara/Polatlı"
+    },
+    {
+     "x": 1047,
+     "y": 673,
+     "yer": "Adana/Sarıçam"
+    },
+    {
+     "x": 1258,
+     "y": 284,
+     "yer": "Sivas/Zara"
+    },
+    {
+     "x": 1080,
+     "y": 683,
+     "yer": "Adana/Ceyhan"
+    },
+    {
+     "x": 161,
+     "y": 253,
+     "yer": "Çanakkale/Lapseki"
+    },
+    {
+     "x": 159,
+     "y": 457,
+     "yer": "İzmir/Foça"
+    },
+    {
+     "x": 952,
+     "y": 528,
+     "yer": "Niğde/Niğde"
+    },
+    {
+     "x": 559,
+     "y": 163,
+     "yer": "Sakarya/Kocaali"
+    },
+    {
+     "x": 170,
+     "y": 353,
+     "yer": "Balıkesir/Burhaniye"
+    },
+    {
+     "x": 484,
+     "y": 489,
+     "yer": "Afyonkarahisar/Sandıklı"
+    },
+    {
+     "x": 407,
+     "y": 218,
+     "yer": "Bursa/Orhangazi"
+    },
+    {
+     "x": 428,
+     "y": 211,
+     "yer": "Kocaeli/Karamürsel"
+    },
+    {
+     "x": 517,
+     "y": 276,
+     "yer": "Bilecik/İnhisar"
+    },
+    {
+     "x": 490,
+     "y": 369,
+     "yer": "Kütahya/Kütahya"
+    },
+    {
+     "x": 506,
+     "y": 183,
+     "yer": "Sakarya/Serdivan"
+    },
+    {
+     "x": 622,
+     "y": 301,
+     "yer": "Eskişehir/Mihalıççık"
+    },
+    {
+     "x": 736,
+     "y": 323,
+     "yer": "Ankara/Etimesgut"
+    },
+    {
+     "x": 397,
+     "y": 146,
+     "yer": "İstanbul/Çekmeköy"
+    },
+    {
+     "x": 1087,
+     "y": 408,
+     "yer": "Kayseri/Sarıoğlan"
+    },
+    {
+     "x": 977,
+     "y": 548,
+     "yer": "Niğde/Niğde"
+    },
+    {
+     "x": 152,
+     "y": 374,
+     "yer": "Balıkesir/Gömeç"
+    },
+    {
+     "x": 408,
+     "y": 262,
+     "yer": "Bursa/Kestel"
+    },
+    {
+     "x": 1104,
+     "y": 389,
+     "yer": "Sivas/Gemerek"
+    },
+    {
+     "x": 206,
+     "y": 597,
+     "yer": "Aydın/Söke"
+    },
+    {
+     "x": 692,
+     "y": 336,
+     "yer": "Ankara/Polatlı"
+    },
+    {
+     "x": 1149,
+     "y": 205,
+     "yer": "Tokat/Erbaa",
+     "sinif": 11,
+     "kaynakSiniflar": [
+      10
+     ]
+    },
+    {
+     "x": 163,
+     "y": 460,
+     "yer": "İzmir/Aliağa",
+     "sinif": 11,
+     "kaynakSiniflar": [
+      10
+     ]
+    },
+    {
+     "x": 463,
+     "y": 362,
+     "yer": "Kütahya/Kütahya",
+     "sinif": 11,
+     "kaynakSiniflar": [
+      10
+     ]
+    },
+    {
+     "x": 199,
+     "y": 620,
+     "yer": "Aydın/Didim",
+     "sinif": 11,
+     "kaynakSiniflar": [
+      10
+     ]
+    },
+    {
+     "x": 198,
+     "y": 489,
+     "yer": "İzmir/Bornova",
+     "sinif": 11,
+     "kaynakSiniflar": [
+      10
+     ]
+    },
+    {
+     "x": 454,
+     "y": 720,
+     "yer": "Antalya/Elmalı",
+     "sinif": 11,
+     "kaynakSiniflar": [
+      10
+     ]
+    }
+   ]
+  },
+  "12": {
+   "ad": "Çingeneler/Romanlar",
+   "mod": "yalnizKabul",
+   "kabul": [
+    {
+     "x": 1702,
+     "y": 186,
+     "yer": "Erzurum/Olur"
+    },
+    {
+     "x": 365,
+     "y": 561,
+     "yer": "Denizli/Sarayköy"
+    },
+    {
+     "x": 1835,
+     "y": 494,
+     "yer": "Van/Edremit"
+    },
+    {
+     "x": 1612,
+     "y": 306,
+     "yer": "Erzurum/Palandöken"
+    },
+    {
+     "x": 143,
+     "y": 122,
+     "yer": "Edirne/Uzunköprü"
+    },
+    {
+     "x": 1763,
+     "y": 172,
+     "yer": "Ardahan/Göle"
+    },
+    {
+     "x": 406,
+     "y": 582,
+     "yer": "Denizli/Honaz",
+     "sinif": 12,
+     "kaynakSiniflar": [
+      14
+     ]
+    },
+    {
+     "x": 170,
+     "y": 507,
+     "yer": "İzmir/Narlıdere",
+     "sinif": 12,
+     "kaynakSiniflar": [
+      14
+     ]
+    },
+    {
+     "x": 139,
+     "y": 248,
+     "yer": "Çanakkale/Lapseki",
+     "sinif": 12,
+     "kaynakSiniflar": [
+      14
+     ]
+    },
+    {
+     "x": 241,
+     "y": 576,
+     "yer": "Aydın/Koçarlı",
+     "sinif": 12,
+     "kaynakSiniflar": [
+      14
+     ]
+    }
+   ]
+  },
+  "14": {
+   "ad": "Süryaniler",
+   "mod": "yalnizKabul",
+   "kabul": [
+    {
+     "x": 1634,
+     "y": 650,
+     "yer": "Mardin/Nusaybin"
+    },
+    {
+     "x": 1635,
+     "y": 616,
+     "yer": "Mardin/Midyat"
+    },
+    {
+     "x": 1657,
+     "y": 610,
+     "yer": "Mardin/Dargeçit"
+    },
+    {
+     "x": 1586,
+     "y": 611,
+     "yer": "Mardin/Savur"
+    },
+    {
+     "x": 1574,
+     "y": 639,
+     "yer": "Mardin/Yeşilli"
+    },
+    {
+     "x": 1654,
+     "y": 620,
+     "yer": "Mardin/Midyat"
+    },
+    {
+     "x": 1621,
+     "y": 638,
+     "yer": "Mardin/Midyat"
+    },
+    {
+     "x": 1672,
+     "y": 638,
+     "yer": "Şırnak/İdil"
+    },
+    {
+     "x": 1683,
+     "y": 639,
+     "yer": "Şırnak/İdil"
+    },
+    {
+     "x": 1662,
+     "y": 640,
+     "yer": "Şırnak/İdil"
+    },
+    {
+     "x": 1641,
+     "y": 635,
+     "yer": "Mardin/Midyat"
+    },
+    {
+     "x": 1646,
+     "y": 626,
+     "yer": "Mardin/Midyat"
+    },
+    {
+     "x": 1690,
+     "y": 643,
+     "yer": "Şırnak/İdil"
+    }
+   ]
+  },
+  "15": {
+   "ad": "Ulahlar/Karakaçanlar",
+   "mod": "yalnizKabul",
+   "not": "Diğer turuncu adaylar, kırmızı içindeki küçük sarı (Kürt) ya da sarı içindeki küçük kırmızı noktaların bulanıklaşmış halidir.",
+   "kabul": [
+    {
+     "x": 157,
+     "y": 90,
+     "yer": "Edirne/Havsa"
+    }
+   ],
+   "redYerine": {
+    "1": 2,
+    "2": 1
+   }
+  },
+  "16": {
+   "ad": "Diğer",
+   "mod": "yalnizKabul",
+   "not": "Adayların tümü kıyı, göl kenarı veya yazı artefaktı.",
+   "kabul": []
+  }
+ }
+}

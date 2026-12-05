@@ -1,0 +1,49 @@
+{
+  "_aciklama": "geoBoundaries ADM2 kaynaklı ilçe kayıtlarına uygulanan düzeltmeler. 'il' düzeltmeleri, il poligonlarıyla yapılan geometrik çapraz kontrolle (tools/build-data.mjs) doğrulanır. Merkez ilçeler tek biçime getirilir: ad = il adı, merkez = true.",
+  "adDuzeltmeleri": {
+    "Prince Islands": "Adalar",
+    "Imbros": "Gökçeada",
+    "Ayvacik": "Ayvacık",
+    "Ulukisla": "Ulukışla",
+    "Gediz Merkez": "Gediz",
+    "Şarkîkaraağaç": "Şarkikaraağaç"
+  },
+  "merkezAdlari": [
+    "Giresun District",
+    "Merkez",
+    "Ardahan"
+  ],
+  "merkezDeseni": "^(.+?)\\s*(\\(merkez\\)|\\(Merkez İlçe\\)|merkezi?|Merkez)$",
+  "ilDuzeltmeleri": {
+    "Adalar": "İstanbul",
+    "Ataşehir": "İstanbul",
+    "Çekmeköy": "İstanbul",
+    "Kadıköy": "İstanbul",
+    "Kartal": "İstanbul",
+    "Maltepe": "İstanbul",
+    "Pendik": "İstanbul",
+    "Sancaktepe": "İstanbul",
+    "Sultanbeyli": "İstanbul",
+    "Şile": "İstanbul",
+    "Tuzla": "İstanbul",
+    "Ümraniye": "İstanbul",
+    "Üsküdar": "İstanbul",
+    "Yumurtalık": "Adana",
+    "Marmara": "Balıkesir",
+    "Doğankent": "Giresun"
+  },
+  "resmiIlceSayilari": {
+    "Adana": 15, "Adıyaman": 9, "Afyonkarahisar": 18, "Ağrı": 8, "Amasya": 7, "Ankara": 25, "Antalya": 19,
+    "Artvin": 9, "Aydın": 17, "Balıkesir": 20, "Bilecik": 8, "Bingöl": 8, "Bitlis": 7, "Bolu": 9, "Burdur": 11,
+    "Bursa": 17, "Çanakkale": 12, "Çankırı": 12, "Çorum": 14, "Denizli": 19, "Diyarbakır": 17, "Edirne": 9,
+    "Elazığ": 11, "Erzincan": 9, "Erzurum": 20, "Eskişehir": 14, "Gaziantep": 9, "Giresun": 16, "Gümüşhane": 6,
+    "Hakkâri": 5, "Hatay": 15, "Isparta": 13, "Mersin": 13, "İstanbul": 39, "İzmir": 30, "Kars": 8,
+    "Kastamonu": 20, "Kayseri": 16, "Kırklareli": 8, "Kırşehir": 7, "Kocaeli": 12, "Konya": 31, "Kütahya": 13,
+    "Malatya": 13, "Manisa": 17, "Kahramanmaraş": 11, "Mardin": 10, "Muğla": 13, "Muş": 6, "Nevşehir": 8,
+    "Niğde": 6, "Ordu": 19, "Rize": 12, "Sakarya": 16, "Samsun": 17, "Siirt": 7, "Sinop": 9, "Sivas": 17,
+    "Tekirdağ": 11, "Tokat": 12, "Trabzon": 18, "Tunceli": 8, "Şanlıurfa": 13, "Uşak": 6, "Van": 13,
+    "Yozgat": 14, "Zonguldak": 8, "Aksaray": 8, "Bayburt": 3, "Karaman": 6, "Kırıkkale": 9, "Batman": 6,
+    "Şırnak": 7, "Bartın": 4, "Ardahan": 6, "Iğdır": 4, "Yalova": 6, "Karabük": 6, "Kilis": 4,
+    "Osmaniye": 7, "Düzce": 8
+  }
+}

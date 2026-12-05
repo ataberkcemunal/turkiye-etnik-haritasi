@@ -1,0 +1,259 @@
+{
+ "_aciklama": "tools/build-data.mjs tarafından üretilir. Alanlar eşit alanlı (km², küresel Dünya) hesaplanmıştır; yüzdeler göller hariç kara alanına göredir.",
+ "ilSayisi": 81,
+ "ilceSayisi": 973,
+ "toplamKm2": 783060,
+ "karaKm2": 777899,
+ "gruplar": {
+  "1": {
+   "ad": "Türk halkları",
+   "km2": 590561,
+   "yuzde": 75.918,
+   "kume": 0,
+   "il": 81,
+   "ilce": 937,
+   "ilceCogunluk": 814,
+   "enBuyukIller": [
+    "Konya",
+    "Sivas",
+    "Ankara",
+    "Antalya",
+    "Erzurum",
+    "Mersin"
+   ]
+  },
+  "2": {
+   "ad": "Kürtler",
+   "km2": 135388,
+   "yuzde": 17.404,
+   "kume": 250,
+   "il": 56,
+   "ilce": 311,
+   "ilceCogunluk": 110,
+   "enBuyukIller": [
+    "Van",
+    "Ağrı",
+    "Diyarbakır",
+    "Şanlıurfa",
+    "Şırnak",
+    "Mardin"
+   ]
+  },
+  "3": {
+   "ad": "Araplar",
+   "km2": 9801,
+   "yuzde": 1.26,
+   "kume": 52,
+   "il": 18,
+   "ilce": 60,
+   "ilceCogunluk": 8,
+   "enBuyukIller": [
+    "Şanlıurfa",
+    "Hatay",
+    "Mardin",
+    "Batman",
+    "Bitlis",
+    "Muş"
+   ]
+  },
+  "4": {
+   "ad": "Zazalar",
+   "km2": 24408,
+   "yuzde": 3.138,
+   "kume": 42,
+   "il": 23,
+   "ilce": 75,
+   "ilceCogunluk": 21,
+   "enBuyukIller": [
+    "Tunceli",
+    "Bingöl",
+    "Diyarbakır",
+    "Erzincan",
+    "Elazığ",
+    "Şanlıurfa"
+   ]
+  },
+  "5": {
+   "ad": "Kuzey Kafkas halkları",
+   "km2": 5997,
+   "yuzde": 0.771,
+   "kume": 183,
+   "il": 43,
+   "ilce": 142,
+   "ilceCogunluk": 0,
+   "enBuyukIller": [
+    "Kayseri",
+    "Sivas",
+    "Balıkesir",
+    "Samsun",
+    "Tokat",
+    "Adana"
+   ]
+  },
+  "6": {
+   "ad": "Gürcüler",
+   "km2": 3037,
+   "yuzde": 0.39,
+   "kume": 29,
+   "il": 15,
+   "ilce": 46,
+   "ilceCogunluk": 2,
+   "enBuyukIller": [
+    "Artvin",
+    "Bursa",
+    "Giresun",
+    "Sakarya",
+    "Ordu",
+    "Amasya"
+   ]
+  },
+  "7": {
+   "ad": "Lazlar",
+   "km2": 2271,
+   "yuzde": 0.292,
+   "kume": 19,
+   "il": 13,
+   "ilce": 34,
+   "ilceCogunluk": 6,
+   "enBuyukIller": [
+    "Rize",
+    "Artvin",
+    "Yalova",
+    "Bursa",
+    "Gümüşhane",
+    "Bayburt"
+   ]
+  },
+  "8": {
+   "ad": "Ermeniler/Hemşinliler",
+   "km2": 2030,
+   "yuzde": 0.261,
+   "kume": 4,
+   "il": 3,
+   "ilce": 11,
+   "ilceCogunluk": 2,
+   "enBuyukIller": [
+    "Rize",
+    "Erzurum",
+    "Artvin"
+   ]
+  },
+  "9": {
+   "ad": "Rumlar/Yunanlar",
+   "km2": 372,
+   "yuzde": 0.048,
+   "kume": 6,
+   "il": 2,
+   "ilce": 8,
+   "ilceCogunluk": 1,
+   "enBuyukIller": [
+    "Trabzon",
+    "Rize"
+   ]
+  },
+  "10": {
+   "ad": "Arnavutlar",
+   "km2": 103,
+   "yuzde": 0.013,
+   "kume": 9,
+   "il": 7,
+   "ilce": 11,
+   "ilceCogunluk": 0,
+   "enBuyukIller": [
+    "Edirne",
+    "Adana",
+    "Bursa",
+    "İzmir",
+    "Tekirdağ",
+    "Samsun"
+   ]
+  },
+  "11": {
+   "ad": "Boşnaklar",
+   "km2": 780,
+   "yuzde": 0.1,
+   "kume": 34,
+   "il": 22,
+   "ilce": 40,
+   "ilceCogunluk": 0,
+   "enBuyukIller": [
+    "Kırklareli",
+    "Eskişehir",
+    "Bursa",
+    "Ankara",
+    "İzmir",
+    "Kayseri"
+   ]
+  },
+  "12": {
+   "ad": "Çingeneler/Romanlar",
+   "km2": 135,
+   "yuzde": 0.017,
+   "kume": 10,
+   "il": 8,
+   "ilce": 14,
+   "ilceCogunluk": 0,
+   "enBuyukIller": [
+    "Erzurum",
+    "Denizli",
+    "Van",
+    "Ardahan",
+    "Edirne",
+    "İzmir"
+   ]
+  },
+  "13": {
+   "ad": "Pomaklar/Torbeşler",
+   "km2": 2504,
+   "yuzde": 0.322,
+   "kume": 102,
+   "il": 19,
+   "ilce": 71,
+   "ilceCogunluk": 0,
+   "enBuyukIller": [
+    "Edirne",
+    "Çanakkale",
+    "Kırklareli",
+    "Balıkesir",
+    "Tekirdağ",
+    "Bursa"
+   ]
+  },
+  "14": {
+   "ad": "Süryaniler",
+   "km2": 495,
+   "yuzde": 0.064,
+   "kume": 13,
+   "il": 3,
+   "ilce": 7,
+   "ilceCogunluk": 0,
+   "enBuyukIller": [
+    "Mardin",
+    "Şırnak",
+    "Batman"
+   ]
+  },
+  "15": {
+   "ad": "Ulahlar/Karakaçanlar",
+   "km2": 16,
+   "yuzde": 0.002,
+   "kume": 1,
+   "il": 1,
+   "ilce": 1,
+   "ilceCogunluk": 0,
+   "enBuyukIller": [
+    "Edirne"
+   ]
+  },
+  "16": {
+   "ad": "Diğer",
+   "km2": 0,
+   "yuzde": 0,
+   "kume": 0,
+   "il": 0,
+   "ilce": 0,
+   "ilceCogunluk": 0,
+   "enBuyukIller": []
+  }
+ }
+}
