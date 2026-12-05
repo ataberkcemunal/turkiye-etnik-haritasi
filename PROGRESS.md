@@ -115,3 +115,17 @@
 - `python tools/decode_source.py source/kaynak-harita.webp build/kaynak.ppm && node tools/build-data.mjs` iki kez çalıştırılıp determinizm doğrulandı.
 - `node --check` tüm `.js` / `.mjs` dosyalarında, `node --test` tüm testlerde geçti.
 - GitHub Actions (`test`, `reproducible-data`), GitHub Pages yayını ve canlı site (1440×900 açık/koyu + 375×812 mobil + 375→1440 yeniden boyutlandırma) doğrulandı.
+
+## 2026-12-05 — Veri & Yöntem araştırma dizini, 11 maddelik kaynakça ve anasayfa kaynak düzenlemesi
+
+**Değişiklikler**
+- **Anasayfa kaynak alanı (`index.html`, `css/styles.css`):** Sol lejant altındaki kaynak özeti 3 düzenli satıra (Harita / Araştırma / Sınırlar) ayrıldı, satır sonu yetim parantez taşması giderildi ve doğrudan `Veri & Yöntem` kaynakça bölümüne atlayan `Tüm kaynaklar →` düğmesi eklendi.
+- **Genişletilmiş `Veri & Yöntem` penceresi (`index.html`, `js/app.js`, `js/data.js`, `css/styles.css`):**
+  - Üstte bölüm içi atlama çubuğu (`Alan dağılımı`, `Yöntem & çapraz doğrulama`, `Tüm kaynaklar (11)`, `81 İl & 683 İlçe araştırması`).
+  - Harita ↔ 1965 Sayımı & Literatür çapraz doğrulama özeti (temizlenen hatalar, kurtarılan yerleşimler, doğrulanan şaşırtıcı noktalar, uyuşmayan/ihtiyatlı noktalar ve kentsel/alt-grup sınırları).
+  - 11 maddelik numaralı tam kaynakça (Chepny 2021, Martin J. Brabham / Haritaları Seviyorum 2020, Metin Can Babahan 2019, Reddit 2022 değerlendirmesi, DİE 1965, geoBoundaries + resmi 81 il/973 ilçe, Andrews 1989/2002, Nişanyan Yeradları, KONDA 2006, Fuat Dündar 1999, Otto Jastrow Kıltu Arapçası).
+  - Arama kutulu **81 İl ve 683 İlçe Etnografik Araştırma Dizini**: her ilin harita alanı, 1965 resmi sayımı, etnografik özeti, harita doğrulama notu ve açılır ilçe araştırmaları tek ekranda filtrelenip doğrudan haritaya odaklanabilir hale getirildi.
+- **Anlık yeniden boyutlandırma çizimi (`js/mapEngine.js`):** `resize()` içinde `canvas.width` sıfırlamasından hemen sonra senkron `_frame()` çağrısı yapılarak aşırı ekran boyutu geçişlerindeki geçici boş tuval parlaması ortadan kaldırıldı.
+
+**Doğrulama**
+- `node --check` (tüm `.js`/`.mjs`) ve `node --test` (13/13) geçti; GitHub Actions (`test`, `reproducible-data`), GitHub Pages yayını ve canlı site tarayıcıda doğrulandı.

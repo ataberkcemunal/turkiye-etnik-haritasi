@@ -659,13 +659,50 @@ html, body {
 
 .rail-source {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.69rem;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.68rem;
+  line-height: 1.42;
   color: var(--ink-muted);
-  padding-top: 5px;
+  padding-top: 6px;
   border-top: 1px dashed var(--border-hairline);
+}
+
+.rail-source-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.rail-source-label {
+  font-weight: 700;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.rail-source-foot {
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.source-more-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.source-more-btn:hover {
+  text-decoration: underline;
 }
 
 .source-link {
@@ -1374,8 +1411,8 @@ html, body {
 }
 
 .modal-card {
-  width: min(940px, 100%);
-  max-height: min(86vh, 760px);
+  width: min(1060px, 100%);
+  max-height: min(88vh, 840px);
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -1852,4 +1889,254 @@ html, body {
 .census-table thead th:nth-child(2),
 .census-table thead th:nth-child(3) {
   text-align: right;
+}
+
+/* ------------------------------------------------------------------ Veri & Yöntem araştırma dizini ve kaynakça */
+.modal-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 22px;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.modal-jump-btn {
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+
+.modal-jump-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--bg-active);
+  color: var(--accent);
+}
+
+.cross-check-card {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.method-list {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  line-height: 1.54;
+}
+
+.method-list li {
+  margin-bottom: 6px;
+}
+
+.method-list li:last-child {
+  margin-bottom: 0;
+}
+
+.numbered-sources {
+  padding-left: 18px;
+}
+
+.numbered-sources li {
+  margin-bottom: 6px;
+}
+
+.research-directory {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.research-dir-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-bottom: 14px;
+}
+
+.research-dir-head h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+}
+
+.research-dir-head .modal-lead {
+  margin: 0;
+  max-width: 640px;
+}
+
+.research-filter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.research-filter-input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.research-filter-input:focus {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.research-filter-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.research-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 12px;
+}
+
+.research-prov-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.research-prov-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.research-prov-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.research-prov-title:hover {
+  color: var(--accent);
+}
+
+.research-prov-meta {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.research-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.res-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.71rem;
+  color: var(--ink-secondary);
+}
+
+.research-text,
+.research-census,
+.research-note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.research-census {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.research-note {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--bg-active);
+  border-left: 2.5px solid var(--accent);
+}
+
+.research-dist-details {
+  margin-top: 2px;
+  border-top: 1px dashed var(--border-hairline);
+  padding-top: 6px;
+}
+
+.research-dist-details summary {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  user-select: none;
+}
+
+.research-dist-list {
+  margin: 7px 0 0;
+  padding-left: 16px;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.research-dist-link {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .modal-jump-bar {
+    padding: 8px 14px;
+  }
+  .modal-content {
+    padding: 14px;
+  }
+  .research-list {
+    grid-template-columns: 1fr;
+  }
 }

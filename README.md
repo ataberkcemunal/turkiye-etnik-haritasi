@@ -71,7 +71,7 @@ node --test
   **CC BY-SA 4.0** altında paylaşılır.
 - İl ve ilçe sınırları: [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0).
 - Resmi anadil verileri ve akademik başvuru: Devlet İstatistik Enstitüsü (DİE / TÜİK), [24 Ekim 1965 Genel Nüfus Sayımı](https://en.wikipedia.org/wiki/1965_Turkish_census); P. A. Andrews (ed.), *Ethnic Groups in the Republic of Turkey*,
-  Wiesbaden: Reichert, 1989 (ve 2002 Supplement); Sevan Nişanyan, [Nişanyan Yeradları (`nisanyanmap.com`)](https://www.nisanyanmap.com/); [KONDA, Toplumsal Yapı Araştırması (2006)](https://konda.com.tr/report/97/who-are-we-social-structure-survey).
+  Wiesbaden: Reichert, 1989 (ve 2002 Supplement); Sevan Nişanyan, [Nişanyan Yeradları (`nisanyanmap.com`)](https://www.nisanyanmap.com/); [KONDA, Toplumsal Yapı Araştırması (2006)](https://konda.com.tr/report/97/who-are-we-social-structure-survey); Fuat Dündar, *Türkiye Nüfus Sayımlarında Azınlıklar* (1999); Otto Jastrow, Anadolu *Kıltu (Qeltu)* Arapçası diyalektoloji çalışmaları.
 
 ## Proje yapısı
 

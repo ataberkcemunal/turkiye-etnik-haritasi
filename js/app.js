@@ -118,10 +118,15 @@
     btnResetView: $('btnResetView'),
     btnFullscreen: $('btnFullscreen'),
     btnAnalytics: $('btnAnalytics'),
+    btnOpenSourcesModal: $('btnOpenSourcesModal'),
     analyticsModal: $('analyticsModal'),
+    modalContent: $('modalContent'),
     btnCloseModal: $('btnCloseModal'),
     analyticsBars: $('analyticsBars'),
     analyticsTable: $('analyticsTable'),
+    researchFilterInput: $('researchFilterInput'),
+    researchFilterCount: $('researchFilterCount'),
+    researchDirectoryList: $('researchDirectoryList'),
     btnExportPng: $('btnExportPng'),
     btnTheme: $('btnTheme'),
     btnToggleLegendMobile: $('btnToggleLegendMobile'),
@@ -950,7 +955,95 @@
   els.btnToggleLegendMobile.addEventListener('click', () => toggleMobileLegend());
   els.mobileScrim.addEventListener('click', () => toggleMobileLegend(false));
 
-  // ------------------------------------------------------------------ analiz modalı
+  // ------------------------------------------------------------------ analiz ve araştırma modalı
+  const researchIndex = provinces.map((p) => {
+    const pe = ETNO.iller[p.name] || { ozet: '', haritaNotu: '', c1965: null };
+    const provDists = districts
+      .map((d, k) => ({ d, k, note: ETNO.ilceler[`${d.p}/${d.n}`] || '' }))
+      .filter((o) => o.d.p === p.name && o.note)
+      .sort((a, b) => (b.d.m ? 1 : 0) - (a.d.m ? 1 : 0) || a.d.n.localeCompare(b.d.n, 'tr'))
+      .map((o) => ({ ...o, norm: normalizeTr(`${o.d.n} ${o.note}`) }));
+    const c1965Text = pe.c1965 ? pe.c1965.diller.map((x) => x[0]).join(' ') + ' ' + (pe.c1965.not || '') : '';
+    return {
+      p,
+      pe,
+      dists: provDists,
+      normProv: normalizeTr(`${p.plate} ${p.name} ${p.region} ${pe.ozet} ${pe.haritaNotu} ${c1965Text}`),
+      normAll: normalizeTr(`${p.plate} ${p.name} ${p.region} ${pe.ozet} ${pe.haritaNotu} ${c1965Text} ${provDists.map((o) => `${o.d.n} ${o.note}`).join(' ')}`)
+    };
+  });
+
+  function renderResearchDirectory(rawQuery = '') {
+    if (!els.researchDirectoryList) return;
+    const q = normalizeTr(rawQuery);
+    const matched = q ? researchIndex.filter((item) => item.normAll.includes(q)) : researchIndex;
+    let distCount = 0;
+
+    if (!matched.length) {
+      els.researchDirectoryList.innerHTML = '<div class="search-empty">Aramanızla eşleşen il veya ilçe araştırması bulunamadı.</div>';
+      if (els.researchFilterCount) els.researchFilterCount.textContent = '0 il · 0 ilçe';
+      return;
+    }
+
+    const html = matched.map(({ p, pe, dists, normProv }) => {
+      const shownDists = q && !normProv.includes(q) ? dists.filter((o) => o.norm.includes(q)) : dists;
+      const openDetails = !!q && shownDists.length > 0 && shownDists.length < dists.length || (!!q && dists.some((o) => o.norm.includes(q)));
+      distCount += shownDists.length;
+
+      const comp = (stats.provinces[p.index]?.comp || []).slice(0, 4)
+        .map(([gid, pct]) => {
+          const g = groupById.get(gid);
+          return `<span class="res-pill"><span class="swatch-dot" data-gid-bg="${g.id}" style="background:${groupColor(g)}"></span>${esc(g.name)} ${formatPct(pct)}</span>`;
+        }).join('');
+
+      const c1965Summary = pe.c1965
+        ? pe.c1965.diller.slice(0, 4).map(([lang, cnt, pct]) => `${esc(lang)} ${formatCensusPct(pct)} (${nf0.format(cnt)})`).join(' · ')
+        : '';
+
+      const distItems = shownDists.map(({ d, k, note }) => `
+        <li>
+          <button type="button" class="link-btn research-dist-link" data-res-district="${k}">${esc(d.m ? `${d.n} (merkez)` : d.n)}</button>:
+          <span>${esc(note)}</span>
+        </li>`).join('');
+
+      return `
+        <article class="research-prov-card">
+          <div class="research-prov-head">
+            <button type="button" class="research-prov-title" data-res-prov="${esc(p.name)}">
+              <span class="search-plate">${esc(p.plate)}</span>
+              <span>${esc(p.name)}</span>
+            </button>
+            <span class="research-prov-meta">${esc(p.region)} · ${formatKm2(p.km2)}</span>
+          </div>
+          <div class="research-pills">${comp}</div>
+          ${pe.ozet ? `<p class="research-text">${esc(pe.ozet)}</p>` : ''}
+          ${c1965Summary ? `<p class="research-census"><strong>1965 Resmi Sayımı (${nf0.format(pe.c1965.nufus)}):</strong> ${c1965Summary}${pe.c1965.not ? ` <span class="muted">(${esc(pe.c1965.not)})</span>` : ''}</p>` : ''}
+          ${pe.haritaNotu ? `<p class="research-note"><strong>Harita doğrulama:</strong> ${esc(pe.haritaNotu)}</p>` : ''}
+          ${shownDists.length ? `
+            <details class="research-dist-details"${openDetails ? ' open' : ''}>
+              <summary>${shownDists.length === dists.length ? `İlçe araştırmaları (${dists.length} ilçe)` : `Eşleşen ilçe araştırmaları (${shownDists.length} / ${dists.length})`}</summary>
+              <ul class="research-dist-list">${distItems}</ul>
+            </details>` : ''}
+        </article>`;
+    }).join('');
+
+    els.researchDirectoryList.innerHTML = html;
+    if (els.researchFilterCount) els.researchFilterCount.textContent = `${matched.length} il · ${distCount} ilçe`;
+
+    els.researchDirectoryList.querySelectorAll('[data-res-prov]').forEach((b) =>
+      b.addEventListener('click', () => {
+        closeModal();
+        selectProvince(engine.provinceByName.get(b.dataset.resProv), { fly: true });
+      })
+    );
+    els.researchDirectoryList.querySelectorAll('[data-res-district]').forEach((b) =>
+      b.addEventListener('click', () => {
+        closeModal();
+        selectDistrict(Number(b.dataset.resDistrict), { fly: true });
+      })
+    );
+  }
+
   function renderAnalytics() {
     const sorted = [...groups].sort((a, b) => gstat(b.id).km2 - gstat(a.id).km2);
     const maxPct = gstat(sorted[0].id).pct || 1;
@@ -980,22 +1073,45 @@
         const st = gstat(g.id);
         return `<tr><th scope="row">${esc(g.name)}</th><td>${formatKm2(st.km2)}</td><td>${formatPct(st.pct)}</td><td>${st.ilSayisi}</td><td>${st.ilceSayisi}</td><td>${st.ilceCogunluk}</td><td>${g.id === 1 ? '—' : st.kumeSayisi}</td></tr>`;
       }).join('')}</tbody>`;
+    renderResearchDirectory(els.researchFilterInput ? els.researchFilterInput.value : '');
   }
 
-  const focusables = (root) => [...root.querySelectorAll('button:not([disabled]), a[href], input, [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+  const focusables = (root) => [...root.querySelectorAll('button:not([disabled]), a[href], input, summary, [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
 
-  function openModal() {
+  function scrollModalTo(sectionId) {
+    if (!sectionId || !els.modalContent) return;
+    const target = $(sectionId);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top - els.modalContent.getBoundingClientRect().top + els.modalContent.scrollTop - 10;
+    els.modalContent.scrollTo({ top: Math.max(0, top), behavior: engine.reducedMotion ? 'auto' : 'smooth' });
+  }
+
+  function openModal(jumpToId = null) {
     renderAnalytics();
     state.modalReturnFocus = document.activeElement;
     els.analyticsModal.classList.remove('hidden');
+    if (els.modalContent) els.modalContent.scrollTop = 0;
     els.btnCloseModal.focus();
+    if (jumpToId) requestAnimationFrame(() => scrollModalTo(jumpToId));
   }
   function closeModal() {
     if (els.analyticsModal.classList.contains('hidden')) return;
     els.analyticsModal.classList.add('hidden');
     if (state.modalReturnFocus && document.contains(state.modalReturnFocus)) state.modalReturnFocus.focus();
   }
-  els.btnAnalytics.addEventListener('click', openModal);
+  els.btnAnalytics.addEventListener('click', () => openModal());
+  if (els.btnOpenSourcesModal) {
+    els.btnOpenSourcesModal.addEventListener('click', () => {
+      toggleMobileLegend(false);
+      openModal('secSources');
+    });
+  }
+  els.analyticsModal.querySelectorAll('[data-modal-jump]').forEach((b) =>
+    b.addEventListener('click', () => scrollModalTo(b.dataset.modalJump))
+  );
+  if (els.researchFilterInput) {
+    els.researchFilterInput.addEventListener('input', (e) => renderResearchDirectory(e.target.value));
+  }
   els.btnCloseModal.addEventListener('click', closeModal);
   els.analyticsModal.addEventListener('click', (e) => e.target === els.analyticsModal && closeModal());
   els.analyticsModal.addEventListener('keydown', (e) => {

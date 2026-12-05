@@ -37,6 +37,12 @@ window.SOURCES = {
   konda: {
     label: 'KONDA, Toplumsal Yapı Araştırması (Biz Kimiz), 2006',
     url: 'https://konda.com.tr/report/97/who-are-we-social-structure-survey'
+  },
+  dundar: {
+    label: 'Fuat Dündar, Türkiye Nüfus Sayımlarında Azınlıklar, İstanbul: Doz / Çiviyazıları, 1999'
+  },
+  jastrow: {
+    label: 'Otto Jastrow, Die mesopotamisch-arabischen qǝltu-Dialekte (1978/1981) — Anadolu Kıltu Arapçası çalışmaları'
   }
 };
 
