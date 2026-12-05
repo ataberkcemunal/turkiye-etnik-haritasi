@@ -2,7 +2,7 @@
 // Bkz. data/manuel-inceleme.json.
 import { components } from './geometry.mjs';
 
-const SEARCH_RADIUS = 7;
+const SEARCH_RADIUS = 12;
 
 function nearestComp(labels, comps, w, h, x, y, accept) {
   let best = null, bd = Infinity;

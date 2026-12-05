@@ -2,9 +2,10 @@
 // Kullanım: node tools/review-sheet.mjs 9,10,11 build/aday.json
 import fs from 'node:fs';
 import { components } from './lib/geometry.mjs';
+import { readPpm } from './lib/ppm.mjs';
 const [clsArg, outFile] = process.argv.slice(2);
 const want = new Set(clsArg.split(',').map(Number));
-const W = 2000, H = 840;
+const { width: W, height: H } = fs.existsSync('build/kaynak.ppm') ? readPpm('build/kaynak.ppm') : { width: 3580, height: 1504 };
 const finalC = new Uint8Array(fs.readFileSync('build/classes.bin'));
 const raw = new Uint8Array(fs.readFileSync('build/raw.bin'));
 const dist = new Uint16Array(fs.readFileSync('build/dist.bin').buffer.slice(0));

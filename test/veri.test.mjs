@@ -9,7 +9,7 @@ const read = (p) => fs.readFileSync(new URL(p, root), 'utf8');
 
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['js/generated/harita.js', 'js/generated/raster.js', 'js/generated/istatistik.js', 'js/data.js']) {
+for (const f of ['js/generated/harita.js', 'js/generated/raster.js', 'js/generated/istatistik.js', 'js/data.js', 'js/etnografya.js']) {
   vm.runInContext(read(f), ctx, { filename: f });
 }
 const W = ctx.window;
@@ -103,6 +103,9 @@ test('grup tanımları paletle ve istatistiklerle eşleşir (boş "Diğer" aray�
   for (const g of W.ETHNIC_GROUPS) {
     assert.equal(g.name, palette.siniflar[g.id].ad, `ad ${g.id}`);
     assert.ok(W.MAP_META.groupStats[g.id] && W.MAP_META.groupStats[g.id].km2 > 0, `istatistik ${g.id}`);
+    for (const field of ['family', 'subgroups', 'census1965', 'summary', 'history', 'mapNote']) {
+      assert.ok(typeof g[field] === 'string' && g[field].length > 20, `grup ${g.id} ${field}`);
+    }
     for (const c of g.compareWith) assert.ok(ids.includes(c));
   }
   for (const [id, st] of Object.entries(W.MAP_META.groupStats)) {
@@ -134,6 +137,55 @@ test('bilinen yerleşimler beklenen gruba düşer (örnek noktalar)', () => {
     const y = Math.floor((cy * my + dy) / W.MAP_META.maskScale);
     assert.equal(mask[y * W.MAP_META.maskW + x], g, `${lat},${lon}`);
   }
+});
+
+test('3580×1504 kayıpsız sınıflandırma: kurtarılan gerçek yerleşimler ve temizlenen sahte noktalar', () => {
+  const distComp = (il, ilce) => {
+    const idx = W.VECTOR_MAP_DATA.districts.findIndex((d) => d.p === il && d.n === ilce);
+    assert.ok(idx >= 0, `ilçe bulunamadı: ${il}/${ilce}`);
+    return new Map(W.ATLAS_STATS.districts[idx].map(([gid, pct, km2]) => [gid, { pct, km2 }]));
+  };
+  const provComp = (il) => {
+    const idx = W.TURKEY_PROVINCES.findIndex((p) => p.name === il);
+    assert.ok(idx >= 0, `il bulunamadı: ${il}`);
+    return new Map(W.ATLAS_STATS.provinces[idx].comp.map(([gid, pct, km2]) => [gid, { pct, km2 }]));
+  };
+  // Kurtarılan küçük yerleşimler
+  assert.ok((distComp('Çanakkale', 'Gökçeada').get(9)?.km2 || 0) > 0, 'Gökçeada Rumları');
+  assert.ok((distComp('Hatay', 'Samandağ').get(8)?.km2 || 0) > 0, 'Samandağ/Vakıflı Ermenileri');
+  assert.ok((distComp('Artvin', 'Hopa').get(8)?.km2 || 0) > 0, 'Hopa Doğu Hemşinlileri');
+  assert.ok((distComp('Tekirdağ', 'Şarköy').get(15)?.km2 || 0) > 0, 'Tekirdağ/Şarköy Ulahları');
+  assert.ok((distComp('Adıyaman', 'Gerger').get(14)?.km2 || 0) > 0, 'Adıyaman/Gerger Süryanileri');
+  // Temizlenen 2000×840 artefaktları
+  assert.equal(provComp('Trabzon').get(3), undefined, 'Trabzon sahte Araplar temizlenmeli');
+  assert.equal(provComp('Gümüşhane').get(3), undefined, 'Gümüşhane sahte Araplar temizlenmeli');
+  assert.equal(distComp('Düzce', 'Yığılca').get(2), undefined, 'Yığılca sahte Kürtler temizlenmeli');
+  assert.equal(distComp('Giresun', 'Çanakçı').get(13), undefined, 'Çanakçı sahte Pomaklar temizlenmeli');
+  assert.equal(distComp('Rize', 'İkizdere').get(11), undefined, 'İkizdere sahte Boşnaklar temizlenmeli');
+});
+
+test('etnografya katmanı: 81 il (1965 sayımı dahil) ve geçerli ilçe anahtarları', () => {
+  const E = W.ETNOGRAFYA;
+  assert.ok(E && E.iller && E.ilceler);
+  const provNames = new Set(W.TURKEY_PROVINCES.map((p) => p.name));
+  assert.equal(Object.keys(E.iller).length, 81);
+  for (const name of provNames) {
+    const p = E.iller[name];
+    assert.ok(p, `eksik il etnografyası: ${name}`);
+    assert.ok(typeof p.ozet === 'string' && p.ozet.length > 40, `ozet: ${name}`);
+    assert.ok(typeof p.haritaNotu === 'string' && p.haritaNotu.length > 30, `haritaNotu: ${name}`);
+    assert.ok(p.c1965 && p.c1965.nufus > 50000 && Array.isArray(p.c1965.diller) && p.c1965.diller.length > 0, `c1965: ${name}`);
+  }
+  const distKeys = new Set(W.VECTOR_MAP_DATA.districts.map((d) => `${d.p}/${d.n}`));
+  const coveredProvs = new Set();
+  const ilceKeys = Object.keys(E.ilceler);
+  assert.ok(ilceKeys.length >= 600, `ilçe notu sayısı beklenenden az: ${ilceKeys.length}`);
+  for (const key of ilceKeys) {
+    assert.ok(distKeys.has(key), `geçersiz ilçe anahtarı: ${key}`);
+    assert.ok(typeof E.ilceler[key] === 'string' && E.ilceler[key].length > 20, `boş ilçe notu: ${key}`);
+    coveredProvs.add(key.split('/')[0]);
+  }
+  assert.equal(coveredProvs.size, 81, 'ilçe notları tüm 81 ili kapsamalı');
 });
 
 function decode(rle, len) {

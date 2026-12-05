@@ -42,7 +42,17 @@ export function classifyImage(img, valid, palette, curation = null) {
     raw[i] = lut[((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)];
     // Kural tabanlı ayrımlar (palette.kurallar): renk uzaklığının tek başına ayıramadığı tonlar.
     for (const k of palette.kurallar || []) {
-      if (r >= k.r[0] && r <= k.r[1] && g >= k.g[0] && g <= k.g[1] && b >= k.b[0] && b <= k.b[1]) {
+      if (
+        r >= k.r[0] && r <= k.r[1] &&
+        g >= k.g[0] && g <= k.g[1] &&
+        b >= k.b[0] && b <= k.b[1] &&
+        (k.maxAbsRG === undefined || Math.abs(r - g) <= k.maxAbsRG) &&
+        (k.minRB === undefined || (r - b) >= k.minRB) &&
+        (k.minBR === undefined || (b - r) >= k.minBR) &&
+        (k.minBG === undefined || (b - g) >= k.minBG) &&
+        (k.minRG === undefined || (r - g) >= k.minRG) &&
+        (k.minGR === undefined || (g - r) >= k.minGR)
+      ) {
         raw[i] = k.sinif;
         break;
       }

@@ -93,3 +93,25 @@
 - `python tools/decode_source.py source/kaynak-harita.webp build/kaynak.ppm && node tools/build-data.mjs` çalıştırıldı ve `git diff --exit-code -- js/generated data/uretilen-ozet.json` sıfır farkla geçti.
 - `node --test`: 11/11 geçti; tüm `.js` / `.mjs` dosyaları `node --check` ile doğrulandı.
 - GitHub Pages canlı sürümü masaüstü ve 375 px mobil görünümde doğrulandı (0 konsol hatası).
+
+## 2026-12-05 — 3580×1504 kayıpsız kaynak yükseltmesi, 81 il / 683 ilçe etnografik araştırması ve 1965 resmi sayımı katmanı
+
+**Değişiklikler**
+- **Kayıpsız 3580×1504 Wikimedia Commons kaynağı (`source/kaynak-harita.webp`):** Önceki 2000×840 bulanık WebP yerine Wikimedia Commons'taki özgün 3580×1504 PNG (`File:Ethnic_Structure_of_Turkish_Repuclic.png`) kayıpsız WebP'ye dönüştürülerek yerleştirildi (geometrik hizalama farkı `(0, 0)`). `tools/lib/classify.mjs` RGB kanal farkı kurallarıyla, `tools/lib/curate.mjs` ve `tools/build-data.mjs` 3580×1504 ölçeğiyle, `data/renk-paleti.json` kayıpsız RGB prototipleriyle ve `data/manuel-inceleme.json` 4× pafta gözle doğrulamasıyla güncellendi (`0` uyarı). `tools/review-sheet.mjs` boyutları `build/kaynak.ppm`'den okur hale getirildi.
+- **Giderilen sınıflandırma hataları ve kurtarılan yerleşimler:**
+  - Temizlenen sahte noktalar: Trabzon/Maçka, Gümüşhane, Antalya/Muratpaşa, Samsun/Terme–Asarcık, Balıkesir/Gönen ve Van/Hakkâri/Iğdır sınır gölgesi sahte `Araplar`; Düzce/Yığılca, Balıkesir/Gönen ve İstanbul/Silivri sahte `Kürtler`; Giresun/Çanakçı sahte `Pomaklar`; Samsun/Bafra ve 50 siyah yazı artefaktı sahte `Arnavutlar`; Rize/İkizdere sahte `Boşnaklar`; İstanbul/Bakırköy deniz artefaktı `Ermeniler/Hemşinliler`.
+  - Kurtarılan gerçek topluluklar: `Rumlar/Yunanlar` (6 → 25 küme, 705 km²; Gökçeada, Silivri/Çatalca, Kuşadası/Germencik, Bodrum, Muratpaşa, Trabzon/Maçka vb.), `Ermeniler/Hemşinliler` (4 → 32 küme, 2.755 km²; Hatay/Samandağ Vakıflı, Hopa–Kemalpaşa–Borçka Doğu Hemşinlileri, Düzce/Akçakoca ve Sakarya Hemşinlileri, Kastamonu/Taşköprü, Yozgat/Sarıkaya), `Arnavutlar` (9 → 37 küme, 344 km²), `Boşnaklar` (34 → 50 küme, 870 km²), `Çingeneler/Romanlar` (10 → 40 küme, 407 km²; Roman, Dom, Lom/Poşa), `Süryaniler` (13 → 15 küme, 602 km²; Adıyaman/Gerger), `Ulahlar/Karakaçanlar` (1 → 4 küme, 29 km²; Havsa + Tekirdağ Şarköy/Süleymanpaşa), `Kuzey Kafkas` (5.997 → 8.282 km²), `Gürcüler` (3.037 → 4.054 km², Ordu 99 → 436 km²), `Araplar` (Kilis/Elbeyli kurtarıldı).
+- **Akademik araştırma ve 1965 resmi sayımı katmanı (`js/data.js`, `js/etnografya.js`, `js/app.js`, `index.html`):**
+  - 15 etnik grubun tamamına `subgroups`, `census1965`, `history` ve `mapNote` alanları eklendi; arama kutusu artık alt grup adlarını da (`Çerkes`, `Hemşin`, `Nusayri`, `Mhallami`, `Tatar`, `Dom`, `Lom`…) eşleştirir.
+  - 81 ilin tamamı için DİE 24 Ekim 1965 Genel Nüfus Sayımı resmi anadil tabloları (1989–1999 arası ayrılan 14 yeni ilde ana il bağlamı ve ayrılma notuyla), tarihsel/etnografik özetler ve kaynak harita doğrulama notları (ör. Gümüşhane/Torul Lazlar ve Hatay/Dörtyol Gürcüler uyuşmazlıkları ile metropollerdeki alan ≠ nüfus farkı) eklendi.
+  - 81 ilin tamamına yayılan 683 ilçe için tekil ilçe etnografik notları (kalan 290 homojen kırsal ilçe için il bağlamı yedeğiyle birlikte) oluşturuldu.
+- **Arayüz, tema ve harita motoru düzeltmeleri (`js/mapEngine.js`, `js/app.js`, `css/styles.css`):**
+  - `js/mapEngine.js` içindeki `resize()` metodu aşırı ekran boyutu geçişlerinde (375×812 ↔ 1440×900) ölçeği `[minScale, maxScale]` aralığına sıkıştırıp merkezi koruyacak şekilde düzeltildi (boş/kaymış tuval hatası giderildi).
+  - Koyu temada `Araplar` için daha yüksek kontrastlı `#56606E` (`darkColor`) desteği hem harita motoruna hem arayüz örneklerine/çubuklarına eklendi; koyu tema renk noktalarına ince kenarlık eklendi.
+  - Mobil (`<= 860px` ve `<= 600px`) üst çubuğu 375 px genişlikte yatay taşma olmayacak şekilde iki satırlı kompakt düzene geçirildi (`scrollWidth <= innerWidth`).
+- **Testler (`test/veri.test.mjs`):** 13 test (kayıpsız 3580×1504 regresyon kontrolleri + 81 il / 683 ilçe `ETNOGRAFYA` doğrulaması dahil).
+
+**Doğrulama**
+- `python tools/decode_source.py source/kaynak-harita.webp build/kaynak.ppm && node tools/build-data.mjs` iki kez çalıştırılıp determinizm doğrulandı.
+- `node --check` tüm `.js` / `.mjs` dosyalarında, `node --test` tüm testlerde geçti.
+- GitHub Actions (`test`, `reproducible-data`), GitHub Pages yayını ve canlı site (1440×900 açık/koyu + 375×812 mobil + 375→1440 yeniden boyutlandırma) doğrulandı.

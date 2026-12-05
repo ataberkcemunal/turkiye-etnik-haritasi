@@ -20,6 +20,7 @@
   <script defer src="js/generated/raster.js"></script>
   <script defer src="js/generated/istatistik.js"></script>
   <script defer src="js/data.js"></script>
+  <script defer src="js/etnografya.js"></script>
   <script defer src="js/mapEngine.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -262,24 +263,26 @@
             </div>
             <div class="method-card">
               <h4>2. Alan ≠ nüfus</h4>
-              <p>Gösterilen yüzdeler boyalı yüzeyin payıdır. Seyrek nüfuslu dağlık bir ilçe ile milyonluk bir kent aynı alan ağırlığına sahip olabilir; kentlerdeki karma nüfus ve iç göç bu tür bir yerleşim haritasında görünmez. Nüfus tahminleri için KONDA (2006, “Biz Kimiz”) gibi anket çalışmalarına bakılmalıdır.</p>
+              <p>Gösterilen yüzdeler boyalı yüzeyin payıdır. Seyrek nüfuslu dağlık bir ilçe ile milyonluk bir kent aynı alan ağırlığına sahip olabilir; kentlerdeki karma nüfus ve iç göç bu tür bir yerleşim haritasında görünmez. Bu ayrımı görünür kılmak için her il ve ilçe çekmecesinde haritadaki alan dağılımının yanında <strong>1965 Genel Nüfus Sayımı anadil verileri</strong> ve akademik etnografik notlar (Andrews 1989/2002, Nişanyan Yeradları, KONDA 2006) birlikte sunulur.</p>
             </div>
             <div class="method-card">
-              <h4>3. Görselden veriye</h4>
-              <p>Kaynak görsel (2000×840 piksel) her piksel için en yakın lejant rengine sınıflandırıldı. Altlık haritanın orman, kent ve yazı gölgeleri için her grubun birden çok tonu kullanıldı; iki rengin sınırındaki karışım tonları (ör. kırmızı+sarı = turuncu) ve ince yazı çizgileri elendi. En küçük gruplar (Arnavut, Boşnak, Roman, Süryani, Rum, Ulah) 8 kat büyütmede tek tek elle doğrulandı. Kaynak lejantta 16. sırada yer alan “Diğer” (gri) kategorisi için haritada doğrulanabilir alan bulunmadığından (0 km²) arayüzde 15 grup gösterilir. Kararlar <code>data/manuel-inceleme.json</code> dosyasındadır.</p>
+              <h4>3. Görselden veriye (3580×1504 kayıpsız kaynak)</h4>
+              <p>Wikimedia Commons’taki asıl yüksek çözünürlüklü PNG (3580×1504 piksel; kayıpsız WebP olarak depoda saklanır) her piksel için Lab renk uzayı ve RGB kanal farkı kurallarıyla en yakın lejant tonuna sınıflandırıldı. İki rengin sınırındaki karışım tonları (ör. kırmızı+sarı = turuncu) ve yazı gölgeleri elendi; küçük gruplar (Rumlar, Arnavutlar, Boşnaklar, Romanlar, Süryaniler, Ulahlar) ile sınır vakaları 4×–8× büyütmede tek tek gözle doğrulandı. Kayıpsız kaynağa geçişle önceki düşük çözünürlüklü sürümdeki sahte noktalar (Trabzon/Gümüşhane/Antalya Araplar, Balıkesir/Düzce Kürtler, Giresun Pomaklar, Rize Boşnaklar vb.) temizlendi ve Gökçeada Rumları, Hatay/Vakıflı ile Doğu Hemşinlileri, Tekirdağ Ulahları ve Adıyaman/Gerger Süryanileri yeniden görünür oldu. Kaynak 3580×1504 görselde Çukurova ve Manavgat’ta yer alan 5 küçük gri (“Diğer”) işaret arayüzdeki 15 grup lejantına dahil edilmemiş (0 km²), ilgili il ve ilçe notlarında ayrıca belirtilmiştir. Kararlar <code>data/manuel-inceleme.json</code> dosyasındadır.</p>
             </div>
             <div class="method-card">
-              <h4>4. Sınırlar ve alan hesabı</h4>
-              <p>81 il ve 973 ilçe geoBoundaries ADM2 verisinden kurulur; il ve ilçe sayıları resmi sayılarla test edilir. Alanlar Web Mercator piksellerinin enleme göre (cos²) düzeltilmesiyle hesaplanır; toplam alan resmi yüzölçümüyle (783.562 km²) %0,1 içinde tutarlıdır. Kaynak görselin çözünürlüğü nedeniyle 1 pikselden küçük (~1 km²) ayrıntılar güvenilir değildir.</p>
+              <h4>4. Sınırlar, alan hesabı ve 1965 sayımı</h4>
+              <p>81 il ve 973 ilçe geoBoundaries ADM2 verisinden kurulur; il ve ilçe sayıları resmi sayılarla test edilir. Alanlar Web Mercator piksellerinin enleme göre (cos²) düzeltilmesiyle hesaplanır (782.973 km²; resmi 783.562 km² ile %0,1 içinde tutarlı, piksel başına ~0,35 km²). İl çekmecelerindeki anadil tabloları, Türkiye’de anadil verilerinin yayımlandığı son resmi sayım olan <strong>24 Ekim 1965 Genel Nüfus Sayımı</strong> sonuçlarıdır; 1989–1999 arasında ayrılan 14 yeni ilde, o tarihte bağlı oldukları ana il verisi ayrılma notuyla birlikte gösterilir.</p>
             </div>
             <div class="method-card source-card">
               <h4>Kaynaklar</h4>
               <ul class="source-list">
-                <li><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny, “Ethnic Structure of Turkish Republic”, Wikimedia Commons (17 Kasım 2021)</a> — <a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (beyan edilen kaynak: Nisanyanmap.com ve köylü ifadeleri). Bu sitedeki etnik katman bu görselden türetilmiştir (yeniden sınıflandırma, bayrak/sembol renkleri, elle düzeltme, il/ilçe eşleştirme) ve aynı lisansla paylaşılır.</li>
+                <li><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny, “Ethnic Structure of Turkish Republic”, Wikimedia Commons (17 Kasım 2021, 3580×1504 PNG)</a> — <a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (beyan edilen kaynak: Nisanyanmap.com ve köylü ifadeleri). Bu sitedeki etnik katman bu görselden türetilmiştir (yeniden sınıflandırma, bayrak/sembol renkleri, elle düzeltme, il/ilçe eşleştirme) ve aynı lisansla paylaşılır.</li>
                 <li><a class="source-link" href="https://www.facebook.com/haritalariseviyorum/posts/yeni-bir-g%C3%BCncelleme-ile-t%C3%BCrkiye-etnisite-haritas%C4%B1-harita-i%C3%A7in-martin-j-brabham-t/206106744110237/" target="_blank" rel="noopener noreferrer">Haritaları Seviyorum (Facebook, 24 Şubat 2020 — Martin J. Brabham)</a> — aynı haritanın “kütüğe göre” başlıklı bilinen en eski yayını; ilk filigranlı temel sürüm: Metin Can Babahan (Haziran 2019).</li>
+                <li><a class="source-link" href="https://en.wikipedia.org/wiki/1965_Turkish_census" target="_blank" rel="noopener noreferrer">Devlet İstatistik Enstitüsü (DİE / TÜİK), 24 Ekim 1965 Genel Nüfus Sayımı</a> — il düzeyinde resmi anadil istatistikleri.</li>
+                <li>P. A. Andrews (ed.), <em>Ethnic Groups in the Republic of Turkey</em>, Wiesbaden: Reichert, 1989 (ve 2002 Supplement) — grup, il ve ilçe etnografik tanımları için.</li>
+                <li><a class="source-link" href="https://www.nisanyanmap.com/" target="_blank" rel="noopener noreferrer">Sevan Nişanyan, Türkiye Yerleşim Birimleri Envanteri (Nişanyan Yeradları)</a> — yerleşim düzeyinde tarihsel/etnografik doğrulama için.</li>
                 <li><a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries — Türkiye ADM1/ADM2 (CC BY 4.0)</a></li>
-                <li>P. A. Andrews (ed.), <em>Ethnic Groups in the Republic of Turkey</em>, Wiesbaden: Reichert, 1989 — grupların genel tanımları için</li>
-                <li><a class="source-link" href="https://konda.com.tr/report/97/who-are-we-social-structure-survey" target="_blank" rel="noopener noreferrer">KONDA, Toplumsal Yapı Araştırması (2006)</a></li>
+                <li><a class="source-link" href="https://konda.com.tr/report/97/who-are-we-social-structure-survey" target="_blank" rel="noopener noreferrer">KONDA, Toplumsal Yapı Araştırması (Biz Kimiz, 2006)</a></li>
               </ul>
             </div>
             <div class="shortcuts-box">

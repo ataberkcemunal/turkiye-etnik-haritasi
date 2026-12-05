@@ -278,13 +278,22 @@
       return this.hoverGroupId ? new Set([this.hoverGroupId]) : null;
     }
 
+    _groupColor(g) {
+      return this.theme === 'dark' && g && g.darkColor ? g.darkColor : g.color;
+    }
+
     // ---------------------------------------------------------------- görünüm
     resize(resetFit = false) {
       const rect = this.stage.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cw = Math.max(1, Math.round(rect.width));
       const ch = Math.max(1, Math.round(rect.height));
-      const wasAtFit = this._initialized && Math.abs(this.scale - this.fitScale) / this.fitScale < 0.08 && !this.flight;
+      const oldW = this.viewW || cw;
+      const oldH = this.viewH || ch;
+      const prevFit = this.fitScale;
+      const wasAtFit = this._initialized && this.scale <= prevFit * 1.08 && !this.flight;
+      const prevCenter = this._initialized ? this.screenToMap(oldW / 2, oldH / 2) : null;
 
       this.viewW = cw;
       this.viewH = ch;
@@ -305,7 +314,19 @@
         this.scale = this.fitScale;
         this.offsetX = (cw - this.mapW * this.scale) / 2;
         this.offsetY = (ch - this.mapH * this.scale) / 2 - 10;
+        this._clampView();
+      } else if (this.flight) {
+        this.flight.x1 += (cw - oldW) / 2;
+        this.flight.y1 += (ch - oldH) / 2;
+        this.flight.s1 = Math.max(this.minScale, Math.min(this.maxScale, this.flight.s1));
+        this.scale = Math.max(this.minScale, Math.min(this.maxScale, this.scale));
+        this._clampView();
       } else {
+        this.scale = Math.max(this.minScale, Math.min(this.maxScale, this.scale));
+        if (prevCenter) {
+          this.offsetX = cw / 2 - prevCenter.x * this.scale;
+          this.offsetY = ch / 2 - prevCenter.y * this.scale;
+        }
         this._clampView();
       }
       this._emitTelemetry(this.lastMouse);
@@ -518,13 +539,13 @@
       ctx.save();
       ctx.clip(this.paths.turkeyLand, 'nonzero');
       if (!activeSet) {
-        ctx.fillStyle = this.groupById.get(1).color;
+        ctx.fillStyle = this._groupColor(this.groupById.get(1));
         ctx.fill(this.paths.turkeyLand, 'nonzero');
         for (const g of this.groups) {
           if (g.id === 1) continue;
           const p = this.paths.groups.get(g.id);
           if (!p) continue;
-          ctx.fillStyle = g.color;
+          ctx.fillStyle = this._groupColor(g);
           ctx.fill(p, 'evenodd');
         }
       } else {
@@ -533,7 +554,7 @@
         for (const cid of [...activeSet].sort((a, b) => a - b)) {
           const g = this.groupById.get(cid);
           if (!g) continue;
-          ctx.fillStyle = g.color;
+          ctx.fillStyle = this._groupColor(g);
           if (cid === 1) {
             // Türkler = kara alanı eksi diğer tüm gruplar
             ctx.save();
@@ -649,7 +670,7 @@
             ctx.stroke();
             ctx.beginPath();
             ctx.arc(pt.x, pt.y, baseR * 0.72, 0, Math.PI * 2);
-            ctx.strokeStyle = g.color;
+            ctx.strokeStyle = this._groupColor(g);
             ctx.lineWidth = 2;
             ctx.stroke();
           }
