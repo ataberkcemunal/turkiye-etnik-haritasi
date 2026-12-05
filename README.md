@@ -2,6 +2,8 @@
 
 Türkiye’nin kütüğe dayalı tarihsel etnik dağılım haritasını etkileşimli olarak incelemek için **%100 saf vektör (`Path2D`) kartografi motoru** ile geliştirilmiş statik web uygulaması.
 
+🌐 **Canlı Demo (GitHub Pages):** https://ataberkcemunal.github.io/turkiye-etnik-haritasi/
+
 > **Sorumluluk Notu ve Kaynakça:** Bu depo yalnızca **etkileşimli web uygulamasını (yazılımı)** içerir; etnik dağılım verileri bu proje kapsamında üretilmemiştir.
 > - **Etnik Harita Kaynağı:** [Reddit — r/MapPorn: Ethnic map of Turkey](https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey)
 > - **81 İl (ADM1) ve 973 İlçe (ADM2) İdari Sınırları:** [geoBoundaries](https://www.geoboundaries.org/) (William & Mary geoLab — CC BY 4.0)
