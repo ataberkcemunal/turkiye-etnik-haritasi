@@ -6,7 +6,11 @@
     "Ayvacik": "Ayvacık",
     "Ulukisla": "Ulukışla",
     "Gediz Merkez": "Gediz",
-    "Şarkîkaraağaç": "Şarkikaraağaç"
+    "Şarkîkaraağaç": "Şarkikaraağaç",
+    "Karakeçeli": "Karakeçili"
+  },
+  "adDuzeltmeKaynaklari": {
+    "Karakeçili": "https://www.kirikkale.gov.tr/karakecili"
   },
   "merkezAdlari": [
     "Giresun District",

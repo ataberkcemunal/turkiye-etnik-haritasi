@@ -9,7 +9,8 @@
   const meta = window.MAP_META;
   const stats = window.ATLAS_STATS;
   const SOURCES = window.SOURCES;
-  const ETNO = window.ETNOGRAFYA || { kaynakNotu: '', iller: {}, ilceler: {} };
+  const research = window.ATLAS_RESEARCH;
+  const profileByName = new Map(research.groups.map((p) => [p.name, p]));
   const groupById = new Map(groups.map((g) => [g.id, g]));
   const gstat = (id) => meta.groupStats[String(id)] || { km2: 0, pct: 0, clusters: [], topProvinces: [], topDistricts: [] };
 
@@ -498,44 +499,30 @@
         <div class="profile-swatch-lg" data-gid-bg="${g.id}" style="background:${groupColor(g)}"></div>
         <div>
           <h3 class="profile-title">${esc(g.name)}</h3>
-          <p class="profile-family">${esc(g.family)}</p>
+          <p class="profile-family">Kaynak harita kategorisi</p>
         </div>
       </div>
       <div class="stat-strip">
         <div class="stat-box"><span class="stat-label">Haritadaki alan</span><span class="stat-value">${formatKm2(st.km2)}</span></div>
         <div class="stat-box"><span class="stat-label">Kara alanına oranı</span><span class="stat-value">${formatPct(st.pct)}</span></div>
-        <div class="stat-box"><span class="stat-label">İl / ilçe</span><span class="stat-value">${st.ilSayisi || 0} / ${st.ilceSayisi || 0}</span></div>
+        <div class="stat-box"><span class="stat-label">Rengin görüldüğü il / ilçe</span><span class="stat-value">${st.ilSayisi || 0} / ${st.ilceSayisi || 0}</span></div>
       </div>
       ${st.km2 ? `<div class="drawer-cta-row">
         <button type="button" class="primary-btn" id="btnDrawerIsolate">${solo ? 'Tüm haritayı göster' : 'Haritada yalnızca bunu göster'}</button>
         ${clusters.length ? '<button type="button" class="secondary-btn" id="btnDrawerBeacon">En büyük kümeye git</button>' : ''}
       </div>` : ''}
       <div class="drawer-section">
-        <h4>Genel bakış</h4>
-        <p>${esc(g.summary)}</p>
-        ${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}
+        <h4>Kaynak harita kategorisi</h4>
+        <p>Alanlar kaynak görselde bu renkle gösterilen yüzeyden ölçülür. Topluluk profilleri ayrı araştırma kaynaklarına dayanır.</p>
+        ${findingsHtml(profileByName.get(g.name)?.findings)}
       </div>
-      ${g.subgroups ? `<div class="drawer-section"><h4>Alt gruplar ve kollar</h4><p>${esc(g.subgroups)}</p></div>` : ''}
-      ${g.census1965 ? `<div class="drawer-section">
-        <div class="etno-card">
-          <div class="etno-card-head"><h4>1965 Resmi Anadil Sayımı</h4><span class="etno-badge">DİE 1965</span></div>
-          <p>${esc(g.census1965)}</p>
-        </div>
-      </div>` : ''}
-      ${g.history ? `<div class="drawer-section"><h4>Tarihsel yerleşme ve göç</h4><p>${esc(g.history)}</p></div>` : ''}
-      ${g.mapNote ? `<div class="drawer-section">
-        <div class="etno-note-callout">
-          <h4>Harita doğrulama notu</h4>
-          <p>${esc(g.mapNote)}</p>
-        </div>
-      </div>` : ''}
       ${provRows ? `<div class="drawer-section"><h4>En geniş alan kapladığı iller</h4>
         <table class="data-table"><thead><tr><th scope="col">İl</th><th scope="col">Alan</th><th scope="col">İlin payı</th></tr></thead><tbody>${provRows}</tbody></table></div>` : ''}
       ${distRows ? `<div class="drawer-section"><h4>En geniş alan kapladığı ilçeler</h4>
         <table class="data-table"><thead><tr><th scope="col">İlçe</th><th scope="col">Alan</th><th scope="col">İlçenin payı</th></tr></thead><tbody>${distRows}</tbody></table></div>` : ''}
       ${focus ? `<div class="drawer-section"><h4>En büyük kümeler (${st.kumeSayisi} küme)</h4><div class="focus-btn-list">${focus}</div></div>` : ''}
       ${compare ? `<div class="drawer-section"><h4>Birlikte karşılaştır</h4><div class="chip-wrap">${compare}</div></div>` : ''}
-      <p class="muted small">Alanlar 3580×1504 kayıpsız kaynak haritadan ölçülmüştür; nüfus değil, boyanan yüzeydir. Akademik kaynaklar: DİE 1965, Andrews (1989/2002), Nişanyan Yeradları, KONDA (2006).</p>`);
+      <p class="muted small">Renk filtresi ve alan istatistikleri kaynak görseldeki sınıflandırmayı izler.</p>`);
 
     const iso = $('btnDrawerIsolate');
     if (iso) iso.addEventListener('click', () => {
@@ -567,27 +554,36 @@
     );
   }
 
-  function census1965Html(c1965, { compact = false, provName = '' } = {}) {
-    if (!c1965 || !c1965.diller || !c1965.diller.length) return '';
-    const rows = c1965.diller.slice(0, compact ? 5 : 12)
-      .map(([lang, count, pct]) => `<tr><th scope="row">${esc(lang)}</th><td>${nf0.format(count)}</td><td>${formatCensusPct(pct)}</td></tr>`)
-      .join('');
-    const title = compact ? `1965 İl Anadil Referansı (${provName})` : '1965 Resmi Nüfus Sayımı — Anadil';
-    const sub = compact
-      ? `Resmi anadil sayımı il düzeyindedir (1965 toplam: ${nf0.format(c1965.nufus)} kişi).`
-      : `Toplam 1965 nüfusu: ${nf0.format(c1965.nufus)} kişi (anadil verilerinin yayımlandığı son resmi sayım).`;
-    return `
-      <div class="drawer-section">
-        <div class="etno-card census-box">
-          <div class="etno-card-head"><h4>${esc(title)}</h4><span class="etno-badge">DİE 1965</span></div>
-          <p class="muted small">${esc(sub)}</p>
-          ${c1965.not ? `<p class="census-note">${esc(c1965.not)}</p>` : ''}
-          <table class="data-table census-table">
-            <thead><tr><th scope="col">Anadil</th><th scope="col">Kişi</th><th scope="col">Oran</th></tr></thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-      </div>`;
+  function citationHtml({ id, locator, page }) {
+    const source = research.sources[id];
+    const url = page ? `${source.url.split('#')[0]}#page=${page}` : source.url;
+    return `<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(source.author)}, ${esc(locator)}</a>`;
+  }
+
+  function findingsHtml(findings = []) {
+    if (!findings.length) return '<p class="muted">Bu kayıt için kaynaklı yerel bulgu henüz eklenmedi.</p>';
+    const periods = { historical: 'Tarihsel', current: 'Kaynağın dönemindeki gözlem', method: 'Yöntem' };
+    return `<ul class="research-findings">${findings.map((finding) => `<li>
+      <strong>${periods[finding.period]} · ${esc(finding.confidence)} güven</strong>
+      <p>${esc(finding.text)}</p>
+      <p class="small">${finding.refs.map(citationHtml).join(' · ')}</p>
+    </li>`).join('')}</ul>`;
+  }
+
+  function census1965Html(name) {
+    const historical = research.provinceHistory[name];
+    if (!historical) return '<p class="muted small">Bu il adı için ayrı bir 1965 il anadil tablosu gösterilmiyor.</p>';
+    const rows = historical.shares.slice(0, 8).map(([lang, pct]) =>
+      `<tr><th scope="row">${esc(lang)}</th><td>${formatCensusPct(pct)}</td></tr>`).join('');
+    return `<details class="etno-card census-box">
+      <summary>1965 anadil tablosu</summary>
+      <p class="muted small">Yüzdeler 1965’teki ilin sınırları ve sayım sınıfları için geçerlidir. Kaynak ${citationHtml(historical.ref)}.</p>
+      ${historical.difference ? `<p class="census-note">${esc(historical.difference)} ${citationHtml(historical.comparison)}</p>` : ''}
+      <table class="data-table census-table">
+        <thead><tr><th scope="col">Sayımda kullanılan ad</th><th scope="col">1965 anadil payı</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </details>`;
   }
 
   function selectProvince(prov, { fly = true } = {}) {
@@ -601,7 +597,6 @@
     if (fly) engine.flyToBounds(...prov.bb);
 
     const st = stats.provinces[prov.index];
-    const pe = ETNO.iller[prov.name];
     const provDistricts = districts.map((d, k) => ({ d, k })).filter((o) => o.d.p === prov.name)
       .sort((a, b) => (b.d.m ? 1 : 0) - (a.d.m ? 1 : 0) || a.d.n.localeCompare(b.d.n, 'tr'));
     const distRows = provDistricts.map(({ d, k }) => {
@@ -621,19 +616,12 @@
         <p class="muted small">İl sınırları içindeki boyalı alanın eşit alanlı (km²) dağılımı. Satıra tıklayarak grubu haritada vurgulayın.</p>
         ${compositionHtml(st.comp)}
       </div>
-      ${pe && pe.ozet ? `<div class="drawer-section"><h4>Etnografik ve tarihsel profil</h4><p>${esc(pe.ozet)}</p></div>` : ''}
-      ${pe && pe.c1965 ? census1965Html(pe.c1965) : ''}
-      ${pe && pe.haritaNotu ? `<div class="drawer-section">
-        <div class="etno-note-callout">
-          <h4>Kaynak harita doğrulama notu</h4>
-          <p>${esc(pe.haritaNotu)}</p>
-        </div>
-      </div>` : ''}
+      <div class="drawer-section"><h4>İle ilişkin araştırma kayıtları</h4>${findingsHtml(research.findingsByPlace[prov.name])}</div>
+      <div class="drawer-section">${census1965Html(prov.name)}</div>
       <div class="drawer-section">
-        <h4>İlçeler ve baskın renk</h4>
-        <table class="data-table"><thead><tr><th scope="col">İlçe</th><th scope="col">En geniş grup</th></tr></thead><tbody>${distRows}</tbody></table>
+        <h4>İlçeler ve en geniş alan rengi</h4>
+        <table class="data-table"><thead><tr><th scope="col">İlçe</th><th scope="col">En geniş kaynak harita rengi</th></tr></thead><tbody>${distRows}</tbody></table>
       </div>
-      <p class="muted small">Etnografik notlar: DİE 1965 Genel Nüfus Sayımı, P. A. Andrews (1989/2002), Nişanyan Yeradları, KONDA (2006).</p>
       <div class="drawer-cta-row"><button type="button" class="secondary-btn" id="btnProvReset">Tüm Türkiye</button></div>`);
     bindCompositionRows();
     bindProvinceChips();
@@ -656,29 +644,8 @@
     renderActiveChips();
     if (fly) engine.flyTo(d.x, d.y, Math.max(3.5, Math.min(8, 60 / Math.sqrt(Math.max(d.a, 30)) * 2.2)));
 
-    const dKey = `${d.p}/${d.n}`;
-    const distNote = ETNO.ilceler[dKey];
-    const pe = ETNO.iller[d.p];
     const comp = stats.districts[k];
-    const isHomogeneousTurkish = comp.length === 1 && comp[0][0] === 1;
-    const districtEtnoHtml = distNote
-      ? `<div class="drawer-section">
-          <div class="etno-card">
-            <div class="etno-card-head"><h4>İlçe etnografik notu</h4><span class="etno-badge">Araştırma</span></div>
-            <p>${esc(distNote)}</p>
-          </div>
-        </div>`
-      : pe && pe.ozet
-        ? `<div class="drawer-section">
-            <div class="etno-card">
-              <div class="etno-card-head"><h4>İlçe ve il etnografik bağlamı</h4><span class="etno-badge">${esc(d.p)}</span></div>
-              <p>${esc(isHomogeneousTurkish
-                ? 'Kaynak harita bu ilçeyi kırsal yüzey olarak bütünüyle Türkler renginde gösterir; il genelindeki tarihsel ve etnografik çerçeve aşağıdadır.'
-                : 'Bu ilçenin kaynak haritadaki alan dağılımı yukarıda verilmiştir; il genelindeki tarihsel ve etnografik çerçeve aşağıdadır.')}</p>
-              <p class="muted">${esc(pe.ozet)}</p>
-            </div>
-          </div>`
-        : '';
+    const findings = research.findingsByPlace[`${d.p}/${d.n}`];
 
     openDrawer('İlçe', `
       <div class="profile-hero">
@@ -686,14 +653,7 @@
         <div><h3 class="profile-title">${esc(d.m ? `${d.n} (merkez)` : d.n)}</h3><p class="profile-family">${esc(d.p)} · ${formatKm2(d.a)}</p></div>
       </div>
       <div class="drawer-section"><h4>Haritadaki alan dağılımı</h4>${compositionHtml(comp)}</div>
-      ${districtEtnoHtml}
-      ${pe && pe.c1965 ? census1965Html(pe.c1965, { compact: true, provName: d.p }) : ''}
-      ${pe && pe.haritaNotu ? `<div class="drawer-section">
-        <div class="etno-note-callout">
-          <h4>${esc(d.p)} — harita doğrulama notu</h4>
-          <p>${esc(pe.haritaNotu)}</p>
-        </div>
-      </div>` : ''}
+      <div class="drawer-section"><h4>İlçeye ilişkin araştırma kayıtları</h4>${findingsHtml(findings)}</div>
       <div class="drawer-cta-row">
         <button type="button" class="primary-btn" data-prov-name="${esc(d.p)}">${esc(d.p)} ilini incele</button>
         <button type="button" class="secondary-btn" id="btnDistReset">Tüm Türkiye</button>
@@ -717,7 +677,8 @@
   }
 
   const searchIndex = {
-    groups: groups.map((g) => ({ g, n: normalizeTr(g.name), f: normalizeTr(g.family), s: normalizeTr(g.subgroups || '') })),
+    groups: groups.map((g) => ({ g, n: normalizeTr(g.name), aliases: normalizeTr((profileByName.get(g.name)?.aliases ?? []).join(' ')) })),
+    communityProfiles: research.groups.map((p) => ({ p, n: normalizeTr(p.name), aliases: normalizeTr((p.aliases ?? []).join(' ')) })),
     provinces: provinces.map((p) => ({ p, n: normalizeTr(p.name), r: normalizeTr(p.region) })),
     districts: districts.map((d, k) => ({ d, k, n: normalizeTr(d.n), full: normalizeTr(`${d.p} ${d.n}`) })),
     tours: tours.map((t) => ({ t, n: normalizeTr(`${t.title} ${t.subtitle}`) }))
@@ -733,10 +694,14 @@
     const plate = /^\d{1,2}$/.test(q) ? q.padStart(2, '0') : null;
     const take = (list, n) => list.filter((o) => o.rank >= 0).sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label, 'tr')).slice(0, n);
 
-    const mGroups = take(searchIndex.groups.map(({ g, n, f, s }) => {
+    const mGroups = take(searchIndex.groups.map(({ g, n, aliases }) => {
       const r = rankName(n, q);
-      return { type: 'group', item: g, label: g.name, rank: r >= 0 ? r : f.includes(q) ? 4 : s.includes(q) ? 5 : -1 };
+      return { type: 'group', item: g, label: g.name, rank: r >= 0 ? r : aliases.includes(q) ? 4 : -1 };
     }), 5);
+    const mProfiles = plate ? [] : take(searchIndex.communityProfiles.map(({ p, n, aliases }) => {
+      const rank = rankName(n, q);
+      return { type: 'community', item: p, label: p.name, rank: rank >= 0 ? rank : aliases.includes(q) ? 4 : -1 };
+    }), 7);
     const mProv = take(searchIndex.provinces.map(({ p, n, r }) => ({
       type: 'province', item: p, label: p.name,
       rank: plate && p.plate === plate ? 0 : plate ? -1 : (rankName(n, q) >= 0 ? rankName(n, q) : r.startsWith(q) ? 4 : -1)
@@ -748,9 +713,9 @@
     const mTours = plate ? [] : take(searchIndex.tours.map(({ t, n }) => ({ type: 'tour', item: t, label: t.title, rank: rankName(n, q) })), 3);
 
     // Tam eşleşen il ve ilçeler (ör. "Merkez" olmayan aynı adlı ilçeler) üstte
-    state.searchResults = [...mProv, ...mGroups, ...mDist, ...mTours];
+    state.searchResults = [...mProv, ...mGroups, ...mProfiles, ...mDist, ...mTours];
     state.searchIndex = state.searchResults.length ? 0 : -1;
-    renderSearchDropdown({ mGroups, mProv, mDist, mTours });
+    renderSearchDropdown({ mGroups, mProv, mDist, mTours, mProfiles });
   }
 
   function hideSearch() {
@@ -761,7 +726,7 @@
     state.searchIndex = -1;
   }
 
-  function renderSearchDropdown({ mGroups, mProv, mDist, mTours }) {
+  function renderSearchDropdown({ mGroups, mProv, mDist, mTours, mProfiles }) {
     els.searchDropdown.innerHTML = '';
     els.globalSearch.setAttribute('aria-expanded', 'true');
     els.searchDropdown.classList.remove('hidden');
@@ -792,7 +757,8 @@
       }
     };
     section('İller', mProv, (e) => `<span class="search-item-left"><span class="search-plate">${e.item.plate}</span><span>${esc(e.item.name)}</span></span><span class="search-item-meta">${esc(e.item.region)}</span>`);
-    section('Gruplar', mGroups, (e) => `<span class="search-item-left"><span class="swatch-dot" data-gid-bg="${e.item.id}" style="background:${groupColor(e.item)}"></span><span>${esc(e.item.name)}</span></span><span class="search-item-meta">${formatPct(gstat(e.item.id).pct)}</span>`);
+    section('Kaynak harita renkleri', mGroups, (e) => `<span class="search-item-left"><span class="swatch-dot" data-gid-bg="${e.item.id}" style="background:${groupColor(e.item)}"></span><span>${esc(e.item.name)}</span></span><span class="search-item-meta">${formatPct(gstat(e.item.id).pct)}</span>`);
+    section('Topluluk profilleri', mProfiles, (e) => `<span class="search-item-left">${esc(e.item.name)}</span>`);
     section('İlçeler', mDist, (e) => `<span class="search-item-left"><span class="search-plate">${e.item.pl}</span><span>${esc(e.item.n)}</span></span><span class="search-item-meta">${esc(e.item.p)}</span>`);
     section('Keşif rotaları', mTours, (e) => `<span class="search-item-left"><span>${esc(e.item.title)}</span></span><span class="search-item-meta">Rota</span>`);
     updateSearchHighlight();
@@ -820,6 +786,8 @@
       openGroupDrawer(g.id);
       const c = (st.clusters || [])[0];
       if (c && st.pct < 5) engine.flyToBounds(c.x - c.w / 2, c.y - c.h / 2, c.x + c.w / 2, c.y + c.h / 2, 5);
+    } else if (entry.type === 'community') {
+      openDrawer('Topluluk profili', `<div class="profile-hero"><h3 class="profile-title">${esc(entry.item.name)}</h3></div>${findingsHtml(entry.item.findings)}`);
     } else if (entry.type === 'province') {
       selectProvince(entry.item, { fly: true });
     } else if (entry.type === 'district') {
@@ -909,7 +877,7 @@
     const names = [...state.selectedGroups].map((id) => groupById.get(id).name);
     const where = state.activeDistrict >= 0 ? districtLabel(districts[state.activeDistrict]) : state.activeProvince ? state.activeProvince.name : '';
     const subtitle = [names.length ? `Seçili: ${names.join(', ')}` : 'Tüm gruplar (15 grup)', where].filter(Boolean).join(' · ');
-    const footer = `Etnik harita: ${SOURCES.map.short} (3580×1504, uyarlanmıştır) · Önceki sürümler: Metin Can Babahan (2019), Martin J. Brabham / Haritaları Seviyorum (2020)\nSınırlar: geoBoundaries (CC BY 4.0) · Araştırma: DİE 1965, Andrews (1989/2002), Nişanyan, KONDA (2006) · GitHub: github.com/ataberkcemunal/turkiye-etnik-haritasi`;
+    const footer = `Etnik harita: ${SOURCES.map.short} · 3580×1504 kaynaktan uyarlanmıştır\nSınırlar: geoBoundaries · © OpenStreetMap katkıcıları (ODbL 1.0) · GitHub: github.com/ataberkcemunal/turkiye-etnik-haritasi`;
     const legendItems = groupsByArea.map((g) => {
       const st = gstat(g.id);
       return {
@@ -977,93 +945,67 @@
   els.mobileScrim.addEventListener('click', () => toggleMobileLegend(false));
 
   // ------------------------------------------------------------------ analiz ve araştırma modalı
+  const localSearchText = (findings = []) => findings.map((f) => `${f.text} ${(f.communities ?? []).join(' ')}`).join(' ');
   const researchIndex = provinces.map((p) => {
-    const pe = ETNO.iller[p.name] || { ozet: '', haritaNotu: '', c1965: null };
-    const provDists = districts
-      .map((d, k) => ({ d, k, note: ETNO.ilceler[`${d.p}/${d.n}`] || '' }))
-      .filter((o) => o.d.p === p.name && o.note)
-      .sort((a, b) => (b.d.m ? 1 : 0) - (a.d.m ? 1 : 0) || a.d.n.localeCompare(b.d.n, 'tr'))
-      .map((o) => ({ ...o, norm: normalizeTr(`${o.d.n} ${o.note}`) }));
-    const c1965Text = pe.c1965 ? pe.c1965.diller.map((x) => x[0]).join(' ') + ' ' + (pe.c1965.not || '') : '';
-    return {
-      p,
-      pe,
-      dists: provDists,
-      normProv: normalizeTr(`${p.plate} ${p.name} ${p.region} ${pe.ozet} ${pe.haritaNotu} ${c1965Text}`),
-      normAll: normalizeTr(`${p.plate} ${p.name} ${p.region} ${pe.ozet} ${pe.haritaNotu} ${c1965Text} ${provDists.map((o) => `${o.d.n} ${o.note}`).join(' ')}`)
-    };
+    const findings = research.findingsByPlace[p.name];
+    const normProv = normalizeTr(`${p.plate} ${p.name} ${p.region} ${localSearchText(findings)}`);
+    const dists = districts.map((d, k) => ({ d, k, findings: research.findingsByPlace[`${d.p}/${d.n}`] }))
+      .filter(({ d }) => d.p === p.name)
+      .sort((a, b) => Number(b.d.m) - Number(a.d.m) || a.d.n.localeCompare(b.d.n, 'tr'))
+      .map((o) => ({ ...o, norm: normalizeTr(`${o.d.n} ${localSearchText(o.findings)}`) }));
+    return { p, findings, dists, normProv };
   });
 
   function renderResearchDirectory(rawQuery = '') {
-    if (!els.researchDirectoryList) return;
-    const q = normalizeTr(rawQuery);
-    const matched = q ? researchIndex.filter((item) => item.normAll.includes(q)) : researchIndex;
-    let distCount = 0;
-
-    if (!matched.length) {
-      els.researchDirectoryList.innerHTML = '<div class="search-empty">Aramanızla eşleşen il veya ilçe araştırması bulunamadı.</div>';
-      if (els.researchFilterCount) els.researchFilterCount.textContent = '0 il · 0 ilçe';
-      return;
-    }
-
-    const html = matched.map(({ p, pe, dists, normProv }) => {
-      const shownDists = q && !normProv.includes(q) ? dists.filter((o) => o.norm.includes(q)) : dists;
-      const openDetails = !!q && shownDists.length > 0 && shownDists.length < dists.length || (!!q && dists.some((o) => o.norm.includes(q)));
-      distCount += shownDists.length;
-
-      const comp = (stats.provinces[p.index]?.comp || []).slice(0, 4)
-        .map(([gid, pct]) => {
-          const g = groupById.get(gid);
-          return `<span class="res-pill"><span class="swatch-dot" data-gid-bg="${g.id}" style="background:${groupColor(g)}"></span>${esc(g.name)} ${formatPct(pct)}</span>`;
-        }).join('');
-
-      const c1965Summary = pe.c1965
-        ? pe.c1965.diller.slice(0, 4).map(([lang, cnt, pct]) => `${esc(lang)} ${formatCensusPct(pct)} (${nf0.format(cnt)})`).join(' · ')
-        : '';
-
-      const distItems = shownDists.map(({ d, k, note }) => `
-        <li>
-          <button type="button" class="link-btn research-dist-link" data-res-district="${k}">${esc(d.m ? `${d.n} (merkez)` : d.n)}</button>:
-          <span>${esc(note)}</span>
-        </li>`).join('');
-
-      return `
-        <article class="research-prov-card">
-          <div class="research-prov-head">
-            <button type="button" class="research-prov-title" data-res-prov="${esc(p.name)}">
-              <span class="search-plate">${esc(p.plate)}</span>
-              <span>${esc(p.name)}</span>
-            </button>
-            <span class="research-prov-meta">${esc(p.region)} · ${formatKm2(p.km2)}</span>
-          </div>
-          <div class="research-pills">${comp}</div>
-          ${pe.ozet ? `<p class="research-text">${esc(pe.ozet)}</p>` : ''}
-          ${c1965Summary ? `<p class="research-census"><strong>1965 Resmi Sayımı (${nf0.format(pe.c1965.nufus)}):</strong> ${c1965Summary}${pe.c1965.not ? ` <span class="muted">(${esc(pe.c1965.not)})</span>` : ''}</p>` : ''}
-          ${pe.haritaNotu ? `<p class="research-note"><strong>Harita doğrulama:</strong> ${esc(pe.haritaNotu)}</p>` : ''}
-          ${shownDists.length ? `
-            <details class="research-dist-details"${openDetails ? ' open' : ''}>
-              <summary>${shownDists.length === dists.length ? `İlçe araştırmaları (${dists.length} ilçe)` : `Eşleşen ilçe araştırmaları (${shownDists.length} / ${dists.length})`}</summary>
-              <ul class="research-dist-list">${distItems}</ul>
-            </details>` : ''}
-        </article>`;
-    }).join('');
-
-    els.researchDirectoryList.innerHTML = html;
-    if (els.researchFilterCount) els.researchFilterCount.textContent = `${matched.length} il · ${distCount} ilçe`;
-
-    els.researchDirectoryList.querySelectorAll('[data-res-prov]').forEach((b) =>
-      b.addEventListener('click', () => {
-        closeModal();
-        selectProvince(engine.provinceByName.get(b.dataset.resProv), { fly: true });
-      })
-    );
-    els.researchDirectoryList.querySelectorAll('[data-res-district]').forEach((b) =>
-      b.addEventListener('click', () => {
-        closeModal();
-        selectDistrict(Number(b.dataset.resDistrict), { fly: true });
-      })
-    );
+    const query = normalizeTr(rawQuery);
+    const matched = researchIndex.flatMap((entry) => {
+      const districtMatches = query ? entry.dists.filter((o) => o.norm.includes(query)) : [];
+      const shown = !query || entry.normProv.includes(query) ? entry.dists : districtMatches;
+      return shown.length ? [{ ...entry, shown, open: districtMatches.length > 0 }] : [];
+    });
+    const count = matched.reduce((sum, entry) => sum + entry.shown.length, 0);
+    els.researchFilterCount.textContent = `${matched.length} il · ${count} ilçe`;
+    els.researchDirectoryList.innerHTML = matched.map(({ p, findings, shown, open }) => `
+      <article class="research-prov-card">
+        <div class="research-prov-head">
+          <button type="button" class="research-prov-title" data-res-prov="${esc(p.name)}">
+            <span class="search-plate">${esc(p.plate)}</span><span>${esc(p.name)}</span>
+          </button>
+          <a class="source-link small" href="research/iller/${esc(p.plate)}.md">Ayrıntılı kayıt</a>
+        </div>
+        ${findingsHtml(findings)}
+        <details class="research-dist-details"${open ? ' open' : ''}>
+          <summary>İlçe kayıtları (${shown.length})</summary>
+          <ul class="research-dist-list">${shown.map(({ d, k, findings: local }) => `
+            <li>
+              <button type="button" class="link-btn research-dist-link" data-res-district="${k}">${esc(d.m ? `${d.n} (merkez)` : d.n)}</button>
+              ${local ? findingsHtml(local) : '<span class="muted small"> · Yerel kanıt bekleniyor</span>'}
+            </li>`).join('')}
+          </ul>
+        </details>
+      </article>`).join('') || '<p class="search-empty">Eşleşen il veya ilçe kaydı bulunamadı.</p>';
   }
+
+  function renderResearchSources() {
+    $('researchScope').textContent = `${research.totals.provincesWithFindings} il ve ${research.totals.districtsWithFindings} ilçede doğrudan kaynaklı yerel bulgu var. ${research.totals.historicalProvinceTables} tarihsel il tablosu ayrı gösteriliyor.`;
+    $('researchDate').textContent = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(research.date));
+    $('researchSourceList').innerHTML = Object.values(research.sources).map((source) => `<li>
+      <a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.author)}, ${esc(source.title)}</a>
+      <span class="small">${esc(source.year ?? '')} · ${esc(source.kind)} · Erişim ${esc(source.accessed)}</span>
+    </li>`).join('');
+    $('communityProfileList').innerHTML = research.groups.map((profile) => `<details class="research-prov-card">
+      <summary>${esc(profile.name)}</summary>${findingsHtml(profile.findings)}
+    </details>`).join('');
+  }
+  renderResearchSources();
+
+  els.researchDirectoryList.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-res-prov], button[data-res-district]');
+    if (!button) return;
+    closeModal();
+    if (button.dataset.resProv) selectProvince(engine.provinceByName.get(button.dataset.resProv));
+    else selectDistrict(Number(button.dataset.resDistrict));
+  });
 
   function renderAnalytics() {
     const sorted = [...groups].sort((a, b) => gstat(b.id).km2 - gstat(a.id).km2);
@@ -1089,7 +1031,7 @@
     }
     els.analyticsTable.innerHTML = `
       <caption>Grupların kaynak haritadaki alanı (eşit alanlı hesap; toplam kara alanı ${formatKm2(meta.landKm2)}, göller hariç)</caption>
-      <thead><tr><th scope="col">Grup</th><th scope="col">Alan</th><th scope="col">Oran</th><th scope="col">İl</th><th scope="col">İlçe</th><th scope="col">Çoğunluk olduğu ilçe</th><th scope="col">Küme</th></tr></thead>
+      <thead><tr><th scope="col">Grup</th><th scope="col">Alan</th><th scope="col">Oran</th><th scope="col">İl</th><th scope="col">İlçe</th><th scope="col">Alanın yarısından fazlasını kapladığı ilçe</th><th scope="col">Küme</th></tr></thead>
       <tbody>${sorted.map((g) => {
         const st = gstat(g.id);
         return `<tr><th scope="row">${esc(g.name)}</th><td>${formatKm2(st.km2)}</td><td>${formatPct(st.pct)}</td><td>${st.ilSayisi}</td><td>${st.ilceSayisi}</td><td>${st.ilceCogunluk}</td><td>${g.id === 1 ? '—' : st.kumeSayisi}</td></tr>`;

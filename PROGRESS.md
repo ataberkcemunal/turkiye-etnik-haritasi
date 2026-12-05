@@ -167,3 +167,10 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 - PR #6 lejant ve Veri & Yöntem alan çubuklarını ortak doğrusal ölçeğe döndürür. `index.html` içindeki CSS ve uygulama JavaScript dosyalarının sürüm sorguları yenilendi.
 - `node --test` 14/14 ve `node --check js/app.js` geçti. Chrome’da 1440 px masaüstü ve 375 px mobil görünümde lejant ve analiz çubuklarının sıralaması ve ölçeği doğrulandı.
 - Sonraki adım GitHub Pages yayınını doğrulamak. Yerel kontrolde açık sorun görülmedi.
+
+## 2026-12-06 — Bağımsız araştırma ve veri denetiminin ilk sürümü
+
+- 181 kaynak, 42 topluluk profili, 24 il ve 282 ilçeye ait yerel bulgular kaynak, dönem ve güven düzeyiyle kaydedildi. 81 il ve 973 ilçe için ayrı araştırma durumları ve karşılaştırma kayıtları üretildi ([dizin](research/README.md), [rapor](research/RAPOR.md)).
+- Karakeçili ilçe adı resmî yazıma getirildi. Tarihsel anadil tablosu 67 eski il için ayrı bir bağlama alındı. Tokat ve Tunceli sayım notları ile Silopi’de Herbol eşleştirmesi düzeltildi. Afyonkarahisar ve Artvin aktarım farkları işaretlendi.
+- Kaynak görsel RGB düzeyinde doğrulandı, harita ve araştırma verileri yeniden üretildi, 17 test geçti. Chrome’da 1440 ve 375 pikselde harita, arama, profiller, kaynaklar ve araştırma dizini kontrol edildi.
+- Açık işler yerel kanıtı kaydedilmemiş 57 il ve 691 ilçenin incelemesi, yalnız tek dönemi kapsayan kayıtların genişletilmesi, 1965 sayımındaki uyuşmazlıkların asıl ciltte kontrolü ve idari poligonların resmî paftalarla karşılaştırılmasıdır.

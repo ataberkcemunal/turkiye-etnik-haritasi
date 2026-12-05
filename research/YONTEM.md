@@ -1,0 +1,27 @@
+# Araştırma yöntemi ve çalışma planı
+
+1. **Başlangıç sürümü.** Harita üretim hattını, kaynak görseli, elle işaretlenmiş pikselleri, idari geometriyi ve eski profilleri ayrı ayrı envantere al. Karşılaştırma tabanı `788d874` sürümüdür.
+2. **Kaynak taraması.** Sayım serisini ve idari kapsamı resmî yayın ve akademik aktarımlardan kontrol et. Grupları ve yerleri hakemli araştırma, akademik monografi, arşiv veya resmî belgede doğrudan adı geçen gözlem birimine göre kaydet. İkincil atfı veya ortak temel veriyi ikinci bağımsız kanıt sayma.
+3. **Yer başına inceleme.** Kaynağın yazısını, gözlem yılını, coğrafi kapsamını ve ilgili sayfa, tablo veya bölümünü kaydet. İl toplamını ilçeye, tek mahalle çalışmasını ilçe geneline taşımadan bulguyu kendi ölçeğinde yaz. Tarihsel yerleşim, yakın dönem saha gözlemi ve güncel sayısal dağılım farklı sorulardır.
+4. **Harita karşılaştırması.** Boya sınıfını kaynak görüntünün gözlemi olarak kaydet. Bir topluluğun bir yerleşimde belgelenmesi o yerin tamamı için renk veya çoğunluk kararı doğurmaz. Piksel işleme hatası görsel karşılaştırmayla doğrulanırsa gerekçesi `data/manuel-inceleme.json` dosyasına eklenir ve türetilmiş dosyalar yeniden üretilir.
+5. **Kayıt ve yayın öncesi kontrol.** İl ve ilçe kayıtlarını tekil anahtar, kaynak kimliği, bağlantı ve güven etiketi açısından denetle. Arayüz, Markdown ve JSON aynı kanıt dosyasından üretilir. Tam sayım, etnik kimliğe dayalı bir örneklem ve boyalı yüzey birbirine çevrilmez.
+
+## Güven düzeyleri
+
+| Düzey | Kapsam |
+| --- | --- |
+| Yüksek | Birbirinden bağımsız güçlü kanıtların doğrudan desteklediği dar iddia veya bir resmî tablonun tanımlı dönem ve kapsamına ilişkin doğrudan kayıt. |
+| Orta | Tek sağlam çalışma, sınırlı alan araştırması veya dolaylı belge. Bulguyu araştırılan dönem ve yere bağlamak gerekir. |
+| Düşük | Örneklem, kapsam veya kaynaklar arası uyuşmazlık nedeniyle teyidi sınırlı bulgu. |
+| Belirsiz | Eldeki taramada iddiayı doğrulayacak yerel kanıt yok. Bu durum topluluğun yokluğuna ilişkin bilgi vermez. |
+
+## Veri sınırları
+
+- 1965 tabloları dönemin idari sınırları ve konuşulan anadil sınıflarıyla okunur. Bazı eski iller bugün birden fazla ile bölünmüştür. 1965’te il statüsü olmayan yerler için dönemin başka bir iline ait yüzdeler gösterilmez.
+- 2007 sonrası ADNKS ikamet, vatandaşlık ve diğer kayıtlı nüfus özelliklerini yayımlar. Bu istatistikler etnik öz kimlik dağılımı olarak kullanılamaz.
+- KONDA 2010–2015 derlemesi örnekleme ve kategori bakımından sınırlıdır. İlçe dosyasında örneklem sayıları görünmediği ve pek çok tahminin yayımlanan aralığı sıfır genişlikte olduğu için bu aşamada atlasın ilçe panellerinde sayısal oran olarak kullanılmaz.
+- Bir dil, inanç, mezhep, vatandaşlık veya bölgesel ad tek başına kişinin etnik kimliğini belirlemez. Kaynağın terimi amaca uygun yerde aktarılır. Tartışmalı kimlik ve dil sınıflandırmalarında ilgili çalışmanın kapsamı belirtilir.
+- Kaynak haritanın beyanı ile akademik kanıt arasında doğrulanabilir köy envanteri ve örnekleme protokolü bulunamadı. Yüzölçümü istatistiği bir görsel ölçüm olarak kalır. Nüfus tahmini veya doğrulanmış etnik sınır çıkarılmaz.
+- İlçelerin idari varlığı ve proje kapsamı ile etnografik kanıt durumu ayrı sayılır. Tamamlanan araştırma ve kaynak bulunamamış inceleme de ayrı durumlardır. Tek bulgulu bir kaydın yerel araştırması açıktır.
+
+[Araştırma dizini](README.md) · [Kaynakça](KAYNAKLAR.md)
