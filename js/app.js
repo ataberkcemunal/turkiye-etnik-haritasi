@@ -924,7 +924,6 @@
     });
     const blob = await engine.exportViewPng({
       title: 'Türkiye Etnik Haritası',
-      badge: 'KAYNAK: “KÜTÜĞE GÖRE”',
       subtitle,
       legendItems,
       hasFilter: state.selectedGroups.size > 0 && state.mode !== 'original',

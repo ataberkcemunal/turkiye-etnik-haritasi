@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Türkiye Etnik Haritası — Kütüğe Göre İnteraktif Atlas
+   Türkiye Etnik Haritası — Etkileşimli Atlas
    Estetik Sistem: Arşiv Kartografyası & Editoryal Atlas
    ========================================================================== */
 
@@ -164,19 +164,6 @@ html, body {
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.15;
-  white-space: nowrap;
-}
-
-.subtitle-pill {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 99px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
   white-space: nowrap;
 }
 
@@ -1665,7 +1652,7 @@ html, body {
     padding: 0 10px;
     gap: 8px;
   }
-  .brand-emblem, .subtitle-pill, .tool-btn span, .search-kbd {
+  .brand-emblem, .tool-btn span, .search-kbd {
     display: none;
   }
   .brand {
