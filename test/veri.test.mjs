@@ -188,6 +188,15 @@ test('etnografya katmanı: 81 il (1965 sayımı dahil) ve geçerli ilçe anahtar
   assert.equal(coveredProvs.size, 81, 'ilçe notları tüm 81 ili kapsamalı');
 });
 
+test('altlık geometrisi: gerçek göller (kaba extraLakes yok) ve yüksek çözünürlüklü komşular', () => {
+  const v = W.VECTOR_MAP_DATA;
+  assert.equal(v.extraLakes.length, 0, 'kaba 4-6 köşeli extraLakes yer tutucuları kaldırılmış olmalı');
+  const lakeRings = v.inlandLakes.split(/(?=M)/).filter(Boolean);
+  assert.ok(lakeRings.length >= 30, `en az 30 gerçek göl/baraj halkası olmalı: ${lakeRings.length}`);
+  const nbrPts = v.neighbors.reduce((s, n) => s + (n.d.match(/[ML]/g) || []).length, 0);
+  assert.ok(nbrPts >= 5000, `komşu altlığı yüksek çözünürlüklü olmalı: ${nbrPts} nokta`);
+});
+
 function decode(rle, len) {
   const out = new Uint8Array(len);
   let pos = 0;

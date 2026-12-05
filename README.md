@@ -46,7 +46,7 @@ node --test
 | Kara sınırı | `tools/lib/geometry.mjs` → `unionOutline` | Kıyı çizgisini ilçe poligonlarının birleşiminden kurar (il/ilçe sınırlarıyla birebir örtüşür) |
 | Sınıflandırma | `tools/lib/classify.mjs` | 3580×1504 kayıpsız kaynakta her pikseli Lab uzayı ve RGB kanal farkı kurallarıyla en yakın lejant tonuna atar (`data/renk-paleti.json`); sınır karışım tonlarını, yazı çizgilerini ve tek piksellik gürültüyü eler; boşlukları en yakın komşudan doldurur |
 | Elle doğrulama | `tools/lib/curate.mjs` | Küçük gruplar (Rumlar, Arnavutlar, Boşnaklar, Romanlar, Süryaniler, Ulahlar) ve sınır vakaları 4×–8× büyütmede tek tek gözle doğrulanmıştır (`data/manuel-inceleme.json`) |
-| Alan hesabı | `tools/build-data.mjs` | Web Mercator piksel alanını enleme göre (cos²) düzelterek km² hesaplar; toplam 782.973 km² (resmi 783.562 km², ~0,35 km²/piksel) |
+| Alan hesabı | `tools/build-data.mjs` | Web Mercator piksel alanını enleme göre (cos²) düzelterek km² hesaplar; toplam 779.401 km² (resmi 783.562 km², ~0,35 km²/piksel) |
 | Çıktı | `js/generated/` | Grup poligonları, il/ilçe geometrisi, sınıf ve ilçe rasterleri (RLE), istatistikler; `data/uretilen-ozet.json` |
 
 İnceleme araçları: `tools/review-sheet.mjs` (aday bileşen listesi) ve `tools/inceleme-paftasi.py` (8x pafta).
@@ -59,7 +59,6 @@ node --test
 - **Çözünürlük:** Kaynak görsel Wikimedia Commons’taki özgün 3580×1504 kayıpsız kopyadır; bir piksel kabaca 0,35 km²’dir. Kaynakta küçük noktalarla gösterilen köyler yaklaşık konumdadır; tek köy ölçeğinden küçük ayrıntılar sınırlıdır.
 - **Renk ayrıştırma:** Kaynak harita yarı saydam bir katmanın OSM altlığı (orman, kent, yazı) üzerine bindirilmesiyle üretildiğinden bazı tonlar kesişimlerde belirsizleşebilir. Küçük gruplar 4×–8× büyütmede tek tek gözle doğrulandı; büyük grupların sınırlarında piksel düzeyinde hata olabilir. Kaynak 3580×1504 görselde Çukurova ve Manavgat’ta yer alan 5 küçük gri (“Diğer”) işaret arayüzdeki 15 grup lejantına dahil edilmemiş (0 km²), ilgili il/ilçe notlarında belirtilmiştir.
 - **Alan ≠ nüfus:** Kentlerdeki karma nüfus ve iç göç bu tür bir kırsal yerleşim haritasında görünmez; bu nedenle il ve ilçe panellerinde 1965 resmi anadil sayımı ve akademik etnografik notlar birlikte sunulur.
-- **Altlık:** Komşu ülke geometrisi kaba ölçeklidir; kara sınırlarında küçük boşluk/örtüşmeler görülebilir.
 
 ## Kaynaklar ve lisanslar
 
@@ -69,7 +68,8 @@ node --test
   gruplar elle düzeltilmiş, 0 km² alanlı “Diğer” kategorisi arayüzden çıkarılmış ve il/ilçe sınırlarıyla eşleştirilmiştir. Türetilmiş etnik veri (`js/generated/`,
   `data/renk-paleti.json`, `data/manuel-inceleme.json`, `data/uretilen-ozet.json`) ve kaynak görsel aynı lisansla,
   **CC BY-SA 4.0** altında paylaşılır.
-- İl ve ilçe sınırları: [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0).
+- İl ve ilçe sınırları: [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0, tam çözünürlükten topolojik sadeleştirme).
+- Komşu ülke kıyıları, uluslararası sınır çizgileri ve göl/baraj poligonları: [Natural Earth 10m](https://www.naturalearthdata.com/) (Public Domain / CC0).
 - Resmi anadil verileri ve akademik başvuru: Devlet İstatistik Enstitüsü (DİE / TÜİK), [24 Ekim 1965 Genel Nüfus Sayımı](https://en.wikipedia.org/wiki/1965_Turkish_census); P. A. Andrews (ed.), *Ethnic Groups in the Republic of Turkey*,
   Wiesbaden: Reichert, 1989 (ve 2002 Supplement); Sevan Nişanyan, [Nişanyan Yeradları (`nisanyanmap.com`)](https://www.nisanyanmap.com/); [KONDA, Toplumsal Yapı Araştırması (2006)](https://konda.com.tr/report/97/who-are-we-social-structure-survey); Fuat Dündar, *Türkiye Nüfus Sayımlarında Azınlıklar* (1999); Otto Jastrow, Anadolu *Kıltu (Qeltu)* Arapçası diyalektoloji çalışmaları.
 
