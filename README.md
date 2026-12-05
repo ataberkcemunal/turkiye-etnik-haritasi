@@ -69,7 +69,7 @@ node --test
 
 - Uygulama kodu: [MIT](LICENSE).
 - Etnik harita: Chepny, [“Ethnic Structure of Turkish Republic”](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png), Wikimedia Commons, 2021,
-  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bu projede yeniden sınıflandırılmış, küçük
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bu projede yeniden sınıflandırılmış, gruplar bayrak/sembol renkleriyle yeniden renklendirilmiş, küçük
   gruplar elle düzeltilmiş ve il/ilçe sınırlarıyla eşleştirilmiştir. Türetilmiş etnik veri (`js/generated/`,
   `data/renk-paleti.json`, `data/manuel-inceleme.json`, `data/uretilen-ozet.json`) ve kaynak görsel aynı lisansla,
   **CC BY-SA 4.0** altında paylaşılır.
