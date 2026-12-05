@@ -5,7 +5,7 @@ Bu dosya tüm kodlama asistanları ve katkıcılar için geçerlidir. Araçlara 
 ## Proje
 
 Statik, bağımlılıksız bir sayfa (`index.html`, `css/`, `js/`). Etnik veri tek bir kaynak görselden
-(r/MapPorn, “kütüğe göre”) `tools/build-data.mjs` ile türetilir. Ayrıntılar: README.md.
+(Haritaları Seviyorum / Martin J. Brabham 2020; ilk sürüm Metin Can Babahan 2019, “kütüğe göre”) `tools/build-data.mjs` ile türetilir. Ayrıntılar: README.md.
 
 ## Kurallar
 

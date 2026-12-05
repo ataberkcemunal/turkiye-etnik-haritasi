@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Türkiye Etnik Haritası — etkileşimli atlas</title>
-  <meta name="description" content="Bir r/MapPorn etnik haritasının (“kütüğe göre”) il ve ilçe sınırlarıyla eşleştirilmiş, eşit alanlı ölçümlerle incelenebilen etkileşimli sürümü." />
+  <meta name="description" content="Metin Can Babahan (2019) ve Haritaları Seviyorum / Martin J. Brabham (2020) kaynaklı “Türkiye Etnik Haritası (kütüğe göre)” görselinin 81 il ve 973 ilçe sınırıyla eşleştirilmiş etkileşimli sürümü." />
   <meta name="color-scheme" content="light dark" />
   <script>
     // Tema, ilk boyamadan önce uygulanır (kayıtlı tercih, yoksa sistem teması)
@@ -45,7 +45,7 @@
           <h1>Türkiye Etnik Haritası</h1>
           <span class="subtitle-pill" title="Kaynak haritanın kendi başlığı; yöntemi yayımlanmamıştır">kaynak: “kütüğe göre”</span>
         </div>
-        <p class="brand-sub">Etkileşimli atlas · 16 grup · 81 il · 973 ilçe</p>
+        <p class="brand-sub">Etkileşimli atlas · 15 grup · 81 il · 973 ilçe</p>
       </div>
     </div>
 
@@ -93,7 +93,7 @@
       <div class="rail-header">
         <div class="rail-title-group">
           <h2>Harita Lejantı</h2>
-          <span class="rail-count" id="activeCountBadge">16 grup</span>
+          <span class="rail-count" id="activeCountBadge">15 grup</span>
         </div>
         <button type="button" class="text-btn hidden" id="btnResetSelection" title="Tüm grupları göster (Esc)">Tümünü göster</button>
       </div>
@@ -109,7 +109,7 @@
         Bir gruba <strong>tıklayarak</strong> haritada ayırın; birden fazla grup seçerek karşılaştırın. Haritada bir ilçeye tıklayınca o ilçenin dağılımı açılır.
       </p>
 
-      <!-- 16 Etnik Grup Listesi -->
+      <!-- 15 Etnik Grup Listesi -->
       <div class="legend-list" id="legendList" role="list"></div>
 
       <!-- Alt Özet Şeridi -->
@@ -119,8 +119,9 @@
           <span>Yüzdeler haritada boyanan <strong>eşit alanlı yüzeyin</strong> (km²) payıdır; <strong>nüfus oranı değildir</strong>.</span>
         </div>
         <div class="rail-source">
-          <span>Etnik harita kaynağı:</span>
-          <a class="source-link" href="https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey" target="_blank" rel="noopener noreferrer">r/MapPorn (Reddit)</a>
+          <span>Harita:</span>
+          <a class="source-link" href="https://www.facebook.com/haritalariseviyorum/posts/yeni-bir-g%C3%BCncelleme-ile-t%C3%BCrkiye-etnisite-haritas%C4%B1-harita-i%C3%A7in-martin-j-brabham-t/206106744110237/" target="_blank" rel="noopener noreferrer" title="24 Şubat 2020, Haritaları Seviyorum (Martin J. Brabham) — ilk sürüm: Metin Can Babahan (2019)">Haritaları Seviyorum (2020)</a>
+          <span>/ Metin Can Babahan (2019)</span>
           <span aria-hidden="true">·</span>
           <span>Sınırlar:</span>
           <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a>
@@ -262,7 +263,7 @@
             <h3>Bu harita nasıl okunmalı?</h3>
             <div class="method-card">
               <h4>1. Kaynak ve “kütüğe göre” ifadesi</h4>
-              <p>Etnik renkler, 2022'de Reddit r/MapPorn'da paylaşılan “Türkiye Etnik Haritası (kütüğe göre)” görselinden alınmıştır. Görselin yazarı, yöntemi ve dayandığı veri yayımlanmamıştır. “Kütüğe göre” ifadesi kaynak haritanın kendi başlığıdır; nüfus kütüğünde etnik köken bilgisi tutulmadığı için bu iddia bu proje tarafından doğrulanamaz. Harita, bir kaynağın görselleştirmesi olarak sunulur; resmi ya da bilimsel bir veri seti değildir.</p>
+              <p>Etnik renkler, ilk sürümü Haziran 2019’da <strong>Metin Can Babahan</strong> imzasıyla dolaşıma giren ve “Türkiye Etnik Haritası (kütüğe göre)” başlıklı güncellenmiş sürümü 24 Şubat 2020’de Facebook’taki <strong>Haritaları Seviyorum</strong> sayfasında <strong>Martin J. Brabham</strong> adına yayımlanan görselden alınmıştır (daha sonra Reddit gibi platformlarda yeniden paylaşılmıştır). Haritanın ayrıntılı köy kaynakçası ve yöntemi yayımlanmamıştır; “kütüğe göre” ifadesi kaynak haritanın kendi başlığıdır ve nüfus kütüğünde etnik köken bilgisi tutulmadığından bu proje tarafından doğrulanamaz. Bu site yalnızca etkileşimli bir yazılım/görselleştirme aracıdır; resmi ya da bilimsel bir veri seti değildir.</p>
             </div>
             <div class="method-card">
               <h4>2. Alan ≠ nüfus</h4>
@@ -270,7 +271,7 @@
             </div>
             <div class="method-card">
               <h4>3. Görselden veriye</h4>
-              <p>Kaynak görsel (2000×840 piksel) her piksel için en yakın lejant rengine sınıflandırıldı. Altlık haritanın orman, kent ve yazı gölgeleri için her grubun birden çok tonu kullanıldı; iki rengin sınırındaki karışım tonları (ör. kırmızı+sarı = turuncu) ve ince yazı çizgileri elendi. En küçük gruplar (Arnavut, Boşnak, Roman, Süryani, Rum, Ulah) 8 kat büyütmede tek tek elle doğrulandı. Kararlar <code>data/manuel-inceleme.json</code> dosyasındadır.</p>
+              <p>Kaynak görsel (2000×840 piksel) her piksel için en yakın lejant rengine sınıflandırıldı. Altlık haritanın orman, kent ve yazı gölgeleri için her grubun birden çok tonu kullanıldı; iki rengin sınırındaki karışım tonları (ör. kırmızı+sarı = turuncu) ve ince yazı çizgileri elendi. En küçük gruplar (Arnavut, Boşnak, Roman, Süryani, Rum, Ulah) 8 kat büyütmede tek tek elle doğrulandı. Kaynak lejantta 16. sırada yer alan “Diğer” (gri) kategorisi için haritada doğrulanabilir alan bulunmadığından (0 km²) arayüzde 15 grup gösterilir. Kararlar <code>data/manuel-inceleme.json</code> dosyasındadır.</p>
             </div>
             <div class="method-card">
               <h4>4. Sınırlar ve alan hesabı</h4>
@@ -279,7 +280,7 @@
             <div class="method-card source-card">
               <h4>Kaynaklar</h4>
               <ul class="source-list">
-                <li><a class="source-link" href="https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey" target="_blank" rel="noopener noreferrer">r/MapPorn — Ethnic map of Turkey (2022)</a></li>
+                <li><a class="source-link" href="https://www.facebook.com/haritalariseviyorum/posts/yeni-bir-g%C3%BCncelleme-ile-t%C3%BCrkiye-etnisite-haritas%C4%B1-harita-i%C3%A7in-martin-j-brabham-t/206106744110237/" target="_blank" rel="noopener noreferrer">Haritaları Seviyorum — “Türkiye Etnik Haritası (kütüğe göre)” (24 Şubat 2020, Martin J. Brabham)</a>; ilk sürüm: Metin Can Babahan (2019)</li>
                 <li><a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries — Türkiye ADM1/ADM2 (CC BY 4.0)</a></li>
                 <li>P. A. Andrews (ed.), <em>Ethnic Groups in the Republic of Turkey</em>, Wiesbaden: Reichert, 1989 — grupların genel tanımları için</li>
                 <li><a class="source-link" href="https://konda.com.tr/report/97/who-are-we-social-structure-survey" target="_blank" rel="noopener noreferrer">KONDA, Toplumsal Yapı Araştırması (2006)</a></li>
