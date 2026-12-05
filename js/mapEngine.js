@@ -130,7 +130,7 @@
       this.mode = 'highlight'; // 'highlight' | 'beacon' | 'original'
       this.showPins = false;
       this.loupeActive = false;
-      this.layers = { provinces: true, districts: true, rivers: true, graticule: true, labels: true };
+      this.layers = { provinces: true, districts: true, graticule: true, labels: true };
       this.activeProvince = null;
       this.activeDistrict = null;
       this.hoverDistrictIdx = -1;
@@ -170,7 +170,6 @@
         foreignLakes: vd.foreignLakes.map((d) => new Path2D(d)),
         neighbors: vd.neighbors.map((n) => new Path2D(n.d)),
         neighborBorders: vd.neighborBorders.map((d) => new Path2D(d)),
-        rivers: vd.rivers.map((r) => new Path2D(r.d)),
         groups: new Map()
       };
       for (const g of this.groups) {
@@ -573,11 +572,6 @@
         ctx.strokeStyle = pal.provinceBorder;
         ctx.lineWidth = 1.15 / scale;
         ctx.stroke(this.paths.provinceBorders);
-      }
-      if (this.layers.rivers) {
-        ctx.strokeStyle = pal.riverStroke;
-        ctx.lineWidth = Math.max(1, 2.2 / Math.sqrt(scale)) / scale;
-        for (const r of this.paths.rivers) ctx.stroke(r);
       }
       ctx.fillStyle = pal.lakeFill;
       ctx.strokeStyle = pal.lakeStroke;
