@@ -28,7 +28,7 @@ The ethnic map layer is adapted from "Ethnic Structure of Turkish Republic" by C
 (Wikimedia Commons, 2021, https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png),
 licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The source image in source/
 and the data derived from it (js/generated/, data/renk-paleti.json, data/manuel-inceleme.json,
-data/uretilen-ozet.json) are distributed under CC BY-SA 4.0. Changes: reclassified pixel colours, manual
+data/uretilen-ozet.json) are distributed under CC BY-SA 4.0. Changes: reclassified pixel colours, recoloured groups, manual
 corrections of small groups, matching to province/district boundaries, area statistics.
 
 Administrative boundaries come from geoBoundaries (CC BY 4.0).

@@ -64,3 +64,19 @@
 **Doğrulama:** `node --test` 11/11; 1900×950 görünümde en uç kaydırmalarda deniz renkli boşluk kalmadığı tarayıcıda denendi.
 
 **Açık:** grup renkleri için iki öneri (A: kaynağa yakın, çakışmalar giderilmiş; B: dil ailelerine göre) kullanıcı onayı bekliyor.
+
+## 2026-12-05 — Bayrak/sembol renkleri (dal: `kaynak-wikimedia`)
+
+**Değişiklikler**
+- Kullanıcı isteğiyle grup renkleri bayrak ya da yaygın sembol renklerine göre yeniden seçildi (`js/data.js`):
+  Türkler kırmızı, Kürtler yeşil, Araplar siyah (Pan-Arap), Zazalar sarı, Kuzey Kafkas koyu yeşil (Çerkes),
+  Gürcüler açık gül (beyaz-kırmızı), Lazlar turkuaz, Ermeniler/Hemşinliler turuncu, Rumlar Yunan mavisi,
+  Arnavutlar koyu bordo (kırmızı-siyah), Boşnaklar lacivert, Romanlar açık yeşil, Pomaklar mor, Süryaniler açık mavi,
+  Ulahlar altın, Diğer gri. Yaygın bayrağı olmayan gruplarda renk ayırt edicilik için seçildi.
+- Arayüz metni, README ve LICENSE (CC BY-SA "değişiklikleri belirt") renklerin kaynaktan farklı olduğunu söylüyor.
+  Sınıflandırmada kullanılan kaynak renkleri (`data/renk-paleti.json`) değişmedi; üretilen veri aynı.
+
+**Doğrulama:** `node --test` 11/11; açık ve koyu temada tarayıcıda bakıldı. En yakın renk çifti Zazalar~Ulahlar
+(ΔE 22, coğrafi olarak uzak); komşu gruplar arasında ΔE ≥ 54.
+
+**Açık:** koyu temada Arap siyahı arka plana yakın; tema başına renk gerekirse eklenebilir.
