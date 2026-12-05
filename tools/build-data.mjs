@@ -4,7 +4,7 @@
 //   node tools/build-data.mjs
 //
 // Girdiler:  data/*.json (altlık, iller, ilçe düzeltmeleri, renk paleti, elle inceleme)
-//            build/kaynak.ppm (kaynak haritanın çözülmüş hali; depoya girmez)
+//            build/kaynak.ppm (source/kaynak-harita.webp'nin çözülmüş hali)
 // Çıktılar:  js/generated/harita.js      — altlık + il/ilçe geometrisi + etnik grup poligonları
 //            js/generated/raster.js      — sınıf ve ilçe kimlik rasterleri (RLE) + meta
 //            js/generated/istatistik.js  — eşit alanlı (km²) grup, il ve ilçe istatistikleri
