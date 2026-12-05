@@ -1,61 +1,89 @@
-# Türkiye Etnik Haritası — Kütüğe Göre İnteraktif Vektör Atlas
+# Türkiye Etnik Haritası — etkileşimli atlas
 
-Türkiye’nin kütüğe dayalı tarihsel etnik dağılım haritasını etkileşimli olarak incelemek için **%100 saf vektör (`Path2D`) kartografi motoru** ile geliştirilmiş statik web uygulaması.
+🌐 **Canlı sürüm (GitHub Pages):** https://ataberkcemunal.github.io/turkiye-etnik-haritasi/
 
-🌐 **Canlı Demo (GitHub Pages):** https://ataberkcemunal.github.io/turkiye-etnik-haritasi/
+2022'de Reddit r/MapPorn'da paylaşılan **“Türkiye Etnik Haritası (kütüğe göre)”** görselinin, 81 il ve 973 ilçe
+sınırıyla eşleştirilmiş, eşit alanlı (km²) ölçümlerle incelenebilen etkileşimli sürümü. Bağımlılık ve derleme
+adımı gerektirmeyen statik bir sayfadır.
 
-> **Sorumluluk Notu ve Kaynakça:** Bu depo yalnızca **etkileşimli web uygulamasını (yazılımı)** içerir; etnik dağılım verileri bu proje kapsamında üretilmemiştir.
-> - **Etnik Harita Kaynağı:** [Reddit — r/MapPorn: Ethnic map of Turkey](https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey)
-> - **81 İl (ADM1) ve 973 İlçe (ADM2) İdari Sınırları:** [geoBoundaries](https://www.geoboundaries.org/) (William & Mary geoLab — CC BY 4.0)
+> **Önemli:** Bu proje etnik dağılım verisi üretmez; tek bir kaynak görseli dijitalleştirir ve görselleştirir.
+> Kaynak haritanın yazarı, yöntemi ve dayandığı veri yayımlanmamıştır. “Kütüğe göre” ifadesi kaynak haritanın
+> kendi başlığıdır ve doğrulanamaz. Gösterilen yüzdeler **boyalı yüzeyin payıdır, nüfus oranı değildir.**
 
 ## Özellikler
 
-- **%100 Saf Vektör Harita Motoru:** Hazır raster harita görseli kullanmaz; Türkiye kıyı şeritleri, adalar, komşu ülkeler (*Bulgaristan, Yunanistan, Gürcistan, Ermenistan, İran, Irak, Suriye, Kıbrıs*), **81 il ve 973 ilçe sınırı**, 14 ana akarsu, göller, enlem/boylam koordinat ağı ve 16 etnik grubun poligonları her yakınlaştırma düzeyinde net çizilir.
-- **16 Topluluk İzolasyonu ve Çoklu Karşılaştırma:** Sol lejanttan herhangi bir topluluğu tek tıkla izole edebilir veya birden fazla topluluğu seçerek yan yana karşılaştırabilirsiniz. Nadir ve küçük yerleşimler **Küme Odak** moduyla parlak halka işaretçileriyle vurgulanır.
-- **81 İl ve 973 İlçe Arama + Yerel Dağılım Analizi:** Üst arama çubuğunda herhangi bir ili, ilçeyi (*Midyat, Ovacık, Pülümür, Ardeşen, Hopa, Borçka, Pınarbaşı, Cihanbeyli, Harran, Siverek, Biga* vb.) veya topluluğu aradığınızda harita o bölgeye yakınlaşır ve çevresindeki harita renk dağılımını hesaplar.
-- **8 Bölgesel Keşif Rotası:** *Doğu Karadeniz Mozaiği*, *Yukarı Fırat & Zaza Kuşağı*, *Mardin – Tur Abdin & Harran*, *Trakya & Güney Marmara*, *Uzunyayla & İç Anadolu*, *Hatay & Doğu Akdeniz*, *Doğu & Güneydoğu Anadolu* ve *Ege & Batı Anadolu* rotaları.
-- **Açık / Koyu Çift Temalı Harita, Vektör Büyüteç (`L`) ve 2× PNG İndirme:** Tema değiştiğinde hem arayüz hem harita renkleri dönüşür; büyüteç doğrudan vektör çizer ve PNG dışa aktarım aracı kaynakça notuyla birlikte `2048px` genişliğinde çıktı üretir.
+- 16 grubun kaynak haritadaki alanı, il ve ilçe bazında km² ve yüzde olarak
+- Haritada bir ilçeye tıklayınca ilçenin, il seçince ilin poligon tabanlı alan dağılımı
+- Grup profilleri: en geniş alan kapladığı iller/ilçeler, en büyük kümeler (tümü veriden hesaplanır)
+- Grup filtreleri, küme halkaları, keşif rotaları, büyüteç, katmanlar
+- Arama: il, ilçe, plaka (`6` → Ankara), grup ve rota; Türkçe karakterlere duyarsız
+- Ekrandaki görünümü PNG olarak indirme
+- Açık/koyu tema (sistem tercihini izler), klavye ile kullanım, `prefers-reduced-motion` desteği
 
-## Metodolojik Hatırlatma
+## Çalıştırma
 
-- Harita güncel ikamet adreslerini değil, ailelerin tarihsel **nüfus kütüğü** kökenlerini yansıtır.
-- Arayüzde gösterilen yüzdeler **nüfus oranı değil**, yalnızca haritanın boyalı görsel yüzey alanı oranıdır.
+```bash
+python -m http.server 8000   # ya da herhangi bir statik sunucu
+# http://localhost:8000
+```
 
-## Yerel Olarak Çalıştırma
+`index.html` dosyası `file://` ile de açılabilir.
 
-Uygulama tamamen statik HTML, CSS ve JavaScript dosyalarından oluşur; hiçbir kurulum veya derleme adımı gerektirmez:
+## Veri hattı
 
-1. `index.html` dosyasını doğrudan tarayıcıda açabilirsiniz, **veya**
-2. Proje klasöründe basit bir yerel sunucu başlatabilirsiniz:
-   ```bash
-   python -m http.server 8765
-   ```
-   Ardından tarayıcıda `http://127.0.0.1:8765` adresini açın.
+Uygulamanın okuduğu `js/generated/*.js` dosyaları depoya dahildir; yeniden üretmek gerekmez.
+Yeniden üretmek için kaynak görsel (`source/kaynak-harita.webp`, telif nedeniyle depoya konmaz) gerekir:
 
-## GitHub Pages ile Yayınlama
+```bash
+python tools/decode_source.py source/kaynak-harita.webp build/kaynak.ppm   # Pillow gerekir
+node tools/build-data.mjs
+node --test
+```
 
-Bu proje doğrudan **GitHub Pages** üzerinde ücretsiz olarak yayınlanabilir (kök dizinde `.nojekyll` dosyası hazırdır):
+| Adım | Dosya | Ne yapar |
+| --- | --- | --- |
+| İdari birimler | `tools/lib/admin.mjs` | geoBoundaries ilçe kayıtlarını düzeltir (`data/ilce-duzeltmeleri.json`), halkaları ilçelere atar, il sınırlarıyla çapraz denetler, il başına resmi ilçe sayısını doğrular |
+| Kara sınırı | `tools/lib/geometry.mjs` → `unionOutline` | Kıyı çizgisini ilçe poligonlarının birleşiminden kurar (il/ilçe sınırlarıyla birebir örtüşür) |
+| Sınıflandırma | `tools/lib/classify.mjs` | Her pikseli Lab uzayında en yakın lejant tonuna atar (`data/renk-paleti.json`); sınır karışım tonlarını, yazı çizgilerini ve tek piksellik gürültüyü eler; boşlukları en yakın komşudan doldurur |
+| Elle doğrulama | `tools/lib/curate.mjs` | En küçük grupların noktaları 8x büyütmede tek tek doğrulanmıştır (`data/manuel-inceleme.json`) |
+| Alan hesabı | `tools/build-data.mjs` | Web Mercator piksel alanını enleme göre (cos²) düzelterek km² hesaplar; toplam 783.060 km² (resmi 783.562 km²) |
+| Çıktı | `js/generated/` | Grup poligonları, il/ilçe geometrisi, sınıf ve ilçe rasterleri (RLE), istatistikler; `data/uretilen-ozet.json` |
 
-1. Dosyaları GitHub’da bir depoya (`main` dalına) yükleyin.
-2. Depo sayfasında **Settings → Pages** menüsüne gidin.
-3. **Build and deployment → Source** altında **Deploy from a branch** seçin.
-4. Dal olarak **`main`**, klasör olarak **`/ (root)`** seçip **Save** butonuna tıklayın.
-5. 1–2 dakika içinde siteniz `https://<kullanici-adin>.github.io/<depo-adi>/` adresinde yayına alınır.
+İnceleme araçları: `tools/review-sheet.mjs` (aday bileşen listesi) ve `tools/inceleme-paftasi.py` (8x pafta).
 
-## Proje Yapısı
+## Bilinen sınırlamalar
 
-```text
-turkiye-etnik-haritasi/
-├── index.html          # Ana sayfa, lejant, bilgi paneli ve analiz/kaynakça modalı
-├── css/
-│   └── styles.css      # Açık arşiv & koyu atlas temaları, duyarlı tasarım
-├── js/
-│   ├── vectorMapData.js # 81 il, 973 ilçe, 16 etnik grup, akarsular ve komşu ülkeler (Path2D)
-│   ├── maskData.js      # RLE sıkıştırılmış piksel sorgu maskesi ve Web Mercator kalibrasyonu
-│   ├── data.js          # 16 topluluk profili, 8 bölgesel rota ve 81 il verileri
-│   ├── mapEngine.js     # Vektör Canvas harita, büyüteç, katmanlar ve 2x PNG motoru
-│   └── app.js           # Arama, filtreleme, sağ panel ve arayüz kontrolcüsü
-├── .nojekyll           # GitHub Pages doğrudan statik yayın ayarı
-├── .gitignore
-└── README.md
+- **Tek kaynak:** Bütün etnik bilgi doğrulanamayan tek bir görselden gelir. Kaynak haritanın kendisindeki
+  hatalar ya da tercihler (ör. Ermeni ve Hemşinlilerin tek renkte gösterilmesi, Zazaların ayrı grup olması)
+  aynen yansır.
+- **Çözünürlük:** Kaynak görsel 2000×840 pikseldir; bir piksel kabaca 1–1,5 km²'dir. Kaynakta 3–5 piksellik
+  noktalarla gösterilen köyler yaklaşık konumdadır; daha küçük ayrıntılar kaybolmuştur.
+- **Renk ayrıştırma:** Kaynak harita yarı saydam bir katmanın altlık harita (orman, kent, yazı) üzerine
+  bindirilmesiyle üretildiğinden bazı tonlar belirsizdir. Küçük gruplar elle doğrulandı, büyük grupların
+  sınırlarında piksel düzeyinde hata olabilir. “Diğer” grubuna ait doğrulanabilir alan bulunamadı; Ulah/Karakaçan
+  için yalnızca bir nokta güvenilir bulundu.
+- **Alan ≠ nüfus:** Kentlerdeki karma nüfus ve iç göç bu tür bir yerleşim haritasında görünmez.
+- **Altlık:** Komşu ülke geometrisi kaba ölçeklidir; kara sınırlarında küçük boşluk/örtüşmeler görülebilir.
+
+## Kaynaklar ve lisanslar
+
+- Uygulama kodu: [MIT](LICENSE).
+- Etnik harita: [r/MapPorn — Ethnic map of Turkey](https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey).
+  Görselin lisansı belirtilmemiştir; türetilmiş sınıf rasteri ve poligonlar bu görsele dayanır ve kodun MIT
+  lisansı kapsamında değildir. Kaynak görsel depoya konmaz.
+- İl ve ilçe sınırları: [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0).
+- Grup tanımları için genel başvuru: P. A. Andrews (ed.), *Ethnic Groups in the Republic of Turkey*,
+  Wiesbaden: Reichert, 1989; nüfus ölçeği için [KONDA, Toplumsal Yapı Araştırması (2006)](https://konda.com.tr/report/97/who-are-we-social-structure-survey).
+
+## Proje yapısı
+
+```
+index.html, css/styles.css
+js/data.js            elle yazılan grup metinleri ve rota tanımları
+js/mapEngine.js       Canvas harita motoru
+js/app.js             arayüz
+js/generated/         tools/build-data.mjs çıktısı (elle düzenlemeyin)
+data/                 altlık, il listesi, düzeltmeler, renk paleti, elle doğrulama kararları
+tools/                veri hattı
+test/                 node --test
 ```

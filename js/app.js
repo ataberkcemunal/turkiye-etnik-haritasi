@@ -1,4 +1,5 @@
-// Türkiye Etnik Haritası — Uygulama Kontrolcüsü ve Etkileşim Katmanı
+// Türkiye Etnik Haritası — uygulama kontrolcüsü.
+// Tüm coğrafi bilgi (iller, ilçeler, alanlar, kümeler) js/generated/* verisinden okunur.
 
 (function () {
   'use strict';
@@ -6,105 +7,114 @@
   const groups = window.ETHNIC_GROUPS;
   const tours = window.REGIONAL_TOURS;
   const meta = window.MAP_META;
+  const stats = window.ATLAS_STATS;
+  const SOURCES = window.SOURCES;
   const groupById = new Map(groups.map((g) => [g.id, g]));
+  const gstat = (id) => meta.groupStats[String(id)] || { km2: 0, pct: 0, clusters: [], topProvinces: [], topDistricts: [] };
 
-  // Türkçe duyarlı arama normalleştirme
+  // ------------------------------------------------------------------ yardımcılar
+  const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
+
   function normalizeTr(str) {
     return (str || '')
       .toLocaleLowerCase('tr-TR')
-      .replace(/ı/g, 'i')
-      .replace(/İ/g, 'i')
-      .replace(/ğ/g, 'g')
-      .replace(/ü/g, 'u')
-      .replace(/ş/g, 's')
-      .replace(/ö/g, 'o')
-      .replace(/ç/g, 'c')
-      .replace(/â/g, 'a')
-      .replace(/î/g, 'i')
-      .replace(/û/g, 'u')
+      .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+      .replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/â/g, 'a').replace(/î/g, 'i').replace(/û/g, 'u')
+      .replace(/\s+/g, ' ')
       .trim();
   }
 
+  /** Dosya adları için ASCII'ye çevirme (Türkçe harfler korunarak okunur kalır). */
+  function slugTr(str) {
+    return normalizeTr(str).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  const nf1 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const nf0 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
+
+  /** Yüzde: en fazla 1 ondalık; 0,1'in altı "<%0,1". */
   function formatPct(val) {
-    if (val >= 10) return `%${val.toFixed(1)}`;
-    if (val >= 0.1) return `%${val.toFixed(2)}`;
-    if (val > 0) return `%${val.toFixed(3)}`;
-    return '<%0.01';
+    if (!val) return '%0';
+    if (val < 0.1) return '<%0,1';
+    return `%${nf1.format(val)}`;
+  }
+
+  function formatKm2(v) {
+    if (!v) return '0 km²';
+    if (v < 1) return '<1 km²';
+    return `${nf0.format(v)} km²`;
   }
 
   function formatCoord(lat, lon) {
-    const ns = lat >= 0 ? 'K' : 'G';
-    const ew = lon >= 0 ? 'D' : 'B';
-    return `${Math.abs(lat).toFixed(2)}°${ns}, ${Math.abs(lon).toFixed(2)}°${ew}`;
+    return `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'K' : 'G'}, ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'D' : 'B'}`;
   }
 
-  // DOM referansları
+  const districtLabel = (d) => (d.m ? `${d.p} (merkez)` : `${d.p} / ${d.n}`);
+
+  // ------------------------------------------------------------------ DOM
+  const $ = (id) => document.getElementById(id);
   const els = {
     html: document.documentElement,
-    mapStage: document.getElementById('mapStage'),
-    mapCanvas: document.getElementById('mapCanvas'),
-    loupeLens: document.getElementById('loupeLens'),
-    loupeCanvas: document.getElementById('loupeCanvas'),
-    loupeTag: document.getElementById('loupeTag'),
-
-    legendRail: document.getElementById('legendRail'),
-    legendList: document.getElementById('legendList'),
-    activeCountBadge: document.getElementById('activeCountBadge'),
-    btnResetSelection: document.getElementById('btnResetSelection'),
+    workspace: document.querySelector('.workspace'),
+    mapStage: $('mapStage'),
+    mapCanvas: $('mapCanvas'),
+    loupeLens: $('loupeLens'),
+    loupeCanvas: $('loupeCanvas'),
+    loupeTag: $('loupeTag'),
+    legendRail: $('legendRail'),
+    legendList: $('legendList'),
+    activeCountBadge: $('activeCountBadge'),
+    btnResetSelection: $('btnResetSelection'),
     modeBtns: Array.from(document.querySelectorAll('.mode-btn')),
-
-    activeFiltersBar: document.getElementById('activeFiltersBar'),
-    filterChips: document.getElementById('filterChips'),
-    btnClearFiltersStage: document.getElementById('btnClearFiltersStage'),
-
-    toursScroll: document.getElementById('toursScroll'),
-    telemetrySwatch: document.getElementById('telemetrySwatch'),
-    telemetryName: document.getElementById('telemetryName'),
-    telemetryCity: document.getElementById('telemetryCity'),
-    telemetryCoords: document.getElementById('telemetryCoords'),
-    telemetryZoom: document.getElementById('telemetryZoom'),
-
-    inspectorDrawer: document.getElementById('inspectorDrawer'),
-    drawerKicker: document.getElementById('drawerKicker'),
-    drawerBody: document.getElementById('drawerBody'),
-    btnCloseDrawer: document.getElementById('btnCloseDrawer'),
-
-    globalSearch: document.getElementById('globalSearch'),
-    btnClearSearch: document.getElementById('btnClearSearch'),
-    searchDropdown: document.getElementById('searchDropdown'),
-
-    btnLoupeTop: document.getElementById('btnLoupeTop'),
-    btnLoupeMap: document.getElementById('btnLoupeMap'),
-    btnTogglePins: document.getElementById('btnTogglePins'),
-    btnLayers: document.getElementById('btnLayers'),
-    layersPopover: document.getElementById('layersPopover'),
-    btnZoomIn: document.getElementById('btnZoomIn'),
-    btnZoomOut: document.getElementById('btnZoomOut'),
-    btnResetView: document.getElementById('btnResetView'),
-    btnFullscreen: document.getElementById('btnFullscreen'),
-
-    btnAnalytics: document.getElementById('btnAnalytics'),
-    analyticsModal: document.getElementById('analyticsModal'),
-    btnCloseModal: document.getElementById('btnCloseModal'),
-    analyticsBars: document.getElementById('analyticsBars'),
-
-    btnExportPng: document.getElementById('btnExportPng'),
-    btnTheme: document.getElementById('btnTheme'),
-    btnToggleLegendMobile: document.getElementById('btnToggleLegendMobile'),
-    mobileScrim: document.getElementById('mobileScrim'),
-    toast: document.getElementById('toast')
+    activeFiltersBar: $('activeFiltersBar'),
+    filterChips: $('filterChips'),
+    btnClearFiltersStage: $('btnClearFiltersStage'),
+    toursScroll: $('toursScroll'),
+    telemetrySwatch: $('telemetrySwatch'),
+    telemetryName: $('telemetryName'),
+    telemetryCity: $('telemetryCity'),
+    telemetryCoords: $('telemetryCoords'),
+    telemetryZoom: $('telemetryZoom'),
+    inspectorDrawer: $('inspectorDrawer'),
+    drawerKicker: $('drawerKicker'),
+    drawerBody: $('drawerBody'),
+    btnCloseDrawer: $('btnCloseDrawer'),
+    globalSearch: $('globalSearch'),
+    btnClearSearch: $('btnClearSearch'),
+    searchDropdown: $('searchDropdown'),
+    btnLoupeTop: $('btnLoupeTop'),
+    btnLoupeMap: $('btnLoupeMap'),
+    btnTogglePins: $('btnTogglePins'),
+    btnLayers: $('btnLayers'),
+    layersPopover: $('layersPopover'),
+    btnZoomIn: $('btnZoomIn'),
+    btnZoomOut: $('btnZoomOut'),
+    btnResetView: $('btnResetView'),
+    btnFullscreen: $('btnFullscreen'),
+    btnAnalytics: $('btnAnalytics'),
+    analyticsModal: $('analyticsModal'),
+    btnCloseModal: $('btnCloseModal'),
+    analyticsBars: $('analyticsBars'),
+    analyticsTable: $('analyticsTable'),
+    btnExportPng: $('btnExportPng'),
+    btnTheme: $('btnTheme'),
+    btnToggleLegendMobile: $('btnToggleLegendMobile'),
+    mobileScrim: $('mobileScrim'),
+    toast: $('toast')
   };
 
-  // Uygulama durumu
   const state = {
     selectedGroups: new Set(),
     activeTourId: null,
     activeProvince: null,
+    activeDistrict: -1,
     mode: 'highlight',
     loupe: false,
     showPins: false,
     searchIndex: -1,
-    searchResults: []
+    searchResults: [],
+    modalReturnFocus: null
   };
 
   let toastTimer = null;
@@ -112,12 +122,10 @@
     els.toast.textContent = msg;
     els.toast.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      els.toast.classList.add('hidden');
-    }, 2400);
+    toastTimer = setTimeout(() => els.toast.classList.add('hidden'), 2600);
   }
 
-  // Harita motorunu başlat
+  // ------------------------------------------------------------------ motor
   const engine = new window.AtlasMapEngine({
     canvas: els.mapCanvas,
     stage: els.mapStage,
@@ -125,173 +133,120 @@
     loupeEl: els.loupeLens,
     loupeTag: els.loupeTag,
     onTelemetry: updateTelemetry,
-    onProvinceClick: (prov) => selectProvince(prov, true),
+    onProvinceClick: (prov) => selectProvince(prov, { fly: true }),
     onMapClick: (hit) => {
-      if (hit.classId > 0) {
-        const g = groupById.get(hit.classId);
-        if (g) {
-          openGroupDrawer(g.id);
-          if (state.selectedGroups.size === 0) {
-            showToast(`${g.name} seçildi — izole etmek için sol lejanttan veya panelden filtreleyin`);
-          }
-        }
-      }
+      if (hit.districtIndex >= 0) selectDistrict(hit.districtIndex, { fly: false });
     }
   });
+  const provinces = engine.provinces;
+  const districts = engine.districts;
 
-  // ResizeObserver: sağ çekmece açılıp kapandığında harita tuvalini anında uyarla
-  const resizeObserver = new ResizeObserver(() => {
-    engine.resize(false);
-  });
-  resizeObserver.observe(els.mapStage);
+  new ResizeObserver(() => engine.resize(false)).observe(els.mapStage);
 
-  // ========================================================================
-  // 1. Sol Lejant Oluşturma ve Filtreleme
-  // ========================================================================
+  // ------------------------------------------------------------------ lejant
   function renderLegend() {
     els.legendList.innerHTML = '';
-    const maxPct = Math.max(...groups.map((g) => meta.groupStats[String(g.id)]?.pct || 0), 1);
-
+    const maxPct = Math.max(...groups.map((g) => gstat(g.id).pct), 1);
+    const hasSel = state.selectedGroups.size > 0;
     for (const g of groups) {
-      const st = meta.groupStats[String(g.id)] || { px: 0, pct: 0 };
-      const isSelected = state.selectedGroups.has(g.id);
-      const hasSelection = state.selectedGroups.size > 0;
-      // Görsel çubuk genişliği (küçük azınlıklar da okunabilir olsun diye kök ölçekleme)
-      const barWidth = st.pct > 0 ? Math.max(3, Math.pow(st.pct / maxPct, 0.38) * 100) : 1.5;
-
+      const st = gstat(g.id);
+      const sel = state.selectedGroups.has(g.id);
+      // Doğrusal ölçek: çubuk uzunlukları birbirleriyle doğrudan karşılaştırılabilir
+      const barW = st.pct > 0 ? Math.max(0.8, (st.pct / maxPct) * 100) : 0;
       const row = document.createElement('div');
-      row.className = 'legend-row' + (isSelected ? ' selected' : hasSelection ? ' dimmed' : '');
+      row.className = 'legend-row' + (sel ? ' selected' : hasSel ? ' dimmed' : '') + (st.km2 ? '' : ' empty');
       row.setAttribute('role', 'listitem');
-      row.dataset.id = String(g.id);
-
       row.innerHTML = `
-        <span class="legend-swatch" style="background:${g.color}" aria-hidden="true"></span>
-        <div class="legend-body">
-          <div class="legend-top">
-            <span class="legend-name">${g.name}</span>
-            <span class="legend-pct">${formatPct(st.pct)}</span>
-          </div>
-          <div class="legend-bar-track">
-            <div class="legend-bar-fill" style="width:${barWidth.toFixed(1)}%; background:${g.color}"></div>
-          </div>
-        </div>
-        <button class="legend-info-btn" title="${g.name} profilini aç" aria-label="${g.name} bilgisi">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <button type="button" class="legend-main" aria-pressed="${sel}" title="${esc(g.name)} grubunu haritada ${sel ? 'gizle' : 'göster'}">
+          <span class="legend-swatch" style="background:${g.color}" aria-hidden="true"></span>
+          <span class="legend-body">
+            <span class="legend-top">
+              <span class="legend-name">${esc(g.name)}</span>
+              <span class="legend-pct">${formatPct(st.pct)}</span>
+            </span>
+            <span class="legend-bar-track" aria-hidden="true">
+              <span class="legend-bar-fill" style="width:${barW.toFixed(2)}%; background:${g.color}"></span>
+            </span>
+          </span>
         </button>
-      `;
-
-      row.addEventListener('mouseenter', () => {
-        if (state.mode !== 'original') {
-          engine.setHoverGroup(g.id);
-        }
-      });
-
-      row.addEventListener('mouseleave', () => {
-        engine.setHoverGroup(null);
-      });
-
-      row.addEventListener('click', (e) => {
-        if (e.target.closest('.legend-info-btn')) {
-          e.stopPropagation();
-          openGroupDrawer(g.id);
-          return;
-        }
-        toggleGroupSelection(g.id);
-      });
-
+        <button type="button" class="legend-info-btn" aria-label="${esc(g.name)} profilini aç" title="Profil">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>`;
+      const main = row.querySelector('.legend-main');
+      main.addEventListener('mouseenter', () => state.mode !== 'original' && engine.setHoverGroup(g.id));
+      main.addEventListener('mouseleave', () => engine.setHoverGroup(null));
+      main.addEventListener('focus', () => state.mode !== 'original' && engine.setHoverGroup(g.id));
+      main.addEventListener('blur', () => engine.setHoverGroup(null));
+      main.addEventListener('click', () => toggleGroupSelection(g.id));
+      row.querySelector('.legend-info-btn').addEventListener('click', () => openGroupDrawer(g.id));
       els.legendList.appendChild(row);
     }
-
-    // Sayaç & Sıfırla butonu güncelle
-    const selCount = state.selectedGroups.size;
-    els.activeCountBadge.textContent = selCount > 0 ? `${selCount} seçili` : '16 / 16';
-    els.btnResetSelection.classList.toggle('hidden', selCount === 0);
-
+    const n = state.selectedGroups.size;
+    els.activeCountBadge.textContent = n > 0 ? `${n} seçili` : `${groups.length} grup`;
+    els.btnResetSelection.classList.toggle('hidden', n === 0);
     renderActiveChips();
   }
 
-  function toggleGroupSelection(groupId) {
+  function toggleGroupSelection(id) {
     state.activeTourId = null;
     updateTourPills();
-
-    if (state.selectedGroups.has(groupId)) {
-      state.selectedGroups.delete(groupId);
-    } else {
-      state.selectedGroups.add(groupId);
-      // Eğer orijinal moddaysa otomatik vurgulama moduna geç
-      if (state.mode === 'original') {
-        setMode('highlight');
-      }
-      openGroupDrawer(groupId);
+    if (state.selectedGroups.has(id)) state.selectedGroups.delete(id);
+    else {
+      state.selectedGroups.add(id);
+      if (state.mode === 'original') setMode('highlight');
+      openGroupDrawer(id);
     }
-
-    syncFilterToEngine();
+    engine.setSelectedGroups(state.selectedGroups);
     renderLegend();
   }
 
-  function setExactGroups(groupIds, modeOverride = null) {
-    state.selectedGroups = new Set(groupIds);
-    if (modeOverride) {
-      setMode(modeOverride);
-    } else if (state.mode === 'original' && state.selectedGroups.size > 0) {
-      setMode('highlight');
-    }
-    syncFilterToEngine();
+  function setExactGroups(ids, modeOverride = null) {
+    state.selectedGroups = new Set(ids);
+    if (modeOverride) setMode(modeOverride);
+    else if (state.mode === 'original' && state.selectedGroups.size) setMode('highlight');
+    engine.setSelectedGroups(state.selectedGroups);
     renderLegend();
+  }
+
+  function clearSelection() {
+    state.activeProvince = null;
+    state.activeDistrict = -1;
+    engine.setActiveProvince(null);
   }
 
   function clearAllFilters(resetCamera = false) {
     state.selectedGroups.clear();
     state.activeTourId = null;
-    state.activeProvince = null;
-    engine.setActiveProvince(null);
+    clearSelection();
     engine.setHoverGroup(null);
-    syncFilterToEngine();
+    engine.setSelectedGroups(state.selectedGroups);
     renderLegend();
     updateTourPills();
-    if (resetCamera) {
-      engine.resetView(true);
-    }
-  }
-
-  function syncFilterToEngine() {
-    engine.setSelectedGroups(state.selectedGroups);
+    if (resetCamera) engine.resetView(true);
   }
 
   function renderActiveChips() {
-    const ids = Array.from(state.selectedGroups);
-    const hasAnything = ids.length > 0 || !!state.activeProvince;
-    els.activeFiltersBar.classList.toggle('hidden', !hasAnything);
-    if (!hasAnything) return;
-
+    const ids = [...state.selectedGroups];
+    const any = ids.length > 0 || !!state.activeProvince;
+    els.activeFiltersBar.classList.toggle('hidden', !any);
+    if (!any) return;
     els.filterChips.innerHTML = '';
-
     if (state.activeProvince) {
+      const label = state.activeDistrict >= 0 ? districtLabel(districts[state.activeDistrict]) : state.activeProvince.name;
       const chip = document.createElement('span');
       chip.className = 'filter-chip';
-      chip.innerHTML = `
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>${state.activeProvince.name}</span>
-        <button aria-label="${state.activeProvince.name} seçimini kaldır">×</button>
-      `;
+      chip.innerHTML = `<span>${esc(label)}</span><button type="button" aria-label="${esc(label)} seçimini kaldır">×</button>`;
       chip.querySelector('button').addEventListener('click', () => {
-        state.activeProvince = null;
-        engine.setActiveProvince(null);
+        clearSelection();
         renderActiveChips();
       });
       els.filterChips.appendChild(chip);
     }
-
     for (const id of ids) {
       const g = groupById.get(id);
-      if (!g) continue;
       const chip = document.createElement('span');
       chip.className = 'filter-chip';
-      chip.innerHTML = `
-        <span class="swatch-dot" style="background:${g.color}"></span>
-        <span>${g.shortName}</span>
-        <button aria-label="${g.name} filtresini kaldır">×</button>
-      `;
+      chip.innerHTML = `<span class="swatch-dot" style="background:${g.color}"></span><span>${esc(g.name)}</span><button type="button" aria-label="${esc(g.name)} filtresini kaldır">×</button>`;
       chip.querySelector('button').addEventListener('click', () => toggleGroupSelection(id));
       els.filterChips.appendChild(chip);
     }
@@ -300,553 +255,475 @@
   function setMode(mode) {
     state.mode = mode;
     engine.setMode(mode);
-    els.modeBtns.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.mode === mode);
+    els.modeBtns.forEach((b) => {
+      b.classList.toggle('active', b.dataset.mode === mode);
+      b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
     });
   }
-
-  els.modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setMode(btn.dataset.mode);
-      if (btn.dataset.mode === 'beacon' && state.selectedGroups.size === 0) {
-        showToast('Küme Odak modu aktif — küçük yerleşimleri parlak halka ile görmek için bir grup seçin');
+  els.modeBtns.forEach((b) =>
+    b.addEventListener('click', () => {
+      setMode(b.dataset.mode);
+      if (b.dataset.mode === 'beacon' && state.selectedGroups.size === 0) {
+        showToast('Küme halkalarını görmek için lejanttan bir grup seçin');
       }
-    });
-  });
-
+    })
+  );
   els.btnResetSelection.addEventListener('click', () => clearAllFilters(false));
   els.btnClearFiltersStage.addEventListener('click', () => clearAllFilters(true));
 
-  // ========================================================================
-  // 2. Bölgesel Keşif Rotaları (Alt Şerit)
-  // ========================================================================
+  // ------------------------------------------------------------------ bileşim yardımcıları
+  /** comp: [[grupId, yüzde, km²], ...] */
+  function compositionHtml(comp, { limit = 8 } = {}) {
+    if (!comp || !comp.length) return '<p class="muted">Bu birim için harita verisi yok.</p>';
+    const shown = comp.slice(0, limit);
+    const rest = comp.slice(limit);
+    const rows = shown
+      .map(([id, pct, km2]) => {
+        const g = groupById.get(id);
+        return `
+        <button type="button" class="comp-item" data-comp-gid="${id}" title="${esc(g.name)} grubunu haritada vurgula">
+          <span class="comp-head">
+            <span class="comp-head-left"><span class="swatch-dot" style="background:${g.color}"></span><span>${esc(g.name)}</span></span>
+            <span class="comp-pct">${formatPct(pct)} · ${formatKm2(km2)}</span>
+          </span>
+          <span class="comp-track"><span class="comp-fill" style="width:${Math.max(0.8, pct).toFixed(2)}%; background:${g.color}"></span></span>
+        </button>`;
+      })
+      .join('');
+    const restPct = rest.reduce((s, r) => s + r[1], 0);
+    return `<div class="comp-list">${rows}</div>${rest.length ? `<p class="muted">Diğer ${rest.length} grup: ${formatPct(restPct)}</p>` : ''}`;
+  }
+
+  function bindCompositionRows() {
+    els.drawerBody.querySelectorAll('[data-comp-gid]').forEach((row) =>
+      row.addEventListener('click', () => {
+        const gid = Number(row.dataset.compGid);
+        setExactGroups([gid], gstat(gid).pct < 1.2 ? 'beacon' : 'highlight');
+      })
+    );
+  }
+
+  function sumComposition(list) {
+    const km = new Map();
+    let total = 0;
+    for (const comp of list) for (const [id, , k] of comp) { km.set(id, (km.get(id) || 0) + k); total += k; }
+    return [...km.entries()].map(([id, k]) => [id, (k / total) * 100, k]).sort((a, b) => b[2] - a[2]);
+  }
+
+  // ------------------------------------------------------------------ keşif rotaları
+  function tourBounds(t) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const name of t.provinces) {
+      const p = engine.provinceByName.get(name);
+      if (!p) continue;
+      x0 = Math.min(x0, p.bb[0]); y0 = Math.min(y0, p.bb[1]); x1 = Math.max(x1, p.bb[2]); y1 = Math.max(y1, p.bb[3]);
+    }
+    return [x0, y0, x1, y1];
+  }
+
   function renderTours() {
     els.toursScroll.innerHTML = '';
     for (const t of tours) {
-      const btn = document.createElement('button');
-      btn.className = 'tour-pill' + (state.activeTourId === t.id ? ' active' : '');
-      btn.dataset.tourId = t.id;
-      const dots = t.groups
-        .slice(0, 4)
-        .map((gid) => `<span style="background:${groupById.get(gid)?.color || '#ccc'}"></span>`)
-        .join('');
-      btn.innerHTML = `<span class="tour-dots">${dots}</span><span>${t.title}</span>`;
-      btn.addEventListener('click', () => activateTour(t));
-      els.toursScroll.appendChild(btn);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tour-pill';
+      b.dataset.tourId = t.id;
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<span class="tour-dots" aria-hidden="true">${t.groups.slice(0, 4).map((id) => `<span style="background:${groupById.get(id).color}"></span>`).join('')}</span><span>${esc(t.title)}</span>`;
+      b.addEventListener('click', () => activateTour(t));
+      els.toursScroll.appendChild(b);
     }
   }
 
   function updateTourPills() {
-    els.toursScroll.querySelectorAll('.tour-pill').forEach((pill) => {
-      pill.classList.toggle('active', pill.dataset.tourId === state.activeTourId);
+    els.toursScroll.querySelectorAll('.tour-pill').forEach((p) => {
+      const on = p.dataset.tourId === state.activeTourId;
+      p.classList.toggle('active', on);
+      p.setAttribute('aria-pressed', String(on));
     });
   }
 
-  function activateTour(tour) {
-    if (state.activeTourId === tour.id) {
+  function activateTour(t) {
+    if (state.activeTourId === t.id) {
       clearAllFilters(true);
       closeDrawer();
       return;
     }
-    els.globalSearch.value = '';
-    els.btnClearSearch.classList.add('hidden');
-    state.activeTourId = tour.id;
-    state.activeProvince = null;
-    engine.setActiveProvince(null);
-    state.selectedGroups = new Set(tour.groups);
-    if (state.mode === 'original') setMode('highlight');
-    syncFilterToEngine();
-    renderLegend();
+    state.activeTourId = t.id;
+    clearSelection();
+    setExactGroups(t.groups, 'beacon');
     updateTourPills();
-    engine.flyTo(tour.x, tour.y, tour.zoom);
-    openTourDrawer(tour);
+    engine.flyToBounds(...tourBounds(t));
+    openTourDrawer(t);
   }
 
-  // ========================================================================
-  // 3. Canlı Telemetri Çubuğu
-  // ========================================================================
+  function openTourDrawer(t) {
+    const comp = sumComposition(t.provinces.map((n) => stats.provinces[engine.provinceByName.get(n).index].comp));
+    const totalKm2 = t.provinces.reduce((s, n) => s + engine.provinceByName.get(n).km2, 0);
+    const provChips = t.provinces.map((n) => `<button type="button" class="action-chip" data-prov-name="${esc(n)}">${esc(n)}</button>`).join('');
+    openDrawer('Keşif Rotası', `
+      <div>
+        <h3 class="profile-title">${esc(t.title)}</h3>
+        <p class="profile-family">${esc(t.subtitle)}</p>
+      </div>
+      <div class="drawer-section">
+        <h4>Bölgedeki alan dağılımı (${formatKm2(totalKm2)})</h4>
+        ${compositionHtml(comp)}
+      </div>
+      <div class="drawer-section"><h4>İller</h4><div class="chip-wrap">${provChips}</div></div>
+      <div class="drawer-cta-row">
+        <button type="button" class="primary-btn" id="btnTourOriginal">${state.mode === 'original' ? 'Grupları vurgula' : 'Orijinal renklerle gör'}</button>
+        <button type="button" class="secondary-btn" id="btnTourReset">Tüm harita</button>
+      </div>`);
+    bindCompositionRows();
+    bindProvinceChips();
+    $('btnTourOriginal').addEventListener('click', (e) => {
+      setMode(state.mode === 'original' ? 'beacon' : 'original');
+      e.currentTarget.textContent = state.mode === 'original' ? 'Grupları vurgula' : 'Orijinal renklerle gör';
+    });
+    $('btnTourReset').addEventListener('click', () => {
+      clearAllFilters(true);
+      closeDrawer();
+    });
+  }
+
+  // ------------------------------------------------------------------ telemetri
   function updateTelemetry(info) {
-    els.telemetryZoom.textContent = `${info.zoomPct}%`;
+    els.telemetryZoom.textContent = `%${info.zoomPct}`;
     if (!info.insideMap) {
+      els.telemetrySwatch.style.background = 'transparent';
+      els.telemetryName.textContent = info.lat === undefined ? 'Harita üzerinde gezinin' : 'Türkiye dışı / su';
+      els.telemetryCity.textContent = '—';
+      if (info.lat !== undefined) els.telemetryCoords.textContent = formatCoord(info.lat, info.lon);
       return;
     }
-    if (info.group) {
-      els.telemetrySwatch.style.background = info.group.color;
-      els.telemetryName.textContent = info.group.name;
-    } else {
-      els.telemetrySwatch.style.background = '#6D8C96';
-      els.telemetryName.textContent = 'Deniz / Türkiye Dışı';
-    }
-    if (info.nearestDistrict) {
-      const d = info.nearestDistrict;
-      els.telemetryCity.textContent = d.n === 'Merkez' || d.n === d.p ? d.p : `${d.p} / ${d.n}`;
-    } else {
-      els.telemetryCity.textContent = info.nearestProvince
-        ? `${info.nearestProvince.name} civarı`
-        : 'Sınır / Deniz';
-    }
+    els.telemetrySwatch.style.background = info.group ? info.group.color : 'transparent';
+    els.telemetryName.textContent = info.group ? info.group.name : 'Göl / veri yok';
+    els.telemetryCity.textContent = districtLabel(info.district);
     els.telemetryCoords.textContent = formatCoord(info.lat, info.lon);
   }
 
-  // ========================================================================
-  // 4. Sağ Bağlamsal Bilgi Çekmecesi (Topluluk / İl / Bölge)
-  // ========================================================================
-  function openDrawer(kicker, htmlContent) {
+  // ------------------------------------------------------------------ çekmece
+  let drawerReturnFocus = null;
+  function openDrawer(kicker, html) {
+    if (els.inspectorDrawer.classList.contains('hidden')) drawerReturnFocus = document.activeElement;
     els.drawerKicker.textContent = kicker;
-    els.drawerBody.innerHTML = htmlContent;
+    els.drawerBody.innerHTML = html;
+    els.drawerBody.scrollTop = 0;
     els.inspectorDrawer.classList.remove('hidden');
   }
-
   function closeDrawer() {
+    if (els.inspectorDrawer.classList.contains('hidden')) return;
     els.inspectorDrawer.classList.add('hidden');
+    if (drawerReturnFocus && document.contains(drawerReturnFocus)) drawerReturnFocus.focus();
+    drawerReturnFocus = null;
   }
-
   els.btnCloseDrawer.addEventListener('click', closeDrawer);
 
-  function openGroupDrawer(groupId) {
-    const g = groupById.get(groupId);
-    if (!g) return;
-    const st = meta.groupStats[String(g.id)] || { px: 0, pct: 0, clusters: [] };
-    const isSelected = state.selectedGroups.has(g.id);
+  function bindProvinceChips() {
+    els.drawerBody.querySelectorAll('[data-prov-name]').forEach((b) =>
+      b.addEventListener('click', () => selectProvince(engine.provinceByName.get(b.dataset.provName), { fly: true }))
+    );
+    els.drawerBody.querySelectorAll('[data-district-idx]').forEach((b) =>
+      b.addEventListener('click', () => selectDistrict(Number(b.dataset.districtIdx), { fly: true }))
+    );
+  }
 
-    const focusBtns = (g.focusPoints || [])
-      .map(
-        (fp, idx) => `
-        <button class="focus-btn" data-focus-idx="${idx}">
-          <span>${fp.label}</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>`
-      )
+  function districtIndexByName(il, ilce) {
+    return districts.findIndex((d) => d.p === il && d.n === ilce);
+  }
+
+  function openGroupDrawer(id) {
+    const g = groupById.get(id);
+    const st = gstat(id);
+    const solo = state.selectedGroups.has(id) && state.selectedGroups.size === 1;
+
+    const clusters = (st.clusters || []).filter((c) => c.il).slice(0, 6);
+    const focus = clusters
+      .map((c, i) => `
+        <button type="button" class="focus-btn" data-cluster="${i}">
+          <span>${esc(c.ilce && c.ilce !== c.il ? `${c.il} / ${c.ilce}` : c.il)} <span class="muted">· ${formatKm2(c.km2)}</span></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>`)
       .join('');
-
-    const provChips = (g.provinces || [])
-      .map((name) => `<button class="action-chip" data-prov-name="${name}">${name}</button>`)
+    const provRows = (st.topProvinces || []).slice(0, 8)
+      .map(([il, km2, pay]) => `<tr><th scope="row"><button type="button" class="link-btn" data-prov-name="${esc(il)}">${esc(il)}</button></th><td>${formatKm2(km2)}</td><td>${formatPct(pay)}</td></tr>`)
       .join('');
-
-    const compareChips = (g.compareWith || [])
+    const distRows = (st.topDistricts || []).slice(0, 8)
+      .map(([il, ilce, km2, pay]) => `<tr><th scope="row"><button type="button" class="link-btn" data-district-idx="${districtIndexByName(il, ilce)}">${esc(ilce === il ? `${il} (merkez)` : `${il} / ${ilce}`)}</button></th><td>${formatKm2(km2)}</td><td>${formatPct(pay)}</td></tr>`)
+      .join('');
+    const compare = (g.compareWith || [])
       .map((cid) => {
-        const other = groupById.get(cid);
-        if (!other) return '';
-        return `
-          <button class="action-chip" data-compare-id="${cid}">
-            <span class="swatch-dot" style="background:${other.color}"></span>
-            <span>+ ${other.shortName}</span>
-          </button>`;
+        const o = groupById.get(cid);
+        return `<button type="button" class="action-chip" data-compare-id="${cid}"><span class="swatch-dot" style="background:${o.color}"></span><span>+ ${esc(o.name)}</span></button>`;
       })
       .join('');
 
-    const html = `
+    openDrawer('Grup Profili', `
       <div class="profile-hero">
         <div class="profile-swatch-lg" style="background:${g.color}"></div>
         <div>
-          <h3 class="profile-title">${g.name}</h3>
-          <p class="profile-family">${g.family}</p>
+          <h3 class="profile-title">${esc(g.name)}</h3>
+          <p class="profile-family">${esc(g.family)}</p>
         </div>
       </div>
-
       <div class="stat-strip">
-        <div class="stat-box">
-          <span class="stat-label">Harita Alan Oranı</span>
-          <span class="stat-value">${formatPct(st.pct)}</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Ayrıştırılan Piksel</span>
-          <span class="stat-value">${st.px.toLocaleString('tr-TR')}</span>
-        </div>
+        <div class="stat-box"><span class="stat-label">Haritadaki alan</span><span class="stat-value">${formatKm2(st.km2)}</span></div>
+        <div class="stat-box"><span class="stat-label">Kara alanına oranı</span><span class="stat-value">${formatPct(st.pct)}</span></div>
+        <div class="stat-box"><span class="stat-label">İl / ilçe</span><span class="stat-value">${st.ilSayisi || 0} / ${st.ilceSayisi || 0}</span></div>
       </div>
+      ${st.km2 ? `<div class="drawer-cta-row">
+        <button type="button" class="primary-btn" id="btnDrawerIsolate">${solo ? 'Tüm haritayı göster' : 'Haritada yalnızca bunu göster'}</button>
+        ${clusters.length ? '<button type="button" class="secondary-btn" id="btnDrawerBeacon">En büyük kümeye git</button>' : ''}
+      </div>` : ''}
+      <div class="drawer-section"><h4>Genel bakış</h4><p>${esc(g.summary)}</p>${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}</div>
+      ${provRows ? `<div class="drawer-section"><h4>En geniş alan kapladığı iller</h4>
+        <table class="data-table"><thead><tr><th scope="col">İl</th><th scope="col">Alan</th><th scope="col">İlin payı</th></tr></thead><tbody>${provRows}</tbody></table></div>` : ''}
+      ${distRows ? `<div class="drawer-section"><h4>En geniş alan kapladığı ilçeler</h4>
+        <table class="data-table"><thead><tr><th scope="col">İlçe</th><th scope="col">Alan</th><th scope="col">İlçenin payı</th></tr></thead><tbody>${distRows}</tbody></table></div>` : ''}
+      ${focus ? `<div class="drawer-section"><h4>En büyük kümeler (${st.kumeSayisi} küme)</h4><div class="focus-btn-list">${focus}</div></div>` : ''}
+      ${compare ? `<div class="drawer-section"><h4>Birlikte karşılaştır</h4><div class="chip-wrap">${compare}</div></div>` : ''}
+      <p class="muted small">Alanlar kaynak haritadan ölçülmüştür; nüfus değil, haritada boyanan yüzeydir.</p>`);
 
-      <div class="drawer-cta-row">
-        <button class="primary-btn" id="btnDrawerIsolate">
-          ${isSelected && state.selectedGroups.size === 1 ? 'Tüm Haritayı Göster' : 'Haritada Yalnızca Bunu Göster'}
-        </button>
-        <button class="secondary-btn" id="btnDrawerBeacon" title="Küçük kümeleri halka ile işaretle">Odakla</button>
-      </div>
-
-      <div class="drawer-section">
-        <h4>Genel Bakış</h4>
-        <p>${g.summary}</p>
-      </div>
-
-      <div class="drawer-section">
-        <h4>Haritadaki Coğrafi Yayılım</h4>
-        <p>${g.geography}</p>
-      </div>
-
-      ${focusBtns ? `<div class="drawer-section"><h4>Haritada Odak Noktaları</h4><div class="focus-btn-list">${focusBtns}</div></div>` : ''}
-
-      ${provChips ? `<div class="drawer-section"><h4>Başlıca İller</h4><div class="chip-wrap">${provChips}</div></div>` : ''}
-
-      ${compareChips ? `<div class="drawer-section"><h4>Birlikte Karşılaştır</h4><div class="chip-wrap">${compareChips}</div></div>` : ''}
-    `;
-
-    openDrawer('Topluluk Profili', html);
-
-    // Event bindings inside drawer
-    document.getElementById('btnDrawerIsolate').addEventListener('click', () => {
-      if (state.selectedGroups.has(g.id) && state.selectedGroups.size === 1) {
-        clearAllFilters(false);
-      } else {
-        setExactGroups([g.id], st.pct < 1.0 ? 'beacon' : 'highlight');
-      }
-      openGroupDrawer(g.id);
+    const iso = $('btnDrawerIsolate');
+    if (iso) iso.addEventListener('click', () => {
+      if (solo) clearAllFilters(false);
+      else setExactGroups([id], st.pct < 1.2 ? 'beacon' : 'highlight');
+      openGroupDrawer(id);
     });
-
-    document.getElementById('btnDrawerBeacon').addEventListener('click', () => {
-      setExactGroups([g.id], 'beacon');
-      if (g.focusPoints && g.focusPoints.length > 0) {
-        const fp = g.focusPoints[0];
-        engine.flyTo(fp.x, fp.y, fp.zoom);
-      } else if (st.clusters && st.clusters.length > 0) {
-        engine.flyTo(st.clusters[0].x, st.clusters[0].y, 4.2);
-      }
+    const beacon = $('btnDrawerBeacon');
+    if (beacon) beacon.addEventListener('click', () => {
+      setExactGroups([id], 'beacon');
+      const c = clusters[0];
+      engine.flyToBounds(c.x - c.w / 2, c.y - c.h / 2, c.x + c.w / 2, c.y + c.h / 2, 7);
     });
-
-    els.drawerBody.querySelectorAll('[data-focus-idx]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const fp = g.focusPoints[Number(btn.dataset.focusIdx)];
-        if (!state.selectedGroups.has(g.id)) {
-          setExactGroups([g.id], st.pct < 1.0 ? 'beacon' : 'highlight');
-        }
-        engine.flyTo(fp.x, fp.y, fp.zoom);
-      });
-    });
-
-    els.drawerBody.querySelectorAll('[data-prov-name]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const prov = engine.provinces.find((p) => p.name === btn.dataset.provName);
-        if (prov) selectProvince(prov, true);
-      });
-    });
-
-    els.drawerBody.querySelectorAll('[data-compare-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cid = Number(btn.dataset.compareId);
+    els.drawerBody.querySelectorAll('[data-cluster]').forEach((b) =>
+      b.addEventListener('click', () => {
+        if (!state.selectedGroups.has(id)) setExactGroups([id], st.pct < 1.2 ? 'beacon' : 'highlight');
+        const c = clusters[Number(b.dataset.cluster)];
+        engine.flyToBounds(c.x - c.w / 2, c.y - c.h / 2, c.x + c.w / 2, c.y + c.h / 2, 7);
+      })
+    );
+    bindProvinceChips();
+    els.drawerBody.querySelectorAll('[data-compare-id]').forEach((b) =>
+      b.addEventListener('click', () => {
         const next = new Set(state.selectedGroups);
-        next.add(g.id);
-        next.add(cid);
+        next.add(id);
+        next.add(Number(b.dataset.compareId));
         setExactGroups(next, 'highlight');
-        showToast(`${g.shortName} ve ${groupById.get(cid).shortName} birlikte karşılaştırılıyor`);
-      });
-    });
+      })
+    );
   }
 
-  function selectProvince(prov, fly = true, clearPriorFilters = true) {
+  function selectProvince(prov, { fly = true } = {}) {
+    if (!prov) return;
     state.activeProvince = prov;
-    if (clearPriorFilters && state.selectedGroups.size > 0) {
-      state.selectedGroups.clear();
-      syncFilterToEngine();
-      renderLegend();
-    }
+    state.activeDistrict = -1;
     state.activeTourId = null;
     engine.setActiveProvince(prov);
     updateTourPills();
     renderActiveChips();
+    if (fly) engine.flyToBounds(...prov.bb);
 
-    // Update telemetry immediately to show the selected province
-    els.telemetryCity.textContent = `${prov.name} (${prov.region})`;
-    els.telemetryCoords.textContent = formatCoord(prov.lat, prov.lon);
+    const st = stats.provinces[prov.index];
+    const provDistricts = districts.map((d, k) => ({ d, k })).filter((o) => o.d.p === prov.name)
+      .sort((a, b) => (b.d.m ? 1 : 0) - (a.d.m ? 1 : 0) || a.d.n.localeCompare(b.d.n, 'tr'));
+    const distRows = provDistricts.map(({ d, k }) => {
+      const comp = stats.districts[k];
+      const top = comp[0] ? groupById.get(comp[0][0]) : null;
+      return `<tr><th scope="row"><button type="button" class="link-btn" data-district-idx="${k}">${esc(d.m ? `${d.n} (merkez)` : d.n)}</button></th>
+        <td>${top ? `<span class="swatch-dot" style="background:${top.color}"></span> ${esc(top.name)} ${formatPct(comp[0][1])}` : '—'}</td></tr>`;
+    }).join('');
 
-    if (fly) {
-      engine.flyTo(prov.x, prov.y, 3.8);
-    }
-
-    const comp = engine.sampleRegionComposition(prov.x, prov.y, 34);
-    const barsHtml = comp.items.length
-      ? comp.items
-          .map(
-            (item) => `
-            <div class="comp-item" data-comp-gid="${item.id}" title="${item.group.name} grubunu haritada vurgula">
-              <div class="comp-head">
-                <span class="comp-head-left">
-                  <span class="swatch-dot" style="background:${item.group.color}"></span>
-                  <span>${item.group.name}</span>
-                </span>
-                <span class="comp-pct">${formatPct(item.pct)}</span>
-              </div>
-              <div class="comp-track">
-                <div class="comp-fill" style="width:${Math.max(3, item.pct).toFixed(1)}%; background:${item.group.color}"></div>
-              </div>
-            </div>`
-          )
-          .join('')
-      : '<p>Bu nokta çevresinde yeterli harita verisi bulunamadı.</p>';
-
-    const html = `
+    openDrawer('İl', `
       <div class="profile-hero">
-        <div class="profile-swatch-lg" style="background:var(--accent); color:#FFF; display:grid; place-items:center; font-family:var(--font-mono); font-weight:700; font-size:1rem;">${prov.plate}</div>
-        <div>
-          <h3 class="profile-title">${prov.name}</h3>
-          <p class="profile-family">${prov.isDistrict ? prov.region : prov.region + ' Bölgesi'}</p>
-        </div>
+        <div class="profile-swatch-lg plate-badge">${esc(prov.plate)}</div>
+        <div><h3 class="profile-title">${esc(prov.name)}</h3><p class="profile-family">${esc(prov.region)} Bölgesi · ${provDistricts.length} ilçe · ${formatKm2(prov.km2)}</p></div>
       </div>
-
-      <div class="stat-strip">
-        <div class="stat-box">
-          <span class="stat-label">Koordinat</span>
-          <span class="stat-value" style="font-size:0.84rem">${formatCoord(prov.lat, prov.lon)}</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Tespit Edilen Grup</span>
-          <span class="stat-value">${comp.items.length}</span>
-        </div>
-      </div>
-
       <div class="drawer-section">
-        <h4>Haritada İl Çevresi Renk Dağılımı</h4>
-        <p style="margin-bottom:10px; font-size:0.78rem; color:var(--ink-muted)">
-          İl merkezi etrafındaki harita piksellerinden dinamik olarak örneklenmiştir. Herhangi bir satıra tıklayarak o topluluğu tüm haritada izole edebilirsiniz.
-        </p>
-        <div class="comp-list">${barsHtml}</div>
+        <h4>Haritadaki alan dağılımı</h4>
+        <p class="muted small">İl sınırları içindeki boyalı alanın eşit alanlı (km²) dağılımı. Satıra tıklayarak grubu haritada vurgulayın.</p>
+        ${compositionHtml(st.comp)}
       </div>
-
-      <div class="drawer-cta-row">
-        <button class="primary-btn" id="btnProvZoomClose">Daha Yakına İn</button>
-        <button class="secondary-btn" id="btnProvReset">Tüm Türkiye</button>
+      <div class="drawer-section">
+        <h4>İlçeler ve baskın renk</h4>
+        <table class="data-table"><thead><tr><th scope="col">İlçe</th><th scope="col">En geniş grup</th></tr></thead><tbody>${distRows}</tbody></table>
       </div>
-    `;
-
-    openDrawer('İl İnceleyici', html);
-
-    els.drawerBody.querySelectorAll('[data-comp-gid]').forEach((row) => {
-      row.addEventListener('click', () => {
-        const gid = Number(row.dataset.compGid);
-        setExactGroups([gid], 'highlight');
-        openGroupDrawer(gid);
-      });
-    });
-
-    document.getElementById('btnProvZoomClose').addEventListener('click', () => {
-      engine.flyTo(prov.x, prov.y, 5.6);
-    });
-    document.getElementById('btnProvReset').addEventListener('click', () => {
-      state.activeProvince = null;
-      engine.setActiveProvince(null);
+      <div class="drawer-cta-row"><button type="button" class="secondary-btn" id="btnProvReset">Tüm Türkiye</button></div>`);
+    bindCompositionRows();
+    bindProvinceChips();
+    $('btnProvReset').addEventListener('click', () => {
+      clearSelection();
       renderActiveChips();
       engine.resetView(true);
     });
   }
 
-  function openTourDrawer(tour) {
-    const chips = tour.groups
-      .map((gid) => {
-        const g = groupById.get(gid);
-        if (!g) return '';
-        return `
-          <button class="action-chip" data-tour-gid="${gid}">
-            <span class="swatch-dot" style="background:${g.color}"></span>
-            <span>${g.name}</span>
-          </button>`;
-      })
-      .join('');
+  function selectDistrict(k, { fly = true } = {}) {
+    if (k < 0) return;
+    const d = districts[k];
+    const prov = engine.provinceByName.get(d.p);
+    state.activeProvince = prov;
+    state.activeDistrict = k;
+    state.activeTourId = null;
+    engine.setActiveDistrict(k);
+    updateTourPills();
+    renderActiveChips();
+    if (fly) engine.flyTo(d.x, d.y, Math.max(3.5, Math.min(8, 60 / Math.sqrt(Math.max(d.a, 30)) * 2.2)));
 
-    const html = `
-      <div>
-        <h3 class="profile-title">${tour.title}</h3>
-        <p class="profile-family">${tour.subtitle}</p>
+    openDrawer('İlçe', `
+      <div class="profile-hero">
+        <div class="profile-swatch-lg plate-badge">${esc(d.pl)}</div>
+        <div><h3 class="profile-title">${esc(d.m ? `${d.n} (merkez)` : d.n)}</h3><p class="profile-family">${esc(d.p)} · ${formatKm2(d.a)}</p></div>
       </div>
-
-      <div class="drawer-section">
-        <h4>Kartografik Bölge Notu</h4>
-        <p>${tour.note}</p>
-      </div>
-
-      <div class="drawer-section">
-        <h4>Bu Bölgede Öne Çıkan Gruplar</h4>
-        <div class="chip-wrap">${chips}</div>
-      </div>
-
+      <div class="drawer-section"><h4>Haritadaki alan dağılımı</h4>${compositionHtml(stats.districts[k])}</div>
       <div class="drawer-cta-row">
-        <button class="primary-btn" id="btnTourOriginal">Orijinal Renklerle Gör</button>
-        <button class="secondary-btn" id="btnTourReset">Tüm Harita</button>
-      </div>
-    `;
-
-    openDrawer('Bölgesel Keşif Rotası', html);
-
-    els.drawerBody.querySelectorAll('[data-tour-gid]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const gid = Number(btn.dataset.tourGid);
-        setExactGroups([gid], 'highlight');
-        openGroupDrawer(gid);
-      });
-    });
-
-    document.getElementById('btnTourOriginal').addEventListener('click', () => {
-      setMode(state.mode === 'original' ? 'highlight' : 'original');
-      document.getElementById('btnTourOriginal').textContent =
-        state.mode === 'original' ? 'Bölge Gruplarını Vurgula' : 'Orijinal Renklerle Gör';
-    });
-
-    document.getElementById('btnTourReset').addEventListener('click', () => {
-      clearAllFilters(true);
-      closeDrawer();
-    });
+        <button type="button" class="primary-btn" data-prov-name="${esc(d.p)}">${esc(d.p)} ilini incele</button>
+      </div>`);
+    bindCompositionRows();
+    bindProvinceChips();
   }
 
-  // ========================================================================
-  // 5. Birleşik Anlık Arama (81 İl + 16 Topluluk + 8 Keşif Rotası)
-  // ========================================================================
-  function runSearch(rawQuery) {
-    const q = normalizeTr(rawQuery);
-    els.btnClearSearch.classList.toggle('hidden', rawQuery.length === 0);
+  // ------------------------------------------------------------------ arama
+  function rankName(nq, q) {
+    if (nq === q) return 0;
+    if (nq.startsWith(q)) return 1;
+    if (nq.split(/[\s/()-]+/).some((w) => w.startsWith(q))) return 2;
+    if (nq.includes(q)) return 3;
+    return -1;
+  }
 
+  const searchIndex = {
+    groups: groups.map((g) => ({ g, n: normalizeTr(g.name), f: normalizeTr(g.family) })),
+    provinces: provinces.map((p) => ({ p, n: normalizeTr(p.name), r: normalizeTr(p.region) })),
+    districts: districts.map((d, k) => ({ d, k, n: normalizeTr(d.n), full: normalizeTr(`${d.p} ${d.n}`) })),
+    tours: tours.map((t) => ({ t, n: normalizeTr(`${t.title} ${t.subtitle}`) }))
+  };
+
+  function runSearch(raw) {
+    const q = normalizeTr(raw);
+    els.btnClearSearch.classList.toggle('hidden', raw.length === 0);
     if (!q) {
-      els.searchDropdown.classList.add('hidden');
-      state.searchResults = [];
-      state.searchIndex = -1;
+      hideSearch();
       return;
     }
+    const plate = /^\d{1,2}$/.test(q) ? q.padStart(2, '0') : null;
+    const take = (list, n) => list.filter((o) => o.rank >= 0).sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label, 'tr')).slice(0, n);
 
-    const matchedGroups = groups
-      .filter((g) => normalizeTr(g.name).includes(q) || normalizeTr(g.family).includes(q))
-      .slice(0, 5)
-      .map((g) => ({ type: 'group', item: g }));
+    const mGroups = take(searchIndex.groups.map(({ g, n, f }) => {
+      const r = rankName(n, q);
+      return { type: 'group', item: g, label: g.name, rank: r >= 0 ? r : f.includes(q) ? 4 : -1 };
+    }), 5);
+    const mProv = take(searchIndex.provinces.map(({ p, n, r }) => ({
+      type: 'province', item: p, label: p.name,
+      rank: plate && p.plate === plate ? 0 : plate ? -1 : (rankName(n, q) >= 0 ? rankName(n, q) : r.startsWith(q) ? 4 : -1)
+    })), 6);
+    const mDist = plate ? [] : take(searchIndex.districts.filter(({ d }) => !d.m).map(({ d, k, n, full }) => ({
+      type: 'district', item: d, k, label: d.n,
+      rank: rankName(n, q) >= 0 ? rankName(n, q) : full.includes(q) ? 4 : -1
+    })), 7);
+    const mTours = plate ? [] : take(searchIndex.tours.map(({ t, n }) => ({ type: 'tour', item: t, label: t.title, rank: rankName(n, q) })), 3);
 
-    const matchedProvinces = engine.provinces
-      .filter((p) => normalizeTr(p.name).includes(q) || p.plate === q || normalizeTr(p.region).includes(q))
-      .slice(0, 6)
-      .map((p) => ({ type: 'province', item: p }));
-
-    const matchedTowns = (window.VECTOR_MAP_DATA?.districts || [])
-      .filter((d) => d.n !== 'Merkez' && (normalizeTr(d.n).includes(q) || normalizeTr(`${d.p} ${d.n}`).includes(q)))
-      .slice(0, 6)
-      .map((d) => ({ type: 'district', item: d }));
-
-    const matchedTours = tours
-      .filter((t) => normalizeTr(t.title).includes(q) || normalizeTr(t.subtitle).includes(q))
-      .slice(0, 3)
-      .map((t) => ({ type: 'tour', item: t }));
-
-    state.searchResults = [...matchedGroups, ...matchedProvinces, ...matchedTowns, ...matchedTours];
-    state.searchIndex = state.searchResults.length > 0 ? 0 : -1;
-
-    renderSearchDropdown(matchedGroups, matchedProvinces, matchedTowns, matchedTours);
+    // Tam eşleşen il ve ilçeler (ör. "Merkez" olmayan aynı adlı ilçeler) üstte
+    state.searchResults = [...mProv, ...mGroups, ...mDist, ...mTours];
+    state.searchIndex = state.searchResults.length ? 0 : -1;
+    renderSearchDropdown({ mGroups, mProv, mDist, mTours });
   }
 
-  function renderSearchDropdown(matchedGroups, matchedProvinces, matchedTowns, matchedTours) {
+  function hideSearch() {
+    els.searchDropdown.classList.add('hidden');
+    els.globalSearch.setAttribute('aria-expanded', 'false');
+    els.globalSearch.removeAttribute('aria-activedescendant');
+    state.searchResults = [];
+    state.searchIndex = -1;
+  }
+
+  function renderSearchDropdown({ mGroups, mProv, mDist, mTours }) {
     els.searchDropdown.innerHTML = '';
-    if (state.searchResults.length === 0) {
-      els.searchDropdown.innerHTML = '<div class="search-empty">Eşleşen il, topluluk veya bölge bulunamadı.</div>';
-      els.searchDropdown.classList.remove('hidden');
+    els.globalSearch.setAttribute('aria-expanded', 'true');
+    els.searchDropdown.classList.remove('hidden');
+    if (!state.searchResults.length) {
+      els.searchDropdown.innerHTML = '<div class="search-empty" role="status">Eşleşen il, ilçe, grup veya rota bulunamadı.</div>';
       return;
     }
-
-    let flatIdx = 0;
-
-    const addSection = (title, list, renderInner) => {
+    let idx = 0;
+    const section = (title, list, inner) => {
       if (!list.length) return;
-      const heading = document.createElement('div');
-      heading.className = 'search-group-heading';
-      heading.textContent = title;
-      els.searchDropdown.appendChild(heading);
-
+      const h = document.createElement('div');
+      h.className = 'search-group-heading';
+      h.textContent = title;
+      h.setAttribute('role', 'presentation');
+      els.searchDropdown.appendChild(h);
       for (const entry of list) {
-        const myIdx = flatIdx++;
-        const btn = document.createElement('button');
-        btn.className = 'search-item' + (myIdx === state.searchIndex ? ' active' : '');
-        btn.setAttribute('role', 'option');
-        btn.dataset.idx = String(myIdx);
-        btn.innerHTML = renderInner(entry.item);
-        btn.addEventListener('click', () => executeSearchResult(entry));
-        els.searchDropdown.appendChild(btn);
+        const my = state.searchResults.indexOf(entry);
+        const el = document.createElement('div');
+        el.className = 'search-item' + (my === state.searchIndex ? ' active' : '');
+        el.id = `search-opt-${idx++}`;
+        el.setAttribute('role', 'option');
+        el.setAttribute('aria-selected', String(my === state.searchIndex));
+        el.dataset.idx = String(my);
+        el.innerHTML = inner(entry);
+        el.addEventListener('mousedown', (e) => e.preventDefault());
+        el.addEventListener('click', () => executeSearchResult(entry));
+        els.searchDropdown.appendChild(el);
       }
     };
+    section('İller', mProv, (e) => `<span class="search-item-left"><span class="search-plate">${e.item.plate}</span><span>${esc(e.item.name)}</span></span><span class="search-item-meta">${esc(e.item.region)}</span>`);
+    section('Gruplar', mGroups, (e) => `<span class="search-item-left"><span class="swatch-dot" style="background:${e.item.color}"></span><span>${esc(e.item.name)}</span></span><span class="search-item-meta">${formatPct(gstat(e.item.id).pct)}</span>`);
+    section('İlçeler', mDist, (e) => `<span class="search-item-left"><span class="search-plate">${e.item.pl}</span><span>${esc(e.item.n)}</span></span><span class="search-item-meta">${esc(e.item.p)}</span>`);
+    section('Keşif rotaları', mTours, (e) => `<span class="search-item-left"><span>${esc(e.item.title)}</span></span><span class="search-item-meta">Rota</span>`);
+    updateSearchHighlight();
+  }
 
-    addSection(
-      'Etnik Gruplar',
-      matchedGroups,
-      (g) => `
-        <span class="search-item-left">
-          <span class="swatch-dot" style="background:${g.color}"></span>
-          <span>${g.name}</span>
-        </span>
-        <span class="search-item-meta">${formatPct(meta.groupStats[String(g.id)]?.pct || 0)}</span>`
-    );
-
-    addSection(
-      'İller (81)',
-      matchedProvinces,
-      (p) => `
-        <span class="search-item-left">
-          <span class="search-plate">${p.plate}</span>
-          <span>${p.name}</span>
-        </span>
-        <span class="search-item-meta">${p.region}</span>`
-    );
-
-    addSection(
-      'İlçeler (973)',
-      matchedTowns,
-      (d) => `
-        <span class="search-item-left">
-          <span class="search-plate">${d.pl || 'TR'}</span>
-          <span>${d.n}</span>
-        </span>
-        <span class="search-item-meta">${d.p}</span>`
-    );
-
-    addSection(
-      'Keşif Rotaları',
-      matchedTours,
-      (t) => `
-        <span class="search-item-left">
-          <span>${t.title}</span>
-        </span>
-        <span class="search-item-meta">Rota</span>`
-    );
-
-    els.searchDropdown.classList.remove('hidden');
+  function updateSearchHighlight() {
+    els.searchDropdown.querySelectorAll('.search-item').forEach((el) => {
+      const on = Number(el.dataset.idx) === state.searchIndex;
+      el.classList.toggle('active', on);
+      el.setAttribute('aria-selected', String(on));
+      if (on) {
+        els.globalSearch.setAttribute('aria-activedescendant', el.id);
+        el.scrollIntoView({ block: 'nearest' });
+      }
+    });
   }
 
   function executeSearchResult(entry) {
-    els.searchDropdown.classList.add('hidden');
+    hideSearch();
     els.globalSearch.blur();
-
     if (entry.type === 'group') {
       const g = entry.item;
-      const st = meta.groupStats[String(g.id)];
-      setExactGroups([g.id], st && st.pct < 1.0 ? 'beacon' : 'highlight');
+      const st = gstat(g.id);
+      setExactGroups([g.id], st.pct < 1.2 ? 'beacon' : 'highlight');
       openGroupDrawer(g.id);
-      if (g.focusPoints && g.focusPoints.length > 0) {
-        engine.flyTo(g.focusPoints[0].x, g.focusPoints[0].y, g.focusPoints[0].zoom);
-      }
+      const c = (st.clusters || [])[0];
+      if (c && st.pct < 5) engine.flyToBounds(c.x - c.w / 2, c.y - c.h / 2, c.x + c.w / 2, c.y + c.h / 2, 5);
     } else if (entry.type === 'province') {
-      selectProvince(entry.item, true);
+      selectProvince(entry.item, { fly: true });
     } else if (entry.type === 'district') {
-      const d = entry.item;
-      if (state.selectedGroups.size > 0) {
-        state.selectedGroups.clear();
-        syncFilterToEngine();
-        renderLegend();
-      }
-      const syntheticProv = {
-        plate: d.pl || 'TR',
-        name: d.n,
-        region: `${d.p} İlçesi`,
-        isDistrict: true,
-        lat: d.lat,
-        lon: d.lon,
-        x: d.x,
-        y: d.y
-      };
-      selectProvince(syntheticProv, false, false);
-      engine.flyTo(d.x, d.y, 4.8);
+      selectDistrict(entry.k, { fly: true });
     } else if (entry.type === 'tour') {
       activateTour(entry.item);
     }
   }
 
+  els.globalSearch.setAttribute('role', 'combobox');
+  els.globalSearch.setAttribute('aria-controls', 'searchDropdown');
+  els.globalSearch.setAttribute('aria-autocomplete', 'list');
+  els.globalSearch.setAttribute('aria-expanded', 'false');
   els.globalSearch.addEventListener('input', (e) => runSearch(e.target.value));
-  els.globalSearch.addEventListener('focus', () => {
-    if (els.globalSearch.value.trim()) runSearch(els.globalSearch.value);
-  });
+  els.globalSearch.addEventListener('focus', () => els.globalSearch.value.trim() && runSearch(els.globalSearch.value));
   els.btnClearSearch.addEventListener('click', () => {
     els.globalSearch.value = '';
     runSearch('');
     els.globalSearch.focus();
   });
-
   els.globalSearch.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      if (!els.searchDropdown.classList.contains('hidden')) hideSearch();
+      else els.globalSearch.blur();
+      return;
+    }
     if (!state.searchResults.length) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -859,57 +736,35 @@
     } else if (e.key === 'Enter' && state.searchIndex >= 0) {
       e.preventDefault();
       executeSearchResult(state.searchResults[state.searchIndex]);
-    } else if (e.key === 'Escape') {
-      els.searchDropdown.classList.add('hidden');
-      els.globalSearch.blur();
     }
   });
-
-  function updateSearchHighlight() {
-    els.searchDropdown.querySelectorAll('.search-item').forEach((el) => {
-      el.classList.toggle('active', Number(el.dataset.idx) === state.searchIndex);
-    });
-  }
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.search-wrap')) {
-      els.searchDropdown.classList.add('hidden');
-    }
-    if (!e.target.closest('#layersPopover') && !e.target.closest('#btnLayers')) {
-      els.layersPopover.classList.add('hidden');
-      els.btnLayers.setAttribute('aria-pressed', 'false');
-    }
+    if (!e.target.closest('.search-wrap')) els.searchDropdown.classList.add('hidden');
+    if (!e.target.closest('#layersPopover') && !e.target.closest('#btnLayers')) setLayersOpen(false);
   });
 
-  // Vektör Katmanları açılır menüsü
-  els.btnLayers.addEventListener('click', () => {
-    const willOpen = els.layersPopover.classList.contains('hidden');
-    els.layersPopover.classList.toggle('hidden', !willOpen);
-    els.btnLayers.setAttribute('aria-pressed', String(willOpen));
-  });
+  function setLayersOpen(open) {
+    els.layersPopover.classList.toggle('hidden', !open);
+    els.btnLayers.setAttribute('aria-expanded', String(open));
+  }
+  els.btnLayers.addEventListener('click', () => setLayersOpen(els.layersPopover.classList.contains('hidden')));
+  els.layersPopover.querySelectorAll('input[data-layer]').forEach((chk) =>
+    chk.addEventListener('change', () => engine.setLayer(chk.dataset.layer, chk.checked))
+  );
 
-  els.layersPopover.querySelectorAll('input[data-layer]').forEach((chk) => {
-    chk.addEventListener('change', () => {
-      engine.setLayer(chk.dataset.layer, chk.checked);
-    });
-  });
-
-  // ========================================================================
-  // 6. Harita Kontrolleri, Büyüteç, İl İşaretçileri, Tema & PNG İndirme
-  // ========================================================================
+  // ------------------------------------------------------------------ araçlar
   function toggleLoupe(force) {
     state.loupe = typeof force === 'boolean' ? force : !state.loupe;
     engine.setLoupeActive(state.loupe);
     els.btnLoupeTop.setAttribute('aria-pressed', String(state.loupe));
     els.btnLoupeMap.setAttribute('aria-pressed', String(state.loupe));
-    if (state.loupe) showToast('Optik büyüteç açık — imleci harita üzerinde gezdirin');
   }
 
   function togglePins(force) {
     state.showPins = typeof force === 'boolean' ? force : !state.showPins;
     engine.setShowPins(state.showPins);
     els.btnTogglePins.setAttribute('aria-pressed', String(state.showPins));
-    showToast(state.showPins ? '81 İl işaretçileri açıldı — incelemek için bir ile tıklayın' : 'İl işaretçileri gizlendi');
   }
 
   els.btnLoupeTop.addEventListener('click', () => toggleLoupe());
@@ -920,154 +775,160 @@
   els.btnResetView.addEventListener('click', () => engine.resetView(true));
 
   els.btnFullscreen.addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      els.mapStage.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
+    if (!document.fullscreenElement) els.workspace.requestFullscreen?.().catch(() => showToast('Tam ekran bu tarayıcıda kullanılamıyor'));
+    else document.exitFullscreen?.().catch(() => {});
+  });
+  document.addEventListener('fullscreenchange', () => {
+    els.btnFullscreen.setAttribute('aria-pressed', String(!!document.fullscreenElement));
+  });
+
+  els.btnExportPng.addEventListener('click', async () => {
+    const names = [...state.selectedGroups].map((id) => groupById.get(id).name);
+    const where = state.activeDistrict >= 0 ? districtLabel(districts[state.activeDistrict]) : state.activeProvince ? state.activeProvince.name : '';
+    const subtitle = [names.length ? `Seçili: ${names.join(', ')}` : 'Tüm gruplar', where].filter(Boolean).join(' · ');
+    const footer = `Alanlar haritada boyanan yüzeydir, nüfus oranı değildir. Kaynak harita: ${SOURCES.map.url}\nSınırlar: geoBoundaries (CC BY 4.0) · Uygulama: github.com/ataberkcemunal/turkiye-etnik-haritasi`;
+    const blob = await engine.exportViewPng('Türkiye Etnik Haritası (kaynak: “kütüğe göre”)', subtitle, footer);
+    if (!blob) {
+      showToast('PNG oluşturulamadı');
+      return;
     }
+    const parts = ['turkiye-etnik-haritasi', ...names.slice(0, 3).map(slugTr), where && slugTr(where)].filter(Boolean);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${parts.join('-')}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    showToast('Görünüm PNG olarak indirildi');
   });
 
-  els.btnExportPng.addEventListener('click', () => {
-    engine.exportSnapshotPng();
-    showToast('Harita görünümü PNG olarak indiriliyor...');
-  });
-
-  // Tema yönetimi (Hem arayüzü hem vektörel haritayı eşzamanlı değiştirir)
-  function applyTheme(theme) {
+  // Tema: ilk değer <head> içindeki betikle (kayıtlı tercih veya sistem teması) atanır
+  function applyTheme(theme, persist) {
     els.html.setAttribute('data-theme', theme);
     engine.setTheme(theme);
-    const isDark = theme === 'dark';
-    els.btnTheme.querySelector('.icon-moon').classList.toggle('hidden', isDark);
-    els.btnTheme.querySelector('.icon-sun').classList.toggle('hidden', !isDark);
-    try {
-      localStorage.setItem('atlas_theme', theme);
-    } catch (_) {}
+    const dark = theme === 'dark';
+    els.btnTheme.querySelector('.icon-moon').classList.toggle('hidden', dark);
+    els.btnTheme.querySelector('.icon-sun').classList.toggle('hidden', !dark);
+    els.btnTheme.setAttribute('aria-pressed', String(dark));
+    if (persist) try { localStorage.setItem('atlas_theme', theme); } catch (_) {}
+  }
+  els.btnTheme.addEventListener('click', () => applyTheme(els.html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true));
+  applyTheme(els.html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem('atlas_theme'); } catch (_) {}
+      if (!saved) applyTheme(e.matches ? 'dark' : 'light', false);
+    });
   }
 
-  els.btnTheme.addEventListener('click', () => {
-    const next = els.html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-  });
-
-  try {
-    const saved = localStorage.getItem('atlas_theme');
-    if (saved === 'dark' || saved === 'light') applyTheme(saved);
-  } catch (_) {}
-
-  // Mobil lejant çekmecesi
   function toggleMobileLegend(open) {
     const next = typeof open === 'boolean' ? open : !els.legendRail.classList.contains('open');
     els.legendRail.classList.toggle('open', next);
     els.mobileScrim.classList.toggle('hidden', !next);
+    els.btnToggleLegendMobile.setAttribute('aria-expanded', String(next));
   }
-
   els.btnToggleLegendMobile.addEventListener('click', () => toggleMobileLegend());
   els.mobileScrim.addEventListener('click', () => toggleMobileLegend(false));
 
-  // ========================================================================
-  // 7. Analiz ve Metodoloji Modalı
-  // ========================================================================
-  function renderAnalyticsBars() {
+  // ------------------------------------------------------------------ analiz modalı
+  function renderAnalytics() {
+    const sorted = [...groups].sort((a, b) => gstat(b.id).km2 - gstat(a.id).km2);
+    const maxPct = gstat(sorted[0].id).pct || 1;
     els.analyticsBars.innerHTML = '';
-    const sorted = [...groups].sort(
-      (a, b) => (meta.groupStats[String(b.id)]?.pct || 0) - (meta.groupStats[String(a.id)]?.pct || 0)
-    );
-    const maxPct = meta.groupStats[String(sorted[0].id)]?.pct || 1;
-
     for (const g of sorted) {
-      const st = meta.groupStats[String(g.id)] || { px: 0, pct: 0 };
-      const visualW = st.pct > 0 ? Math.max(2.5, Math.pow(st.pct / maxPct, 0.36) * 100) : 1;
+      const st = gstat(g.id);
       const row = document.createElement('button');
+      row.type = 'button';
       row.className = 'an-row';
-      row.title = `${g.name} grubunu haritada izole et`;
+      row.disabled = !st.km2;
+      row.title = st.km2 ? `${g.name} grubunu haritada göster` : 'Haritada alan bulunamadı';
       row.innerHTML = `
-        <span class="an-label">
-          <span class="swatch-dot" style="background:${g.color}"></span>
-          <span>${g.name}</span>
-        </span>
-        <span class="an-track">
-          <span class="an-fill" style="width:${visualW.toFixed(1)}%; background:${g.color}"></span>
-        </span>
-        <span class="an-val">${formatPct(st.pct)}</span>
-      `;
+        <span class="an-label"><span class="swatch-dot" style="background:${g.color}"></span><span>${esc(g.name)}</span></span>
+        <span class="an-track" aria-hidden="true"><span class="an-fill" style="width:${st.pct ? Math.max(0.5, (st.pct / maxPct) * 100).toFixed(2) : 0}%; background:${g.color}"></span></span>
+        <span class="an-val">${formatPct(st.pct)}</span>`;
       row.addEventListener('click', () => {
         closeModal();
-        setExactGroups([g.id], st.pct < 1.0 ? 'beacon' : 'highlight');
+        setExactGroups([g.id], st.pct < 1.2 ? 'beacon' : 'highlight');
         openGroupDrawer(g.id);
-        if (g.focusPoints && g.focusPoints.length > 0) {
-          engine.flyTo(g.focusPoints[0].x, g.focusPoints[0].y, g.focusPoints[0].zoom);
-        }
       });
       els.analyticsBars.appendChild(row);
     }
+    els.analyticsTable.innerHTML = `
+      <caption>Grupların kaynak haritadaki alanı (eşit alanlı hesap; toplam kara alanı ${formatKm2(meta.landKm2)}, göller hariç)</caption>
+      <thead><tr><th scope="col">Grup</th><th scope="col">Alan</th><th scope="col">Oran</th><th scope="col">İl</th><th scope="col">İlçe</th><th scope="col">Çoğunluk olduğu ilçe</th><th scope="col">Küme</th></tr></thead>
+      <tbody>${sorted.map((g) => {
+        const st = gstat(g.id);
+        return `<tr><th scope="row">${esc(g.name)}</th><td>${formatKm2(st.km2)}</td><td>${formatPct(st.pct)}</td><td>${st.ilSayisi}</td><td>${st.ilceSayisi}</td><td>${st.ilceCogunluk}</td><td>${g.id === 1 ? '—' : st.kumeSayisi}</td></tr>`;
+      }).join('')}</tbody>`;
   }
+
+  const focusables = (root) => [...root.querySelectorAll('button:not([disabled]), a[href], input, [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
 
   function openModal() {
-    renderAnalyticsBars();
+    renderAnalytics();
+    state.modalReturnFocus = document.activeElement;
     els.analyticsModal.classList.remove('hidden');
+    els.btnCloseModal.focus();
   }
-
   function closeModal() {
+    if (els.analyticsModal.classList.contains('hidden')) return;
     els.analyticsModal.classList.add('hidden');
+    if (state.modalReturnFocus && document.contains(state.modalReturnFocus)) state.modalReturnFocus.focus();
   }
-
   els.btnAnalytics.addEventListener('click', openModal);
   els.btnCloseModal.addEventListener('click', closeModal);
-  els.analyticsModal.addEventListener('click', (e) => {
-    if (e.target === els.analyticsModal) closeModal();
-  });
-
-  // ========================================================================
-  // 8. Klavye Kısayolları
-  // ========================================================================
-  document.addEventListener('keydown', (e) => {
-    const inInput = document.activeElement === els.globalSearch;
-    if (e.key === '/' && !inInput) {
-      e.preventDefault();
-      els.globalSearch.focus();
-      return;
-    }
+  els.analyticsModal.addEventListener('click', (e) => e.target === els.analyticsModal && closeModal());
+  els.analyticsModal.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (!els.analyticsModal.classList.contains('hidden')) {
-        closeModal();
-      } else if (state.loupe) {
-        toggleLoupe(false);
-      } else if (state.selectedGroups.size > 0 || state.activeProvince) {
-        clearAllFilters(false);
-        closeDrawer();
-      } else {
-        closeDrawer();
-      }
+      e.stopPropagation();
+      closeModal();
       return;
     }
-    if (inInput) return;
-
-    if (e.key === 'l' || e.key === 'L') {
-      toggleLoupe();
-    } else if (e.key === 'p' || e.key === 'P') {
-      togglePins();
-    } else if (e.key === '+' || e.key === '=') {
-      engine.zoomBy(1.35);
-    } else if (e.key === '-' || e.key === '_') {
-      engine.zoomBy(1 / 1.35);
-    } else if (e.key === '0') {
-      engine.resetView(true);
-    }
+    if (e.key !== 'Tab') return;
+    const list = focusables(els.analyticsModal);
+    if (!list.length) return;
+    const first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  // Mouse wheel horizontal scroll on tours strip
-  els.toursScroll.addEventListener(
-    'wheel',
-    (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        els.toursScroll.scrollLeft += e.deltaY;
-      }
-    },
-    { passive: false }
-  );
+  // ------------------------------------------------------------------ kısayollar
+  const isTyping = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!els.analyticsModal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') {
+      if (els.legendRail.classList.contains('open')) toggleMobileLegend(false);
+      else if (!els.layersPopover.classList.contains('hidden')) setLayersOpen(false);
+      else if (state.loupe) toggleLoupe(false);
+      else if (!els.inspectorDrawer.classList.contains('hidden')) closeDrawer();
+      else if (state.selectedGroups.size || state.activeProvince) clearAllFilters(false);
+      else return;
+      e.preventDefault();
+      return;
+    }
+    if (isTyping(document.activeElement)) return;
+    const k = e.key;
+    if (k === '/') { e.preventDefault(); els.globalSearch.focus(); }
+    else if (k === 'l' || k === 'L') toggleLoupe();
+    else if (k === 'p' || k === 'P') togglePins();
+    else if (k === '+' || k === '=') engine.zoomBy(1.35);
+    else if (k === '-' || k === '_') engine.zoomBy(1 / 1.35);
+    else if (k === '0') engine.resetView(true);
+    else return;
+  });
 
-  // İlk kurulum
+  els.toursScroll.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      els.toursScroll.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+
   renderLegend();
   renderTours();
+  setMode('highlight');
 })();
