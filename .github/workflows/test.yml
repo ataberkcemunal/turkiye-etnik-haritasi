@@ -13,3 +13,18 @@ jobs:
       - run: node --test
       - name: JavaScript sözdizimi
         run: for f in js/*.js js/generated/*.js tools/*.mjs tools/lib/*.mjs; do node --check "$f"; done
+  reproducible-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: mkdir -p build && python tools/decode_source.py source/kaynak-harita.webp build/kaynak.ppm
+      - run: node tools/build-data.mjs
+      - name: Üretilen veri depodakiyle aynı olmalı
+        run: git diff --exit-code -- js/generated data/uretilen-ozet.json

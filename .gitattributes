@@ -1,0 +1,4 @@
+js/generated/* text eol=lf
+data/*.json text eol=lf
+*.webp binary
+*.png binary

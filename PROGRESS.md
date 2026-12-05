@@ -37,21 +37,59 @@
 - `duzeltmeler` dalı GitHub'a gönderildi (2026-12-05); PR açılıp `main`'e birleştirilince Pages güncellenir.
 - Gerçek mobil cihazda test; istenirse komşu ülkeler için daha ayrıntılı altlık.
 
-## 2026-12-05 — Kaynak araştırması, “Diğer” grubunun kaldırılması ve canlı yayın güncellemesi
+## 2026-12-05 — Kaynak atfı Wikimedia Commons'a taşındı (dal: `kaynak-wikimedia`)
 
 **Değişiklikler**
-- Kaynak haritanın izi sürüldü: Reddit `r/MapPorn` (Aralık 2022, `u/Sinfestival`) paylaşımının yalnızca yeniden paylaşım olduğu, ilk sürümün Haziran 2019’da **Metin Can Babahan** imzasıyla, “Türkiye Etnik Haritası (kütüğe göre)” başlıklı güncellenmiş sürümün ise 24 Şubat 2020’de Facebook **Haritaları Seviyorum** sayfasında **Martin J. Brabham** adına yayımlandığı doğrulandı.
-- Tüm arayüz (`index.html`, `js/data.js`, `js/app.js` PNG alt bilgisi) ve dokümantasyon (`README.md`, `AGENTS.md`, `package.json`) gerçek birincil kaynağa göre güncellendi.
-- Haritada 0 km² / 0 doğrulanabilir piksel içeren 16. grup **“Diğer”** arayüzden (`js/data.js`, `index.html`, lejant, arama, analiz tablosu) kaldırıldı; lejant 15 grup gösterecek şekilde güncellendi (sınıflandırıcıdaki gri artefakt eleme kuralı korundu).
-- `test/veri.test.mjs`, 15 aktif grubun `km2 > 0` olmasını ve gizlenen herhangi bir sınıfın kesinlikle `0 km²` olmasını doğrulayacak şekilde güncellendi.
+- Etnik harita kaynağı Reddit gönderisi yerine asıl eser olarak gösteriliyor: Chepny, “Ethnic Structure of
+  Turkish Republic”, Wikimedia Commons, 17.11.2021, CC BY-SA 4.0. Yazarın beyan ettiği kaynak (Nisanyanmap.com,
+  köylülerin ifadeleri) arayüze ve README'ye eklendi. Reddit gönderisinin aynı görselin küçültülmüş
+  yeniden paylaşımı olduğu karşılaştırmayla doğrulandı.
+- Lisans: türetilmiş etnik veri ve kaynak görsel CC BY-SA 4.0 olarak belirtildi (LICENSE, README, arayüz,
+  PNG çıktısı). Kod MIT olarak kaldı.
+- Kaynak görsel depoya eklendi (`source/kaynak-harita.webp`, `source/KAYNAK.md`); CI artık veriyi yeniden
+  üretip depodakiyle karşılaştırıyor.
+
+**Açık sorunlar / sonraki adım**
+- Commons'taki asıl dosya 3580×1504 (bizim kopya 2000×840). Daha yüksek çözünürlükten yeniden türetmek
+  doğruluğu artırabilir, ancak elle doğrulama koordinatları ve eşikler yeniden ayarlanmalıdır.
+
+## 2026-12-05 — "Türkler" adı ve harita dışının sınırlanması (dal: `kaynak-wikimedia`)
+
+**Değişiklikler**
+- 1 numaralı grubun adı "Türk halkları" yerine "Türkler" (`js/data.js`, `data/renk-paleti.json`, yeniden üretilen `data/uretilen-ozet.json`).
+- Harita motoru görünümü komşu ülke altlığının kapsadığı kutunun (yaklaşık 18°D–49°K) içinde tutuyor; önceden
+  bu kutunun dışına kaydırılınca boş alan deniz rengiyle görünüyordu. Kutu görünümden küçükse (ör. dar dikey ekran)
+  ortalanıyor ve dışı nötr zeminle boyanıyor.
+
+**Doğrulama:** `node --test` 11/11; 1900×950 görünümde en uç kaydırmalarda deniz renkli boşluk kalmadığı tarayıcıda denendi.
+
+**Açık:** grup renkleri için iki öneri (A: kaynağa yakın, çakışmalar giderilmiş; B: dil ailelerine göre) kullanıcı onayı bekliyor.
+
+## 2026-12-05 — Bayrak/sembol renkleri (dal: `kaynak-wikimedia`)
+
+**Değişiklikler**
+- Kullanıcı isteğiyle grup renkleri bayrak ya da yaygın sembol renklerine göre yeniden seçildi (`js/data.js`):
+  Türkler kırmızı, Kürtler yeşil, Araplar siyah (Pan-Arap), Zazalar sarı, Kuzey Kafkas koyu yeşil (Çerkes),
+  Gürcüler açık gül (beyaz-kırmızı), Lazlar turkuaz, Ermeniler/Hemşinliler turuncu, Rumlar Yunan mavisi,
+  Arnavutlar koyu bordo (kırmızı-siyah), Boşnaklar lacivert, Romanlar açık yeşil, Pomaklar mor, Süryaniler açık mavi,
+  Ulahlar altın, Diğer gri. Yaygın bayrağı olmayan gruplarda renk ayırt edicilik için seçildi.
+- Arayüz metni, README ve LICENSE (CC BY-SA "değişiklikleri belirt") renklerin kaynaktan farklı olduğunu söylüyor.
+  Sınıflandırmada kullanılan kaynak renkleri (`data/renk-paleti.json`) değişmedi; üretilen veri aynı.
+
+**Doğrulama:** `node --test` 11/11; açık ve koyu temada tarayıcıda bakıldı. En yakın renk çifti Zazalar~Ulahlar
+(ΔE 22, coğrafi olarak uzak); komşu gruplar arasında ΔE ≥ 54.
+
+**Açık:** koyu temada Arap siyahı arka plana yakın; tema başına renk gerekirse eklenebilir.
+
+## 2026-12-05 — `kaynak-wikimedia` birleştirmesi, tam kaynak izi ve “Diğer” grubunun kaldırılması
+
+**Değişiklikler**
+- Açık PR #2 (`kaynak-wikimedia`: Wikimedia Commons / Chepny CC BY-SA 4.0, “Türkler” adı, bayrak/sembol renkleri, sınırlı kaydırma, akarsu katmanının kaldırılması, `source/kaynak-harita.webp` ve yeniden üretilebilirlik CI işi) `main` dalına birleştirildi.
+- Kaynak geçmişi daha derin araştırılarak doğrulandı: Wikimedia Commons (`Chepny`, 17.11.2021, CC BY-SA 4.0, Nisanyanmap.com + köy ifadeleri) atfına ek olarak haritanın bilinen daha eski sürümleri (Haziran 2019 **Metin Can Babahan** filigranlı ilk sürüm; 24 Şubat 2020 Facebook **Haritaları Seviyorum** / **Martin J. Brabham**) arayüz, `source/KAYNAK.md` ve `README.md` içine işlendi.
+- Haritada 0 km² olan 16. grup **“Diğer”** arayüzden (`js/data.js`, `index.html`, lejant, arama, analiz tablosu) kaldırıldı; lejant 15 grup olarak sadeleştirildi (`data/renk-paleti.json` ve `data/manuel-inceleme.json` içindeki gri artefakt eleme kuralı korundu).
+- `test/veri.test.mjs`, 15 aktif grubun `km2 > 0` olmasını ve gizlenen 16. sınıfın `0 km²` olmasını doğrulayacak şekilde güncellendi.
 
 **Doğrulama**
-- `node --test`: 11/11 geçti.
-- Masaüstü ve 375 px mobil görünümde tarayıcı doğrulaması yapıldı (0 konsol hatası).
-- `main` dalına gönderildi ve GitHub Pages canlı yayınının yeni commit ile güncellendiği doğrulandı.
-
-**Açık sorunlar**
-- Metin Can Babahan / Martin J. Brabham kaynak haritasının ayrıntılı köy kaynakçası kamuya açık olarak bulunamadı; arayüzde bu sınırlılık açıkça belirtilmeye devam ediyor.
-
-**Sonraki adım**
-- Gerçek mobil cihazda dokunma testi; istenirse komşu ülke sınır altlığının detaylandırılması.
+- `python tools/decode_source.py source/kaynak-harita.webp build/kaynak.ppm && node tools/build-data.mjs` çalıştırıldı ve `git diff --exit-code -- js/generated data/uretilen-ozet.json` sıfır farkla geçti.
+- `node --test`: 11/11 geçti; tüm `.js` / `.mjs` dosyaları `node --check` ile doğrulandı.
+- GitHub Pages canlı sürümü masaüstü ve 375 px mobil görünümde doğrulandı (0 konsol hatası).

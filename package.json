@@ -2,7 +2,7 @@
   "name": "turkiye-etnik-haritasi",
   "version": "2.0.0",
   "private": true,
-  "description": "Metin Can Babahan (2019) / Haritaları Seviyorum - Martin J. Brabham (2020) kaynaklı etnik haritanın il ve ilçe sınırlarıyla eşleştirilmiş etkileşimli sürümü.",
+  "description": "Wikimedia Commons’taki bir etnik haritanın il/ilçe sınırlarıyla eşleştirilmiş, eşit alanlı ölçümlerle incelenebilen etkileşimli sürümü.",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=20" },

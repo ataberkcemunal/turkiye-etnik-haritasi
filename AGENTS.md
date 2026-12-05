@@ -5,13 +5,14 @@ Bu dosya tüm kodlama asistanları ve katkıcılar için geçerlidir. Araçlara 
 ## Proje
 
 Statik, bağımlılıksız bir sayfa (`index.html`, `css/`, `js/`). Etnik veri tek bir kaynak görselden
-(Haritaları Seviyorum / Martin J. Brabham 2020; ilk sürüm Metin Can Babahan 2019, “kütüğe göre”) `tools/build-data.mjs` ile türetilir. Ayrıntılar: README.md.
+(Chepny, Wikimedia Commons, CC BY-SA 4.0, “kütüğe göre”) `tools/build-data.mjs` ile türetilir. Ayrıntılar: README.md.
 
 ## Kurallar
 
 - `js/generated/` elle düzenlenmez; `node tools/build-data.mjs` ile yeniden üretilir ve üretilen dosyalar
   aynı commit'e girer. Çıktı deterministiktir.
-- Kaynak görsel (`source/`) ve ara dosyalar (`build/`) depoya girmez (.gitignore).
+- Kaynak görsel `source/` içinde depodadır (CC BY-SA 4.0, bkz. `source/KAYNAK.md`); ara dosyalar (`build/`) depoya girmez.
+- Etnik veri (`js/generated/`, `data/` içindeki türetilmiş dosyalar) CC BY-SA 4.0'dır; atıf (Chepny / Wikimedia Commons) arayüzde, PNG çıktısında ve README'de korunmalıdır.
 - Coğrafi iddialar (hangi il/ilçede, ne kadar alan) `js/data.js` içine elle yazılmaz; veriden hesaplanır.
   `data.js` yalnızca ad, dil ailesi ve kaynaklı genel açıklama içerir.
 - Metinler temkinli olmalı: “alan ≠ nüfus”, “kütüğe göre” kaynak haritanın iddiasıdır, doğrulanamaz.
