@@ -2,17 +2,14 @@
 
 🌐 **Canlı sürüm (GitHub Pages):** https://ataberkcemunal.github.io/turkiye-etnik-haritasi/
 
-2022'de Reddit r/MapPorn'da paylaşılan **“Türkiye Etnik Haritası (kütüğe göre)”** görselinin, 81 il ve 973 ilçe
-sınırıyla eşleştirilmiş, eşit alanlı (km²) ölçümlerle incelenebilen etkileşimli sürümü. Bağımlılık ve derleme
-adımı gerektirmeyen statik bir sayfadır.
+İlk sürümü Haziran 2019’da **Metin Can Babahan** imzasıyla dolaşıma giren, güncellenmiş **“Türkiye Etnik Haritası (kütüğe göre)”** sürümü ise 24 Şubat 2020’de Facebook’taki **Haritaları Seviyorum** sayfasında **Martin J. Brabham** adına yayımlanan haritanın, 81 il ve 973 ilçe sınırıyla eşleştirilmiş, eşit alanlı (km²) ölçümlerle incelenebilen etkileşimli sürümü. Bağımlılık ve derleme adımı gerektirmeyen statik bir sayfadır.
 
-> **Önemli:** Bu proje etnik dağılım verisi üretmez; tek bir kaynak görseli dijitalleştirir ve görselleştirir.
-> Kaynak haritanın yazarı, yöntemi ve dayandığı veri yayımlanmamıştır. “Kütüğe göre” ifadesi kaynak haritanın
-> kendi başlığıdır ve doğrulanamaz. Gösterilen yüzdeler **boyalı yüzeyin payıdır, nüfus oranı değildir.**
+> **Önemli:** Bu proje yalnızca etkileşimli yazılımı/arayüzü üretir; etnik dağılım verisi üretmez.
+> Kaynak haritanın ayrıntılı köy kaynakçası ve yöntemi yayımlanmamıştır (2020–2022 yıllarında Reddit gibi mecralarda da yeniden paylaşılmıştır). “Kütüğe göre” ifadesi kaynak haritanın kendi başlığıdır ve doğrulanamaz. Gösterilen yüzdeler **boyalı yüzeyin payıdır, nüfus oranı değildir.**
 
 ## Özellikler
 
-- 16 grubun kaynak haritadaki alanı, il ve ilçe bazında km² ve yüzde olarak
+- 15 grubun kaynak haritadaki alanı, il ve ilçe bazında km² ve yüzde olarak (kaynak lejantta 16. sırada bulunan “Diğer” kategorisi 0 km² olduğundan arayüzde yer almaz)
 - Haritada bir ilçeye tıklayınca ilçenin, il seçince ilin poligon tabanlı alan dağılımı
 - Grup profilleri: en geniş alan kapladığı iller/ilçeler, en büyük kümeler (tümü veriden hesaplanır)
 - Grup filtreleri, küme halkaları, keşif rotaları, büyüteç, katmanlar
@@ -60,7 +57,7 @@ node --test
   noktalarla gösterilen köyler yaklaşık konumdadır; daha küçük ayrıntılar kaybolmuştur.
 - **Renk ayrıştırma:** Kaynak harita yarı saydam bir katmanın altlık harita (orman, kent, yazı) üzerine
   bindirilmesiyle üretildiğinden bazı tonlar belirsizdir. Küçük gruplar elle doğrulandı, büyük grupların
-  sınırlarında piksel düzeyinde hata olabilir. “Diğer” grubuna ait doğrulanabilir alan bulunamadı; Ulah/Karakaçan
+  sınırlarında piksel düzeyinde hata olabilir. Kaynak lejanttaki “Diğer” (gri) grubuna ait doğrulanabilir alan bulunamadığından (0 km²) arayüzden çıkarılmış ve 15 grup gösterilmiştir; Ulah/Karakaçan
   için yalnızca bir nokta güvenilir bulundu.
 - **Alan ≠ nüfus:** Kentlerdeki karma nüfus ve iç göç bu tür bir yerleşim haritasında görünmez.
 - **Altlık:** Komşu ülke geometrisi kaba ölçeklidir; kara sınırlarında küçük boşluk/örtüşmeler görülebilir.
@@ -68,7 +65,7 @@ node --test
 ## Kaynaklar ve lisanslar
 
 - Uygulama kodu: [MIT](LICENSE).
-- Etnik harita: [r/MapPorn — Ethnic map of Turkey](https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey).
+- Etnik harita: [Haritaları Seviyorum — “Türkiye Etnik Haritası (kütüğe göre)” (24 Şubat 2020, Martin J. Brabham)](https://www.facebook.com/haritalariseviyorum/posts/yeni-bir-g%C3%BCncelleme-ile-t%C3%BCrkiye-etnisite-haritas%C4%B1-harita-i%C3%A7in-martin-j-brabham-t/206106744110237/); aynı köy tabanlı haritanın ilk sürümü Haziran 2019’da **Metin Can Babahan** imzasıyla (`"METİN CAN BABAHAN YAPIMIDIR"`) dolaşıma girmiştir (sonradan Reddit `r/OTAK` ve `r/MapPorn` gibi mecralarda yeniden paylaşılmıştır).
   Görselin lisansı belirtilmemiştir; türetilmiş sınıf rasteri ve poligonlar bu görsele dayanır ve kodun MIT
   lisansı kapsamında değildir. Kaynak görsel depoya konmaz.
 - İl ve ilçe sınırları: [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0).

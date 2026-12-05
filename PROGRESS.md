@@ -36,3 +36,22 @@
 **Sonraki adım**
 - `duzeltmeler` dalı GitHub'a gönderildi (2026-12-05); PR açılıp `main`'e birleştirilince Pages güncellenir.
 - Gerçek mobil cihazda test; istenirse komşu ülkeler için daha ayrıntılı altlık.
+
+## 2026-12-05 — Kaynak araştırması, “Diğer” grubunun kaldırılması ve canlı yayın güncellemesi
+
+**Değişiklikler**
+- Kaynak haritanın izi sürüldü: Reddit `r/MapPorn` (Aralık 2022, `u/Sinfestival`) paylaşımının yalnızca yeniden paylaşım olduğu, ilk sürümün Haziran 2019’da **Metin Can Babahan** imzasıyla, “Türkiye Etnik Haritası (kütüğe göre)” başlıklı güncellenmiş sürümün ise 24 Şubat 2020’de Facebook **Haritaları Seviyorum** sayfasında **Martin J. Brabham** adına yayımlandığı doğrulandı.
+- Tüm arayüz (`index.html`, `js/data.js`, `js/app.js` PNG alt bilgisi) ve dokümantasyon (`README.md`, `AGENTS.md`, `package.json`) gerçek birincil kaynağa göre güncellendi.
+- Haritada 0 km² / 0 doğrulanabilir piksel içeren 16. grup **“Diğer”** arayüzden (`js/data.js`, `index.html`, lejant, arama, analiz tablosu) kaldırıldı; lejant 15 grup gösterecek şekilde güncellendi (sınıflandırıcıdaki gri artefakt eleme kuralı korundu).
+- `test/veri.test.mjs`, 15 aktif grubun `km2 > 0` olmasını ve gizlenen herhangi bir sınıfın kesinlikle `0 km²` olmasını doğrulayacak şekilde güncellendi.
+
+**Doğrulama**
+- `node --test`: 11/11 geçti.
+- Masaüstü ve 375 px mobil görünümde tarayıcı doğrulaması yapıldı (0 konsol hatası).
+- `main` dalına gönderildi ve GitHub Pages canlı yayınının yeni commit ile güncellendiği doğrulandı.
+
+**Açık sorunlar**
+- Metin Can Babahan / Martin J. Brabham kaynak haritasının ayrıntılı köy kaynakçası kamuya açık olarak bulunamadı; arayüzde bu sınırlılık açıkça belirtilmeye devam ediyor.
+
+**Sonraki adım**
+- Gerçek mobil cihazda dokunma testi; istenirse komşu ülke sınır altlığının detaylandırılması.

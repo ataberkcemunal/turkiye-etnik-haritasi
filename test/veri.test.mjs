@@ -97,21 +97,25 @@ test('raster RLE uzunlukları doğru', () => {
   assert.equal(k, N);
 });
 
-test('grup tanımları paletle ve istatistiklerle eşleşir', () => {
+test('grup tanımları paletle ve istatistiklerle eşleşir (boş "Diğer" arayüzden çıkarılmış)', () => {
   const ids = W.ETHNIC_GROUPS.map((g) => g.id);
-  assert.equal(JSON.stringify(ids), JSON.stringify(Array.from({ length: 16 }, (_, i) => i + 1)));
+  assert.equal(JSON.stringify(ids), JSON.stringify(Array.from({ length: 15 }, (_, i) => i + 1)));
   for (const g of W.ETHNIC_GROUPS) {
     assert.equal(g.name, palette.siniflar[g.id].ad, `ad ${g.id}`);
-    assert.ok(W.MAP_META.groupStats[g.id], `istatistik ${g.id}`);
+    assert.ok(W.MAP_META.groupStats[g.id] && W.MAP_META.groupStats[g.id].km2 > 0, `istatistik ${g.id}`);
     for (const c of g.compareWith) assert.ok(ids.includes(c));
+  }
+  for (const [id, st] of Object.entries(W.MAP_META.groupStats)) {
+    if (!ids.includes(Number(id))) assert.equal(st.km2, 0, `arayüzde gizlenen grup ${id} sıfır olmalı`);
   }
 });
 
 test('keşif rotalarındaki iller ve gruplar geçerli', () => {
   const names = new Set(W.TURKEY_PROVINCES.map((p) => p.name));
+  const ids = new Set(W.ETHNIC_GROUPS.map((g) => g.id));
   for (const t of W.REGIONAL_TOURS) {
     for (const p of t.provinces) assert.ok(names.has(p), `${t.id}: ${p}`);
-    for (const g of t.groups) assert.ok(g >= 1 && g <= 16);
+    for (const g of t.groups) assert.ok(ids.has(g), `${t.id}: grup ${g}`);
   }
 });
 

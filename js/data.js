@@ -8,9 +8,10 @@
 
 window.SOURCES = {
   map: {
-    label: 'r/MapPorn — “Türkiye Etnik Haritası (kütüğe göre)”, 2022',
-    url: 'https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey',
-    note: 'Kaynak haritanın yazarı, yöntemi ve dayandığı veri yayımlanmamıştır. “Kütüğe göre” ifadesi kaynak haritanın kendi başlığıdır; bu proje tarafından doğrulanamaz.'
+    label: 'Haritaları Seviyorum / Martin J. Brabham (24 Şubat 2020) · ilk sürüm: Metin Can Babahan (2019)',
+    shortLabel: 'Haritaları Seviyorum / Martin J. Brabham (2020); ilk sürüm: Metin Can Babahan (2019)',
+    url: 'https://www.facebook.com/haritalariseviyorum/posts/yeni-bir-g%C3%BCncelleme-ile-t%C3%BCrkiye-etnisite-haritas%C4%B1-harita-i%C3%A7in-martin-j-brabham-t/206106744110237/',
+    note: 'İlk sürüm Haziran 2019’da Metin Can Babahan imzasıyla, “kütüğe göre” başlıklı güncellenmiş sürüm ise 24 Şubat 2020’de Facebook Haritaları Seviyorum sayfasında Martin J. Brabham adına yayımlanmıştır. Ayrıntılı köy kaynakçası ve yöntemi yayımlanmamıştır; “kütüğe göre” ifadesi kaynak haritanın kendi başlığıdır.'
   },
   boundaries: {
     label: 'geoBoundaries — Türkiye ADM1/ADM2 (CC BY 4.0)',
@@ -147,14 +148,6 @@ window.ETHNIC_GROUPS = [
     family: 'Ulahlar: Doğu Roman (Aromence) · Karakaçanlar: Yunanca konuşan göçer topluluk',
     summary: 'Kaynak haritanın lejantında yer alır. Elle doğrulamada yalnızca Edirne Havsa’daki tek nokta güvenilir bulundu; diğer turuncu pikseller kırmızı–sarı sınırlarının sıkıştırma artefaktıydı.',
     compareWith: [10, 13, 1]
-  },
-  {
-    id: 16,
-    name: 'Diğer',
-    color: '#808080',
-    family: '—',
-    summary: 'Kaynak haritanın lejantında yer alır, ancak harita üzerinde bu renge ait doğrulanabilir bir alan bulunamadı (gri tonlu adayların tümü kıyı, göl kenarı veya yazı artefaktıydı).',
-    compareWith: []
   }
 ];
 
