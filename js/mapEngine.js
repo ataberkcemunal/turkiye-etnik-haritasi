@@ -720,7 +720,7 @@
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      if (!isLoupe && this.layers.labels) {
+      if (this.layers.labels && !isLoupe) {
         ctx.fillStyle = pal.seaLabel;
         for (const s of vd.seaLabels) {
           if (s.minZoom && relZoom < s.minZoom) continue;
@@ -734,14 +734,6 @@
         for (const c of vd.countryLabels) {
           const pt = toScreen(c.x, c.y);
           ctx.fillText(c.name, pt.x, pt.y);
-        }
-      }
-      if (this.layers.labels && (relZoom >= 1.15 || isLoupe || isExport)) {
-        ctx.font = `italic 500 10px ${FONT_SERIF}`;
-        ctx.fillStyle = pal.lakeLabel;
-        for (const l of vd.lakeLabels) {
-          const pt = toScreen(l.x, l.y);
-          if (tryPlace(pt.x, pt.y, ctx.measureText(l.name).width + 4, 12)) ctx.fillText(l.name, pt.x, pt.y);
         }
       }
       ctx.restore();
@@ -763,6 +755,8 @@
 
       ctx.save();
       for (const { pt, isCapital, isHover, isMajor } of cand) {
+        // Şehir noktalarının kendisi de çakışma listesine işlenir (göl/ilçe adları noktanın üstüne binmesin)
+        placed.push({ x: pt.x - 6, y: pt.y - 6, w: 12, h: 12 });
         if (isCapital) {
           ctx.fillStyle = '#1A1613';
           ctx.strokeStyle = '#FBF8F2';
@@ -811,6 +805,29 @@
         ctx.fillText(label, pt.x, ly);
       }
       ctx.restore();
+
+      // Göl adları şehir etiketlerinden SONRA yerleştirilir (şehir adları ve noktalarıyla çakışmaz)
+      if (this.layers.labels && (relZoom >= 1.15 || isLoupe || isExport)) {
+        ctx.save();
+        ctx.font = `italic 600 9.5px ${FONT_SERIF}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        for (const l of vd.lakeLabels) {
+          const minZ = l.minZoom || 1.15;
+          if (!isLoupe && relZoom < minZ) continue;
+          const pt = toScreen(l.x, l.y);
+          if (!onScreen(pt)) continue;
+          const tw = ctx.measureText(l.name).width;
+          if (!tryPlace(pt.x, pt.y, tw + 10, 15)) continue;
+          ctx.strokeStyle = pal.lakeFill;
+          ctx.lineWidth = 2.8;
+          ctx.strokeText(l.name, pt.x, pt.y);
+          ctx.fillStyle = pal.lakeLabel;
+          ctx.fillText(l.name, pt.x, pt.y);
+        }
+        ctx.restore();
+      }
 
       if (this.layers.labels && (relZoom >= 2.15 || isLoupe)) {
         ctx.save();
