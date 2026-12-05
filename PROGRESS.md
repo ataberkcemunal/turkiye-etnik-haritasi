@@ -34,4 +34,5 @@
 - Mobilde dokunma ile ilçe seçimi yalnızca masaüstü öykünmesinde denendi; gerçek cihazda denenmeli.
 
 **Sonraki adım**
+- `duzeltmeler` dalı GitHub'a gönderildi (2026-12-05); PR açılıp `main`'e birleştirilince Pages güncellenir.
 - Gerçek mobil cihazda test; istenirse komşu ülkeler için daha ayrıntılı altlık.
