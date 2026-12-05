@@ -50,7 +50,7 @@
 
   const MAP_THEMES = {
     light: {
-      seaTop: '#C4DAE1', seaBottom: '#A6C4CF', coastHalo: 'rgba(235, 245, 248, 0.52)',
+      seaTop: '#C4DAE1', seaBottom: '#A6C4CF', outside: '#E3DED3', coastHalo: 'rgba(235, 245, 248, 0.52)',
       graticule: 'rgba(28, 52, 66, 0.11)', graticuleText: 'rgba(34, 58, 72, 0.7)',
       neighborFill: '#EAE4D7', neighborStroke: 'rgba(92, 84, 72, 0.42)', neighborBorder: 'rgba(110, 98, 82, 0.52)',
       turkeyDimFill: '#D6CFC1', turkeyBorder: 'rgba(30, 25, 21, 0.78)',
@@ -64,7 +64,7 @@
       select: '#111111', selectHalo: 'rgba(255,255,255,0.9)', hover: 'rgba(17,17,17,0.55)'
     },
     dark: {
-      seaTop: '#132433', seaBottom: '#0C1824', coastHalo: 'rgba(84, 152, 184, 0.16)',
+      seaTop: '#132433', seaBottom: '#0C1824', outside: '#0E141B', coastHalo: 'rgba(84, 152, 184, 0.16)',
       graticule: 'rgba(180, 212, 232, 0.08)', graticuleText: 'rgba(176, 200, 218, 0.62)',
       neighborFill: '#1B222C', neighborStroke: 'rgba(145, 160, 178, 0.24)', neighborBorder: 'rgba(155, 170, 188, 0.34)',
       turkeyDimFill: '#252E3A', turkeyBorder: 'rgba(242, 236, 224, 0.64)',
@@ -177,6 +177,17 @@
         const d = vd.groups[String(g.id)];
         if (d) this.paths.groups.set(g.id, new Path2D(d));
       }
+      // Altlığın kapsadığı kutu: görünüm bunun dışına kaydırılmaz (dışarısı veri yok, deniz değil)
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const n of vd.neighbors) {
+        const nums = n.d.match(/-?\d+(?:\.\d+)?/g);
+        for (let i = 0; i + 1 < nums.length; i += 2) {
+          const x = +nums[i], y = +nums[i + 1];
+          if (x < x0) x0 = x; if (x > x1) x1 = x;
+          if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+      }
+      this.extent = { x0, y0, x1, y1 };
     }
 
     // ---------------------------------------------------------------- dönüşümler
@@ -285,7 +296,9 @@
       const padX = Math.min(34, cw * 0.028);
       const padY = Math.min(74, ch * 0.105);
       this.fitScale = Math.max(0.2, Math.min((cw - padX * 2) / this.mapW, (ch - padY * 2) / this.mapH));
-      this.minScale = this.fitScale * 0.85;
+      const ext = this.extent;
+      const fillScale = Math.max(cw / (ext.x1 - ext.x0), ch / (ext.y1 - ext.y0));
+      this.minScale = Math.min(this.fitScale, Math.max(this.fitScale * 0.85, fillScale));
       this.maxScale = Math.max(10, this.fitScale * 14);
 
       if (resetFit || !this._initialized || wasAtFit) {
@@ -354,20 +367,16 @@
     }
 
     _clampView() {
-      const mw = this.mapW * this.scale;
-      const mh = this.mapH * this.scale;
-      if (mw < this.viewW) {
-        this.offsetX = Math.max(-mw * 0.25, Math.min(this.viewW - mw * 0.75, this.offsetX));
-      } else {
-        const m = Math.min(this.viewW * 0.65, mw * 0.45) * 0.3;
-        this.offsetX = Math.max(this.viewW - mw - m, Math.min(m, this.offsetX));
-      }
-      if (mh < this.viewH) {
-        this.offsetY = Math.max(-mh * 0.25, Math.min(this.viewH - mh * 0.75, this.offsetY));
-      } else {
-        const m = Math.min(this.viewH * 0.65, mh * 0.45) * 0.3;
-        this.offsetY = Math.max(this.viewH - mh - m, Math.min(m, this.offsetY));
-      }
+      // Görünüm altlık kutusunun içinde kalır; kutu görünümden küçükse ortalanır.
+      const { x0, y0, x1, y1 } = this.extent;
+      const s = this.scale;
+      const clampAxis = (off, view, a, b) => {
+        const lo = view - b * s; // b kenarı ekranın sağ/alt kenarına değer
+        const hi = -a * s;       // a kenarı ekranın sol/üst kenarına değer
+        return lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, off));
+      };
+      this.offsetX = clampAxis(this.offsetX, this.viewW, x0, x1);
+      this.offsetY = clampAxis(this.offsetY, this.viewH, y0, y1);
     }
 
     // ---------------------------------------------------------------- telemetri
@@ -492,6 +501,16 @@
       for (const b of this.paths.neighborBorders) ctx.stroke(b);
       ctx.setLineDash([]);
 
+      // Altlığın dışı (çok geniş/dar ekranlarda görünebilir): deniz gibi değil, nötr zemin
+      {
+        const e = this.extent, inset = 1;
+        const outside = new Path2D();
+        outside.rect(-offsetX / scale - 10, -offsetY / scale - 10, viewW / scale + 20, viewH / scale + 20);
+        outside.rect(e.x0 + inset, e.y0 + inset, e.x1 - e.x0 - inset * 2, e.y1 - e.y0 - inset * 2);
+        ctx.fillStyle = pal.outside;
+        ctx.fill(outside, 'evenodd');
+      }
+
       ctx.strokeStyle = pal.coastHalo;
       ctx.lineWidth = 7.5 / Math.sqrt(scale);
       ctx.stroke(this.paths.turkeyLand);
@@ -517,7 +536,7 @@
           if (!g) continue;
           ctx.fillStyle = g.color;
           if (cid === 1) {
-            // Türk halkları = kara alanı eksi diğer tüm gruplar
+            // Türkler = kara alanı eksi diğer tüm gruplar
             ctx.save();
             ctx.fill(this.paths.turkeyLand, 'nonzero');
             ctx.globalCompositeOperation = 'destination-out';

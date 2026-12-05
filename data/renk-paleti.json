@@ -2,7 +2,7 @@
   "_aciklama": "Kaynak haritadaki (source/kaynak-harita.webp) gerçek piksel tonlarından örneklenmiş prototipler. Kaynak harita yarı saydam bir katmanın altlık harita (orman, kent, yazı) üzerine bindirilmesiyle üretildiği için her grup birden çok tonla temsil edilir. 'ana' ton, sınır karışımı testinde kullanılır. Sınıf 0 = veri yok (yazı, su, beyaz), komşulardan doldurulur.",
   "siniflar": {
     "1": {
-      "ad": "Türk halkları",
+      "ad": "Türkler",
       "ana": [
         222,
         26,
