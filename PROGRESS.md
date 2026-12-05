@@ -80,3 +80,13 @@
 (ΔE 22, coğrafi olarak uzak); komşu gruplar arasında ΔE ≥ 54.
 
 **Açık:** koyu temada Arap siyahı arka plana yakın; tema başına renk gerekirse eklenebilir.
+
+## 2026-12-05 — Haritada gezinme performansı (dal: `kaynak-wikimedia`, kaydedilmedi)
+
+**Değişiklik:** `js/mapEngine.js` ağır taban katmanını (komşular, gruplar, il/ilçe sınırları, göller) görünümden %40
+kenar paylı bir ara tuvale bir kez çiziyor; kaydırmada bu tuval yalnızca kopyalanıyor, yakınlaştırma sürerken
+ölçekleniyor ve hareket durunca (200 ms) keskin olarak yeniden çiziliyor. Vurgu, etiketler, küme halkaları ve ölçek
+her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği kullanmıyor.
+
+**Doğrulama:** 1600×860 görünümde kare süresi kaydırmada ~4,8 ms, yakınlaştırmada ~4,4 ms; önbellek yenilemesi ~19 ms
+(yalnızca kenar payı aşılınca ya da hareket bitince). `node --test` 11/11.
