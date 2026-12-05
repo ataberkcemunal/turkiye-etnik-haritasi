@@ -8,6 +8,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build:data": "node tools/build-data.mjs",
+    "build:research": "node tools/build-research.mjs",
     "test": "node --test",
     "serve": "python -m http.server 8000"
   }
