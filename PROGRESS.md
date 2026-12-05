@@ -36,3 +36,19 @@
 **Sonraki adım**
 - `duzeltmeler` dalı GitHub'a gönderildi (2026-12-05); PR açılıp `main`'e birleştirilince Pages güncellenir.
 - Gerçek mobil cihazda test; istenirse komşu ülkeler için daha ayrıntılı altlık.
+
+## 2026-12-05 — Kaynak atfı Wikimedia Commons'a taşındı (dal: `kaynak-wikimedia`)
+
+**Değişiklikler**
+- Etnik harita kaynağı Reddit gönderisi yerine asıl eser olarak gösteriliyor: Chepny, “Ethnic Structure of
+  Turkish Republic”, Wikimedia Commons, 17.11.2021, CC BY-SA 4.0. Yazarın beyan ettiği kaynak (Nisanyanmap.com,
+  köylülerin ifadeleri) arayüze ve README'ye eklendi. Reddit gönderisinin aynı görselin küçültülmüş
+  yeniden paylaşımı olduğu karşılaştırmayla doğrulandı.
+- Lisans: türetilmiş etnik veri ve kaynak görsel CC BY-SA 4.0 olarak belirtildi (LICENSE, README, arayüz,
+  PNG çıktısı). Kod MIT olarak kaldı.
+- Kaynak görsel depoya eklendi (`source/kaynak-harita.webp`, `source/KAYNAK.md`); CI artık veriyi yeniden
+  üretip depodakiyle karşılaştırıyor.
+
+**Açık sorunlar / sonraki adım**
+- Commons'taki asıl dosya 3580×1504 (bizim kopya 2000×840). Daha yüksek çözünürlükten yeniden türetmek
+  doğruluğu artırabilir, ancak elle doğrulama koordinatları ve eşikler yeniden ayarlanmalıdır.

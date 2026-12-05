@@ -786,7 +786,7 @@
     const names = [...state.selectedGroups].map((id) => groupById.get(id).name);
     const where = state.activeDistrict >= 0 ? districtLabel(districts[state.activeDistrict]) : state.activeProvince ? state.activeProvince.name : '';
     const subtitle = [names.length ? `Seçili: ${names.join(', ')}` : 'Tüm gruplar', where].filter(Boolean).join(' · ');
-    const footer = `Alanlar haritada boyanan yüzeydir, nüfus oranı değildir. Kaynak harita: ${SOURCES.map.url}\nSınırlar: geoBoundaries (CC BY 4.0) · Uygulama: github.com/ataberkcemunal/turkiye-etnik-haritasi`;
+    const footer = `Alanlar haritada boyanan yüzeydir, nüfus oranı değildir. Etnik harita: ${SOURCES.map.short}, uyarlanmıştır — commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png\nSınırlar: geoBoundaries (CC BY 4.0) · Bu görüntü CC BY-SA 4.0 lisanslıdır · github.com/ataberkcemunal/turkiye-etnik-haritasi`;
     const blob = await engine.exportViewPng('Türkiye Etnik Haritası (kaynak: “kütüğe göre”)', subtitle, footer);
     if (!blob) {
       showToast('PNG oluşturulamadı');

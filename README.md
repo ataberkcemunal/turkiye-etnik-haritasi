@@ -2,13 +2,13 @@
 
 🌐 **Canlı sürüm (GitHub Pages):** https://ataberkcemunal.github.io/turkiye-etnik-haritasi/
 
-2022'de Reddit r/MapPorn'da paylaşılan **“Türkiye Etnik Haritası (kütüğe göre)”** görselinin, 81 il ve 973 ilçe
+Wikimedia Commons'taki **“Türkiye Etnik Haritası (kütüğe göre)”** görselinin ([Chepny, 2021, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)), 81 il ve 973 ilçe
 sınırıyla eşleştirilmiş, eşit alanlı (km²) ölçümlerle incelenebilen etkileşimli sürümü. Bağımlılık ve derleme
 adımı gerektirmeyen statik bir sayfadır.
 
 > **Önemli:** Bu proje etnik dağılım verisi üretmez; tek bir kaynak görseli dijitalleştirir ve görselleştirir.
-> Kaynak haritanın yazarı, yöntemi ve dayandığı veri yayımlanmamıştır. “Kütüğe göre” ifadesi kaynak haritanın
-> kendi başlığıdır ve doğrulanamaz. Gösterilen yüzdeler **boyalı yüzeyin payıdır, nüfus oranı değildir.**
+> Kaynak haritanın yazarı kaynak olarak Nisanyanmap.com'u ve köylülerin ifadelerini gösterir; ayrıntılı yöntem ve
+> köy düzeyinde veri yayımlanmamıştır. “Kütüğe göre” ifadesi haritanın kendi başlığıdır ve doğrulanamaz. Gösterilen yüzdeler **boyalı yüzeyin payıdır, nüfus oranı değildir.**
 
 ## Özellikler
 
@@ -32,7 +32,7 @@ python -m http.server 8000   # ya da herhangi bir statik sunucu
 ## Veri hattı
 
 Uygulamanın okuduğu `js/generated/*.js` dosyaları depoya dahildir; yeniden üretmek gerekmez.
-Yeniden üretmek için kaynak görsel (`source/kaynak-harita.webp`, telif nedeniyle depoya konmaz) gerekir:
+Yeniden üretmek için kaynak görsel depodadır (`source/kaynak-harita.webp`, bkz. `source/KAYNAK.md`):
 
 ```bash
 python tools/decode_source.py source/kaynak-harita.webp build/kaynak.ppm   # Pillow gerekir
@@ -68,9 +68,11 @@ node --test
 ## Kaynaklar ve lisanslar
 
 - Uygulama kodu: [MIT](LICENSE).
-- Etnik harita: [r/MapPorn — Ethnic map of Turkey](https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey).
-  Görselin lisansı belirtilmemiştir; türetilmiş sınıf rasteri ve poligonlar bu görsele dayanır ve kodun MIT
-  lisansı kapsamında değildir. Kaynak görsel depoya konmaz.
+- Etnik harita: Chepny, [“Ethnic Structure of Turkish Republic”](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png), Wikimedia Commons, 2021,
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bu projede yeniden sınıflandırılmış, küçük
+  gruplar elle düzeltilmiş ve il/ilçe sınırlarıyla eşleştirilmiştir. Türetilmiş etnik veri (`js/generated/`,
+  `data/renk-paleti.json`, `data/manuel-inceleme.json`, `data/uretilen-ozet.json`) ve kaynak görsel aynı lisansla,
+  **CC BY-SA 4.0** altında paylaşılır.
 - İl ve ilçe sınırları: [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0).
 - Grup tanımları için genel başvuru: P. A. Andrews (ed.), *Ethnic Groups in the Republic of Turkey*,
   Wiesbaden: Reichert, 1989; nüfus ölçeği için [KONDA, Toplumsal Yapı Araştırması (2006)](https://konda.com.tr/report/97/who-are-we-social-structure-survey).
