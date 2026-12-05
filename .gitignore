@@ -6,6 +6,5 @@ Desktop.ini
 .vscode/
 .idea/
 build/
-source/*.webp
 source/*.png
 source/*.jpg

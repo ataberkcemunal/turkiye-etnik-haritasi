@@ -8,9 +8,11 @@
 
 window.SOURCES = {
   map: {
-    label: 'r/MapPorn — “Türkiye Etnik Haritası (kütüğe göre)”, 2022',
-    url: 'https://www.reddit.com/r/MapPorn/comments/zdetyl/ethnic_map_of_turkey',
-    note: 'Kaynak haritanın yazarı, yöntemi ve dayandığı veri yayımlanmamıştır. “Kütüğe göre” ifadesi kaynak haritanın kendi başlığıdır; bu proje tarafından doğrulanamaz.'
+    label: 'Chepny, “Ethnic Structure of Turkish Republic” (Türkiye Etnik Haritası, kütüğe göre), Wikimedia Commons, 2021, CC BY-SA 4.0',
+    short: 'Chepny / Wikimedia Commons (CC BY-SA 4.0)',
+    url: 'https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png',
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    note: 'Yazar kaynak olarak Nisanyanmap.com ve “Türkiye’nin tüm illerindeki köylülerin ifadeleri”ni gösterir; ayrıntılı yöntem ve köy düzeyinde veri yayımlanmamıştır. “Kütüğe göre” ifadesi haritanın kendi başlığıdır; bu proje tarafından doğrulanamaz.'
   },
   boundaries: {
     label: 'geoBoundaries — Türkiye ADM1/ADM2 (CC BY 4.0)',
