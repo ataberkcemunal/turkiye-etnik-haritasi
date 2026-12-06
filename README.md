@@ -18,8 +18,8 @@ adımı gerektirmeyen statik bir sayfadır.
 - **Veri & Yöntem** içinde 81 il ve 973 ilçeyi kapsayan dizin, kayıt durumu, literatür bulguları ve ortak kaynakça. Dizin kapsamı ve yerel kanıt sayıları ayrı gösterilir.
 - Grup filtreleri, küme halkaları, katmanlar
 - Arama: il, ilçe, plaka (`6` → Ankara), grup (alt grup adları dahil: `Çerkes`, `Hemşin`, `Nusayri`…); Türkçe karakterlere duyarsız
-- Ekrandaki görünümü PNG olarak indirme
-- Açık/koyu tema (sistem tercihini izler), klavye ile kullanım, `prefers-reduced-motion` desteği
+- PNG indirme. İl veya ilçe seçildiğinde çıktı o yere odaklanır ve yerel alan dağılımını, araştırma kayıtlarını ve kaynaklarını içerir. Seçim yoksa ekrandaki görünüm indirilir.
+- Varsayılan açık tema, üst çubuktan seçilebilen ve kaydedilen koyu tema, klavye ile kullanım ve `prefers-reduced-motion` desteği
 
 ## Çalıştırma
 
@@ -60,6 +60,7 @@ Logo: `node tools/build-logo.mjs` siluetini haritanın kara sınırından üreti
 ## Bilinen sınırlamalar
 
 - **Harita kaynağı:** Boyalı alan tek bir görselden ölçülür. Bir rengin kapsamı görselin sınıflandırmasını izler. Ayrı topluluk profillerinde literatür ve kimlik konusundaki farklı sınıflandırmalar ele alınır.
+- **Göller ve barajlar:** İdari alan, kaynak sınır poligonunun tamamını kapsar. Altlıkta işaretlenen göl ve barajlar boyalı kara alanı hesabından çıkarılır.
 - **Çözünürlük:** Kaynak görsel Wikimedia Commons’taki özgün 3580×1504 kayıpsız kopyadır; bir piksel kabaca 0,35 km²’dir. Kaynakta küçük noktalarla gösterilen köyler yaklaşık konumdadır; tek köy ölçeğinden küçük ayrıntılar sınırlıdır.
 - **Renk ayrıştırma:** Kaynak harita yarı saydam bir katmanın OSM altlığı (orman, kent, yazı) üzerine bindirilmesiyle üretildiğinden bazı tonlar kesişimlerde belirsizleşebilir. Küçük gruplar 4×–8× büyütmede tek tek gözle doğrulandı; büyük grupların sınırlarında piksel düzeyinde hata olabilir. Kaynak 3580×1504 görselde Çukurova ve Manavgat’ta yer alan 5 küçük gri (“Diğer”) işaret arayüzdeki 15 grup lejantına dahil edilmemiş (0 km²), ilgili il/ilçe notlarında belirtilmiştir.
 - **Tarihsel veri:** 1965 tablosu sayımın dil kategorilerini iletir. Tarihsel idari sınırlar, bugünkü il veya ilçe sınırlarına geriye doğru uygulanmaz.
