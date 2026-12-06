@@ -5,7 +5,6 @@
   'use strict';
 
   const groups = window.ETHNIC_GROUPS;
-  const tours = window.REGIONAL_TOURS;
   const meta = window.MAP_META;
   const stats = window.ATLAS_STATS;
   const SOURCES = window.SOURCES;
@@ -85,9 +84,6 @@
     workspace: document.querySelector('.workspace'),
     mapStage: $('mapStage'),
     mapCanvas: $('mapCanvas'),
-    loupeLens: $('loupeLens'),
-    loupeCanvas: $('loupeCanvas'),
-    loupeTag: $('loupeTag'),
     legendRail: $('legendRail'),
     legendList: $('legendList'),
     activeCountBadge: $('activeCountBadge'),
@@ -96,7 +92,6 @@
     activeFiltersBar: $('activeFiltersBar'),
     filterChips: $('filterChips'),
     btnClearFiltersStage: $('btnClearFiltersStage'),
-    toursScroll: $('toursScroll'),
     telemetrySwatch: $('telemetrySwatch'),
     telemetryName: $('telemetryName'),
     telemetryCity: $('telemetryCity'),
@@ -109,8 +104,6 @@
     globalSearch: $('globalSearch'),
     btnClearSearch: $('btnClearSearch'),
     searchDropdown: $('searchDropdown'),
-    btnLoupeTop: $('btnLoupeTop'),
-    btnLoupeMap: $('btnLoupeMap'),
     btnTogglePins: $('btnTogglePins'),
     btnLayers: $('btnLayers'),
     layersPopover: $('layersPopover'),
@@ -137,11 +130,9 @@
 
   const state = {
     selectedGroups: new Set(),
-    activeTourId: null,
     activeProvince: null,
     activeDistrict: -1,
     mode: 'highlight',
-    loupe: false,
     showPins: false,
     searchIndex: -1,
     searchResults: [],
@@ -160,9 +151,6 @@
   const engine = new window.AtlasMapEngine({
     canvas: els.mapCanvas,
     stage: els.mapStage,
-    loupeCanvas: els.loupeCanvas,
-    loupeEl: els.loupeLens,
-    loupeTag: els.loupeTag,
     onTelemetry: updateTelemetry,
     onProvinceClick: (prov) => selectProvince(prov, { fly: true }),
     onMapClick: (hit) => {
@@ -221,8 +209,6 @@
   }
 
   function toggleGroupSelection(id) {
-    state.activeTourId = null;
-    updateTourPills();
     if (state.selectedGroups.has(id)) state.selectedGroups.delete(id);
     else {
       state.selectedGroups.add(id);
@@ -249,12 +235,10 @@
 
   function clearAllFilters(resetCamera = false) {
     state.selectedGroups.clear();
-    state.activeTourId = null;
     clearSelection();
     engine.setHoverGroup(null);
     engine.setSelectedGroups(state.selectedGroups);
     renderLegend();
-    updateTourPills();
     if (resetCamera) engine.resetView(true);
   }
 
@@ -334,90 +318,6 @@
         setExactGroups([gid], gstat(gid).pct < 1.2 ? 'beacon' : 'highlight');
       })
     );
-  }
-
-  function sumComposition(list) {
-    const km = new Map();
-    let total = 0;
-    for (const comp of list) for (const [id, , k] of comp) { km.set(id, (km.get(id) || 0) + k); total += k; }
-    return [...km.entries()].map(([id, k]) => [id, (k / total) * 100, k]).sort((a, b) => b[2] - a[2]);
-  }
-
-  // ------------------------------------------------------------------ keşif rotaları
-  function tourBounds(t) {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const name of t.provinces) {
-      const p = engine.provinceByName.get(name);
-      if (!p) continue;
-      x0 = Math.min(x0, p.bb[0]); y0 = Math.min(y0, p.bb[1]); x1 = Math.max(x1, p.bb[2]); y1 = Math.max(y1, p.bb[3]);
-    }
-    return [x0, y0, x1, y1];
-  }
-
-  function renderTours() {
-    els.toursScroll.innerHTML = '';
-    for (const t of tours) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'tour-pill';
-      b.dataset.tourId = t.id;
-      b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = `<span class="tour-dots" aria-hidden="true">${t.groups.slice(0, 4).map((id) => `<span data-gid-bg="${id}" style="background:${groupColor(groupById.get(id))}"></span>`).join('')}</span><span>${esc(t.title)}</span>`;
-      b.addEventListener('click', () => activateTour(t));
-      els.toursScroll.appendChild(b);
-    }
-  }
-
-  function updateTourPills() {
-    els.toursScroll.querySelectorAll('.tour-pill').forEach((p) => {
-      const on = p.dataset.tourId === state.activeTourId;
-      p.classList.toggle('active', on);
-      p.setAttribute('aria-pressed', String(on));
-    });
-  }
-
-  function activateTour(t) {
-    if (state.activeTourId === t.id) {
-      clearAllFilters(true);
-      closeDrawer();
-      return;
-    }
-    state.activeTourId = t.id;
-    clearSelection();
-    setExactGroups(t.groups, 'beacon');
-    updateTourPills();
-    engine.flyToBounds(...tourBounds(t));
-    openTourDrawer(t);
-  }
-
-  function openTourDrawer(t) {
-    const comp = sumComposition(t.provinces.map((n) => stats.provinces[engine.provinceByName.get(n).index].comp));
-    const totalKm2 = t.provinces.reduce((s, n) => s + engine.provinceByName.get(n).km2, 0);
-    const provChips = t.provinces.map((n) => `<button type="button" class="action-chip" data-prov-name="${esc(n)}">${esc(n)}</button>`).join('');
-    openDrawer('Keşif Rotası', `
-      <div>
-        <h3 class="profile-title">${esc(t.title)}</h3>
-        <p class="profile-family">${esc(t.subtitle)}</p>
-      </div>
-      <div class="drawer-section">
-        <h4>Bölgedeki alan dağılımı (${formatKm2(totalKm2)})</h4>
-        ${compositionHtml(comp)}
-      </div>
-      <div class="drawer-section"><h4>İller</h4><div class="chip-wrap">${provChips}</div></div>
-      <div class="drawer-cta-row">
-        <button type="button" class="primary-btn" id="btnTourOriginal">${state.mode === 'original' ? 'Grupları vurgula' : 'Orijinal renklerle gör'}</button>
-        <button type="button" class="secondary-btn" id="btnTourReset">Tüm harita</button>
-      </div>`);
-    bindCompositionRows();
-    bindProvinceChips();
-    $('btnTourOriginal').addEventListener('click', (e) => {
-      setMode(state.mode === 'original' ? 'beacon' : 'original');
-      e.currentTarget.textContent = state.mode === 'original' ? 'Grupları vurgula' : 'Orijinal renklerle gör';
-    });
-    $('btnTourReset').addEventListener('click', () => {
-      clearAllFilters(true);
-      closeDrawer();
-    });
   }
 
   // ------------------------------------------------------------------ telemetri
@@ -590,9 +490,7 @@
     if (!prov) return;
     state.activeProvince = prov;
     state.activeDistrict = -1;
-    state.activeTourId = null;
     engine.setActiveProvince(prov);
-    updateTourPills();
     renderActiveChips();
     if (fly) engine.flyToBounds(...prov.bb);
 
@@ -638,9 +536,7 @@
     const prov = engine.provinceByName.get(d.p);
     state.activeProvince = prov;
     state.activeDistrict = k;
-    state.activeTourId = null;
     engine.setActiveDistrict(k);
-    updateTourPills();
     renderActiveChips();
     if (fly) engine.flyTo(d.x, d.y, Math.max(3.5, Math.min(8, 60 / Math.sqrt(Math.max(d.a, 30)) * 2.2)));
 
@@ -686,8 +582,7 @@
     groups: groups.map((g) => ({ g, n: normalizeTr(g.name), aliases: normalizeTr((profileByName.get(g.name)?.aliases ?? []).join(' ')) })),
     communityProfiles: research.groups.map((p) => ({ p, n: normalizeTr(p.name), aliases: normalizeTr((p.aliases ?? []).join(' ')) })),
     provinces: provinces.map((p) => ({ p, n: normalizeTr(p.name), r: normalizeTr(p.region) })),
-    districts: districts.map((d, k) => ({ d, k, n: normalizeTr(d.n), full: normalizeTr(`${d.p} ${d.n}`) })),
-    tours: tours.map((t) => ({ t, n: normalizeTr(`${t.title} ${t.subtitle}`) }))
+    districts: districts.map((d, k) => ({ d, k, n: normalizeTr(d.n), full: normalizeTr(`${d.p} ${d.n}`) }))
   };
 
   function runSearch(raw) {
@@ -716,12 +611,11 @@
       type: 'district', item: d, k, label: d.n,
       rank: rankName(n, q) >= 0 ? rankName(n, q) : full.includes(q) ? 4 : -1
     })), 7);
-    const mTours = plate ? [] : take(searchIndex.tours.map(({ t, n }) => ({ type: 'tour', item: t, label: t.title, rank: rankName(n, q) })), 3);
 
     // Tam eşleşen il ve ilçeler (ör. "Merkez" olmayan aynı adlı ilçeler) üstte
-    state.searchResults = [...mProv, ...mGroups, ...mProfiles, ...mDist, ...mTours];
+    state.searchResults = [...mProv, ...mGroups, ...mProfiles, ...mDist];
     state.searchIndex = state.searchResults.length ? 0 : -1;
-    renderSearchDropdown({ mGroups, mProv, mDist, mTours, mProfiles });
+    renderSearchDropdown({ mGroups, mProv, mDist, mProfiles });
   }
 
   function hideSearch() {
@@ -732,12 +626,12 @@
     state.searchIndex = -1;
   }
 
-  function renderSearchDropdown({ mGroups, mProv, mDist, mTours, mProfiles }) {
+  function renderSearchDropdown({ mGroups, mProv, mDist, mProfiles }) {
     els.searchDropdown.innerHTML = '';
     els.globalSearch.setAttribute('aria-expanded', 'true');
     els.searchDropdown.classList.remove('hidden');
     if (!state.searchResults.length) {
-      els.searchDropdown.innerHTML = '<div class="search-empty" role="status">Eşleşen il, ilçe, grup veya rota bulunamadı.</div>';
+      els.searchDropdown.innerHTML = '<div class="search-empty" role="status">Eşleşen il, ilçe veya grup bulunamadı.</div>';
       return;
     }
     let idx = 0;
@@ -766,7 +660,6 @@
     section('Kaynak harita renkleri', mGroups, (e) => `<span class="search-item-left"><span class="swatch-dot" data-gid-bg="${e.item.id}" style="background:${groupColor(e.item)}"></span><span>${esc(e.item.name)}</span></span><span class="search-item-meta">${formatPct(gstat(e.item.id).pct)}</span>`);
     section('Topluluk profilleri', mProfiles, (e) => `<span class="search-item-left">${esc(e.item.name)}</span>`);
     section('İlçeler', mDist, (e) => `<span class="search-item-left"><span class="search-plate">${e.item.pl}</span><span>${esc(e.item.n)}</span></span><span class="search-item-meta">${esc(e.item.p)}</span>`);
-    section('Keşif rotaları', mTours, (e) => `<span class="search-item-left"><span>${esc(e.item.title)}</span></span><span class="search-item-meta">Rota</span>`);
     updateSearchHighlight();
   }
 
@@ -798,8 +691,6 @@
       selectProvince(entry.item, { fly: true });
     } else if (entry.type === 'district') {
       selectDistrict(entry.k, { fly: true });
-    } else if (entry.type === 'tour') {
-      activateTour(entry.item);
     }
   }
 
@@ -851,21 +742,12 @@
   );
 
   // ------------------------------------------------------------------ araçlar
-  function toggleLoupe(force) {
-    state.loupe = typeof force === 'boolean' ? force : !state.loupe;
-    engine.setLoupeActive(state.loupe);
-    els.btnLoupeTop.setAttribute('aria-pressed', String(state.loupe));
-    els.btnLoupeMap.setAttribute('aria-pressed', String(state.loupe));
-  }
-
   function togglePins(force) {
     state.showPins = typeof force === 'boolean' ? force : !state.showPins;
     engine.setShowPins(state.showPins);
     els.btnTogglePins.setAttribute('aria-pressed', String(state.showPins));
   }
 
-  els.btnLoupeTop.addEventListener('click', () => toggleLoupe());
-  els.btnLoupeMap.addEventListener('click', () => toggleLoupe());
   els.btnTogglePins.addEventListener('click', () => togglePins());
   els.btnZoomIn.addEventListener('click', () => engine.zoomBy(1.4));
   els.btnZoomOut.addEventListener('click', () => engine.zoomBy(1 / 1.4));
@@ -1106,7 +988,6 @@
     if (e.key === 'Escape') {
       if (els.legendRail.classList.contains('open')) toggleMobileLegend(false);
       else if (!els.layersPopover.classList.contains('hidden')) setLayersOpen(false);
-      else if (state.loupe) toggleLoupe(false);
       else if (!els.inspectorDrawer.classList.contains('hidden')) closeDrawer();
       else if (state.selectedGroups.size || state.activeProvince) clearAllFilters(false);
       else return;
@@ -1116,7 +997,6 @@
     if (isTyping(document.activeElement)) return;
     const k = e.key;
     if (k === '/') { e.preventDefault(); els.globalSearch.focus(); }
-    else if (k === 'l' || k === 'L') toggleLoupe();
     else if (k === 'p' || k === 'P') togglePins();
     else if (k === '+' || k === '=') engine.zoomBy(1.35);
     else if (k === '-' || k === '_') engine.zoomBy(1 / 1.35);
@@ -1124,14 +1004,6 @@
     else return;
   });
 
-  els.toursScroll.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      e.preventDefault();
-      els.toursScroll.scrollLeft += e.deltaY;
-    }
-  }, { passive: false });
-
   renderLegend();
-  renderTours();
   setMode('highlight');
 })();
