@@ -936,7 +936,9 @@
       for (const k of nice) if (k / kmPerPx >= 58) { km = k; break; }
       const barW = km / kmPerPx;
       const bx = 22;
-      const by = isExport ? viewH - 22 : viewH - 96;
+      // Sol alt köşe, sağ alttaki durum kutusuyla aynı hizada. Dar ekranda kutu içeriğe göre sola doğru
+      // genişleyebildiği için ölçek onun üstüne alınır.
+      const by = isExport ? viewH - 22 : viewW < 760 ? viewH - 62 : viewH - 25;
       if (by < 40) return;
       ctx.save();
       ctx.fillStyle = pal.scaleBg;
