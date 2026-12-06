@@ -901,7 +901,10 @@
     });
     const count = matched.reduce((sum, entry) => sum + entry.shown.length, 0);
     els.researchFilterCount.textContent = `${matched.length} il · ${count} ilçe`;
-    els.researchDirectoryList.innerHTML = matched.map(({ p, findings, shown, open }) => `
+    // İlçe listeleri yalnızca açıkken üretilir (kapalıyken ~12.000 öğe sayfada boşuna bekliyordu ve kaydırmayı
+    // ağırlaştırıyordu); kapalı listeler ilk açıldıklarında doldurulur.
+    shownDistricts = matched.map((entry) => entry.shown);
+    els.researchDirectoryList.innerHTML = matched.map(({ p, findings, shown, open }, i) => `
       <article class="research-prov-card">
         <div class="research-prov-head">
           <button type="button" class="research-prov-title" data-res-prov="${esc(p.name)}">
@@ -910,17 +913,26 @@
           <a class="source-link small" href="research/iller/${esc(p.plate)}.md">Ayrıntılı kayıt</a>
         </div>
         ${findingsHtml(findings)}
-        <details class="research-dist-details"${open ? ' open' : ''}>
+        <details class="research-dist-details" data-dist-i="${i}"${open ? ' open' : ''}>
           <summary>İlçe kayıtları (${shown.length})</summary>
-          <ul class="research-dist-list">${shown.map(({ d, k, findings: local }) => `
-            <li>
-              <button type="button" class="link-btn research-dist-link" data-res-district="${k}">${esc(d.m ? `${d.n} (merkez)` : d.n)}</button>
-              ${local ? findingsHtml(local) : '<span class="muted small"> · Yerel kanıt bekleniyor</span>'}
-            </li>`).join('')}
-          </ul>
+          <ul class="research-dist-list">${open ? districtItemsHtml(shown) : ''}</ul>
         </details>
       </article>`).join('') || '<p class="search-empty">Eşleşen il veya ilçe kaydı bulunamadı.</p>';
   }
+
+  let shownDistricts = [];
+  const districtItemsHtml = (shown) => shown.map(({ d, k, findings: local }) => `
+    <li>
+      <button type="button" class="link-btn research-dist-link" data-res-district="${k}">${esc(d.m ? `${d.n} (merkez)` : d.n)}</button>
+      ${local ? findingsHtml(local) : '<span class="muted small"> · Yerel kanıt bekleniyor</span>'}
+    </li>`).join('');
+  // toggle olayı kabarcıklanmaz; yakalama aşamasında liste düzeyinde dinlenir.
+  els.researchDirectoryList.addEventListener('toggle', (event) => {
+    const det = event.target;
+    if (!det.open || !det.matches?.('details[data-dist-i]')) return;
+    const list = det.querySelector('.research-dist-list');
+    if (!list.childElementCount) list.innerHTML = districtItemsHtml(shownDistricts[Number(det.dataset.distI)] ?? []);
+  }, true);
 
   function renderResearchSources() {
     const researchDate = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(research.date));

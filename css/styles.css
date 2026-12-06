@@ -1341,9 +1341,9 @@ html, body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(10, 14, 20, 0.62);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  /* Bulanıklık yok: tam ekran backdrop-filter, uzun içerik kaydırılırken her karede yeniden hesaplanıp kasma ve
+     anlık boş karelere yol açıyordu. */
+  background: rgba(10, 14, 20, 0.72);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -1389,6 +1389,7 @@ html, body {
 
 .modal-content {
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 20px 22px 24px;
 }
 
