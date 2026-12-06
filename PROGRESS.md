@@ -315,3 +315,8 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - Veri & Yöntem penceresinin başlığının altına ve README'nin başına "Hazırlayan: Ataberk Cem Ünal · GitHub" eklendi.
   Hassas konu nedeniyle ad bilinçli olarak üst başlığa, lejanta ve PNG çıktısına konmadı. LICENSE değişmedi.
 - 1280 px masaüstü ve 375 px mobilde denendi (mobilde tek satır).
+
+## 2026-12-07 — Arama örnekleri
+
+- Arama kutusundaki örnekler "62, Lazlar, Midyat" → "33, Türkler, İskenderun" (üçü de azınlık odaklıydı; aynı üç
+  arama türü — plaka, grup, ilçe — daha tarafsız örneklerle). Üçü de sonuç veriyor; 375 px'te sığıyor (292/295 px).
