@@ -118,6 +118,8 @@
       this.maxScale = 12;
       this.offsetX = 0;
       this.offsetY = 0;
+      /** İlk sığdırmada haritanın yukarı kaydırılacağı piksel (alttaki katmanlar haritayı örtmesin). */
+      this.fitLift = 0;
 
       this.theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -301,7 +303,7 @@
         this._initialized = true;
         this.scale = this.fitScale;
         this.offsetX = (cw - this.mapW * this.scale) / 2;
-        this.offsetY = (ch - this.mapH * this.scale) / 2 - 10;
+        this.offsetY = (ch - this.mapH * this.scale) / 2 - 10 - this.fitLift;
         this._clampView();
       } else if (this.flight) {
         this.flight.x1 += (cw - oldW) / 2;
@@ -327,7 +329,7 @@
 
     resetView(animate = true) {
       const s = this.fitScale;
-      this._goTo((this.viewW - this.mapW * s) / 2, (this.viewH - this.mapH * s) / 2 - 10, s, animate ? 420 : 0);
+      this._goTo((this.viewW - this.mapW * s) / 2, (this.viewH - this.mapH * s) / 2 - 10 - this.fitLift, s, animate ? 420 : 0);
     }
 
     flyTo(mapX, mapY, relativeZoom = 3.0) {
@@ -380,16 +382,17 @@
     }
 
     _clampView() {
-      // Görünüm altlık kutusunun içinde kalır; kutu görünümden küçükse ortalanır.
+      // Görünüm altlık kutusunun içinde kalır; kutu görünümden küçükse ortalanır
+      // (dikeyde fitLift kadar yukarıda, alttaki katmanlar haritayı örtmesin diye).
       const { x0, y0, x1, y1 } = this.extent;
       const s = this.scale;
-      const clampAxis = (off, view, a, b) => {
+      const clampAxis = (off, view, a, b, lift = 0) => {
         const lo = view - b * s; // b kenarı ekranın sağ/alt kenarına değer
         const hi = -a * s;       // a kenarı ekranın sol/üst kenarına değer
-        return lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, off));
+        return lo > hi ? Math.max(hi, (lo + hi) / 2 - lift) : Math.min(hi, Math.max(lo, off));
       };
       this.offsetX = clampAxis(this.offsetX, this.viewW, x0, x1);
-      this.offsetY = clampAxis(this.offsetY, this.viewH, y0, y1);
+      this.offsetY = clampAxis(this.offsetY, this.viewH, y0, y1, this.fitLift);
     }
 
     // ---------------------------------------------------------------- telemetri
