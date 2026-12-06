@@ -167,3 +167,56 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 - PR #6 lejant ve Veri & Yöntem alan çubuklarını ortak doğrusal ölçeğe döndürür. `index.html` içindeki CSS ve uygulama JavaScript dosyalarının sürüm sorguları yenilendi.
 - `node --test` 14/14 ve `node --check js/app.js` geçti. Chrome’da 1440 px masaüstü ve 375 px mobil görünümde lejant ve analiz çubuklarının sıralaması ve ölçeği doğrulandı.
 - Sonraki adım GitHub Pages yayınını doğrulamak. Yerel kontrolde açık sorun görülmedi.
+
+## 2026-12-06 — Bağımsız araştırma ve veri denetiminin ilk sürümü
+
+- 181 kaynak, 42 topluluk profili, 24 il ve 282 ilçeye ait yerel bulgular kaynak, dönem ve güven düzeyiyle kaydedildi. 81 il ve 973 ilçe için ayrı araştırma durumları ve karşılaştırma kayıtları üretildi ([dizin](research/README.md), [rapor](research/RAPOR.md)).
+- Karakeçili ilçe adı resmî yazıma getirildi. Tarihsel anadil tablosu 67 eski il için ayrı bir bağlama alındı. Tokat ve Tunceli sayım notları ile Silopi’de Herbol eşleştirmesi düzeltildi. Afyonkarahisar ve Artvin aktarım farkları işaretlendi.
+- Kaynak görsel RGB düzeyinde doğrulandı, harita ve araştırma verileri yeniden üretildi, 17 test geçti. Chrome’da 1440 ve 375 pikselde harita, arama, profiller, kaynaklar ve araştırma dizini kontrol edildi.
+- Açık işler yerel kanıtı kaydedilmemiş 57 il ve 691 ilçenin incelemesi, yalnız tek dönemi kapsayan kayıtların genişletilmesi, 1965 sayımındaki uyuşmazlıkların asıl ciltte kontrolü ve idari poligonların resmî paftalarla karşılaştırılmasıdır.
+
+## 2026-12-06 — Öncelikli ilçe iddialarının ikinci turu
+
+- 21 sayısal not ve 6 çoğunluk ifadesi elle denetlendi. Yirmi sayısal ilçe veya kırsal pay iddiası, altı çoğunluk ifadesiyle birlikte doğrulanamadı. Gümüşhane örneği tarihsel il anadil tablosuyla destekleniyor. 229 eski not sonraki inceleme için sözcük temelli ön elemede işaretli.
+- Kaynaklı yerel bulgu bulunan ilçe sayısı 282’den 304’e, merkezi kayıt sayısı 181’den 227’ye yükseldi. [İlçe bazlı gerekçeler ve kaynaklar](research/ILCE-IDDIALARI.md)
+- Denetim sonuçları ilçe profiline, JSON’a ve Markdown raporlarına işlendi. 18 test geçti. Chrome’da masaüstü ve 375 px görünümde harita, arama, bulgular ve ilçe denetim notu çalıştı.
+- Afyonkarahisar ve Artvin için kullanılan tarihsel aktarımlar arasındaki uyuşmazlık açık. Asıl cildin ilgili tablosunun erişilebilir bir kopyası bu turda bulunamadı.
+
+## 2026-12-06 — Yerel kaynak taramasının üçüncü turu
+
+- 3 il profili ve 123 ilçe için ilk yerel kayıt, 10 ilçe için ek bulgu girildi. Kaynakça 288 kayda ulaştı. İlk kaydı eklenen 5 ilçede düşük güvenli dilbilim derlemesi ön kayıt olarak işaretlendi. [Üçüncü tur kapsamı](research/UCUNCU-TUR.md)
+- 7 eski çoğunluk iddiası elle değerlendirildi. Dönem, sınır veya ölçüm birimi eşleşmediği için iddialar doğrulanamadı. Birikimli sonuç 21 sayısal ve 13 nitel iddia denetimi. [İddia denetimi](research/ILCE-IDDIALARI.md)
+- 18 test geçti. Chrome’da 1440 ve 375 piksel genişlikte 973 ilçelik dizin, Hazro’nun tarihsel bulgusu, denetim notu ve üçüncü tur rapor bağlantısı doğrulandı.
+- Yerel kayıt 54 il profili ve 546 ilçe için bekliyor. Sözcük taramasından kalan 222 eski notun elle incelenmesi gerekiyor. Toplu HTTP denetimi 207 bağlantı için 2xx yanıtı verdi.
+
+## 2026-12-06 — Yerel kaynak taramasının dördüncü turu
+
+- 1 il profili ve 87 ilçeye ilk yerel kayıt, 10 ilçeye ek bulgu eklendi. Mardin’deki beş düşük güvenli kayıt yerel saha çalışmaları, arşiv belgeleri ve envanterlerle desteklendi. Kaynakça 352 kayda ulaştı. [Dördüncü tur raporu](research/DORDUNCU-TUR.md)
+- 7 eski çoğunluk iddiası daha incelendi. Kaynaklar iddiaları ilgili dönem, sınır ve ölçüm biriminde doğrulamadı. Toplam 41 iddia denetlendi, 215 not ön inceleme kuyruğunda. [İlçe iddiaları denetimi](research/ILCE-IDDIALARI.md)
+- Harita ve araştırma üretimi tamamlandı. 19 test geçti. Chrome’da 1440 ve 375 piksel genişlikte dizin, arama, Yomra’nın tarihsel bulgusu ve denetim notu doğrulandı. Birikimli HTTP denetiminde 252 bağlantı 2xx yanıtı verdi.
+- 53 il profili ile 459 ilçeye yerel kayıt eklenmesi, Afyonkarahisar ve Artvin’in 1965 anadil tablolarının asıl ciltte incelenmesi ve idari sınırların geometrik karşılaştırması açık.
+
+## 2026-12-06 — Yerel araştırmanın beşinci turu ve özgün 1965 tablosu
+
+- 1 il profili ve 131 ilçeye ilk yerel kayıt, 9 ilçeye ek bulgu eklendi. Afyonkarahisar, Eskişehir, Kayseri ve Konya’nın tüm ilçelerinde en az bir yerel kaynak kaydı var. Kaynakça 428 kayda ulaştı. [Beşinci tur raporu](research/BESINCI-TUR.md)
+- Altı eski çoğunluk ve yerleşim iddiası değerlendirildi. Kaynakların dönem ve örneklem kapsamı iddiaları doğrulamadı. Toplam 47 iddia denetlendi, 211 eski not ön inceleme kuyruğunda. [İlçe iddiaları denetimi](research/ILCE-IDDIALARI.md)
+- TÜİK’in yayımladığı 1965 sayım cildinde Tablo 19’un basılı 184–187. sayfaları görüntüden kontrol edildi. Afyonkarahisar (499.461) ve Artvin (190.183) Türkçe anadil beyanları doğrulandı. Sayılar il toplamlarıyla karşılaştırılıp profil yüzdeleri yeniden eklendi. Tokat ve Tunceli satırları da özgün kaynaktan doğrulandı. [Doğrulanmış satırlar](research/sayim-1965-asli.json)
+- Veri üretimi ve 19 otomatik test geçti. Chrome’da masaüstü ve 375 piksel mobil görünümde arama, bağlantılar ve iki ilde Türkçe anadil yüzdesi doğrulandı. Birikimli HTTP denetiminde 300 bağlantı 2xx yanıtı verdi.
+- HGM 2026 çizgi katmanlarıyla 81 il ve 973 ilçe karşılaştırıldı. İl çevrelerinin %71,89’u ve ilçe çevrelerinin %70,80’i en yakın HGM çizgisine 1 km içinde. [Sınır karşılaştırması](research/SINIR-KARSILASTIRMA.md)
+- Yerel kayıt 52 il profili ve 328 ilçe için açık. Hukuki sınır kayıtlarıyla teyit ve en düşük yakınlık oranlarının yerel düzeyde incelenmesi açık.
+
+### 2026-12-06 — Altıncı araştırma turu
+
+- İlk yerel kaynak kaydı 20 il profili ve 132 ilçe için eklendi. Güzelbahçe’nin mevcut kaydı genişletildi. Toplam 49 il profili ve 777 ilçenin yerel kaydı var. Çukurova ve Balçova’nın ilk bulguları düşük güvenli olarak işaretlendi. [Altıncı tur raporu](research/ALTINCI-TUR.md)
+- 17 eski çoğunluk iddiası ek kaynaklarla incelendi. Toplam 64 iddia denetlendi, 194 eski not ön inceleme kuyruğunda. [İlçe iddiaları denetimi](research/ILCE-IDDIALARI.md)
+- İbradı’nın resmî yazımı uygulandı. İbradı, Sultanhanı ve Ayrancı için kuruluş belgeleri ve İbradı/Gündoğmuş için plan raporu kaydedildi. [Sınır karşılaştırması](research/SINIR-KARSILASTIRMA.md)
+- Harita ve araştırma üretim hattı yeniden çalıştırıldı. 19 otomatik test geçti. Chrome’da 1440 ve 375 pikselde İbradı araması, yeni kayıtlar ve eski iddia uyarıları doğrulandı. Birikimli kaynakça 511 kayıt içeriyor. HTTP denetiminde 354 bağlantı 2xx yanıtı verdi.
+- Yerel kayıt 32 il profili ve 196 ilçe için açık. Sınır farklarını yorumlamak için yetkili çizgi verisi ve güncel sınır tutanaklarıyla karşılaştırma açık.
+
+### 2026-12-06 — Kaynak taramasının son teslimi
+
+- 32 il profili ve 196 ilçe için ilk yerel kayıt eklendi. Mevcut 5 ilçe kaydı genişletildi. Yerel kaynak kapsamı 81 il ve 973 ilçeye ulaştı. Beş ilçede yalnız düşük güvenli yerel bulgu var. [Sonuç raporu](research/YEDINCI-TUR.md)
+- Ön inceleme kuyruğundaki son 194 eski not kaynak ve ölçüm ölçeğiyle birlikte değerlendirildi. Birikimli dosyada 258 denetim ve sıfır kuyruk kaydı var. Sonuçlar ilgili kaynaklarla il ve ilçe dosyalarında gösterildi. [İddia denetimleri](research/ILCE-IDDIALARI.md)
+- Kaynakça 642 kayda ulaştı. Birikimli HTTP denetiminde 425 ana adres 2xx yanıtı verdi. [Kaynakça](research/KAYNAKLAR.md)
+- TUCBS katman tanımları ve ilgili mevzuat kaydedildi. HGM karşılaştırması bulunuyor. Yetkili sınır geometrileri veya eksiksiz onaylı tutanaklar elde edilemedi. [Sınır karşılaştırması](research/SINIR-KARSILASTIRMA.md)
+- 19 otomatik test, veri üretim hattı ve masaüstü ile 375 piksel Chrome kontrolleri tamamlandı. Bütün yerel bulgular ve 1965 sayım tabloları önceki kayıtlarıyla karşılaştırıldı. Hukuki sınır teyidi, güncel nüfus payları ve düşük güvenli bulguların bağımsız teyidi açık.

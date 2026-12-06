@@ -1445,7 +1445,7 @@ html, body {
 
 .modal-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 24px;
 }
 
@@ -1703,7 +1703,7 @@ html, body {
     z-index: 36;
   }
   .modal-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hide-sm {
     display: none;
@@ -2148,3 +2148,11 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+.research-findings { list-style: none; padding: 0; margin: 8px 0; }
+.research-findings > li { padding: 8px 0; border-block-start: 1px solid var(--border-hairline); }
+.research-findings p { margin: 4px 0; overflow-wrap: anywhere; }
+.research-findings strong { font-size: .8rem; }
+#researchSourceList li .small { display: block; }
+#researchSourceList { overflow-wrap: anywhere; }
+#communityProfileList summary, details.census-box summary { cursor: pointer; font-weight: 600; }
+#communityProfileList details { margin-block: 6px; }

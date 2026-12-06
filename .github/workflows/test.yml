@@ -26,5 +26,6 @@ jobs:
       - run: pip install pillow
       - run: mkdir -p build && python tools/decode_source.py source/kaynak-harita.webp build/kaynak.ppm
       - run: node tools/build-data.mjs
+      - run: node tools/build-research.mjs
       - name: Üretilen veri depodakiyle aynı olmalı
-        run: git diff --exit-code -- js/generated data/uretilen-ozet.json
+        run: git diff --exit-code -- js/generated data/uretilen-ozet.json research
