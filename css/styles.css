@@ -1387,6 +1387,12 @@ html, body {
   font-size: 1.4rem;
 }
 
+.modal-byline {
+  margin: 5px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
 .modal-content {
   overflow-y: auto;
   overscroll-behavior: contain;

@@ -309,3 +309,9 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   toplam 1.620 → 299 ms, en kötü adım 15,1 → 4,3 ms.
 - Denenip geri alınan: `content-visibility: auto`. Tahmini yükseklikler kaydırma sırasında 212 kez değişip sayfayı
   zıplatıyordu ve ilk atlamada hedefi 3.128 px kaçırıyordu; öğe sayısı düşünce gerek kalmadı.
+
+## 2026-12-07 — Hazırlayan satırı
+
+- Veri & Yöntem penceresinin başlığının altına ve README'nin başına "Hazırlayan: Ataberk Cem Ünal · GitHub" eklendi.
+  Hassas konu nedeniyle ad bilinçli olarak üst başlığa, lejanta ve PNG çıktısına konmadı. LICENSE değişmedi.
+- 1280 px masaüstü ve 375 px mobilde denendi (mobilde tek satır).
