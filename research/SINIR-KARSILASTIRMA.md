@@ -24,3 +24,9 @@ Yüzdeler, atlasın çizim uzunluğunun ilgili mesafe içinde kalan payı. İl �
 | Karaman / Ayrancı | 3578 sayılı Kanun’un 2. maddesi Karaman’ın il olarak kurulmasını düzenliyor. Ayrancı ve bağlı yerleşimler (9) sayılı listede yer alıyor. | [3578 sayılı Kanun, ilgili liste](https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc072/kanuntbmmc072/kanuntbmmc07203578.pdf#page=23) |
 
 Kuruluş metinleri idari bağlılığı, plan raporu ise belirli bir tarihteki harita gösterimini belgeliyor. Sayısal ve yetkili sınır geometrisi ile bu ilçelerdeki farkların nedeni açık. Atlas çizgileri bu turda değiştirilmedi.
+
+## Son kaynak taraması
+
+TUCBS’nin İdari Birimler tanımlama belgesi ilçe alanı ve idari sınır için ayrı veri katmanları tanımlıyor. Belge veri şemasını gösteriyor. Tarım ve Orman Bakanlığının indekslenen TATUS dizininde ilçe sınırı katmanı listelendi. Hizmetin geometrisi bu çalışmadaki doğrudan erişim denemesinde alınamadı. [TUCBS katman tanımları](https://tucbs.gov.tr/wp-content/uploads/2025/05/TUCBS_IB-1.pdf#page=84) · [TATUS katman dizini](https://cbs1.tarimorman.gov.tr/server/rest/services/TATUS/FeatureServer/layers)
+
+5442 sayılı İl İdaresi Kanunu’nun 2. maddesi idari sınır işlemlerinin usulünü, İçişleri Bakanlığının valilik teftiş rehberi ise sınır anlaşmazlığı dosyalarının kroki ve tutanaklarını açıklıyor. Bu araştırmada ulusal ölçekte karşılaştırmaya elverişli onaylı sınır geometrileri veya öncelikli ilçelerin eksiksiz tutanakları elde edilemedi. HGM uzaklık ölçümleri gösterim amaçlı coğrafi karşılaştırma olarak değerlendirildi. [5442 sayılı Kanun](https://www.icisleri.gov.tr/kurumlar/icisleri.gov.tr/IcSite/bilgiislem/egitimler/eicisleri_proje/proje_mevzuatlari/5442_il_idare_kanunu_eotoban.pdf#page=1) · [Valilik Teftiş Rehberi](https://www.icisleri.gov.tr/kurumlar/icisleri.gov.tr/IcSite/mulkiyeteftis/Teftis-Rehberleri/VALILIK-TEFTIS-REHBERI.pdf#page=69)

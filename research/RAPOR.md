@@ -2,6 +2,16 @@
 
 6 Aralık 2026 · Karşılaştırma tabanı `788d874`
 
+## Güncel sonuç
+
+81 il profili ve 973 ilçe için en az bir yerel kaynak kaydı var. Kaynak türü, dönem, coğrafi kapsam ve güven düzeyi her kayıtta belirtiliyor. Kaynakçada 642 yayın ve belge kaydı bulunuyor. 258 eski iddia, ölçüm birimi ve kaynak kapsamıyla birlikte değerlendirildi. İlk taramada kullanılan çoğunluk sözcükleri ön eleme kuyruğu kapandı.
+
+Beş ilçenin bütün yerel bulguları düşük güvenli veya belirsiz. Bazı tarihsel iskân ve konuşur kayıtları yerel düzeyde destekleniyor. Güncel etnik nüfus oranları ve renkli bölgelerin demografik sınırları için karşılaştırılabilir kanıt eksik. İdari sınır çizgileri için HGM karşılaştırması mevcut. Hukuki teyit için ilgili onaylı karar ve sınır krokileri açık.
+
+[Kaynak taramasının sonuçları](YEDINCI-TUR.md) · [81 il ve 973 ilçe dizini](README.md) · [Kaynakça](KAYNAKLAR.md) · [İddia denetimi](ILCE-IDDIALARI.md) · [Sınır karşılaştırması](SINIR-KARSILASTIRMA.md)
+
+## Önceki araştırma turları
+
 **Altıncı tur.** Batı Karadeniz, Marmara, Doğu Anadolu ve Akdeniz’de yerel kayıtlar genişletildi. Sınır karşılaştırmasında düşük yakınlık çıkan bazı ilçelerin kuruluş belgeleri incelendi. [Altıncı tur raporu](ALTINCI-TUR.md).
 
 **Beşinci tur.** Yerel kayıtlar genişletildi. 1965 sayımının özgün tablosundan Afyonkarahisar, Artvin, Tokat ve Tunceli satırları doğrulandı. [Beşinci tur raporu](BESINCI-TUR.md).
@@ -12,7 +22,7 @@
 
 **İkinci tur:** İlçe iddialarının denetimi, güncel kapsam sayıları ve sonraki inceleme kuyruğu [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) belgesinde. Yeni bağlantılar da eklenince toplu HTTP kontrolünde 227 bağlantının 169’u 2xx yanıtı verdi. Kalan 58 bağlantıda erişim kısıtı, hız sınırı veya zaman aşımı görüldü. Aşağıdaki kapsam tablosu ilk araştırma sürümünü kaydeder.
 
-## Kapsam ve ilerleme
+## İlk araştırma turunun kapsamı
 
 | İş | Sonuç |
 | --- | ---: |
@@ -26,7 +36,7 @@
 | Kaynaklı topluluk profili | 42. Kaynak haritanın 15 renk kategorisi dahil. |
 | Merkezi kaynak kaydı | 181 |
 
-**Bağımsız etnografik inceleme tamamlanmadı.** 57 il ve 691 ilçede doğrudan yerel bulgu henüz kaydedilmedi. Anket satırı eşleştirmesi, bir ilin tarihsel sayım tablosu veya dizinde bir ilçenin bulunması yerel etnografik doğrulama olarak sayılmadı. Bulgu eklenen birimlerde de tek kaynaklı, tek dönemli veya mahalle düzeyinde kanıtların kapsamı açık bırakıldı. 42 profil araştırılmış örneklemi gösterir. Türkiye’deki bütün toplulukların eksiksiz bir envanteri olduğu ileri sürülmez.
+İlk turda 57 il ve 691 ilçede doğrudan yerel bulgu henüz kaydedilmemişti. Anket satırı eşleştirmesi, bir ilin tarihsel sayım tablosu veya dizinde bir ilçenin bulunması yerel etnografik doğrulama olarak sayılmadı. Bulgu eklenen birimlerde de tek kaynaklı, tek dönemli veya mahalle düzeyinde kanıtların kapsamı açık bırakıldı. 42 profil araştırılmış örneklemi gösterir. Türkiye’deki bütün toplulukların eksiksiz bir envanteri olduğu ileri sürülmez.
 
 ## Doğrulanan değişiklikler
 

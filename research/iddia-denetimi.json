@@ -361,5 +361,1169 @@
     "olcek": "Güncel ilçe nüfusu ile dağ köylerinde topluluk kimliği",
     "nitel": true,
     "tur": 6
+  },
+  "Adana/Pozantı": {
+    "iddia": "Gülek Boğazı geçişinde ağırlıkla Yörük/Türkmen yerleşimlerinden oluşur",
+    "olcek": "İlçe yerleşimlerinin güncel etnik bileşimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adana/Kozan": {
+    "iddia": "Tarihi Sis bölgesi; ağırlıkla Varsak/Avşar Türkmen ve Yörük yerleşimlerinden oluşur, kuzey-doğu kırsalında az sayıda Kürt köyü bulunur",
+    "olcek": "Güncel ilçe kırsalı, topluluk ve yerleşim sayısı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adana/Feke": {
+    "iddia": "Toros eteklerinde ağırlıkla Varsak Türkmeni ve Yörük yerleşimlerinden oluşur; birkaç kırsal mahallede 19. yüzyıl Kuzey Kafkas (Çerkes) iskânı görülür",
+    "olcek": "Bugünkü kırsal dağılım ve tarihsel iskân",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adana/Saimbeyli": {
+    "iddia": "Tarihi Haçin bölgesi; günümüzde ağırlıkla Varsak/Avşar Türkmen ve Yörük nüfus yaşar",
+    "olcek": "Güncel ilçe nüfusu ve etnik öz tanım",
+    "nitel": true,
+    "tur": 7
+  },
+  "Ağrı/Ağrı": {
+    "iddia": "Merkez ilçede Kurmanci konuşan Kürtler çoğunlukta olup kent merkezinde ve kuzey/batı köylerinde köklü yerli Türk ve Karapapak/Terekeme yerleşimleri vardır",
+    "olcek": "Güncel merkez ilçe nüfusu, dil ve etnik kimlik",
+    "nitel": true,
+    "tur": 7
+  },
+  "Ağrı/Eleşkirt": {
+    "iddia": "Kürt köylerinin çoğunlukta olduğu ilçede ilçe merkezi ve bazı ovalık köylerde Karapapak/Terekeme ve yerli Türk nüfus yaşar",
+    "olcek": "Güncel köylerin topluluk dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Ağrı/Diyadin": {
+    "iddia": "Murat Nehri yukarı havzasında nüfusun büyük çoğunluğu Kurmanci konuşan Kürtlerden oluşur",
+    "olcek": "Güncel ilçe, konuşur ve etnik nüfus oranı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Ankara/Kalecik": {
+    "iddia": "Kızılırmak vadisinde yerli Türkmenler çoğunluktadır; doğu kırsalında birkaç Kürt köyü bulunur",
+    "olcek": "Güncel ilçe çoğunluğu ve doğu kırsalında köy kapsamı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Antalya/Manavgat": {
+    "iddia": "Yörük/Türkmen ağırlıklı ilçede 1895–1897’de Girit’ten iskân edilen Selimiye (Side) Giritli yerleşimi ile az sayıda Afro-Türk aile tarihi yer tutar",
+    "olcek": "Güncel ilçe çoğunluğu ve tarihsel topluluk iskânı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Diyarbakır/Ergani": {
+    "iddia": "Kurmanci konuşan Kürtler ile Zazaların neredeyse eşit ağırlıkta bulunduğu, yerli Türkmen köylerinin de yer aldığı büyük ilçedir",
+    "olcek": "Güncel ilçe topluluk payları ve yakınlık iddiası",
+    "nitel": true,
+    "tur": 7
+  },
+  "Diyarbakır/Çermik": {
+    "iddia": "Sünni Zaza nüfusun çoğunlukta olduğu ilçede yerli Türkmen ve Kürt köyleri de bulunur",
+    "olcek": "Güncel ilçe nüfusu, dil ve inanç bileşimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Diyarbakır/Sur": {
+    "iddia": "Tarihi Suriçi ve çevresi; ağırlıkla Kürt nüfusun yanında tarihsel Türkmen, Süryani (Meryem Ana Kilisesi), Keldani, Ermeni (Surp Giragos) ve yerli kent kültürü mirasını barındırır; kırsalda birkaç Türkmen köyü vardır",
+    "olcek": "Güncel kırsal ve kentsel dağılım ile tarihsel cemaat mirası",
+    "nitel": true,
+    "tur": 7
+  },
+  "Diyarbakır/Lice": {
+    "iddia": "Büyük çoğunlukla Zaza ve güneyde Kurmanci konuşan Kürt köylerinden oluşur; Oyuklu (Sûni) mahallesi Diyarbakır’da Kıltu Arapçasının konuşulduğu bilinen tek kırsal yerleşimdir",
+    "olcek": "Güncel dil dağılımı ve Oyuklu’nun tek yerleşim olduğu iddiası",
+    "nitel": true,
+    "tur": 7
+  },
+  "Diyarbakır/Dicle": {
+    "iddia": "Neredeyse tamamı Sünni Zaza köylerinden oluşur (Pîran); güney kenarında az sayıda Kürt köyü bulunur",
+    "olcek": "Güncel kırsal yerleşimlerin dil ve kimlik dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Diyarbakır/Kayapınar": {
+    "iddia": "Modern kent gelişim bölgesi; Kürt ve Zaza ağırlıklı karma metropol nüfusuna sahiptir",
+    "olcek": "Güncel ilçe nüfusunda etnik çoğunluk",
+    "nitel": true,
+    "tur": 7
+  },
+  "Diyarbakır/Hani": {
+    "iddia": "Çok büyük çoğunluğu Sünni Zaza yerleşimlerinden oluşur",
+    "olcek": "Güncel köylerin dil ve inanç temelinde dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Mersin/Mut": {
+    "iddia": "Toroslarda neredeyse tamamen Yörük, Türkmen ve Tahtacı (Alevi) köylerinden oluşur",
+    "olcek": "Güncel kırsal yerleşimlerin topluluk bileşimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kars/Digor": {
+    "iddia": "Ermenistan sınırındaki ilçede nüfusun ezici çoğunluğunu Kurmanci konuşan Kürtler oluşturur; birkaç Azeri/Terekeme köyü vardır",
+    "olcek": "Güncel ilçe nüfusu ve köy kimliği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kastamonu/Kastamonu": {
+    "iddia": "Büyük çoğunlukla yerli Türkmen nüfustan oluşur; 20. yüzyıl ortasına dek kentte küçük bir Ermeni zanaatkâr cemaati de yaşamıştır",
+    "olcek": "Güncel ilçe çoğunluğu, tarihsel Ermeni topluluğunun dönemi ve geçimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kastamonu/Araç": {
+    "iddia": "Ağırlıkla yerli Türk köylerinden oluşur; güney sınırında birkaç Kürt yerleşimi bulunur",
+    "olcek": "Güncel kırsal çoğunluk ve güneydeki köy kapsamı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kayseri/Develi": {
+    "iddia": "Erciyes güneyinde yerli Türkmen ve Avşar nüfus çoğunluktadır; doğu kırsalında az sayıda Kürt köyü bulunur",
+    "olcek": "Güncel ilçe çoğunluğu ve doğu kırsalı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kırşehir/Kırşehir": {
+    "iddia": "Merkez ilçe ağırlıkla yerli Türkmen ve Abdal kültür geleneğine sahiptir; çevre köylerde Orta Anadolu Kürt yerleşimleri vardır",
+    "olcek": "Güncel merkez ilçe çoğunluğu ve kırsal yerleşimler",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kırşehir/Mucur": {
+    "iddia": "Ağırlıkla yerli Türkmen ve Alevi yerleşimlerinden oluşur; birkaç köyde Kürt yerleşimi vardır",
+    "olcek": "Güncel köy dağılımı, topluluk kimliği ve inanç",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kırşehir/Boztepe": {
+    "iddia": "Kırşehir’de Orta Anadolu Kürt köylerinin (Rişvan/Taburoğlu hattı) alan olarak çoğunlukta olduğu ilçedir; yerli Türkmen köyleriyle birlikte yaşar",
+    "olcek": "Güncel köylerin alansal payı ve topluluk kimliği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Konya/Ereğli": {
+    "iddia": "Ağırlıkla yerli Türkmen/Yörük nüfus yaşar; ayrıca Zaza (kırsal yerleşim) ve Kafkas/Balkan muhaciri köyleri bulunur",
+    "olcek": "Güncel ilçe nüfusu ve kırsaldaki topluluklar",
+    "nitel": true,
+    "tur": 7
+  },
+  "Konya/Meram": {
+    "iddia": "Tarihi bahçe ve merkez ilçesi; ağırlıkla yerli Konya Türkmenleri yaşar (Sille’de 1923 öncesinde köklü Karamanlı Rum cemaati bulunmaktaydı)",
+    "olcek": "Güncel ilçe nüfusu ve tarihsel yerleşim eşleştirmesi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Muş/Muş": {
+    "iddia": "Merkez ilçe ve ovada Kurmanci konuşan Kürtler çoğunluktadır; ayrıca yerli Türk, Alevi/Sünni Zaza, Çerkes/Çeçen ve Kıltu Arapçası konuşan köyler vardır",
+    "olcek": "Güncel merkez ilçe ve ova nüfusu",
+    "nitel": true,
+    "tur": 7
+  },
+  "Nevşehir/Nevşehir": {
+    "iddia": "Yerli Türkmen nüfus egemendir; 1923 öncesinde geniş bir Karamanlı Rum cemaatine ev sahipliği yapmıştır, kırsalda az sayıda Kafkas/Çerkes yerleşimi vardır",
+    "olcek": "Güncel ilçe çoğunluğu ve tarihsel cemaatler",
+    "nitel": true,
+    "tur": 7
+  },
+  "Niğde/Ulukışla": {
+    "iddia": "Toros geçidinde Yörük/Türkmen yerleşimleri ağırlıktadır",
+    "olcek": "Güncel ilçe yerleşimlerinin dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Niğde/Niğde": {
+    "iddia": "Yerli Türkmenler çoğunluktadır; kırsalda Boşnak, Arnavut ve 1924 Rumeli/Girit mübadili yerleşimleri (Fertek, Hasaköy hattında tarihi Karamanlı mirası) bulunur",
+    "olcek": "Güncel merkez ilçe çoğunluğu ve tarihsel yerleşim bağlamı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Siirt/Tillo": {
+    "iddia": "Siirt Arapçasının ve ilim/tasavvuf geleneğinin (İbrahim Hakkı) tarihi merkezi; nüfusun büyük çoğunluğu yerleşik Kıltu Arapçası konuşan topluluklardan ve Kürtlerden oluşur",
+    "olcek": "Güncel ilçe nüfusunda dil ve etnik kimlik",
+    "nitel": true,
+    "tur": 7
+  },
+  "Siirt/Baykan": {
+    "iddia": "Kurmanci konuşan Kürtler çoğunluktadır; Bitlis/Mutki sınırındaki kuzey kesimde Sünni Zaza köyleri bulunur",
+    "olcek": "Güncel ilçe çoğunluğu ile kuzey kırsalında dil ve inanç",
+    "nitel": true,
+    "tur": 7
+  },
+  "Siirt/Pervari": {
+    "iddia": "Tamamına yakını Kurmanci konuşan Kürtlerden oluşur (tarihsel olarak birkaç Arapça konuşan köy de kaydedilmiştir)",
+    "olcek": "Güncel ilçe nüfusu ve tarihsel dil yerleşimleri",
+    "nitel": true,
+    "tur": 7
+  },
+  "Siirt/Eruh": {
+    "iddia": "Dağlık coğrafyada tamamına yakını Kurmanci konuşan Kürtlerden oluşur",
+    "olcek": "Güncel ilçe nüfusunda konuşur veya kimlik oranı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Siirt/Şirvan": {
+    "iddia": "Tamamına yakını Kurmanci konuşan Kürt köylerinden oluşur",
+    "olcek": "Bugünkü köylerin dil ve topluluk dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Siirt/Kurtalan": {
+    "iddia": "Büyük çoğunluğu Kurmanci konuşan Kürtlerden oluşur; az sayıda Arapça konuşan yerleşim ve merkezde karma nüfus vardır",
+    "olcek": "Bugünkü ilçe merkezi ve kırsal nüfusun dil dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Siirt/Siirt": {
+    "iddia": "Tarihi kent merkezi yüzyıllardır Kıltu Arapçası konuşan yerleşik Siirt Arapları ile Kurmanci konuşan Kürtlerin ve Türklerin bir arada yaşadığı merkezdir; kırsal köylerin çoğunluğu Kürttür",
+    "olcek": "Güncel kırsal çoğunluk ve kentsel dil bileşimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Sivas/Hafik": {
+    "iddia": "Alevi ve Sünni Türkmenler çoğunluktadır; doğu kırsalında Zaza, Kürt ve Çerkes köyleri bulunur",
+    "olcek": "Güncel ilçe çoğunluğu ve doğu kırsalı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Sivas/Sivas": {
+    "iddia": "Merkez ilçede yerli Sünni ve Alevi Türkmenler çoğunluktadır; çevre köylerde Çerkes, Zaza ve Kürt yerleşimleri vardır",
+    "olcek": "Bugünkü merkez ve çevre köylerin nüfus bileşimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Van/Muradiye": {
+    "iddia": "Büyük çoğunlukla Kurmanci konuşan Kürt, kısmen Türk köylerinden oluşur",
+    "olcek": "Güncel ilçe köylerinin dil ve etnik dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Van/Erciş": {
+    "iddia": "Van’ın en büyük ilçelerinden biri; Kürtler çoğunluktadır, ilçe merkezi ve bazı köylerde yerli Türk/Karapapak nüfus ile Ulupamir köyünde 1982’de Afganistan Pamir’den gelen Kırgız Türkleri yaşar",
+    "olcek": "Güncel ilçede etnik çoğunluk ve tarihsel iskân",
+    "nitel": true,
+    "tur": 7
+  },
+  "Van/Çatak": {
+    "iddia": "Tamamına yakını Kurmanci konuşan Kürtlerden oluşur",
+    "olcek": "Güncel ilçe nüfusunun dil veya kimlik payı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Van/Gevaş": {
+    "iddia": "Van Gölü güneyinde büyük çoğunlukla Kürt, kısmen yerli Türk nüfus yaşar",
+    "olcek": "Güncel ilçe nüfus bileşimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Van/Başkale": {
+    "iddia": "İran sınırındaki dağlık ilçede Kürtler ezici çoğunluktadır; birkaç Küresünni Türk köyü vardır",
+    "olcek": "Güncel ilçe çoğunluğu ve Küresünni yerleşim sayısı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Van/Gürpınar": {
+    "iddia": "Türkiye’nin yüzölçümü en büyük ilçelerinden biri; neredeyse tamamen Kurmanci konuşan Kürtlerden oluşur",
+    "olcek": "Güncel ilçe nüfusu ve dil",
+    "nitel": true,
+    "tur": 7
+  },
+  "Van/Özalp": {
+    "iddia": "İran sınırında Kürt köyleri çoğunlukta olup merkezde ve sınır hattında köklü Küresünni (Azerbaycan/Türkmen) Türk köyleri yer alır",
+    "olcek": "Güncel köy dağılımı ve sınır hattındaki topluluk kapsamı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Van/Bahçesaray": {
+    "iddia": "Tarihi Müküs; sarp dağlar arasında neredeyse tamamen Kurmanci konuşan Kürt köylerinden oluşur",
+    "olcek": "Güncel köylerin dil ve etnik kimlik dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Van/İpekyolu": {
+    "iddia": "Van’ın ana merkez ilçesi; Kürt nüfus çoğunlukta olup köklü yerli Van Türkleri, Küresünniler ve kamu/ticaret nüfusuyla karma bir kent yapısına sahiptir",
+    "olcek": "Güncel kent nüfusunun etnik kimlik bileşimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Yozgat/Sorgun": {
+    "iddia": "Yerli Türkmenler çoğunluktadır; kırsalda Kürt ve Çerkes köyleri bulunur",
+    "olcek": "Güncel köy ve nüfus dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Aksaray/Aksaray": {
+    "iddia": "Merkez ilçe ağırlıkla yerli Türkmen nüfustan oluşur; kuzey ve kuzeybatı kırsalında (Ekecik bölgesi) İç Anadolu’nun en büyük Sünni Zaza köy topluluğu ile Orta Anadolu Kürt köyleri bulunur",
+    "olcek": "Güncel merkez ve Ekecik kırsalında nüfus büyüklüğü karşılaştırması",
+    "nitel": true,
+    "tur": 7
+  },
+  "Aksaray/Eskil": {
+    "iddia": "Tuz Gölü güneyinde yerli Türkmen/Yörük yerleşimleri çoğunluktadır; batı sınırında birkaç Kürt köyü yer alır",
+    "olcek": "Güncel kırsal yerleşimlerin topluluk oranları",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kırıkkale/Sulakyurt": {
+    "iddia": "Yerli Türkmen (Alevi/Sünni) nüfus ağırlıktadır; kuzeyde birkaç Kürt köyü bulunur",
+    "olcek": "Güncel ilçe kimliği, inanç ve kuzey kırsalı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bartın/Bartın": {
+    "iddia": "Merkez ilçe büyük çoğunlukla yerli Türklerden oluşur; ayrıca köklü bir Roman mahallesi vardır",
+    "olcek": "Güncel merkez ilçe çoğunluğu ve Roman yerleşimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Ardahan/Çıldır": {
+    "iddia": "Gürcistan/Aktaş sınırında neredeyse tamamen Karapapak/Terekeme Türklerinden oluşur",
+    "olcek": "Güncel ilçe nüfusunun etnik kimlik payı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Ardahan/Hanak": {
+    "iddia": "Yerli Kıpçak/Türkmen ve Terekeme Türkleri çoğunluktadır; az sayıda Kürt ve Lom/Poşa aile bulunur",
+    "olcek": "Güncel ilçe çoğunluğu ve diğer toplulukların kapsamı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Ardahan/Ardahan": {
+    "iddia": "Merkez ilçede Karapapak/Terekeme ve yerli Türkler çoğunluktadır; güney ve batı kırsalında Kürt köyleri ile merkezde tarihsel Lom (Poşa) aileler yaşar",
+    "olcek": "Güncel merkez ilçe ve güney/batı kırsalında kimlik dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Iğdır/Iğdır": {
+    "iddia": "Merkez ova ve şehirde Azerbaycan Türkleri (Caferi/Şii) ile Kurmanci konuşan Kürtler birbirine çok yakın ağırlıkta yaşar; 1992’den sonra Ahıska Türkleri de iskân edilmiştir",
+    "olcek": "Güncel merkez ilçe topluluk paylarının birbirine yakınlığı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Iğdır/Karakoyunlu": {
+    "iddia": "Ermenistan sınırında Azerbaycan Türkleri (çoğunluk) ile Kürt köylerinin bir arada yaşadığı ova ilçesidir",
+    "olcek": "Güncel ilçe çoğunluğu ve köy dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Osmaniye/Osmaniye": {
+    "iddia": "Yerli Türkmen (Ulaşlı/Tecirli/Yörük) nüfus ağırlıktadır; merkezde iç göçle yerleşmiş Kürt aileler de yaşar",
+    "olcek": "Güncel kent nüfusu ve iç göç bileşimi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Osmaniye/Düziçi": {
+    "iddia": "Tarihi Haruniye; ağırlıkla yerli Türkmen/Yörük nüfustan oluşur",
+    "olcek": "Güncel ilçe çoğunluğu ve yerel kimlik",
+    "nitel": true,
+    "tur": 7
+  },
+  "Burdur/Burdur": {
+    "iddia": "Merkez ilçe ve köylerinin neredeyse tamamı yerli Yörük ve Türkmen nüfustan oluşur",
+    "olcek": "Güncel ilçe nüfusu ve bütün köyler",
+    "nitel": true,
+    "tur": 7
+  },
+  "Aydın/Germencik": {
+    "iddia": "Yörük/Türkmen ağırlığı ve Giritli, Afro-Türk, Çerkes ve iç göçmen yerleşimleri",
+    "olcek": "Güncel ilçe nüfusu ve birden fazla topluluk iddiası",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bolu/Bolu": {
+    "iddia": "Merkez ilçede büyük çoğunlukla yerli Türk nüfus ve birkaç kırsal Kafkas/Balkan iskânı",
+    "olcek": "Bugünkü ilçe nüfusu ve köy ölçeğinde tarihsel iskân",
+    "nitel": true,
+    "tur": 7
+  },
+  "Isparta/Isparta": {
+    "iddia": "Merkez ilçe neredeyse tamamen yerli Türkmen/Yörük nüfustan oluşur",
+    "olcek": "Güncel merkez ilçe nüfusu",
+    "nitel": true,
+    "tur": 7
+  },
+  "Isparta/Şarkikaraağaç": {
+    "iddia": "Ağırlıkla yerli Türkmen ve Yörük yerleşimlerinden oluşur",
+    "olcek": "Güncel ilçe ve yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kocaeli/Dilovası": {
+    "iddia": "Güncel ilçede Doğu Anadolu’dan gelenlerin ağırlıkla Kürt olduğu",
+    "olcek": "Bugünkü ilçe nüfusu, bölgesel köken ve etnik öz tanım",
+    "nitel": true,
+    "tur": 7
+  },
+  "Muğla/Menteşe": {
+    "iddia": "Günümüz Menteşe nüfusunun çoğunluğunun yerli Yörük ve Türkmen olduğu",
+    "olcek": "Bugünkü ilçe nüfusu ve tarihsel kent merkezi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Uşak/Uşak": {
+    "iddia": "Merkez ilçe ve kırsalının neredeyse tamamı yerli Türkmen ve Yörük nüfustan oluşur",
+    "olcek": "Güncel merkez ilçe nüfusu ve kırsalı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Karabük/Safranbolu": {
+    "iddia": "Güncel ilçe nüfusunun çoğunluğu yerli Türk ve kaynak harita Roman ile Kürt yerleşimi gösterir",
+    "olcek": "Güncel ilçe nüfusu, tarihsel mahalle ve harita alanı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Amasya/Göynücek": {
+    "iddia": "Türkmen (Alevi ve Sünni), Kürt, Çerkes ve Gürcü köylerinin Göynücek’te belirtilen dağılımı",
+    "olcek": "Güncel yerleşim ve topluluk dağılımı, tarihsel iskân",
+    "nitel": true,
+    "tur": 7
+  },
+  "Çankırı/Çankırı": {
+    "iddia": "Büyük Türkmen çoğunluğu ve güney köylerinde Kürt yerleşimlerinin bulunduğu",
+    "olcek": "Günümüz merkez ilçesinin etnik dağılımı ve kırsal yerleşimler",
+    "nitel": true,
+    "tur": 7
+  },
+  "Artvin/Arhavi": {
+    "iddia": "Kıyı ve iç köylerin neredeyse tamamının Laz yerleşimi, ayrıca Hemşinli ve Lom yerleşimi olduğu",
+    "olcek": "Bugünkü ilçe ve köy düzeyinde kimlik dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Artvin/Yusufeli": {
+    "iddia": "Yerli Türk nüfus çoğunluğu ve kuzeyde Hemşinli ile Gürcü köyleri",
+    "olcek": "Bugünkü ilçe nüfusu ve kuzey köylerinde kimlik",
+    "nitel": true,
+    "tur": 7
+  },
+  "Artvin/Ardanuç": {
+    "iddia": "Yerli Türk çoğunluğu, kuzeyde Gürcü köyleri ve tarihsel Lom aileleri",
+    "olcek": "Bugünkü ilçe çoğunluğu ve köy/aile tarihçesi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Artvin/Kemalpaşa": {
+    "iddia": "Lazlar ve Homşetsma konuşan Doğu Hemşinlilerinin nüfusun tamamına yakınını oluşturduğu",
+    "olcek": "Bugünkü ilçe nüfusu ve dil/etnik kimlik",
+    "nitel": true,
+    "tur": 7
+  },
+  "Çorum/Sungurlu": {
+    "iddia": "Yerli Türkmen çoğunluğu ile Kürt ve Çerkes köyleri",
+    "olcek": "Güncel ilçe çoğunluğu ve kırsal yerleşim kapsamı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Çorum/Çorum": {
+    "iddia": "Sünni ve Alevi Türkmenlerin baskınlığı, çevrede Çerkes ve Kürt yerleşimleri",
+    "olcek": "Güncel merkez ilçe nüfusu, inanç ve etnik kimlik",
+    "nitel": true,
+    "tur": 7
+  },
+  "Çorum/İskilip": {
+    "iddia": "Yerli Türkmen çoğunluğu ve birkaç Çerkes kırsal mahallesi",
+    "olcek": "Güncel ilçe nüfusu ve kırsal mahalleler",
+    "nitel": true,
+    "tur": 7
+  },
+  "Çorum/Ortaköy": {
+    "iddia": "Orta Anadolu Kürt köylerinin alanca en yoğun olduğu ilçe ve Türkmen/Çerkes köyleri",
+    "olcek": "İlçeler arası karşılaştırmalı alan, köy kimliği ve güncel dağılım",
+    "nitel": true,
+    "tur": 7
+  },
+  "Giresun/Çamoluk": {
+    "iddia": "Yerli Türkmenlerin çoğunluğu ve güney sınırında Alevi Kürt yerleşimleri",
+    "olcek": "Güncel ilçe nüfusu ve güney köylerinin topluluk kimliği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Gümüşhane/Kelkit": {
+    "iddia": "Yerli Türkmen ağırlığı ve Erzincan sınırındaki Zaza ve Kürt yerleşimleri",
+    "olcek": "Günümüz ilçe çoğunluğu ve belirli güney köyleri",
+    "nitel": true,
+    "tur": 7
+  },
+  "Ordu/Altınordu": {
+    "iddia": "Çepni Türkmenlerinin çoğunluğu ve kırsalda 93 Harbi Gürcü köyleri",
+    "olcek": "Güncel merkez ilçe etnik payı ve tarihsel kırsal iskân",
+    "nitel": true,
+    "tur": 7
+  },
+  "Rize/Rize": {
+    "iddia": "Merkez ilçede ağırlıkla yerli Doğu Karadeniz Türklerinin yaşadığı",
+    "olcek": "Bugünkü merkez ilçede etnik dağılım",
+    "nitel": true,
+    "tur": 7
+  },
+  "Rize/Fındıklı": {
+    "iddia": "Lazca konuşan Lazların büyük çoğunlukta olduğu ve iç vadilerde Hemşinli yerleşimleri",
+    "olcek": "Bugünkü ilçe nüfusu ve iç vadi yerleşimleri",
+    "nitel": true,
+    "tur": 7
+  },
+  "Rize/Pazar": {
+    "iddia": "Laz çoğunluğu ve iç kesimlerde Hemşinli, yerli Türk ve Gürcü iskânı",
+    "olcek": "Bugünkü ilçe çoğunluğu ve köy düzeyinde göç tarihi",
+    "nitel": true,
+    "tur": 7
+  },
+  "Rize/Ardeşen": {
+    "iddia": "Kıyıda ezici Laz çoğunluğu ve yüksekte Hemşinli yerleşimleri",
+    "olcek": "Bugünkü kıyı ve yüksek köylerde nüfus dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Rize/Hemşin": {
+    "iddia": "Nüfusun tamamına yakınının Türkçe konuşan Müslüman Batı Hemşinli olduğu",
+    "olcek": "Bugünkü ilçe nüfusu ve dil, inanç, öz kimlik dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Sinop/Sinop": {
+    "iddia": "Yerli Türk çoğunluğu, kırsalda Çerkes ve Gürcü köyleri, 1923 öncesi kentte Rum cemaati",
+    "olcek": "Güncel merkez ilçe çoğunluğu, kırsal iskân ve mübadele öncesi kent",
+    "nitel": true,
+    "tur": 7
+  },
+  "Sinop/Boyabat": {
+    "iddia": "Yerli Türkmen çoğunluğu ve güney kırsalında Kürt ve Çerkes köyleri",
+    "olcek": "Güncel ilçe nüfusu ve belirli kırsal köylerin kimliği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Tokat/Almus": {
+    "iddia": "Alevi ve Sünni Türkmen köylerinin ağırlığı ile Alevi Zaza ve 93 Harbi Laz muhacir köyleri",
+    "olcek": "Güncel ilçe ve köy kimliği, ayrıca tarihsel iskân",
+    "nitel": true,
+    "tur": 7
+  },
+  "Tokat/Tokat": {
+    "iddia": "Sünni ve Alevi Türkmen çoğunluğu, yakın köylerde yoğun Çerkes, Laz ve Gürcü iskânı",
+    "olcek": "Bugünkü merkez ilçenin nüfusu, inanç kategorileri ve tarihsel çevre köyleri",
+    "nitel": true,
+    "tur": 7
+  },
+  "Trabzon/Of": {
+    "iddia": "Solaklı kıyısında yerli Türk çoğunluğu, üst vadilerde Romeyka ve Batum muhacirleri",
+    "olcek": "Bugünkü Of ilçesi, tarihsel Of havzası ve kıyı-vadi ayrımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bayburt/Bayburt": {
+    "iddia": "Yerli Oğuz/Türkmenlerin ezici çoğunluğu, güneyde Kürt ve Zaza köyleri ve harita üzerindeki Laz işaretleri",
+    "olcek": "Bugünkü merkez ilçe çoğunluğu, yerel köy kimliği ve kaynak görsel işaretleri",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bayburt/Demirözü": {
+    "iddia": "İlçede yerli Türkmen nüfusun ağırlıkta olduğu",
+    "olcek": "Bugünkü ilçe nüfusu ve topluluk öz kimliği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bayburt/Aydıntepe": {
+    "iddia": "İlçenin neredeyse tamamen yerli Türkmen yerleşimlerinden oluştuğu",
+    "olcek": "Bugünkü ilçedeki yerleşimlerin etnik dağılımı",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adıyaman/Gölbaşı": {
+    "iddia": "Malatya–Kahramanmaraş geçidinde ağırlıkla Türkmen nüfus yaşar; ayrıca 19. yüzyıl Kafkas göçmeni (Çerkes) ve Kürt yerleşimleri bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adıyaman/Adıyaman": {
+    "iddia": "Merkez ilçe ve köylerinde Kürt (Kurmanci, ağırlıkla Sünni ve kısmen Alevi) ile yerli Türkmen nüfus iç içe yaşar; kent merkezinde köklü küçük bir Süryani Ortodoks cemaati (Mor Petrus-Mor Pavlus Kilisesi) varlığını sürdürür",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adıyaman/Kahta": {
+    "iddia": "Nemrut etekleri ve Fırat havzasında kırsal ve kentsel nüfusun büyük çoğunluğunu Kurmanci konuşan Kürt aşiretleri (Rişvan, Kâvî vb.) oluşturur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adıyaman/Sincik": {
+    "iddia": "Kırsal nüfusun büyük çoğunluğunu Kurmanci konuşan Kürt köyleri oluşturur; yer yer Türkmen yerleşimleri de vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adıyaman/Tut": {
+    "iddia": "Batı kesimde yer alan ilçede ağırlıkla yerli Türkmen nüfus ve az sayıda Kürt köyü bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adıyaman/Çelikhan": {
+    "iddia": "Malatya sınırındaki dağlık ilçede ağırlıkla Kurmanci konuşan Kürtler (Sünni ve Alevi) yaşar",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Adıyaman/Samsat": {
+    "iddia": "Atatürk Barajı kıyısındaki ilçede kırsal ve merkez nüfusun büyük çoğunluğu Kurmanci konuşan Kürtlerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bingöl/Bingöl": {
+    "iddia": "Merkez ilçede Sünni Zazalar çoğunlukta olup batı ve kuzey kırsalında Kurmanci konuşan Kürt köyleri de bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bingöl/Karlıova": {
+    "iddia": "Kurmanci konuşan Kürt köylerinin çoğunlukta olduğu ilçede güney ve batı kesimde Zaza (Sünni ve Alevi) köyleri bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bingöl/Genç": {
+    "iddia": "İlçenin tamamına yakını Sünni Zaza köylerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bingöl/Solhan": {
+    "iddia": "Büyük çoğunlukla Sünni Zaza yerleşimlerinden oluşur; doğu sınırında az sayıda Kürt köyü yer alır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bitlis/Tatvan": {
+    "iddia": "Van Gölü’nün önemli liman ve ticaret merkezi; nüfusun büyük çoğunluğu Kurmanci konuşan Kürtlerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bitlis/Adilcevaz": {
+    "iddia": "Van Gölü kıyısında Kürt köyleri çoğunlukta olup merkezde ve bazı köylerde yerli Türk ve Kafkas (Çerkes) yerleşimleri mevcuttur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bitlis/Bitlis": {
+    "iddia": "Merkez ilçe ve köylerinin büyük çoğunluğu Kurmanci konuşan Kürtlerden oluşur; tarihi kent merkezinde köklü Türk/Kürt karma mahalleler vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bitlis/Hizan": {
+    "iddia": "Dağlık coğrafyada tamamına yakını Kurmanci konuşan Kürt köylerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Bitlis/Güroymak": {
+    "iddia": "Kurmanci konuşan Kürtler çoğunluktadır; ayrıca Mutki–Hasköy hattının devamı olan Kıltu Arapçası konuşan köyler (Norşin çevresi) bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Elazığ/Elazığ": {
+    "iddia": "Tarihi Harput ve merkez ova; yerli Türkmenlerin çoğunlukta olduğu, kırsal ve merkezde Zaza ve Kürt nüfusun da yoğun yaşadığı kozmopolit Doğu Anadolu kentidir",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Elazığ/Maden": {
+    "iddia": "Maden havzasında Zaza çoğunluğu ile yerli Türkmen yerleşimleri bir arada bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Elazığ/Sivrice": {
+    "iddia": "Hazar Gölü çevresinde ağırlıkla yerli Türkmen nüfus ile güney kırsalında Kürt ve Zaza köyleri bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Elazığ/Palu": {
+    "iddia": "Murat Vadisi’nin tarihi merkezi; büyük çoğunluğu Sünni Zaza köylerinden oluşur, merkezde ve batıda Türkmen köyleri de vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Elazığ/Keban": {
+    "iddia": "Ağırlıkla yerli Türkmen yerleşimlerinden oluşur; kırsalda az sayıda Kürt köyü vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Elazığ/Arıcak": {
+    "iddia": "Neredeyse tamamen Sünni Zaza köylerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Elazığ/Alacakaya": {
+    "iddia": "Büyük çoğunluğu Zaza, güney sınırında kısmen Kürt köylerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Elazığ/Ağın": {
+    "iddia": "Fırat kenarında neredeyse tamamen yerli Türkmen yerleşimlerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzincan/Kemah": {
+    "iddia": "Fırat kanyonunda yerli Türkmenler baskındır; güney kırsalda Kürt ve Zaza köyleri bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzincan/Refahiye": {
+    "iddia": "Ağırlıkla yerli Türkmen (Sünni/Alevi) köylerinden oluşur; batı ve güney kırsalında Kürt ve Zaza köyleri vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzincan/Erzincan": {
+    "iddia": "Merkez ova ve köylerde yerli Türkmenler çoğunluktadır; güney ve doğu dağ köylerinde Alevi Zaza ve Kürt yerleşimleri bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzincan/Çayırlı": {
+    "iddia": "Alevi Zaza köylerinin çoğunlukta olduğu, yerli Türkmen yerleşimlerinin de bulunduğu ilçedir",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzincan/Ilıç": {
+    "iddia": "Ağırlıkla yerli Türkmen köyleri ile az sayıda Alevi Kürt köyünden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzincan/Otlukbeli": {
+    "iddia": "Yerli Türkmen nüfus ağırlıktadır; güney sınırında birkaç Zaza köyü vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Olur": {
+    "iddia": "Ağırlıkla yerli Türk nüfus yaşar; tarihsel olarak zanaatkâr Lom (Poşa) topluluklarıyla bilinir",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/İspir": {
+    "iddia": "Çoruh vadisinde ağırlıkla yerli Türk nüfus yaşar; kuzeyindeki Rize sınır köylerinde (özellikle Hodiçor/Sırakonaklar ve Hunut hattı) 1915 sonrası Rize’den yerleşen Hemşinli toplulukları bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Tekman": {
+    "iddia": "Kurmanci konuşan Kürtler ezici çoğunluktadır; batı kesiminde Alevi/Sünni Zaza ve birkaç Türk köyü bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Karayazı": {
+    "iddia": "Neredeyse tamamı Kurmanci konuşan Kürt köylerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Aşkale": {
+    "iddia": "Ağırlıkla yerli Türk (Sünni/Alevi) nüfustan oluşur; güney sınırında Zaza ve Kürt köyleri bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Tortum": {
+    "iddia": "Ağırlıkla yerli Türk nüfustan oluşur; kuzey dağ köylerinde İspir–Yusufeli hattının devamı olarak Hemşinli yerleşimleri işaretlenmiştir",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Şenkaya": {
+    "iddia": "Kuzeydoğuda yerli Türk ve Karapapak/Terekeme köyleri çoğunlukta olup doğu kırsalında Kürt köyleri de vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Oltu": {
+    "iddia": "Yerli Türk ve Karapapak/Terekeme nüfus baskındır; güneyde az sayıda Kürt köyü ve merkezde tarihsel Lom aileler vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Hınıs": {
+    "iddia": "Zaza (Sünni ve Alevi) ile Kurmanci konuşan Kürt köylerinin neredeyse eşit ağırlıkta bulunduğu, yerli Türkmen yerleşimlerinin de yer aldığı güney ilçesidir",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Pasinler": {
+    "iddia": "Tarihi Hasankale; büyük çoğunlukla yerli Türk ve Karapapak nüfustan oluşur, az sayıda Kürt köyü vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Aziziye": {
+    "iddia": "Ilıca ve batı ovası; ağırlıkla yerli Türk nüfustan oluşur, kuzey dağ eteklerinde Hemşinli/yaylacı izleri vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Narman": {
+    "iddia": "Ağırlıkla yerli Türk nüfus ile az sayıda Kürt yerleşimi bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Yakutiye": {
+    "iddia": "Tarihi Erzurum kent merkezi; yerli Türk (Dadaş) nüfus çoğunlukta olup çevre ilçelerden göçen Kürt/Zaza ve tarihsel Lom aileler de yaşar",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Pazaryolu": {
+    "iddia": "Ağırlıkla yerli Türk nüfustan oluşur; kuzey sınırında Rize bağlantılı Hemşinli izleri vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Palandöken": {
+    "iddia": "Kent merkezinin güney ilçesi; ağırlıkla Türk nüfus ile güney ilçelerinden göçen Kürt aileler ve kaynak haritada işaretli Lom (Poşa) yerleşimi bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Karaçoban": {
+    "iddia": "Neredeyse tamamı Kurmanci konuşan Kürt yerleşimlerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Erzurum/Uzundere": {
+    "iddia": "Tortum Gölü havzasında neredeyse tamamen yerli Türk nüfustan oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Gaziantep/Karkamış": {
+    "iddia": "Fırat ve Suriye sınırında Barak Türkmenleri çoğunluktadır; sınır köylerinde yerli Arap ve az sayıda Kürt yerleşimi bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hakkâri/Derecik": {
+    "iddia": "2018’de Şemdinli’den ayrılan sınır ilçesi; yerli nüfusun tamamı Kürtlerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hakkâri/Yüksekova": {
+    "iddia": "İlin en kalabalık ilçesi (Gever); yerli nüfusun tamamına yakını Kurmanci konuşan Kürtlerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hakkâri/Şemdinli": {
+    "iddia": "İran–Irak üçgeninde yerli nüfusun tamamı Kurmanci/Behdinî konuşan Kürtlerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hakkâri/Hakkâri": {
+    "iddia": "Yerli nüfusun tamamına yakını Kurmanci konuşan Kürtlerden oluşur; merkezde kamu görevlileri kaynaklı sınırlı Türk nüfus vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hakkâri/Çukurca": {
+    "iddia": "Irak sınırında yerli nüfusun tamamı Kurmanci konuşan Kürtlerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hatay/Payas": {
+    "iddia": "Ağırlıkla yerli Türkmen ve sanayi göçmeni nüfustan oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hatay/Kırıkhan": {
+    "iddia": "Yerli Türkmenler çoğunluktadır; ayrıca Sünni Arap, Kürt ve Çerkes köyleri yer alır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hatay/Samandağ": {
+    "iddia": "Nüfusun ezici çoğunluğunu Arap Alevileri (Nusayriler) oluşturur; Musa Dağı eteklerindeki Vakıflı Köyü Türkiye’nin kalan tek Ermeni köyüdür, ayrıca kırsalda Türkmen ve Hristiyan Arap (Yoğunoluk/Batıayaz hattı) izleri vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hatay/Erzin": {
+    "iddia": "Yerli Türkmen nüfus çoğunluktadır; Balkan muhaciri (Boşnak/Giritli) aileler bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hatay/Belen": {
+    "iddia": "Amanos geçidinde ağırlıkla yerli Türkmen nüfus yaşar",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hatay/Defne": {
+    "iddia": "2012’de Antakya’dan ayrılan ilçe; nüfusun büyük çoğunluğunu Arap Alevileri (Nusayriler) oluşturur, yerli Türk ve Hristiyan Arap aileler de yaşar",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Hatay/Hassa": {
+    "iddia": "Amanos doğusunda ağırlıkla yerli Türkmen nüfus ile kuzey/doğu kırsalında Kürt köyleri bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Malatya/Kale": {
+    "iddia": "Fırat kıyısında büyük çoğunlukla Kürt (İzol vb. aşiretler) ve kısmen Türkmen yerleşimlerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Malatya/Arapgir": {
+    "iddia": "Tarihi kent; ağırlıkla yerli Türkmen (Sünni/Alevi) nüfus ile doğuda az sayıda Kürt köyü bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Malatya/Darende": {
+    "iddia": "Ağırlıkla yerli Türkmen nüfustan oluşur; güney sınırında birkaç Kürt köyü vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Malatya/Hekimhan": {
+    "iddia": "Sünni ve Alevi Türkmen köyleri ağırlıktadır; güney/doğu kırsalda Alevi/Sünni Kürt köyleri vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Malatya/Pütürge": {
+    "iddia": "Dağlık doğu ilçesi; nüfusun büyük çoğunluğu Kurmanci konuşan Kürtlerden, kısmen de yerli Türkmenlerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kahramanmaraş/Afşin": {
+    "iddia": "Adını Avşar boyundan alır; yerli Türkmenler çoğunlukta olup kırsalda Kürt ve Çerkes köyleri yer alır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kahramanmaraş/Onikişubat": {
+    "iddia": "Merkez ilçelerden biri; ağırlıkla yerli Türkmen/Yörük nüfustan oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kahramanmaraş/Andırın": {
+    "iddia": "Toros eteklerinde ağırlıkla Türkmen/Yörük yerleşimleri ve 19. yüzyıl Çerkes köyleri bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kahramanmaraş/Çağlayancerit": {
+    "iddia": "Yerli Türkmen nüfus ağırlıktadır; bazı köylerde Kürt yerleşimleri vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Mardin/Derik": {
+    "iddia": "Neredeyse tamamen Kurmanci konuşan Kürtlerden oluşur; çok az sayıda Zaza ve Arap aile vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Mardin/Kızıltepe": {
+    "iddia": "İlin en kalabalık ilçesi; büyük çoğunluk Kurmanci konuşan Kürtlerden oluşur, güney sınır köylerinde yerli Arap aşiretleri ve Çeçen muhacir yerleşimi vardır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Mardin/Nusaybin": {
+    "iddia": "Suriye sınırında büyük çoğunlukla Kurmanci konuşan Kürtlerden oluşur; Bagok Dağı (Tur Abdin güneyi) köylerinde kadim Süryani köyleri ve tarihsel Yezidi yerleşimleri bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Mardin/Dargeçit": {
+    "iddia": "Kurmanci konuşan Kürtler çoğunluktadır; doğu kırsalında Tur Abdin’in tarihi Süryani köyleri (Altıntaş/Kefre vb.) bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Mardin/Mazıdağı": {
+    "iddia": "Büyük çoğunlukla Kurmanci konuşan Kürtlerden ve az sayıda Zaza yerleşiminden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Tunceli/Hozat": {
+    "iddia": "Büyük çoğunluğu Alevi Zaza, kısmen Alevi Kürt ve Türk yerleşimlerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Tunceli/Ovacık": {
+    "iddia": "Munzur Dağları eteklerinde büyük çoğunlukla Alevi Zaza, az sayıda Alevi Kürt ve Türk köyünden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Tunceli/Pülümür": {
+    "iddia": "Erzincan sınırındaki dağlık ilçede neredeyse tamamı Alevi Zaza köylerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Tunceli/Tunceli": {
+    "iddia": "Merkez ilçe ve Munzur vadisi köylerinin neredeyse tamamı Alevi Zaza yerleşimleridir",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Tunceli/Çemişgezek": {
+    "iddia": "Tunceli’nin batısında Sünni ve Alevi Türkmen köylerinin çoğunlukta olduğu, kuzey kırsalında Zaza ve Kürt köylerinin bulunduğu ilçedir",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Tunceli/Nazımiye": {
+    "iddia": "İlçenin tamamı Alevi Zaza (Kırmancki) köylerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şanlıurfa/Karaköprü": {
+    "iddia": "Kuzey merkez ilçesi; ağırlıkla Kürt ve yerli Urfalı Türkmen/kentli nüfustan oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şanlıurfa/Viranşehir": {
+    "iddia": "Kurmanci konuşan Kürt aşiretleri (Milli vb.) çoğunlukta olup güney kesimde geniş bir Arap kuşağı (ve tarihsel Yezidi köyleri) bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şanlıurfa/Akçakale": {
+    "iddia": "Suriye sınırında nüfusun büyük çoğunluğu Sünni Arap aşiretlerinden, kısmen Kürt köylerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şanlıurfa/Suruç": {
+    "iddia": "Büyük çoğunlukla Kurmanci konuşan Kürtlerden (Berazî vb.) ve az sayıda Türkmen köyünden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şanlıurfa/Ceylanpınar": {
+    "iddia": "Suriye sınırındaki ova ilçesi; büyük çoğunlukla Arap, ayrıca Kürt ve az sayıda Türkmen (Çeçen/Karapapak göçmeni dahil) yerleşimlerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şanlıurfa/Harran": {
+    "iddia": "Tarihi Harran Ovası; nüfusun ezici çoğunluğunu Sünni Arap aşiretleri oluşturur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şanlıurfa/Bozova": {
+    "iddia": "Atatürk Barajı kıyısında Kürt çoğunluğu ile köklü Türkmen yerleşimleri bir aradadır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şanlıurfa/Birecik": {
+    "iddia": "Fırat kıyısında Kürt köyleri çoğunlukta olup ilçe merkezi ve bazı köylerde köklü Barak/Türkmen nüfus yaşar",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Batman/Beşiri": {
+    "iddia": "Kurmanci konuşan Kürtler tamamına yakınını oluşturur; ayrıca Türkiye’de Yezidi Kürt köylerinin (Uğurca, Oğuz, Kurukavak) tarihsel merkezlerinden biridir",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Batman/Batman": {
+    "iddia": "Petrol sanayisiyle 1950’lerden itibaren hızla büyüyen kent merkezi; büyük çoğunlukla Kurmanci konuşan Kürtler ile Sason/Kozluk/Mardin kökenli Arap ailelerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Batman/Hasankeyf": {
+    "iddia": "Dicle vadisindeki tarihi yerleşim; Kürt nüfus çoğunluktadır, merkezde ve birkaç köyde Kıltu Arapçası konuşan yerleşik Arap topluluğu bulunur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şırnak/Şırnak": {
+    "iddia": "Merkez ilçe yerli nüfusunun tamamına yakını Kurmanci konuşan Kürtlerden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şırnak/Beytüşşebap": {
+    "iddia": "Kurmanci konuşan Kürtler (Jirki vb.) yerli nüfusun tamamını oluşturur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şırnak/İdil": {
+    "iddia": "Tarihi Azakh; Kurmanci konuşan Kürtler çoğunluktadır, bunun yanında Türkiye’nin en önemli kadim Süryani yerleşimlerinden İdil merkez (Azakh) ve çevresindeki Süryani köyleri (Öğündük, Haberli, Yarbaşı) ile az sayıda Arap aile yaşar",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şırnak/Silopi": {
+    "iddia": "Habur sınır kapısı ilçesi; büyük çoğunlukla Kürt, kısmen Arap ve tarihsel Keldani (Kösreli/Hassana, Boğazören/Herbol) yerleşim izleri taşır",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şırnak/Cizre": {
+    "iddia": "Tarihi Cizre-i Botan; yerli nüfusun tamamına yakını Kurmanci konuşan Kürtlerden oluşur (20. yüzyıl öncesinde Keldani/Süryani ve Yahudi mahalleleri de vardı)",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Şırnak/Uludere": {
+    "iddia": "Kurmanci konuşan Kürtler (Goyan aşireti) yerli nüfusun tamamını oluşturur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kilis/Polateli": {
+    "iddia": "Ağırlıkla yerli Türkmen köylerinden oluşur",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
+  },
+  "Kilis/Kilis": {
+    "iddia": "Merkez ilçe ağırlıkla yerli Türkmenlerden oluşur; batı kırsalında Kürt köyleri vardır (harita 2011 sonrası Suriyeli göçmenleri kapsamaz)",
+    "olcek": "Eski nottaki ilçe veya yerleşim ölçeği",
+    "nitel": true,
+    "tur": 7
   }
 }

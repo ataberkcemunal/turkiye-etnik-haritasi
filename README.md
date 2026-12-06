@@ -57,7 +57,7 @@ node --test
 - **Çözünürlük:** Kaynak görsel Wikimedia Commons’taki özgün 3580×1504 kayıpsız kopyadır; bir piksel kabaca 0,35 km²’dir. Kaynakta küçük noktalarla gösterilen köyler yaklaşık konumdadır; tek köy ölçeğinden küçük ayrıntılar sınırlıdır.
 - **Renk ayrıştırma:** Kaynak harita yarı saydam bir katmanın OSM altlığı (orman, kent, yazı) üzerine bindirilmesiyle üretildiğinden bazı tonlar kesişimlerde belirsizleşebilir. Küçük gruplar 4×–8× büyütmede tek tek gözle doğrulandı; büyük grupların sınırlarında piksel düzeyinde hata olabilir. Kaynak 3580×1504 görselde Çukurova ve Manavgat’ta yer alan 5 küçük gri (“Diğer”) işaret arayüzdeki 15 grup lejantına dahil edilmemiş (0 km²), ilgili il/ilçe notlarında belirtilmiştir.
 - **Tarihsel veri:** 1965 tablosu sayımın dil kategorilerini iletir. Tarihsel idari sınırlar, bugünkü il veya ilçe sınırlarına geriye doğru uygulanmaz.
-- **Araştırma kapsamı:** Yerel kanıt bekleyen kayıtlar ve kaynaklar arası çelişkiler raporlarda işaretlidir. [Araştırma dizini](research/README.md) · [Yöntem](research/YONTEM.md) · [Sonuç raporu](research/RAPOR.md) · [Altıncı tur kapsamı](research/ALTINCI-TUR.md).
+- **Araştırma kapsamı:** Yerel kanıt bekleyen kayıtlar ve kaynaklar arası çelişkiler raporlarda işaretlidir. [Araştırma dizini](research/README.md) · [Yöntem](research/YONTEM.md) · [Sonuç raporu](research/RAPOR.md) · [Kaynak taramasının sonuçları](research/YEDINCI-TUR.md).
 
 ## Kaynaklar ve lisanslar
 
