@@ -248,3 +248,16 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 
 - Alan/nüfus notu tek satıra, atıflar (Chepny / Wikimedia Commons CC BY-SA 4.0, © OpenStreetMap, geoBoundaries, Tüm kaynaklar) iki satıra indirildi. GitHub satırı kaldırıldı (üst çubukta var); araştırma tarihi Veri & Yöntem'deki araştırma dizini paragrafına taşındı. PNG çıktısındaki atıf değişmedi.
 - 312 px lejant genişliğinde atıflar 2 satır; `node --test` 18/18; konsolda hata yok.
+
+## 2026-12-06 — Yeni logo, favicon ve paylaşım görseli
+
+- Üç taslaktan (mozaik siluet, atlas ağı, T harfi) mozaik siluet seçildi. `tools/build-logo.mjs` siluetini `turkeyLand`
+  kara sınırından (Anadolu + Trakya) sadeleştirip yumuşatır; `assets/logo.svg`, `assets/favicon.svg`, `assets/og-image.svg`
+  ve başlık amblemini (index.html içindeki `logo:başla/bitir` işaretleri arası) üretir.
+- Renkler sitenin sıcak tonlarıdır; grup renklerinden (kırmızı/yeşil/sarı) uzak tutuldu. Dikey bantlar bayrak gibi
+  okunduğu için yamalı düzene geçildi; vurgu kırmızısı orta-kuzeye alındı ki yamalar bölge/grup gibi okunmasın.
+- Sitede favicon yoktu: SVG favicon, 32 px PNG yedeği, 180 px Apple simgesi, `theme-color`, Open Graph ve Twitter kartı
+  etiketleri eklendi (paylaşım görseli 1200×630 PNG).
+- Başlıktaki pusula yerine 46×20 px mozaik amblem; yama çizgileri başlık zemininin rengini alır (açık/koyu tema).
+- Masaüstü açık/koyu temada denendi; konsolda hata yok. Açık: paylaşım önizlemesi ancak yayından sonra sosyal
+  medya hata ayıklayıcılarıyla doğrulanabilir.
