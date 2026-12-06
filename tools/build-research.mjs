@@ -17,6 +17,7 @@ for (const file of ['generated/harita', 'generated/istatistik', 'data', 'etnogra
 const { TURKEY_PROVINCES, VECTOR_MAP_DATA, ETHNIC_GROUPS, ETNOGRAFYA, ATLAS_STATS } = ctx.window;
 const { date, sources, places, groups } = json('research/kanit.json');
 const historical = json('research/sayim-1965.json');
+const primaryCensus = json('research/sayim-1965-asli.json');
 const survey = json('research/anket-kapsami.json');
 const districtClaimInput = json('research/iddia-denetimi.json');
 const officialPlaceNames = new Map(TURKEY_PROVINCES.map((p) => [norm(p.name), p.name]));
@@ -54,10 +55,10 @@ const link = (ref) => `[${sourceById[ref.id].author}, ${ref.locator}](${sourceUr
 const phases = { historical: 'Tarihsel bulgu', current: 'Kaynağın dönemindeki gözlem', method: 'Yöntem ve sınırlama' };
 const line = (f) => `- **${phases[f.period]} · ${f.confidence}:** ${f.text} ${f.refs.map(link).join(' · ')}`;
 const censusDifference = {
-  Afyonkarahisar: { text: 'Dündar’ın yeniden bastığı tabloda Türkçe anadil sayısı 494.461, eski atlas tablosunda 499.461. Livny’nin yüzdesi ikinci değerle uyumlu. İlk değer tablo toplamıyla açıklanamıyor. Asıl cilt kontrol edilene kadar Türkçe yüzdesi gösterilmez.', page: 220, hide: 'Türkçe' },
-  Artvin: { text: 'Dündar’ın tablosunda Türkçe anadil sayısı 191.183. Bu sayı ile diğer dil sayıları il toplamını aşıyor. Livny aktarımındaki yüzde daha düşük. Asıl cilt kontrol edilene kadar Türkçe yüzdesi gösterilmez.', page: 220, hide: 'Türkçe' },
-  Tokat: { text: 'Önceki atlasın dil sayıları toplamı il nüfusunu aşıyordu. Dündar’ın tablosundaki Türkçe 483.948 ve Kürtçe 3.974 sayıları Livny aktarımındaki yüzdelerle uyumlu. Tablo güncellendi.', page: 222 },
-  Tunceli: { text: 'Eski notta Zazaca için 2.370 yazılmış ve dil sayıları il nüfusunu aşmıştı. Dündar’ın tablosunda bu sütunda 7 yer alıyor ve Livny aktarımı bu değerle uyumlu. Sayım sınıfları tarihsel dil kullanımını eksiksiz ölçmez.', page: 222 },
+  Afyonkarahisar: { text: '1965 sayımının asıl tablosu Türkçe anadil beyanını 499.461, il toplamını 502.248 olarak veriyor. Dündar’ın yeniden basımında Türkçe için 494.461 yazıyor. Yüzde asıl tablodaki değerlerden hesaplandı.', page: 220 },
+  Artvin: { text: '1965 sayımının asıl tablosu Türkçe anadil beyanını 190.183, il toplamını 210.065 olarak veriyor. Dündar’ın yeniden basımında Türkçe için 191.183 yazıyor. Yüzde asıl tablodaki değerlerden hesaplandı.', page: 220 },
+  Tokat: { text: '1965 sayımının asıl tablosu Türkçe için 483.948, Kürtçe için 3.974 beyanı doğruluyor. Bu değerler tarihsel il sınırlarına aittir.', page: 222 },
+  Tunceli: { text: '1965 sayımının asıl tablosunda Zazaca sütununda 7, Kırdaşça sütununda 12, Kürtçe sütununda 33.431 yer alıyor. Sayım sınıfları tarihsel dil kullanımını eksiksiz ölçmez.', page: 222 },
 };
 
 const provinceHistory = {};
@@ -104,13 +105,23 @@ function makePlace(p, d, comp) {
     inspected.push({ id: 'karakecili', locator: 'İlçe sayfası ve kaymakamlık bağlantısı' });
   }
   if (census) {
-    const ref = { id: 'livny-census', locator: `Sheet1, satır ${census.row}; yıl 1965` };
+    const transcript = { id: 'livny-census', locator: `Sheet1, satır ${census.row}; yıl 1965` };
+    const original = primaryCensus[p.name];
+    const ref = original ? { id: 'die-1965', locator: `Tablo 19, basılı s. ${original.pdfPage - 16}–${original.pdfPage - 15}, il satırının iki yarısı`, page: original.pdfPage } : transcript;
     inspected.push(ref);
+    if (original) inspected.push(transcript, { ...ref, locator: 'Tablo 19, il satırının devamı', page: original.pdfPage + 1 });
     const issue = censusDifference[p.name];
     const comparison = issue ? { id: 'dundar', locator: `s. ${issue.page - 2}, anadil tablosu`, page: issue.page } : null;
     if (comparison) inspected.push(comparison);
+    let shares = census.shares;
+    if (original) {
+      const counts = Object.entries(original.counts);
+      assert(counts.every(([, count]) => Number.isInteger(count) && count > 0), p.name);
+      assert.equal(counts.reduce((sum, [, count]) => sum + count, 0), original.total, p.name);
+      shares = counts.sort((a, b) => b[1] - a[1]).map(([language, count]) => [language, Number((100 * count / original.total).toFixed(4))]);
+    }
     provinceHistory[p.name] = { ref, difference: issue?.text ?? null, comparison,
-      shares: census.shares.filter(([label]) => label !== issue?.hide) };
+      shares, ...(original ? { total: original.total, counts: original.counts } : {}) };
   }
   if (surveyRow) inspected.push({ id: d ? 'livny-district' : 'livny-province', locator: `Sheet1, satırlar ${surveyRow.rows.join(', ')}` });
   return {
@@ -162,28 +173,29 @@ const totals = {
   districtClaimsQueued: majorityQueue.length,
 };
 
-const roundFindings = (place) => place.bulgular.filter((f) => f.tur === 4 && !f.legacyClaimReview);
+const currentRound = 5;
+const roundFindings = (place) => place.bulgular.filter((f) => f.tur === currentRound && !f.legacyClaimReview);
 const touched = (place) => roundFindings(place).length > 0;
-const first = (place) => touched(place) && place.bulgular.every((f) => f.tur === 4);
+const first = (place) => touched(place) && place.bulgular.every((f) => f.tur === currentRound);
 const added = allDistricts.filter(first);
 const expanded = allDistricts.filter((d) => touched(d) && !first(d));
-const stronger = expanded.filter((d) => d.bulgular.filter((f) => f.tur !== 4 && !f.legacyClaimReview).every((f) => ['düşük', 'belirsiz'].includes(f.confidence)) &&
+const stronger = expanded.filter((d) => d.bulgular.filter((f) => f.tur !== currentRound && !f.legacyClaimReview).every((f) => ['düşük', 'belirsiz'].includes(f.confidence)) &&
   roundFindings(d).some((f) => ['yüksek', 'orta'].includes(f.confidence)));
 const leads = added.filter((d) => roundFindings(d).every((f) => ['düşük', 'belirsiz'].includes(f.confidence)));
-const reviewedThisRound = priorityDistricts.filter((d) => d.iddiaDenetimi.tur === 4);
-const queuedWithContext = majorityQueue.filter((d) => (findingsByPlace[key(d.il, d.ilce)] ?? []).some((f) => f.tur === 4));
+const reviewedThisRound = priorityDistricts.filter((d) => d.iddiaDenetimi.tur === currentRound);
+const queuedWithContext = majorityQueue.filter((d) => (findingsByPlace[key(d.il, d.ilce)] ?? []).some((f) => f.tur === currentRound));
 const linkAudit = json('research/baglanti-denetimi.json');
-const fourthRound = [
-  '# Dördüncü araştırma turu', '',
+const fifthRound = [
+  '# Beşinci araştırma turu', '',
   `İlk yerel kayıt ${provinces.filter((p) => first(p.province)).length} il profili ve ${added.length} ilçe için eklendi. Önceden bulgusu bulunan ${expanded.length} ilçenin kaydı genişletildi. Toplamda ${totals.provincesWithFindings} il profili ve ${totals.districtsWithFindings} ilçede yerel kayıt var.`, '',
-  `Önceden yalnız düşük güvenli bulguları bulunan ${stronger.length} ilçeye daha güçlü kaynak eklendi: ${stronger.map((d) => `${d.il} / ${d.ilce}`).join(', ')}.`,
+  ...(stronger.length ? [`Önceden yalnız düşük güvenli bulgusu bulunan ${stronger.length} ilçeye daha güçlü kaynak eklendi. ${stronger.map((d) => `${d.il} / ${d.ilce}`).join(', ')}.`, ''] : []),
   ...(leads.length ? [`Yeni yerel kaydı yalnız düşük güvenli bulgulardan oluşan ilçeler ${leads.map((d) => `${d.il} / ${d.ilce}`).join(', ')}.`, ''] : ['']),
   'Ağız örnekleri sahada kaydedilen dili, yapı envanterleri mimari mirası, Osmanlı cetvelleri ise tarihsel idari birimleri ve dönem kategorilerini belgeler. Bu turda güncel etnik nüfus payı hesaplanmadı.', '',
   `${reviewedThisRound.length} eski çoğunluk iddiası ilçe bazında değerlendirildi. İncelenen kaynaklar bu iddiaların hiçbirini aynı dönem ve ölçekte doğrulamadı. Kuyruktaki ${queuedWithContext.length} ilçe yeni yerel bağlam kazandı ve iddia düzeyinde inceleme bekliyor. [İddia denetimi ve kuyruk](ILCE-IDDIALARI.md)`, '',
-  `Kaynakçaya ${sources.filter((s) => s.tur === 4).length} kaynak eklendi. Birikimli HTTP denetiminde ${linkAudit.length} bağlantının ${linkAudit.filter((s) => String(s.status).startsWith('2')).length} tanesi 2xx yanıtı verdi. [Bağlantı sonuçları](baglanti-denetimi.json) · [Kaynakça](KAYNAKLAR.md)`, '',
+  `Kaynakçaya ${sources.filter((s) => s.tur === currentRound).length} kaynak eklendi. Birikimli HTTP denetiminde ${linkAudit.length} bağlantının ${linkAudit.filter((s) => String(s.status).startsWith('2')).length} tanesi 2xx yanıtı verdi. [Bağlantı sonuçları](baglanti-denetimi.json) · [Kaynakça](KAYNAKLAR.md)`, '',
   `Yerel kayıt bekleyen ${totals.provinces - totals.provincesWithFindings} il profili ve ${totals.districts - totals.districtsWithFindings} ilçe var. Elle inceleme bekleyen ${totals.districtClaimsQueued} eski not, sözcük taramasıyla işaretlendi.`, '',
-  '1965 sayımının 568 numaralı cildi için [üniversite kütüphanesinin katalog kaydı](https://ge.nii.ac.jp/ncid/BA27291349) ve [mikrofilm dizini](https://assets.cengage.com/gale/psm/1010000A.pdf#page=351) kontrol edildi. İlgili asıl tablo ve varsa düzeltme sayfası erişilebilir bir kopyada doğrulanamadı. Afyonkarahisar ve Artvin uyuşmazlıkları açık.', '',
-  'Harita Genel Müdürlüğünün [indirilebilir sınır verisi açıklaması](https://www.harita.gov.tr/urun/turkiye-mulki-idare-sinirlari/232), bu sınırların gösterim amaçlı olduğunu belirtiyor. İndirilebilir dosyaya bu turda erişilemedi. Yetkili sınır kayıtlarıyla geometrik karşılaştırma açık.', '',
+  'TÜİK kütüphanesindeki özgün 1965 sayım cildinde Tablo 19’un 184–187. sayfaları okundu. Afyonkarahisar’da 502.248 kişiden 499.461’i, Artvin’de 210.065 kişiden 190.183’ü Türkçeyi anadil olarak bildirmiş. Her iki ilde Türkçe anadil yüzdesi il profiline yeniden eklendi. Tokat ve Tunceli’nin satırları da özgün ciltle doğrulandı. Dört satırın dil sütunları il toplamlarıyla eşleşiyor. [Özgün sayım tablosu](https://kutuphane.tuik.gov.tr/pdf/0015257.pdf#page=200) · [Doğrulanan satırların JSON kaydı](sayim-1965-asli.json)', '',
+  '81 il ve 973 ilçe çizgisi, HGM’nin 2026 gösterim verileriyle karşılaştırıldı. Hukuki sınır kayıtlarıyla teyit açık. [Sınır karşılaştırması](SINIR-KARSILASTIRMA.md)', '',
   '| İl | Bu turda ilk bulgusu eklenen ilçeler | Mevcut kaydı genişletilen ilçeler |',
   '| --- | --- | --- |',
   ...provinces.filter((p) => p.districts.some(touched)).map(({ plate, province, districts }) => {
@@ -193,7 +205,8 @@ const fourthRound = [
     return `| [${province.il}](iller/${plate}.md) | ${newNames.join(', ') || '—'} | ${updatedNames.join(', ') || '—'} |`;
   }), '',
 ];
-write('research/DORDUNCU-TUR.md', fourthRound.join('\n'));
+write('research/BESINCI-TUR.md', fifthRound.join('\n'));
+
 
 
 const report = (p, record) => [
@@ -221,7 +234,7 @@ for (const { plate, province, districts } of provinces) {
 writeJson('research/kayitlar.json', { date, totals, provinces, groups, sources, majorityQueue });
 write('research/KAYNAKLAR.md', '# Kaynakça\n\n' + sources.map((s) => `- ${s.author}. [${s.title}](${s.url}). ${s.year ?? 'Yayın yılı belirtilmemiş'}. ${s.kind}. Erişim ${s.accessed}.${s.alternateUrl ? ` [Diğer erişim adresi](${s.alternateUrl})` : ''}`).join('\n') + '\n');
 write('research/TOPLULUKLAR.md', '# Topluluk profilleri\n\n' + groups.map((g) => `## ${g.name}\n\n${g.aliases?.length ? `Arama adları: ${g.aliases.join(', ')}.\n\n` : ''}${g.findings.map(line).join('\n')}`).join('\n\n') + '\n');
-write('research/README.md', `# Araştırma dizini\n\nSon kayıt tarihi ${date}.\n\n[Genel rapor](RAPOR.md) · [Dördüncü araştırma turu](DORDUNCU-TUR.md) · [Üçüncü araştırma turu](UCUNCU-TUR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)\n\n| İl | İlçe kaydı | Kayıtlı ilçe bulgusu |\n| --- | ---: | ---: |\n${provinces.map(({plate, province, districts}) => `| [${province.il}](iller/${plate}.md) | ${districts.length} | ${districts.filter((d) => d.bulgular.length).length} |`).join('\n')}\n`);
+write('research/README.md', `# Araştırma dizini\n\nSon kayıt tarihi ${date}.\n\n[Genel rapor](RAPOR.md) · [Beşinci araştırma turu](BESINCI-TUR.md) · [Sınır karşılaştırması](SINIR-KARSILASTIRMA.md) · [Dördüncü araştırma turu](DORDUNCU-TUR.md) · [Üçüncü araştırma turu](UCUNCU-TUR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)\n\n| İl | İlçe kaydı | Kayıtlı ilçe bulgusu |\n| --- | ---: | ---: |\n${provinces.map(({plate, province, districts}) => `| [${province.il}](iller/${plate}.md) | ${districts.length} | ${districts.filter((d) => d.bulgular.length).length} |`).join('\n')}\n`);
 write('research/ILCE-IDDIALARI.md', `# Eski ilçe notlarındaki oran ve çoğunluk iddiaları\n\n${totals.numericalClaimsReviewed} sayısal not ve ${totals.districtClaimsReviewed - totals.numericalClaimsReviewed} çoğunluk iddiası elle değerlendirildi. ${priorityDistricts.filter((d) => d.iddiaDenetimi.haritaGrubu).length} sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde ${totals.districtsWithFindings} ilçenin yerel kaydı ve kaynakçada ${totals.sources} kayıt var.\n\nBoyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara sahiptir. Sayıların birbirine yakın olması eski iddianın kaynağını veya doğruluğunu göstermez. Örneğin Murgul’daki %74,27 kaynak görseldeki Gürcüler renginin alan payı, Kozluk’taki %25,16 ise Araplar renginin alan payıdır. Her iki oran da kaynak görselden okunur.\n\n${priorityDistricts.map((d) => {
   const audit = d.iddiaDenetimi;
   const plate = provinces.find(({ province }) => province.il === d.il).plate;

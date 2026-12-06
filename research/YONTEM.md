@@ -21,6 +21,7 @@ Eski ilçe notları sayısal pay ve çoğunluk ifadeleri için tarandı. İlk ö
 
 ## Veri sınırları
 
+- Afyonkarahisar, Artvin, Tokat ve Tunceli’nin 1965 payları, özgün Tablo 19’daki pozitif hücre sayılarının il nüfusuna bölünmesiyle hesaplandı. Her satır il toplamına eşit. Diğer il tabloları Livny aktarımına dayanır. [Özgün tablo](https://kutuphane.tuik.gov.tr/pdf/0015257.pdf#page=200) · [Doğrulanmış hücreler](sayim-1965-asli.json)
 - 1965 tabloları dönemin idari sınırları ve konuşulan anadil sınıflarıyla okunur. Bazı eski iller bugün birden fazla ile bölünmüştür. 1965’te il statüsü olmayan yerler için dönemin başka bir iline ait yüzdeler gösterilmez.
 - 2007 sonrası ADNKS ikamet, vatandaşlık ve diğer kayıtlı nüfus özelliklerini yayımlar. Bu istatistikler etnik öz kimlik dağılımı olarak kullanılamaz.
 - KONDA 2010–2015 derlemesi örnekleme ve kategori bakımından sınırlıdır. İlçe dosyasında örneklem sayıları görünmediği ve pek çok tahminin yayımlanan aralığı sıfır genişlikte olduğu için bu aşamada atlasın ilçe panellerinde sayısal oran olarak kullanılmaz.

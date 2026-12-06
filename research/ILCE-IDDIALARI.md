@@ -1,8 +1,40 @@
 # Eski ilçe notlarındaki oran ve çoğunluk iddiaları
 
-21 sayısal not ve 20 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde 514 ilçenin yerel kaydı ve kaynakçada 352 kayıt var.
+21 sayısal not ve 26 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde 645 ilçenin yerel kaydı ve kaynakçada 428 kayıt var.
 
 Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara sahiptir. Sayıların birbirine yakın olması eski iddianın kaynağını veya doğruluğunu göstermez. Örneğin Murgul’daki %74,27 kaynak görseldeki Gürcüler renginin alan payı, Kozluk’taki %25,16 ise Araplar renginin alan payıdır. Her iki oran da kaynak görselden okunur.
+
+## Afyonkarahisar / İhsaniye
+
+- **Arşiv iddiası:** İlçede çok sayıda Çerkes köyü bulunduğu ve örneklerin Abzeh veya Şapsığ olduğu.
+- **Ölçek:** güncel yerleşim sayısı ve topluluk bağlantısı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Sarıcaova için Çerkes ağzı ve Orhanlı için Balkan-Oğuz ağzı kaydı var. Bu çalışmalar köy sayısı, adı geçen başka yerleşimler veya Abzeh ve Şapsığ alt grupları için toplu bir doğrulama vermiyor. [Erdoğan Boz, s. 95–96, Çerkes Ağızları](https://www.academia.edu/98720431/Afyonkarahisar_%C4%B0li_A%C4%9F%C4%B1zlar%C4%B1_TDK) · [Mehmet Yılmaz, Özet, kapsam ve yöntem](https://acikerisim.aku.edu.tr/items/08a84af3-5a4c-4580-af82-f90e6288c504)
+
+[Yerel bulgular ve kaynakları](iller/03.md)
+
+## Afyonkarahisar / Emirdağ
+
+- **Arşiv iddiası:** Türkmen yerleşiminin ilçede yoğun olduğu.
+- **Ölçek:** güncel ilçe yerleşim dağılımı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Gömü’deki konuşma kaydı belirli örneklemdeki bir ağız çeşidini belgeliyor. Türkmen aidiyetini bugünkü ilçenin tüm yerleşimlerinde araştıran bir döküm bulunamadı. [Erdoğan Boz, Örnek Metinler, metin 3, Gömü](https://www.academia.edu/98720431/Afyonkarahisar_%C4%B0li_A%C4%9F%C4%B1zlar%C4%B1_TDK)
+
+[Yerel bulgular ve kaynakları](iller/03.md)
+
+## Afyonkarahisar / Afyonkarahisar
+
+- **Arşiv iddiası:** Yerli Türkmen ve Yörük nüfusun merkez ilçede ağırlıkta olduğu.
+- **Ölçek:** güncel ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Osmanlı kaza tablosu tarihsel dini ve cemaatsel kategoriler sunuyor. İlçenin bugünkü etnik öz tanım dağılımını ölçen temsili bir veri bulunamadı. [Zelkif Polat, s. 40–41, 19. yüzyıl sonu ve 20. yüzyıl başı kaza tabloları](https://acikerisim.aku.edu.tr/bitstreams/ba8d5e21-95a7-49b4-bb76-cc620d1f5f08/download#page=55)
+
+[Yerel bulgular ve kaynakları](iller/03.md)
+
+## Afyonkarahisar / Dinar
+
+- **Arşiv iddiası:** Yörük ve Türkmen nüfusun ilçede ağırlıkta olduğu.
+- **Ölçek:** güncel ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Dil araştırması seçilmiş yerleşimlerin dil örneklerini verir. Geç Osmanlı kaza cetveli tarihsel cemaatleri kapsar. Güncel öz tanım dağılımını ölçen bir kaynak bulunamadı. [Erdoğan Boz, s. 95–96, Çerkes Ağızları](https://www.academia.edu/98720431/Afyonkarahisar_%C4%B0li_A%C4%9F%C4%B1zlar%C4%B1_TDK) · [Zelkif Polat, s. 40–41, 19. yüzyıl sonu ve 20. yüzyıl başı kaza tabloları](https://acikerisim.aku.edu.tr/bitstreams/ba8d5e21-95a7-49b4-bb76-cc620d1f5f08/download#page=55)
+
+[Yerel bulgular ve kaynakları](iller/03.md)
 
 ## Ağrı / Tutak
 
@@ -51,6 +83,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 - **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Önceki ilçe notundaki köylerin çoğunluğuna ilişkin ifade doğrulanamadı. Ağız araştırmasının listesi, Tahtacı varlığı kaydedilen köy, mahalle ve mevkileri bir arada veriyor. Bu liste bütün ilçe köylerini veya ilçe nüfusundaki kimlik dağılımını ölçmüyor. [Hasan Çağrı Ölçücü, s. 127, çalışma alanı ve yerleşim türlerini kapsayan tablo](https://dedekorkutdergisi.com.tr/index.php/pub/article/view/322) · [Avital Livny (derleyen), KONDA (temel veri), Ethnicity_Ilceler_KONDA.xlsx, Çanakkale/Bayramiç satırları](https://drive.google.com/file/d/1vjHF8Kolv_4YxGruvdmR9T7Ok9U2jOVh/view)
 
 [Yerel bulgular ve kaynakları](iller/17.md)
+
+## Denizli / Çivril
+
+- **Arşiv iddiası:** İlçenin ağırlıkla Türkmen, Yörük ve Alevi yerleşimlerinden oluştuğu.
+- **Ölçek:** güncel yerleşim sayısı ve inanç veya kimlik.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Ağız çalışmasının Çivril’e ait örnekleri yerel dil özelliği verir. Çalışma, ilçenin bütün yerleşimlerinde inanç ve kimlik dağılımını ölçmüyor. [Ünal Yıldırım ve Ali Yıldırım, s. 679–685, derleme kapsamı ve Çv. ilçe kodu](https://tdk.gov.tr/wp-content/uploads/2022/12/son-989-Turkiye-Turkcesi-Agiz-Arastirmalari-Calistayi-Bildirileri.pdf#page=686)
+
+[Yerel bulgular ve kaynakları](iller/20.md)
 
 ## Diyarbakır / Çınar
 
@@ -187,6 +227,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 - **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Önceki Türkmen çoğunluğu ve Kürt köylerinin sayısı iddiaları incelenen kaynaklarla doğrulanamadı. Kaynak görseldeki %8,95, Kürtler renginin Çeltik kara alanındaki payı. Açık ilçe anketi derlemesinde Çeltik satırı bulunamadı. [Türkiye Etnik Haritası projesi (türetim), Chepny (kaynak görsel), Konya/Çeltik, kategori 2, %8,95 kara alanı](https://github.com/ataberkcemunal/turkiye-etnik-haritasi/blob/788d874625485423bd991e74e142154e204b0a4b/js/generated/istatistik.js) · [Erhat Yalçın, s. 148–149, saha kapsamı](https://dergipark.org.tr/tr/download/article-file/2309282#page=3) · [Avital Livny (derleyen), KONDA (temel veri), Ethnicity_Ilceler_KONDA.xlsx, Konya ilçelerine göre kayıt kontrolü](https://drive.google.com/file/d/1vjHF8Kolv_4YxGruvdmR9T7Ok9U2jOVh/view)
 
 [Yerel bulgular ve kaynakları](iller/42.md)
+
+## Kütahya / Kütahya
+
+- **Arşiv iddiası:** Merkez ilçede yerli Türkmen ve Yörük nüfusun baskın olduğu.
+- **Ölçek:** güncel merkez ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Kütahya ağızları çalışması söz varlığını, tarihsel derlemeleri ve örnek yerleşimleri inceliyor. Merkez ilçenin etnik öz tanım dağılımını gösteren bir ölçüm bulunamadı. [A. Nur Sır Dündar, s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları](https://dergipark.org.tr/tr/download/article-file/1501267#page=4)
+
+[Yerel bulgular ve kaynakları](iller/43.md)
 
 ## Malatya / Doğanşehir
 
@@ -334,7 +382,7 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 ## Sonraki inceleme kuyruğu
 
-215 kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.
+211 kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.
 
 | İl | İlçe | Mevcut yerel bulgu |
 | --- | --- | ---: |
@@ -351,8 +399,6 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Adıyaman](iller/02.md) | Tut | 1 |
 | [Adıyaman](iller/02.md) | Çelikhan | 1 |
 | [Adıyaman](iller/02.md) | Samsat | 0 |
-| [Afyonkarahisar](iller/03.md) | Afyonkarahisar | 0 |
-| [Afyonkarahisar](iller/03.md) | Dinar | 0 |
 | [Ağrı](iller/04.md) | Hamur | 0 |
 | [Ağrı](iller/04.md) | Ağrı | 0 |
 | [Ağrı](iller/04.md) | Patnos | 0 |
@@ -361,13 +407,13 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Ağrı](iller/04.md) | Taşlıçay | 0 |
 | [Ağrı](iller/04.md) | Diyadin | 0 |
 | [Amasya](iller/05.md) | Göynücek | 0 |
-| [Ankara](iller/06.md) | Kalecik | 1 |
+| [Ankara](iller/06.md) | Kalecik | 2 |
 | [Antalya](iller/07.md) | Manavgat | 1 |
 | [Artvin](iller/08.md) | Arhavi | 1 |
 | [Artvin](iller/08.md) | Yusufeli | 0 |
 | [Artvin](iller/08.md) | Ardanuç | 1 |
 | [Artvin](iller/08.md) | Kemalpaşa | 1 |
-| [Aydın](iller/09.md) | Germencik | 0 |
+| [Aydın](iller/09.md) | Germencik | 1 |
 | [Bingöl](iller/12.md) | Bingöl | 2 |
 | [Bingöl](iller/12.md) | Karlıova | 2 |
 | [Bingöl](iller/12.md) | Genç | 2 |
@@ -384,7 +430,6 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Çorum](iller/19.md) | Çorum | 1 |
 | [Çorum](iller/19.md) | İskilip | 1 |
 | [Çorum](iller/19.md) | Ortaköy | 1 |
-| [Denizli](iller/20.md) | Çivril | 1 |
 | [Diyarbakır](iller/21.md) | Ergani | 1 |
 | [Diyarbakır](iller/21.md) | Çermik | 1 |
 | [Diyarbakır](iller/21.md) | Sur | 1 |
@@ -452,9 +497,8 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Kırşehir](iller/40.md) | Mucur | 2 |
 | [Kırşehir](iller/40.md) | Boztepe | 0 |
 | [Kocaeli](iller/41.md) | Dilovası | 0 |
-| [Konya](iller/42.md) | Ereğli | 0 |
-| [Konya](iller/42.md) | Meram | 0 |
-| [Kütahya](iller/43.md) | Kütahya | 1 |
+| [Konya](iller/42.md) | Ereğli | 2 |
+| [Konya](iller/42.md) | Meram | 2 |
 | [Malatya](iller/44.md) | Kale | 2 |
 | [Malatya](iller/44.md) | Arapgir | 2 |
 | [Malatya](iller/44.md) | Darende | 2 |

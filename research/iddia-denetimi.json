@@ -39,5 +39,11 @@
   "Rize/Kalkandere": {"iddia":"Yerli Türk nüfusun ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
   "Rize/İkizdere": {"iddia":"Yerli Türklerin çoğunlukta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
   "Giresun/Şebinkarahisar": {"iddia":"Yerli Türkmen nüfusun ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
-  "Giresun/Giresun": {"iddia":"Çepni Türkmenleri ve yerli Karadeniz Türklerinin merkez ilçede ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4}
+  "Giresun/Giresun": {"iddia":"Çepni Türkmenleri ve yerli Karadeniz Türklerinin merkez ilçede ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
+  "Afyonkarahisar/Afyonkarahisar": {"iddia":"Yerli Türkmen ve Yörük nüfusun merkez ilçede ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":5},
+  "Afyonkarahisar/Dinar": {"iddia":"Yörük ve Türkmen nüfusun ilçede ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":5},
+  "Afyonkarahisar/Emirdağ": {"iddia":"Türkmen yerleşiminin ilçede yoğun olduğu","olcek":"güncel ilçe yerleşim dağılımı","nitel":true,"tur":5},
+  "Afyonkarahisar/İhsaniye": {"iddia":"İlçede çok sayıda Çerkes köyü bulunduğu ve örneklerin Abzeh veya Şapsığ olduğu","olcek":"güncel yerleşim sayısı ve topluluk bağlantısı","nitel":true,"tur":5},
+  "Kütahya/Kütahya": {"iddia":"Merkez ilçede yerli Türkmen ve Yörük nüfusun baskın olduğu","olcek":"güncel merkez ilçe nüfusu","nitel":true,"tur":5},
+  "Denizli/Çivril": {"iddia":"İlçenin ağırlıkla Türkmen, Yörük ve Alevi yerleşimlerinden oluştuğu","olcek":"güncel yerleşim sayısı ve inanç veya kimlik","nitel":true,"tur":5}
 }

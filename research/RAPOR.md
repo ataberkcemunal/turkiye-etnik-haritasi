@@ -2,7 +2,9 @@
 
 6 Aralık 2026 · Karşılaştırma tabanı `788d874`
 
-**Dördüncü tur.** Güncel kapsam, yerel kaynak eklenen ilçeler ve eski iddia denetimleri [dördüncü tur raporunda](DORDUNCU-TUR.md).
+**Beşinci tur.** Yerel kayıtlar genişletildi. 1965 sayımının özgün tablosundan Afyonkarahisar, Artvin, Tokat ve Tunceli satırları doğrulandı. [Beşinci tur raporu](BESINCI-TUR.md).
+
+**Dördüncü tur.** O turdaki kapsam, yerel kaynak eklenen ilçeler ve eski iddia denetimleri [dördüncü tur raporunda](DORDUNCU-TUR.md).
 
 **Üçüncü tur.** O turdaki araştırma kapsamı, ilk kez kayıt eklenen ilçeler ve ek denetim sonuçları [üçüncü tur raporunda](UCUNCU-TUR.md) yer alıyor.
 
@@ -30,8 +32,8 @@
 | --- | --- | --- |
 | Kırıkkale / Karakeçili | “Karakeçeli” yazımı düzeltildi. Veri üretim girdisi, arama ve üretilmiş harita adı güncellendi. | 973 ilçe adı derlemesinde bulunan tek eşleşmeme, Valiliğin kullandığı resmî adla çözüldü. [Kırıkkale Valiliği](https://www.kirikkale.gov.tr/karakecili) · [İdari ad derlemesi](https://github.com/sabrigunes/turkey-administrative-units-dataset) |
 | Şırnak / Silopi | Herbol için eski Boğazören eşleştirmesi kaldırıldı. Tarihsel Keldani kaydında Herbol Aksu ile ilişkilendirildi. | Ertaş’ın yerleşim araştırmasında karşılaştırılan adlar. [Makale](https://isamveri.org/pdfdrg/D295406/2021/2021_ERTASK.pdf#page=10) |
-| Tokat ve Tunceli | Eski dil sayıları toplam nüfusu aşıyordu. Tarihsel tablonun kaynaklı payları ve karşılaştırma notu eklendi. | Dündar’ın yeniden basımında Tokat Türkçe ve Kürtçe sütunları ve Tunceli Zazaca sütunu Livny aktarımıyla denetlendi. [Sayım tablosu, basılı s. 220](https://kentstratejileri.com/wp-content/uploads/2023/10/fuad-dundar-turkiye-nufus-sayimlarinda-azinliklar-civi-yazilari.pdf#page=222) · [Livny aktarımı](https://drive.google.com/file/d/1Nj7Iiv2RY26OlNUn1pMTwILMYjoDTed6/view) |
-| Afyonkarahisar ve Artvin | Tartışmalı Türkçe anadil yüzdesi profilde gizlendi. İki aktarım arasındaki fark açıklandı. | Dündar’ın yeniden basımıyla Livny’nin yüzdeleri farklı. DİE’nin 568 numaralı asıl cildinde ilgili hücreler ayrıca karşılaştırılmalı. [Sayım tablosu, basılı s. 218](https://kentstratejileri.com/wp-content/uploads/2023/10/fuad-dundar-turkiye-nufus-sayimlarinda-azinliklar-civi-yazilari.pdf#page=220) · [DİE katalog kaydı](https://ci.nii.ac.jp/ncid/BA27291349) |
+| Tokat ve Tunceli | Eski dil sayıları toplam nüfusu aşıyordu. Tarihsel tablonun kaynaklı payları ve karşılaştırma notu eklendi. | İki ilin satırları beşinci turda özgün cilt üzerinden doğrulandı. [DİE Yayın No. 568, Tablo 19, basılı s. 186–187](https://kutuphane.tuik.gov.tr/pdf/0015257.pdf#page=202) |
+| Afyonkarahisar ve Artvin | İlk turda gizlenen Türkçe anadil yüzdeleri beşinci turda doğrulanıp il profillerine eklendi. | Asıl cilt Afyonkarahisar’da 499.461, Artvin’de 190.183 Türkçe anadil beyanı gösteriyor. [DİE Yayın No. 568, Tablo 19, basılı s. 184](https://kutuphane.tuik.gov.tr/pdf/0015257.pdf#page=200) |
 | İzmir / Konak ve Bergama | Roman saha çalışması, kaynak haritadaki ölçümde bu rengin görünmemesiyle birlikte raporlandı. | Belgelenmiş yerel varlık, alan sınırı veya nüfus payı çıkarmayı desteklemiyor. [2021 saha araştırması](https://dergipark.org.tr/tr/pub/ct/article/1155094) |
 | İdari altlık | © OpenStreetMap katkıcıları atfı ve ODbL bilgisi eklendi. | Arşivdeki 973 şekil adı atlasın ham ilçe adlarıyla tam eşleşiyor. İlişik metadata OSM kaynaklarını ve ODbL 1.0’ı bildiriyor. Metadata aynı zamanda 999 kayıt yazıyor. İndirilen arşiv GeoJSON’u 973 şekil içeriyor. Bu tutarsızlık ve tam geometri soy zinciri açık. [geoBoundaries arşivi](https://github.com/wmgeolab/geoBoundaries/tree/9469f09/releaseData/gbOpen/TUR/ADM2) · [OSM lisansı](https://www.openstreetmap.org/copyright) |
 

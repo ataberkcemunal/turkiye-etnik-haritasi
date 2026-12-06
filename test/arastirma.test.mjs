@@ -29,8 +29,19 @@ test('tarihsel il tabloları ilçelere veya 1965 sonrası illere aktarılmaz', (
   assert.equal(provinces.find((p) => p.il === 'Şırnak').sayim1965, null);
   assert.ok(provinces.find((p) => p.il === 'Kars').sayim1965);
   assert.ok(records.provinces.flatMap((p) => p.districts).every((d) => d.sayim1965 === null));
-  const artvin = provinces.find((p) => p.il === 'Artvin').sayim1965;
-  assert.ok(artvin.difference && !artvin.shares.some(([language]) => language === 'Türkçe'));
+  for (const [name, total, language, count, share] of [
+    ['Afyonkarahisar', 502248, 'Türkçe', 499461, 99.4451],
+    ['Artvin', 210065, 'Türkçe', 190183, 90.5353],
+    ['Tokat', 495352, 'Kürtçe', 3974, 0.8023],
+    ['Tunceli', 154175, 'Zazaca', 7, 0.0045],
+  ]) {
+    const row = provinces.find((p) => p.il === name).sayim1965;
+    assert.equal(row.ref.id, 'die-1965', name);
+    assert.equal(row.counts[language], count, name);
+    assert.equal(row.total, total, name);
+    assert.equal(Object.values(row.counts).reduce((sum, value) => sum + value, 0), total, name);
+    assert.equal(row.shares.find(([label]) => label === language)[1], share, name);
+  }
 });
 
 test('bütün lejant kategorilerinin araştırma profili, bulguların kaynak atfı var', () => {
@@ -51,7 +62,8 @@ test('denetlenen iddialarda harita alanı ve tarihsel il sayımı ayrı tutulur'
   const reviewed = districts.filter((d) => d.iddiaDenetimi);
   const historical = reviewed.filter((d) => d.iddiaDenetimi.tarihselIl);
   const explicitQuantifier = /[%‰]\s*\d|\d\s*[%‰]|yüzde|binde|(?:üçte|dörtte|beşte|altıda|yedide|sekizde|dokuzda|onda)\s|\byarı(?:sı|sına|sını|dan|mı)|\d+(?:[.,]\d+)?\s+(?:kişi|hane|köy|aile)|[¼½¾⅓⅔]|\d\s*\/\s*\d/iu;
-  assert.equal(reviewed.length, 41);
+  assert.equal(reviewed.length, 47);
+  assert.equal(reviewed.filter((d) => d.iddiaDenetimi.tur === 5).length, 6);
   const roundThree = reviewed.filter((d) => d.iddiaDenetimi.tur === 3);
   assert.equal(roundThree.length, 7);
   assert(roundThree.every((d) => d.iddiaDenetimi.durum === 'Eski çoğunluk ifadesi doğrulanamadı'));
