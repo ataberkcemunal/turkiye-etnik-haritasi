@@ -30,14 +30,14 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=20261206-logo2" />
+  <link rel="stylesheet" href="css/styles.css?v=20261206-minilejant" />
   <script defer src="js/generated/harita.js?v=20261206-sinir"></script>
   <script defer src="js/generated/raster.js?v=20261205-topo2"></script>
   <script defer src="js/generated/istatistik.js?v=20261205-topo2"></script>
   <script defer src="js/data.js?v=20261206-sade"></script>
   <script defer src="js/generated/arastirma.js?v=20261206-yedinci-tur"></script>
-  <script defer src="js/mapEngine.js?v=20261206-olcek"></script>
-  <script defer src="js/app.js?v=20261206-altbilgi"></script>
+  <script defer src="js/mapEngine.js?v=20261206-minilejant"></script>
+  <script defer src="js/app.js?v=20261206-minilejant3"></script>
 </head>
 <body>
   <!-- Üst Başlık / Masthead -->
@@ -193,6 +193,19 @@
           <input type="checkbox" data-layer="labels" checked />
           <span>Yer adları</span>
         </label>
+      </div>
+
+      <!-- Dar ekranda haritanın üzerinde duran kompakt lejant (tam lejant soldaki çekmecede) -->
+      <div class="map-key" id="mapKey">
+        <button type="button" class="map-key-head" id="btnMapKeyToggle" aria-expanded="true" aria-controls="mapKeyBody">
+          <span class="map-key-title">Lejant</span>
+          <span class="map-key-dots" id="mapKeyDots" aria-hidden="true"></span>
+          <svg class="map-key-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="map-key-body" id="mapKeyBody">
+          <div class="map-key-list" id="mapKeyList" role="group" aria-label="Gruplar"></div>
+          <button type="button" class="map-key-more" id="btnMapKeyMore">Ayrıntılı lejant →</button>
+        </div>
       </div>
 
       <!-- Alt Canlı Telemetri -->

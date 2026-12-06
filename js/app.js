@@ -125,6 +125,11 @@
     btnTheme: $('btnTheme'),
     btnToggleLegendMobile: $('btnToggleLegendMobile'),
     mobileScrim: $('mobileScrim'),
+    mapKey: $('mapKey'),
+    mapKeyList: $('mapKeyList'),
+    mapKeyDots: $('mapKeyDots'),
+    btnMapKeyToggle: $('btnMapKeyToggle'),
+    btnMapKeyMore: $('btnMapKeyMore'),
     toast: $('toast')
   };
 
@@ -206,6 +211,28 @@
     els.activeCountBadge.textContent = n > 0 ? `${n} seçili` : `${groups.length} grup`;
     els.btnResetSelection.classList.toggle('hidden', n === 0);
     renderActiveChips();
+    renderMapKey();
+  }
+
+  /** Dar ekrandaki kompakt lejant: aynı sıra ve renkler; dokununca grup seçimi değişir. */
+  function renderMapKey() {
+    const hasSel = state.selectedGroups.size > 0;
+    els.mapKeyList.innerHTML = '';
+    els.mapKeyDots.innerHTML = '';
+    for (const g of groupsByArea) {
+      const sel = state.selectedGroups.has(g.id);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'map-key-item' + (sel ? ' selected' : hasSel ? ' dimmed' : '');
+      b.setAttribute('aria-pressed', String(sel));
+      b.title = `${g.name} · ${formatPct(gstat(g.id).pct)}`;
+      b.innerHTML = `<span class="sw" style="background:${groupColor(g)}" aria-hidden="true"></span><span>${esc(g.name)}</span>`;
+      b.addEventListener('click', () => toggleGroupSelection(g.id));
+      els.mapKeyList.appendChild(b);
+      const dot = document.createElement('span');
+      dot.style.background = groupColor(g);
+      els.mapKeyDots.appendChild(dot);
+    }
   }
 
   function toggleGroupSelection(id) {
@@ -830,6 +857,21 @@
     els.btnToggleLegendMobile.setAttribute('aria-expanded', String(next));
   }
   els.btnToggleLegendMobile.addEventListener('click', () => toggleMobileLegend());
+  els.btnMapKeyMore.addEventListener('click', () => toggleMobileLegend(true));
+  function setMapKeyCollapsed(collapsed, persist = true) {
+    els.mapKey.classList.toggle('collapsed', collapsed);
+    els.btnMapKeyToggle.setAttribute('aria-expanded', String(!collapsed));
+    if (persist) try { localStorage.setItem('atlas_mapkey', collapsed ? 'kapali' : 'acik'); } catch (_) {}
+  }
+  els.btnMapKeyToggle.addEventListener('click', () => setMapKeyCollapsed(!els.mapKey.classList.contains('collapsed')));
+  try { if (localStorage.getItem('atlas_mapkey') === 'kapali') setMapKeyCollapsed(true, false); } catch (_) {}
+  // Kompakt lejant açıkken Türkiye'nin güney kıyısını örtmesin: ilk sığdırma onun yüksekliğinin üçte biri kadar yukarı kayar.
+  // Görünüm henüz sığdırılmış hâldeyse resize onu yeni payla yeniden ortalar; kullanıcı kaydırdıysa dokunmaz.
+  new ResizeObserver(() => {
+    const visible = els.mapKey.offsetParent !== null && !els.mapKey.classList.contains('collapsed');
+    const lift = visible ? Math.round(els.mapKey.offsetHeight / 3) : 0;
+    if (lift !== engine.fitLift) { engine.fitLift = lift; engine.resize(false); }
+  }).observe(els.mapKey);
   els.mobileScrim.addEventListener('click', () => toggleMobileLegend(false));
 
   // ------------------------------------------------------------------ analiz ve araştırma modalı

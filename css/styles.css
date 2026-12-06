@@ -713,6 +713,131 @@ html, body {
 }
 
 /* Active Filters Bar (Top-Left Floating) */
+/* Kompakt lejant: yalnızca dar ekranda (tam lejant çekmecede kaldığında) haritanın sol altında görünür */
+.map-key {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .map-key {
+    display: block;
+    position: absolute;
+    left: 10px;
+    bottom: 88px;
+    z-index: 14;
+    max-width: min(300px, calc(100% - 76px));
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-sans);
+  }
+}
+
+.map-key-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-key-title {
+  flex-shrink: 0;
+}
+
+.map-key-dots {
+  display: none;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.map-key-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.map-key-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.map-key.collapsed .map-key-body {
+  display: none;
+}
+
+.map-key.collapsed .map-key-dots {
+  display: inline-flex;
+}
+
+.map-key.collapsed .map-key-chevron {
+  transform: rotate(180deg);
+}
+
+.map-key-body {
+  padding: 0 8px 7px;
+}
+
+.map-key-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 10px;
+}
+
+.map-key-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 2px 2px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+  font-size: 0.66rem;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-key-item .sw {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.map-key-item.dimmed {
+  opacity: 0.42;
+}
+
+.map-key-item.selected {
+  font-weight: 700;
+  background: var(--border-hairline);
+}
+
+.map-key-more {
+  margin-top: 5px;
+  padding: 2px;
+  background: none;
+  border: 0;
+  color: var(--accent, inherit);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .active-filters-bar {
   position: absolute;
   top: 14px;
