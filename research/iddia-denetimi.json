@@ -25,5 +25,12 @@
   "Çanakkale/Bayramiç": {"iddia":"Türkmen, Yörük ve Tahtacı köylerinin ağırlıkta olduğu", "olcek":"köy payı", "nitel":true},
   "Kocaeli/Kandıra": {"iddia":"Manav Türklerinin büyük çoğunluğu oluşturduğu", "olcek":"paydası belirtilmeyen topluluk payı", "nitel":true},
   "Konya/Çeltik": {"iddia":"Türkmen nüfusun çoğunlukta olduğu", "olcek":"ilçe nüfusu", "nitel":true},
-  "Düzce/Yığılca": {"iddia":"Manav ve Türkmen nüfusun çoğunlukta olduğu", "olcek":"ilçe nüfusu", "nitel":true}
+  "Düzce/Yığılca": {"iddia":"Manav ve Türkmen nüfusun çoğunlukta olduğu", "olcek":"ilçe nüfusu", "nitel":true},
+  "Diyarbakır/Çınar": {"iddia": "Kurmanci konuşan Kürt köylerinin ağırlıkta olduğu", "olcek": "köy sayısı", "nitel": true, "tur": 3},
+  "Diyarbakır/Bismil": {"iddia": "Kurmanci konuşan Kürtlerin ağırlıkta olduğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3},
+  "Diyarbakır/Silvan": {"iddia": "Nüfusun tamamına yakınının Kurmanci konuşan Kürtlerden oluştuğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3},
+  "Diyarbakır/Bağlar": {"iddia": "Nüfusun büyük çoğunluğunu Kurmanci ve Zazaca konuşan Kürt ve Zaza ailelerin oluşturduğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3},
+  "Diyarbakır/Hazro": {"iddia": "Köylerin büyük çoğunluğunun Kurmanci konuşan Kürt köyleri olduğu", "olcek": "köy sayısı", "nitel": true, "tur": 3},
+  "Şırnak/Güçlükonak": {"iddia": "Köylerin tamamına yakınının Kurmanci konuşan Kürt köyleri olduğu", "olcek": "köy sayısı", "nitel": true, "tur": 3},
+  "Gümüşhane/Torul": {"iddia": "Günümüzde nüfusun neredeyse tamamının yerli Türklerden oluştuğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3}
 }
