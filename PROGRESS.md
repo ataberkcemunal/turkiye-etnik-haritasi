@@ -261,3 +261,21 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - Başlıktaki pusula yerine 46×20 px mozaik amblem; yama çizgileri başlık zemininin rengini alır (açık/koyu tema).
 - Masaüstü açık/koyu temada denendi; konsolda hata yok. Açık: paylaşım önizlemesi ancak yayından sonra sosyal
   medya hata ayıklayıcılarıyla doğrulanabilir.
+
+## 2026-12-06 — Logo: kırmızı karoda beyaz siluet
+
+- Mozaik yamalar haritayı keyfî biçimde bölüyor gibi okunduğu için logo sadeleştirildi. Denenen ve bırakılan taslaklar:
+  tek tonlu 7 coğrafi bölge, üçgen dokulu siluet, sadeleştirilmiş kaynak harita (küçük gruplar kayboluyor, batı/doğu
+  ikiye bölünmüş okunuyor), grup renklerinden iplikler (gökkuşağı gibi okundu).
+- Seçilen: tek işaret, kırmızı (`#C8102E`) yuvarlak köşeli karoda beyaz Türkiye silueti; başlık amblemi (38 px), favicon,
+  logo, Apple simgesi ve paylaşım görseli aynı. Kırmızı, Türkler grup renginden (`#E30A17`) ayrı; siluet beyaz kaldığı
+  için işaret Türkiye'yi bir grubun rengiyle özdeşleştirmez. Ay-yıldız bilinçli olarak kullanılmadı.
+- `assets/apple-touch-icon.svg` artık betikten üretiliyor; favicon bağlantılarına önbellek etiketi (`?v=20261206-karo`).
+- Masaüstü açık/koyu tema ve 375 px mobilde denendi (mobilde amblem tasarım gereği gizli); konsolda hata yok.
+
+## 2026-12-06 — Ölçek çubuğu sol alt köşeye indi
+
+- Ölçek, alttan 96 px yukarıda boşlukta duruyordu (alt kenardaki rota şeridinden kalma pay). Artık sol alt köşede,
+  sağ alttaki durum kutusuyla aynı hizada. Durum kutusu içeriğe göre sola genişlediği için harita alanı 760 px'ten dar
+  olduğunda ölçek kutunun üstüne alınır. PNG çıktısındaki konum değişmedi.
+- 1280 px masaüstü ve 375 px mobilde denendi; konsolda hata yok.
