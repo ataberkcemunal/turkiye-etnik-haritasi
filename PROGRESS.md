@@ -289,3 +289,12 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - Kart açıkken güney kıyısını örtmesin diye ilk sığdırma kart yüksekliğinin üçte biri kadar yukarı kayar
   (`engine.fitLift`; altlık görünümden küçükken `_clampView` de bu payı uygular). Geniş ekranda kart gizli, pay 0.
 - 375 px mobil, 650 px ve 1280 px masaüstünde, açık/koyu temada denendi; konsolda hata yok.
+
+## 2026-12-07 — Lejant hover geçişinde tüm haritanın yanıp sönmesi giderildi
+
+- Lejant satırları arasında 2 px boşluk vardı ve vurgu satırdan çıkınca hemen kalkıyordu; satırdan satıra geçerken
+  bir kare boyunca tüm harita görünüyordu. Satırlar artık bitişik (`.legend-list` gap 0; satır yüksekliği aynı kalsın
+  diye `.legend-main` dikey dolgusu 1 px arttı) ve vurgu tüm satıra girince değişir. Vurgu yalnızca listenin
+  tamamından çıkınca (`mouseleave`/`focusout` `#legendList` üzerinde) kalkar.
+- Doğrulama (gerçek fare, satır sınırının iki yanı): Türkler → Kürtler → Zazalar → harita; motor çağrıları
+  `1, 2, 4, null`.

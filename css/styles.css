@@ -500,7 +500,8 @@ html, body {
   padding: 2px 10px 10px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  /* Satırlar bitişik: fare bir satırdan çıkınca doğrudan diğerine girer (vurgu arada kaybolmaz) */
+  gap: 0;
 }
 
 .legend-row {
@@ -1706,7 +1707,7 @@ html, body {
 .legend-row { padding: 0; gap: 2px; cursor: default; }
 .legend-main {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px;
-  padding: 5px 4px 5px 9px; border: 0; background: transparent; color: inherit;
+  padding: 6px 4px 6px 9px; border: 0; background: transparent; color: inherit;
   font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-sm);
 }
 .legend-row.empty .legend-name { font-style: italic; color: var(--ink-muted); }
