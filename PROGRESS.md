@@ -212,3 +212,11 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 - İbradı’nın resmî yazımı uygulandı. İbradı, Sultanhanı ve Ayrancı için kuruluş belgeleri ve İbradı/Gündoğmuş için plan raporu kaydedildi. [Sınır karşılaştırması](research/SINIR-KARSILASTIRMA.md)
 - Harita ve araştırma üretim hattı yeniden çalıştırıldı. 19 otomatik test geçti. Chrome’da 1440 ve 375 pikselde İbradı araması, yeni kayıtlar ve eski iddia uyarıları doğrulandı. Birikimli kaynakça 511 kayıt içeriyor. HTTP denetiminde 354 bağlantı 2xx yanıtı verdi.
 - Yerel kayıt 32 il profili ve 196 ilçe için açık. Sınır farklarını yorumlamak için yetkili çizgi verisi ve güncel sınır tutanaklarıyla karşılaştırma açık.
+
+### 2026-12-06 — Kaynak taramasının son teslimi
+
+- 32 il profili ve 196 ilçe için ilk yerel kayıt eklendi. Mevcut 5 ilçe kaydı genişletildi. Yerel kaynak kapsamı 81 il ve 973 ilçeye ulaştı. Beş ilçede yalnız düşük güvenli yerel bulgu var. [Sonuç raporu](research/YEDINCI-TUR.md)
+- Ön inceleme kuyruğundaki son 194 eski not kaynak ve ölçüm ölçeğiyle birlikte değerlendirildi. Birikimli dosyada 258 denetim ve sıfır kuyruk kaydı var. Sonuçlar ilgili kaynaklarla il ve ilçe dosyalarında gösterildi. [İddia denetimleri](research/ILCE-IDDIALARI.md)
+- Kaynakça 642 kayda ulaştı. Birikimli HTTP denetiminde 425 ana adres 2xx yanıtı verdi. [Kaynakça](research/KAYNAKLAR.md)
+- TUCBS katman tanımları ve ilgili mevzuat kaydedildi. HGM karşılaştırması bulunuyor. Yetkili sınır geometrileri veya eksiksiz onaylı tutanaklar elde edilemedi. [Sınır karşılaştırması](research/SINIR-KARSILASTIRMA.md)
+- 19 otomatik test, veri üretim hattı ve masaüstü ile 375 piksel Chrome kontrolleri tamamlandı. Bütün yerel bulgular ve 1965 sayım tabloları önceki kayıtlarıyla karşılaştırıldı. Hukuki sınır teyidi, güncel nüfus payları ve düşük güvenli bulguların bağımsız teyidi açık.

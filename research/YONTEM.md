@@ -30,3 +30,9 @@ Eski ilçe notları sayısal pay ve çoğunluk ifadeleri için tarandı. İlk ö
 - İlçelerin idari varlığı ve proje kapsamı ile etnografik kanıt durumu ayrı sayılır. Tamamlanan araştırma ve kaynak bulunamamış inceleme de ayrı durumlardır. Tek bulgulu bir kaydın yerel araştırması açıktır.
 
 [Araştırma dizini](README.md) · [Kaynakça](KAYNAKLAR.md)
+
+## Kaynak kaydı ve iddia denetiminin kapsamı
+
+İdari dizindeki her il ve ilçede yerel bir kaynak kaydı bulunur. Güven düzeyi bulguya uygulanır. Yer adı, tarihsel belge, kurum veya seçili konuşurlar hakkında güçlü bir kaynak, aynı yerin bütün güncel demografik yapısını ölçmüş sayılmaz. Yalnızca düşük güvenli veya belirsiz dayanağı bulunan yerler sonuç raporunda ayrıca işaretlenir.
+
+Önceki notların denetimi sayısal ifadeler ile çoğunluk belirten sözcüklere göre oluşturulan kuyruğu kapsar. Her denetim önceki ifadeyi, karşılaştırılan ölçeği ve ilgili kaynakları gösterir. Bir notun tarihsel ayrıntılarının desteklenmesi, güncel çoğunluk iddiasının doğrulandığı anlamına gelmez. HTTP denetimi ana kaynak adresinin erişim yanıtını ölçer. Akademik kanıtın içeriğini veya geçerliliğini değerlendirmek için kaynak metni ve yöntem ayrıca okunur. [Sonuç raporu](YEDINCI-TUR.md) · [İddia denetimi](ILCE-IDDIALARI.md)

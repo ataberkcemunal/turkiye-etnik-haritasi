@@ -20,6 +20,11 @@ test('81 il ve 973 ilçe tekil araştırma kaydıyla haritaya bağlı', () => {
   assert.equal(names.size, 973);
   for (const d of VECTOR_MAP_DATA.districts) assert.ok(names.has(`${d.p}/${d.n}`));
   for (const p of records.provinces) assert.ok(read(`research/iller/${p.plate}.md`).startsWith(`# ${p.province.il}\n`));
+  const allPlaces = records.provinces.flatMap(({ province, districts }) => [province, ...districts]);
+  assert(allPlaces.every((p) => p.bulgular.some((f) => !f.legacyClaimReview)));
+  assert.equal(records.totals.provincesWithFindings, 81);
+  assert.equal(records.totals.districtsWithFindings, 973);
+  assert.equal(records.majorityQueue.length, 0);
 });
 
 test('tarihsel il tabloları ilçelere veya 1965 sonrası illere aktarılmaz', () => {
@@ -62,7 +67,10 @@ test('denetlenen iddialarda harita alanı ve tarihsel il sayımı ayrı tutulur'
   const reviewed = districts.filter((d) => d.iddiaDenetimi);
   const historical = reviewed.filter((d) => d.iddiaDenetimi.tarihselIl);
   const explicitQuantifier = /[%‰]\s*\d|\d\s*[%‰]|yüzde|binde|(?:üçte|dörtte|beşte|altıda|yedide|sekizde|dokuzda|onda)\s|\byarı(?:sı|sına|sını|dan|mı)|\d+(?:[.,]\d+)?\s+(?:kişi|hane|köy|aile)|[¼½¾⅓⅔]|\d\s*\/\s*\d/iu;
-  assert.equal(reviewed.length, 64);
+  assert.equal(reviewed.length, 258);
+  const roundSeven = reviewed.filter((d) => d.iddiaDenetimi.tur === 7);
+  assert.equal(roundSeven.length, 194);
+  assert(roundSeven.every((d) => d.iddiaDenetimi.durum === 'Eski çoğunluk ifadesi doğrulanamadı'));
   const roundSix = reviewed.filter((d) => d.iddiaDenetimi.tur === 6);
   assert.equal(roundSix.length, 17);
   assert(roundSix.every((d) => d.iddiaDenetimi.durum === 'Eski çoğunluk ifadesi doğrulanamadı'));
