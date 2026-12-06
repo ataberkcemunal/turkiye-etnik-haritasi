@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   --bg-page: #F4EFE6;
   --bg-surface: #FBF8F2;
   --bg-elevated: #FFFFFF;
@@ -45,6 +46,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-page: #0E1217;
   --bg-surface: #141921;
   --bg-elevated: #1B222D;
@@ -1657,6 +1659,21 @@ html, body {
   .inspector-drawer {
     width: min(350px, 92vw);
     z-index: 36;
+  }
+  .workspace:has(.place-drawer:not(.hidden)) {
+    flex-direction: column;
+  }
+  .workspace:has(.place-drawer:not(.hidden)) .map-key {
+    display: none;
+  }
+  .inspector-drawer.place-drawer {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: min(38%, 300px);
+    border-left: 0;
+    border-top: 1px solid var(--border-hairline);
+    animation: none;
   }
   .modal-grid {
     grid-template-columns: minmax(0, 1fr);

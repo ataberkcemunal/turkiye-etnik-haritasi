@@ -104,7 +104,6 @@
     globalSearch: $('globalSearch'),
     btnClearSearch: $('btnClearSearch'),
     searchDropdown: $('searchDropdown'),
-    btnTogglePins: $('btnTogglePins'),
     btnLayers: $('btnLayers'),
     layersPopover: $('layersPopover'),
     btnZoomIn: $('btnZoomIn'),
@@ -138,7 +137,6 @@
     activeProvince: null,
     activeDistrict: -1,
     mode: 'highlight',
-    showPins: false,
     searchIndex: -1,
     searchResults: [],
     modalReturnFocus: null
@@ -159,13 +157,30 @@
     onTelemetry: updateTelemetry,
     onProvinceClick: (prov) => selectProvince(prov, { fly: true }),
     onMapClick: (hit) => {
-      if (hit.districtIndex >= 0) selectDistrict(hit.districtIndex, { fly: false });
+      if (hit.districtIndex >= 0) {
+        // Önce il, sonra ilçe: ilçe sınırları görünmüyorken tıklama ili seçip ona yakınlaşır; seçili ilin içinde
+        // ya da bütün ilçelerin göründüğü yakınlıkta tıklama ilçeyi seçer.
+        if (engine.isDistrictSelectable(hit.province)) selectDistrict(hit.districtIndex, { fly: false });
+        else selectProvince(hit.province, { fly: true });
+      }
+      // Türkiye dışına (deniz, komşu ülke) tıklama il/ilçe seçimini bırakır, paneli kapatır ve Türkiye görünümüne
+      // döner; lejanttan seçilen grup filtreleri korunur.
+      else returnToCountry();
     }
   });
   const provinces = engine.provinces;
   const districts = engine.districts;
 
-  new ResizeObserver(() => engine.resize(false)).observe(els.mapStage);
+  function resizeMap() {
+    // Açık kompakt lejanta ilk Türkiye görünümünde yer bırak.
+    const keyVisible = els.mapKey.offsetParent !== null && !els.mapKey.classList.contains('collapsed');
+    engine.fitLift = keyVisible ? Math.round(els.mapKey.offsetHeight / 3) : 0;
+    engine.resize(false);
+  }
+
+  const mapResizeObserver = new ResizeObserver(resizeMap);
+  mapResizeObserver.observe(els.mapStage);
+  mapResizeObserver.observe(els.mapKey);
 
   // ------------------------------------------------------------------ lejant
   const groupsByArea = [...groups].sort((a, b) => gstat(b.id).km2 - gstat(a.id).km2 || a.id - b.id);
@@ -264,6 +279,14 @@
     state.activeProvince = null;
     state.activeDistrict = -1;
     engine.setActiveProvince(null);
+  }
+
+  function returnToCountry() {
+    clearSelection();
+    renderActiveChips();
+    closeDrawer();
+    resizeMap();
+    engine.resetView(true);
   }
 
   function clearAllFilters(resetCamera = false) {
@@ -373,11 +396,12 @@
 
   // ------------------------------------------------------------------ çekmece
   let drawerReturnFocus = null;
-  function openDrawer(kicker, html) {
+  function openDrawer(kicker, html, { place = false } = {}) {
     if (els.inspectorDrawer.classList.contains('hidden')) drawerReturnFocus = document.activeElement;
     els.drawerKicker.textContent = kicker;
     els.drawerBody.innerHTML = html;
     els.drawerBody.scrollTop = 0;
+    els.inspectorDrawer.classList.toggle('place-drawer', place);
     els.inspectorDrawer.classList.remove('hidden');
   }
   function closeDrawer() {
@@ -487,21 +511,29 @@
     );
   }
 
-  function citationHtml({ id, locator, page }) {
-    const source = research.sources[id];
-    const url = page ? `${source.url.split('#')[0]}#page=${page}` : source.url;
-    return `<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(source.author)}, ${esc(locator)}</a>`;
+  function citationUrl({ id, page }) {
+    const { url } = research.sources[id];
+    return page ? `${url.split('#')[0]}#page=${page}` : url;
   }
+
+  function citationHtml(ref) {
+    const { author } = research.sources[ref.id];
+    return `<a class="source-link" href="${esc(citationUrl(ref))}" target="_blank" rel="noopener noreferrer">${esc(author)}, ${esc(ref.locator)}</a>`;
+  }
+
+  const findingPeriods = { historical: 'Tarihsel', current: 'Kaynağın dönemindeki gözlem', method: 'Yöntem' };
+  const findingLabel = (finding) => `${findingPeriods[finding.period]} · ${finding.confidence} güven`;
 
   function findingsHtml(findings = []) {
     if (!findings.length) return '<p class="muted">Bu kayıt için kaynaklı yerel bulgu henüz eklenmedi.</p>';
-    const periods = { historical: 'Tarihsel', current: 'Kaynağın dönemindeki gözlem', method: 'Yöntem' };
     return `<ul class="research-findings">${findings.map((finding) => `<li>
-      <strong>${periods[finding.period]} · ${esc(finding.confidence)} güven</strong>
+      <strong>${esc(findingLabel(finding))}</strong>
       <p>${esc(finding.text)}</p>
       <p class="small">${finding.refs.map(citationHtml).join(' · ')}</p>
     </li>`).join('')}</ul>`;
   }
+
+  const districtFindings = (key) => research.findingsByPlace[key]?.filter((finding) => !finding.legacyClaimReview) ?? [];
 
   function census1965Html(name) {
     const historical = research.provinceHistory[name];
@@ -525,7 +557,6 @@
     state.activeDistrict = -1;
     engine.setActiveProvince(prov);
     renderActiveChips();
-    if (fly) engine.flyToBounds(...prov.bb);
 
     const st = stats.provinces[prov.index];
     const provDistricts = districts.map((d, k) => ({ d, k })).filter((o) => o.d.p === prov.name)
@@ -540,7 +571,7 @@
     openDrawer('İl', `
       <div class="profile-hero">
         <div class="profile-swatch-lg plate-badge">${esc(prov.plate)}</div>
-        <div><h3 class="profile-title">${esc(prov.name)}</h3><p class="profile-family">${esc(prov.region)} Bölgesi · ${provDistricts.length} ilçe · ${formatKm2(prov.km2)}</p></div>
+        <div><h3 class="profile-title">${esc(prov.name)}</h3><p class="profile-family">${esc(prov.region)} Bölgesi · ${provDistricts.length} ilçe · ${formatKm2(prov.km2)} idari alan</p></div>
       </div>
       <div class="drawer-section">
         <h4>Haritadaki alan dağılımı</h4>
@@ -553,14 +584,14 @@
         <h4>İlçeler ve en geniş alan rengi</h4>
         <table class="data-table"><thead><tr><th scope="col">İlçe</th><th scope="col">En geniş kaynak harita rengi</th></tr></thead><tbody>${distRows}</tbody></table>
       </div>
-      <div class="drawer-cta-row"><button type="button" class="secondary-btn" id="btnProvReset">Tüm Türkiye</button></div>`);
+      <div class="drawer-cta-row"><button type="button" class="secondary-btn" id="btnProvReset">Tüm Türkiye</button></div>`, { place: true });
+    if (fly) {
+      resizeMap();
+      engine.flyToBounds(...prov.bb);
+    }
     bindCompositionRows();
     bindProvinceChips();
-    $('btnProvReset').addEventListener('click', () => {
-      clearSelection();
-      renderActiveChips();
-      engine.resetView(true);
-    });
+    $('btnProvReset').addEventListener('click', returnToCountry);
   }
 
   function selectDistrict(k, { fly = true } = {}) {
@@ -571,16 +602,15 @@
     state.activeDistrict = k;
     engine.setActiveDistrict(k);
     renderActiveChips();
-    if (fly) engine.flyTo(d.x, d.y, Math.max(3.5, Math.min(8, 60 / Math.sqrt(Math.max(d.a, 30)) * 2.2)));
 
     const comp = stats.districts[k];
-    const findings = research.findingsByPlace[`${d.p}/${d.n}`]?.filter((finding) => !finding.legacyClaimReview);
+    const findings = districtFindings(`${d.p}/${d.n}`);
     const claimReview = research.districtClaimReviews[`${d.p}/${d.n}`];
 
     openDrawer('İlçe', `
       <div class="profile-hero">
         <div class="profile-swatch-lg plate-badge">${esc(d.pl)}</div>
-        <div><h3 class="profile-title">${esc(d.m ? `${d.n} (merkez)` : d.n)}</h3><p class="profile-family">${esc(d.p)} · ${formatKm2(d.a)}</p></div>
+        <div><h3 class="profile-title">${esc(d.m ? `${d.n} (merkez)` : d.n)}</h3><p class="profile-family">${esc(d.p)} · ${formatKm2(d.a)} idari alan</p></div>
       </div>
       <div class="drawer-section"><h4>Haritadaki alan dağılımı</h4>${compositionHtml(comp)}</div>
       <div class="drawer-section"><h4>İlçeye ilişkin araştırma kayıtları</h4>${findingsHtml(findings)}</div>
@@ -592,14 +622,14 @@
       <div class="drawer-cta-row">
         <button type="button" class="primary-btn" data-prov-name="${esc(d.p)}">${esc(d.p)} ilini incele</button>
         <button type="button" class="secondary-btn" id="btnDistReset">Tüm Türkiye</button>
-      </div>`);
+      </div>`, { place: true });
+    if (fly) {
+      resizeMap();
+      engine.flyTo(d.x, d.y, Math.max(3.5, Math.min(8, 60 / Math.sqrt(Math.max(d.a, 30)) * 2.2)));
+    }
     bindCompositionRows();
     bindProvinceChips();
-    $('btnDistReset').addEventListener('click', () => {
-      clearSelection();
-      renderActiveChips();
-      engine.resetView(true);
-    });
+    $('btnDistReset').addEventListener('click', returnToCountry);
   }
 
   // ------------------------------------------------------------------ arama
@@ -775,13 +805,6 @@
   );
 
   // ------------------------------------------------------------------ araçlar
-  function togglePins(force) {
-    state.showPins = typeof force === 'boolean' ? force : !state.showPins;
-    engine.setShowPins(state.showPins);
-    els.btnTogglePins.setAttribute('aria-pressed', String(state.showPins));
-  }
-
-  els.btnTogglePins.addEventListener('click', () => togglePins());
   els.btnZoomIn.addEventListener('click', () => engine.zoomBy(1.4));
   els.btnZoomOut.addEventListener('click', () => engine.zoomBy(1 / 1.4));
   els.btnResetView.addEventListener('click', () => engine.resetView(true));
@@ -794,13 +817,52 @@
     els.btnFullscreen.setAttribute('aria-pressed', String(!!document.fullscreenElement));
   });
 
+  function exportResearch(province, district) {
+    const key = district ? `${district.p}/${district.n}` : province.name;
+    const findings = district ? districtFindings(key) : research.findingsByPlace[key] ?? [];
+    const records = findings.map((finding) => ({
+      label: findingLabel(finding),
+      paragraphs: [finding.text],
+      refs: finding.refs
+    }));
+    if (!records.length) records.push({ paragraphs: ['Bu yer için kaynaklı yerel bulgu henüz eklenmedi.'], refs: [] });
+    const review = district && research.districtClaimReviews[key];
+    if (review) records.push({
+      label: 'Önceki notun denetimi',
+      paragraphs: [`${review.durum}. ${review.metin}`],
+      refs: review.refs
+    });
+    const historical = !district && research.provinceHistory[key];
+    if (historical) records.push({
+      label: '1965 anadil tablosu',
+      paragraphs: [
+        'Yüzdeler 1965’teki ilin sınırları ve sayım sınıfları için geçerlidir.',
+        historical.shares.map(([lang, pct]) => `${lang} ${formatCensusPct(pct)}`).join(' · '),
+        historical.difference
+      ].filter(Boolean),
+      refs: [historical.ref, historical.comparison].filter(Boolean)
+    });
+    return records.map(({ label, paragraphs, refs }) => ({
+      label, paragraphs,
+      sources: refs.map((ref) => {
+        const { author, title, year } = research.sources[ref.id];
+        return `${author} · ${title}${year ? ` (${year})` : ''} · ${ref.locator} · ${citationUrl(ref)}`;
+      })
+    }));
+  }
+
   els.btnExportPng.addEventListener('click', async () => {
-    const names = [...state.selectedGroups].map((id) => groupById.get(id).name);
-    const where = state.activeDistrict >= 0 ? districtLabel(districts[state.activeDistrict]) : state.activeProvince ? state.activeProvince.name : '';
-    const subtitle = [names.length ? `Seçili: ${names.join(', ')}` : 'Tüm gruplar (15 grup)', where].filter(Boolean).join(' · ');
+    const province = state.activeProvince;
+    const district = districts[state.activeDistrict];
+    const where = district ? districtLabel(district) : province?.name || '';
+    const hasFilter = state.selectedGroups.size > 0 && state.mode !== 'original';
+    const names = hasFilter ? [...state.selectedGroups].map((id) => groupById.get(id).name) : [];
+    const subtitle = names.length ? `Vurgulanan gruplar · ${names.join(', ')}` : 'Kaynak haritadaki alan dağılımı';
     const footer = `Etnik harita: ${SOURCES.map.short} · 3580×1504 kaynaktan uyarlanmıştır\nSınırlar: geoBoundaries · © OpenStreetMap katkıcıları (ODbL 1.0) · GitHub: github.com/ataberkcemunal/turkiye-etnik-haritasi`;
+    const comp = district ? stats.districts[state.activeDistrict] : province ? stats.provinces[province.index].comp : null;
+    const shares = new Map(comp?.map(([id, pct, km2]) => [id, { pct, km2 }]));
     const legendItems = groupsByArea.map((g) => {
-      const st = gstat(g.id);
+      const st = comp ? shares.get(g.id) ?? { pct: 0, km2: 0 } : gstat(g.id);
       return {
         id: g.id,
         name: g.name,
@@ -810,13 +872,15 @@
         km2Text: formatKm2(st.km2),
         selected: state.selectedGroups.has(g.id)
       };
-    });
+    }).sort((a, b) => b.pct - a.pct);
     const blob = await engine.exportViewPng({
-      title: 'Türkiye Etnik Haritası',
+      title: where || 'Türkiye Etnik Haritası',
+      badge: province ? (district ? 'İlçe' : 'İl') : '',
       subtitle,
       legendItems,
-      hasFilter: state.selectedGroups.size > 0 && state.mode !== 'original',
-      legendNote: 'Yüzdeler haritada boyanan eşit alanlı yüzeyin (km²) payıdır; nüfus oranı değildir.',
+      hasFilter,
+      legendNote: 'Paylar göller hariç boyalı kara alanına (km²) göredir. Alan ≠ nüfus.',
+      researchRecords: province ? exportResearch(province, district) : [],
       footer
     });
     if (!blob) {
@@ -834,9 +898,11 @@
     showToast('Lejantlı görünüm PNG olarak indirildi');
   });
 
-  // Tema: ilk değer <head> içindeki betikle (kayıtlı tercih veya sistem teması) atanır
+  // Tema: açık başlar veya <head> içindeki betik kayıtlı koyu temayı uygular
+  const themeColor = $('themeColor');
   function applyTheme(theme, persist) {
     els.html.setAttribute('data-theme', theme);
+    themeColor.content = themeColor.dataset[theme];
     engine.setTheme(theme);
     syncThemeColors();
     const dark = theme === 'dark';
@@ -847,14 +913,6 @@
   }
   els.btnTheme.addEventListener('click', () => applyTheme(els.html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true));
   applyTheme(els.html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
-  const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-  if (mq && mq.addEventListener) {
-    mq.addEventListener('change', (e) => {
-      let saved = null;
-      try { saved = localStorage.getItem('atlas_theme'); } catch (_) {}
-      if (!saved) applyTheme(e.matches ? 'dark' : 'light', false);
-    });
-  }
 
   function toggleMobileLegend(open) {
     const next = typeof open === 'boolean' ? open : !els.legendRail.classList.contains('open');
@@ -871,13 +929,6 @@
   }
   els.btnMapKeyToggle.addEventListener('click', () => setMapKeyCollapsed(!els.mapKey.classList.contains('collapsed')));
   try { if (localStorage.getItem('atlas_mapkey') === 'kapali') setMapKeyCollapsed(true, false); } catch (_) {}
-  // Kompakt lejant açıkken Türkiye'nin güney kıyısını örtmesin: ilk sığdırma onun yüksekliğinin üçte biri kadar yukarı kayar.
-  // Görünüm henüz sığdırılmış hâldeyse resize onu yeni payla yeniden ortalar; kullanıcı kaydırdıysa dokunmaz.
-  new ResizeObserver(() => {
-    const visible = els.mapKey.offsetParent !== null && !els.mapKey.classList.contains('collapsed');
-    const lift = visible ? Math.round(els.mapKey.offsetHeight / 3) : 0;
-    if (lift !== engine.fitLift) { engine.fitLift = lift; engine.resize(false); }
-  }).observe(els.mapKey);
   els.mobileScrim.addEventListener('click', () => toggleMobileLegend(false));
 
   // ------------------------------------------------------------------ analiz ve araştırma modalı
@@ -1057,7 +1108,7 @@
     if (isTyping(document.activeElement)) return;
     const k = e.key;
     if (k === '/') { e.preventDefault(); els.globalSearch.focus(); }
-    else if (k === 'p' || k === 'P') togglePins();
+    else if (k === 'p' || k === 'P') engine.setShowPins(!engine.showPins);
     else if (k === '+' || k === '=') engine.zoomBy(1.35);
     else if (k === '-' || k === '_') engine.zoomBy(1 / 1.35);
     else if (k === '0') engine.resetView(true);
