@@ -188,3 +188,10 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 - 7 eski çoğunluk iddiası elle değerlendirildi. Dönem, sınır veya ölçüm birimi eşleşmediği için iddialar doğrulanamadı. Birikimli sonuç 21 sayısal ve 13 nitel iddia denetimi. [İddia denetimi](research/ILCE-IDDIALARI.md)
 - 18 test geçti. Chrome’da 1440 ve 375 piksel genişlikte 973 ilçelik dizin, Hazro’nun tarihsel bulgusu, denetim notu ve üçüncü tur rapor bağlantısı doğrulandı.
 - Yerel kayıt 54 il profili ve 546 ilçe için bekliyor. Sözcük taramasından kalan 222 eski notun elle incelenmesi gerekiyor. Toplu HTTP denetimi 207 bağlantı için 2xx yanıtı verdi.
+
+## 2026-12-06 — Yerel kaynak taramasının dördüncü turu
+
+- 1 il profili ve 87 ilçeye ilk yerel kayıt, 10 ilçeye ek bulgu eklendi. Mardin’deki beş düşük güvenli kayıt yerel saha çalışmaları, arşiv belgeleri ve envanterlerle desteklendi. Kaynakça 352 kayda ulaştı. [Dördüncü tur raporu](research/DORDUNCU-TUR.md)
+- 7 eski çoğunluk iddiası daha incelendi. Kaynaklar iddiaları ilgili dönem, sınır ve ölçüm biriminde doğrulamadı. Toplam 41 iddia denetlendi, 215 not ön inceleme kuyruğunda. [İlçe iddiaları denetimi](research/ILCE-IDDIALARI.md)
+- Harita ve araştırma üretimi tamamlandı. 19 test geçti. Chrome’da 1440 ve 375 piksel genişlikte dizin, arama, Yomra’nın tarihsel bulgusu ve denetim notu doğrulandı. Birikimli HTTP denetiminde 252 bağlantı 2xx yanıtı verdi.
+- 53 il profili ile 459 ilçeye yerel kayıt eklenmesi, Afyonkarahisar ve Artvin’in 1965 anadil tablolarının asıl ciltte incelenmesi ve idari sınırların geometrik karşılaştırması açık.

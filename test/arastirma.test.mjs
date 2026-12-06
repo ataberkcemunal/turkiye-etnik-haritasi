@@ -51,10 +51,13 @@ test('denetlenen iddialarda harita alanı ve tarihsel il sayımı ayrı tutulur'
   const reviewed = districts.filter((d) => d.iddiaDenetimi);
   const historical = reviewed.filter((d) => d.iddiaDenetimi.tarihselIl);
   const explicitQuantifier = /[%‰]\s*\d|\d\s*[%‰]|yüzde|binde|(?:üçte|dörtte|beşte|altıda|yedide|sekizde|dokuzda|onda)\s|\byarı(?:sı|sına|sını|dan|mı)|\d+(?:[.,]\d+)?\s+(?:kişi|hane|köy|aile)|[¼½¾⅓⅔]|\d\s*\/\s*\d/iu;
-  assert.equal(reviewed.length, 34);
+  assert.equal(reviewed.length, 41);
   const roundThree = reviewed.filter((d) => d.iddiaDenetimi.tur === 3);
   assert.equal(roundThree.length, 7);
   assert(roundThree.every((d) => d.iddiaDenetimi.durum === 'Eski çoğunluk ifadesi doğrulanamadı'));
+  const roundFour = reviewed.filter((d) => d.iddiaDenetimi.tur === 4);
+  assert.equal(roundFour.length, 7);
+  assert(roundFour.every((d) => d.iddiaDenetimi.durum === 'Eski çoğunluk ifadesi doğrulanamadı'));
   assert.deepEqual(reviewed.filter((d) => !d.iddiaDenetimi.nitel), districts.filter((d) => d.oncekiNot && explicitQuantifier.test(d.oncekiNot)));
   assert.deepEqual(historical.map((d) => d.ilce), ['Gümüşhane']);
   assert.equal(historical[0].iddiaDenetimi.haritaAlani, undefined);
@@ -72,4 +75,15 @@ test('denetlenen iddialarda harita alanı ve tarihsel il sayımı ayrı tutulur'
     }
   }
   assert(!('iddia' in ATLAS_RESEARCH.districtClaimReviews['Artvin/Murgul']));
+});
+
+test('dördüncü tur Mardin ön kayıtlarını bağımsız yerel kaynaklarla destekler', () => {
+  const mardin = records.provinces.find((p) => p.province.il === 'Mardin');
+  for (const name of ['Artuklu', 'Kızıltepe', 'Ömerli', 'Savur', 'Yeşilli']) {
+    const { bulgular } = mardin.districts.find((d) => d.ilce === name);
+    const previous = bulgular.filter((f) => f.tur === 3);
+    assert(previous.length > 0 && previous.every((f) => f.confidence === 'düşük'), name);
+    assert(bulgular.some((f) => f.tur === 4 && f.refs.some((ref) => !previous.some((old) => old.refs.some((r) => r.id === ref.id)))
+      && ['yüksek', 'orta'].includes(f.confidence)), name);
+  }
 });

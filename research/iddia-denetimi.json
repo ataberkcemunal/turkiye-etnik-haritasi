@@ -32,5 +32,12 @@
   "Diyarbakır/Bağlar": {"iddia": "Nüfusun büyük çoğunluğunu Kurmanci ve Zazaca konuşan Kürt ve Zaza ailelerin oluşturduğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3},
   "Diyarbakır/Hazro": {"iddia": "Köylerin büyük çoğunluğunun Kurmanci konuşan Kürt köyleri olduğu", "olcek": "köy sayısı", "nitel": true, "tur": 3},
   "Şırnak/Güçlükonak": {"iddia": "Köylerin tamamına yakınının Kurmanci konuşan Kürt köyleri olduğu", "olcek": "köy sayısı", "nitel": true, "tur": 3},
-  "Gümüşhane/Torul": {"iddia": "Günümüzde nüfusun neredeyse tamamının yerli Türklerden oluştuğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3}
+  "Gümüşhane/Torul": {"iddia": "Günümüzde nüfusun neredeyse tamamının yerli Türklerden oluştuğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3},
+  "Trabzon/Yomra": {"iddia":"Yerli Türklerin çoğunlukta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
+  "Trabzon/Vakfıkebir": {"iddia":"Çepni veya diğer Oğuz Türkmen yerleşimlerinin ağırlıkta olduğu","olcek":"güncel yerleşim sayısı","nitel":true,"tur":4},
+  "Trabzon/Çaykara": {"iddia":"İlçe nüfusunun tamamının Müslüman olduğu ve Türkçe ile Romeykayı birlikte yaşattığı","olcek":"ilçe nüfusu, inanç ve dil kullanımı","nitel":true,"tur":4},
+  "Rize/Kalkandere": {"iddia":"Yerli Türk nüfusun ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
+  "Rize/İkizdere": {"iddia":"Yerli Türklerin çoğunlukta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
+  "Giresun/Şebinkarahisar": {"iddia":"Yerli Türkmen nüfusun ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
+  "Giresun/Giresun": {"iddia":"Çepni Türkmenleri ve yerli Karadeniz Türklerinin merkez ilçede ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4}
 }

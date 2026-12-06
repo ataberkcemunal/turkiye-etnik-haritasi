@@ -1726,5 +1726,389 @@
     "url": "https://dergipark.org.tr/en/download/article-file/991328",
     "status": "429",
     "method": "GET"
+  },
+  {
+    "id": "r4-akat-holo",
+    "url": "https://www.ttso.org.tr/indir/TRABZON_TARIHI_IKINCI_CILT.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-ozcan-trabzon",
+    "url": "https://dergipark.org.tr/en/download/article-file/4712699",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-ipek-trabzon",
+    "url": "https://isamveri.org/pdfsbv/D03344/2022_32/2022_32_IPEKN.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-aygun-vakfikebir",
+    "url": "https://www.academia.edu/1190128/Osmanl%C4%B1_Devletinde_%C4%B0dari_Taksimat_Alan%C4%B1ndaki_D%C3%BCzenlemelerin_Ta%C5%9Fradaki_Yans%C4%B1malar%C4%B1_Vakf%C4%B1kebir_%C5%9Earl%C4%B1_ve_Tonya_%C3%96rne%C4%9Fi_1840_1918_",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r4-duzkoy-tarih",
+    "url": "https://www.duzkoy.gov.tr/tarihce1",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-carsibasi-ad",
+    "url": "https://carsibasi.meb.gov.tr/www/tarihce/icerik/8",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-tbmm-arakli",
+    "url": "https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d09/c020/tbmm09020055ss0147.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-basaran-rize",
+    "url": "https://www.academia.edu/42035655/R%C4%B0ZEDE_BULUNAN_GAYR%C4%B0_M%C3%9CSL%C4%B0MLER",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r4-koksal-tablolar",
+    "url": "https://dergipark.org.tr/tr/download/article-file/106435",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-kazdal-cayeli",
+    "url": "https://isamveri.org/pdfdrg/D04331/2022_14/2022_14_KAZDAL.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-rize-tarih",
+    "url": "https://www.rize.bel.tr/icerik/tarihce",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-calika-sebin",
+    "url": "https://hrantdink.org/tr/faaliyetler/projeler/kulturel-miras/237-kultur-varliklari-haritasindan-sebinkarahisar-surp-asdvadzadzin",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-doka-kirkharman",
+    "url": "https://karadeniz.gov.tr/kirkharman-kilisesi/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-doka-gudul",
+    "url": "https://karadeniz.gov.tr/gudul-koyu-kilisesi/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-doka-kapusen",
+    "url": "https://www.karadeniz.gov.tr/eski-katolik-kilisesi/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-demirci-cepni",
+    "url": "https://tezara.org/theses/618632",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r4-erten-cepni",
+    "url": "https://tezara.org/theses/654469",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-ozel-2025",
+    "url": "https://www.kebikec.org/sayi-60/makale/1372-ordu-kazasi-ve-nahiyelerine-iskan-edilen-93-harbi-gurcu-muhacirleri-18",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-ordu-hasancik",
+    "url": "https://www.ordu.bel.tr/haber/gurgentepe-ye-sicak-asfalt-47031",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-sahin-2023",
+    "url": "https://dergipark.org.tr/en/download/article-file/3076531",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-sunata-2015",
+    "url": "https://www.academia.edu/32377840/Diasporan%C4%B1n_Sosyok%C3%BClt%C3%BCrel_Haf%C4%B1zas%C4%B1_Olarak_%C3%87erkes_K%C3%B6y%C3%BC",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "west4-celik-koseoglu-2011",
+    "url": "https://tr.doczz.net/doc/19622/cani%CC%87k-sanca%C4%9Fina-ba%C4%9Fli-kavak-kazasi-na-19.-y%C3%BCzyilda",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "west4-ozcan-2019",
+    "url": "https://dergipark.org.tr/en/download/article-file/759708",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-sener-2021",
+    "url": "https://nek.istanbul.edu.tr/ekos/TEZ/ET002713.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-senol-2020",
+    "url": "https://dergipark.org.tr/tr/download/article-file/939730",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "west4-edikli-2026",
+    "url": "https://dergipark.org.tr/tr/pub/kulturder/article/1860059",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-asarcik-meb",
+    "url": "https://asarcik.meb.gov.tr/www/asarcik-ilcesinin-tarihi/icerik/13",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-sarac-secim-2020",
+    "url": "https://dergipark.org.tr/tr/download/article-file/1474709",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-secim-2021",
+    "url": "https://dergipark.org.tr/tr/download/article-file/1653810",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west4-pasaoglu-2013",
+    "url": "https://www.historystudies.net/dergi/tar20151224c6b.pdf",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "west4-yilmaz-2020",
+    "url": "https://acikerisim.duzce.edu.tr/server/api/core/bitstreams/f64f4922-02e6-4772-b179-4c1d84a86420/content",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "uzun-malatya-2026",
+    "url": "https://doi.org/10.64985/tybakademi.1654367",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "gur-akcadag-2025",
+    "url": "https://dergipark.org.tr/tr/pub/mihman/article/1820975",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "ozveren-marastaki-ocaklar-2019",
+    "url": "https://acikerisim.mersin.edu.tr/yayinaea/63f8be90be4df63f8be90be4e04faba03e42bb99e8eea057474e6e592f14576263f8be90be4eb.pdf#page=41",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "hancer-gemerek-2018",
+    "url": "https://dergipark.org.tr/en/pub/iusty/article/441331",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "kilic-evliya-2011",
+    "url": "https://dergipark.org.tr/tr/download/article-file/406645#page=9",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "coskun-altinyayla-2015",
+    "url": "https://isamveri.org/pdfdrg/D03898/2015_1/2015_1_COSKUNH.pdf#page=2",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "gokbel-sivas-2004",
+    "url": "https://isamveri.org/pdfdrg/D138879/2004/2004_GOKBELA.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "erol-malatya-2021",
+    "url": "https://fliphtml5.com/sftpd/uwex/Ceren_Erol_Tez/",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "kbb-mahalleler",
+    "url": "https://www.kahramanmaras.bel.tr/node/107",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "kirik-andirin-2026",
+    "url": "https://dergipark.org.tr/tr/download/article-file/5966496#page=4",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "demirli-kmkd-2024",
+    "url": "https://kmkd.org/wp-content/uploads/2025/02/EARTHQUAKE-REPORTS_KAHRAMANMARAS_TURK_PREVIEW.pdf#page=95",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-bozan-telermen",
+    "url": "https://isamveri.org/pdfdrg/D02540/2015_25/2015_25_BOZANO.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-ari-telermen",
+    "url": "https://gcris.artuklu.edu.tr/bitstreams/66266400-194b-41e3-83b1-d9b79b6e6120/download#page=99",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-evren-dereici",
+    "url": "https://dergipark.org.tr/en/pub/ijms/article/1234033",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-ktb-dereici",
+    "url": "https://mardin.ktb.gov.tr/TR-376216/savur-dereici-killit-koyu.html",
+    "status": "000",
+    "method": "GET"
+  },
+  {
+    "id": "fourth-araz-celik",
+    "url": "https://dergipark.org.tr/tr/download/article-file/2465727#page=4",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "fourth-valilik-omerli",
+    "url": "https://mardin.gov.tr/omerli",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-ozdemirci-lubnan",
+    "url": "https://ormer.sakarya.edu.tr/uploads/files/lubnan_daki_mardinliler.pdf#page=18",
+    "status": "000",
+    "method": "GET"
+  },
+  {
+    "id": "fourth-sayir-yesilli",
+    "url": "https://dergipark.org.tr/tr/download/article-file/3384894",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "fourth-atasoy-hatay-sinir",
+    "url": "https://tucaum.ankara.edu.tr/wp-content/uploads/sites/280/2015/08/semp7_13.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-yilmaz-hassa",
+    "url": "https://dergipark.org.tr/en/pub/ulum/article/1389240",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-oguz-belen",
+    "url": "https://erdem.gov.tr/eng/full-text/1086/tur",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-turkan-kan-reyhanli",
+    "url": "https://dergipark.org.tr/tr/download/article-file/821966",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "fourth-akyel-payas",
+    "url": "https://dergipark.org.tr/en/download/article-file/383404",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "fourth-erzin-yerlesim",
+    "url": "https://www.erzin-bld.gov.tr/butun-yonleriyle-erzin/erzinde-yerlesim",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-dasdemir-karaduvar",
+    "url": "https://dergipark.org.tr/en/download/article-file/3574055",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "fourth-ozcan-tarsus",
+    "url": "https://dergipark.org.tr/tr/download/article-file/1978882",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "fourth-harunogullari-arslankoy",
+    "url": "https://dergipark.org.tr/en/pub/ecd/article/438090",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-horzumlu-yoruk",
+    "url": "https://dergipark.org.tr/tr/download/article-file/389478#page=9",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "fourth-varol-yoruk",
+    "url": "https://dergipark.org.tr/en/pub/mjss/article/1883118",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-ktb-tahtaci",
+    "url": "https://kulturportali.gov.tr/turkiye/mersin/kulturatlasi/tahtacilar",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-abdullah-yayladagi",
+    "url": "https://avesis.mku.edu.tr/yonetilen-tez/78e36ac1-91df-4c4f-ae57-37f7a0a9377d/suriyeden-gocle-gelen-bayir-bucak-turkmenlerinde-iktisadi-faaliyetler-yayladagi-ornegi",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "fourth-arslan-kirikhan",
+    "url": "https://dergipark.org.tr/tr/download/article-file/3003450",
+    "status": "429",
+    "method": "GET"
   }
 ]
