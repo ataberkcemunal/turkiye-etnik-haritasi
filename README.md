@@ -6,15 +6,14 @@ Wikimedia Commons'taki **“Türkiye Etnik Haritası (kütüğe göre)”** gör
 sınırıyla eşleştirilmiş, eşit alanlı (km²) ölçümlerle incelenebilen etkileşimli sürümü. Bağımlılık ve derleme
 adımı gerektirmeyen statik bir sayfadır.
 
-> **Önemli:** Bu proje etnik dağılım verisi üretmez; tek bir kaynak görseli dijitalleştirir ve görselleştirir.
-> Kaynak haritanın yazarı kaynak olarak Nisanyanmap.com'u ve köylülerin ifadelerini gösterir; ayrıntılı yöntem ve
-> köy düzeyinde veri yayımlanmamıştır. “Kütüğe göre” ifadesi haritanın kendi başlığıdır ve doğrulanamaz. Gösterilen yüzdeler **boyalı yüzeyin payıdır, nüfus oranı değildir.**
+**Harita alanı** Chepny’nin kaynak görselindeki renklerin poligonlarla kesişiminden ölçülür. Görselin köy düzeyinde yöntem ve veri dökümü yayımlanmamıştır. “Kütüğe göre” ifadesi kaynak görselin başlığıdır ve doğrulanamamıştır. **Araştırma kayıtları** ayrı literatür, arşiv ve sayım kaynaklarına dayanır. Her bulguda dönem, kaynak konumu ve güven düzeyi bulunur.
 
 ## Özellikler
 
 - 15 grubun kaynak haritadaki alanı, il ve ilçe bazında km² ve yüzde olarak (3580×1504 kayıpsız Wikimedia Commons kaynağından; kaynak lejantta 16. sırada bulunan “Diğer” kategorisi arayüzde yer almaz)
-- Haritada bir ilçeye tıklayınca ilçenin, il seçince ilin poligon tabanlı alan dağılımı, **1965 Genel Nüfus Sayımı resmi anadil tablosu** ve **81 il / 683 ilçe etnografik araştırma notları** (DİE 1965, Andrews 1989/2002, Nişanyan Yeradları, KONDA 2006)
-- Zenginleştirilmiş grup profilleri: alt gruplar/kollar, 1965 resmi anadil verileri, tarihsel yerleşme ve harita doğrulama notu + veriden hesaplanan en geniş iller/ilçeler ve kümeler
+- İl ve ilçe çekmecelerinde boyalı alan dağılımı ve o birime ilişkin kaynaklı bulgular. 1965 anadil aktarımı yalnızca tarihsel il panelinde ayrı başlık altında yer alır.
+- Harita lejantındaki kategoriler ve araştırmayla belgelenen diğer topluluklar için arama ve ayrı profiller. Kaynak haritada alan ölçümü olan renkler filtrelenebilir.
+- **Veri & Yöntem** içinde 81 il ve 973 ilçeyi kapsayan dizin, kayıt durumu, literatür bulguları ve ortak kaynakça. Dizin kapsamı ve yerel kanıt sayıları ayrı gösterilir.
 - Grup filtreleri, küme halkaları, keşif rotaları, büyüteç, katmanlar
 - Arama: il, ilçe, plaka (`6` → Ankara), grup (alt grup adları dahil: `Çerkes`, `Hemşin`, `Nusayri`…) ve rota; Türkçe karakterlere duyarsız
 - Ekrandaki görünümü PNG olarak indirme
@@ -37,6 +36,7 @@ Yeniden üretmek için kaynak görsel depodadır (`source/kaynak-harita.webp`, b
 ```bash
 python tools/decode_source.py source/kaynak-harita.webp build/kaynak.ppm   # Pillow gerekir
 node tools/build-data.mjs
+node tools/build-research.mjs
 node --test
 ```
 
@@ -53,12 +53,11 @@ node --test
 
 ## Bilinen sınırlamalar
 
-- **Tek kaynak:** Bütün etnik bilgi doğrulanamayan tek bir görselden gelir. Kaynak haritanın kendisindeki
-  hatalar ya da tercihler (ör. Ermeni ve Hemşinlilerin tek renkte gösterilmesi, Zazaların ayrı grup olması)
-  aynen yansır.
+- **Harita kaynağı:** Boyalı alan tek bir görselden ölçülür. Bir rengin kapsamı görselin sınıflandırmasını izler. Ayrı topluluk profillerinde literatür ve kimlik konusundaki farklı sınıflandırmalar ele alınır.
 - **Çözünürlük:** Kaynak görsel Wikimedia Commons’taki özgün 3580×1504 kayıpsız kopyadır; bir piksel kabaca 0,35 km²’dir. Kaynakta küçük noktalarla gösterilen köyler yaklaşık konumdadır; tek köy ölçeğinden küçük ayrıntılar sınırlıdır.
 - **Renk ayrıştırma:** Kaynak harita yarı saydam bir katmanın OSM altlığı (orman, kent, yazı) üzerine bindirilmesiyle üretildiğinden bazı tonlar kesişimlerde belirsizleşebilir. Küçük gruplar 4×–8× büyütmede tek tek gözle doğrulandı; büyük grupların sınırlarında piksel düzeyinde hata olabilir. Kaynak 3580×1504 görselde Çukurova ve Manavgat’ta yer alan 5 küçük gri (“Diğer”) işaret arayüzdeki 15 grup lejantına dahil edilmemiş (0 km²), ilgili il/ilçe notlarında belirtilmiştir.
-- **Alan ≠ nüfus:** Kentlerdeki karma nüfus ve iç göç bu tür bir kırsal yerleşim haritasında görünmez; bu nedenle il ve ilçe panellerinde 1965 resmi anadil sayımı ve akademik etnografik notlar birlikte sunulur.
+- **Tarihsel veri:** 1965 tablosu sayımın dil kategorilerini iletir. Tarihsel idari sınırlar, bugünkü il veya ilçe sınırlarına geriye doğru uygulanmaz.
+- **Araştırma kapsamı:** Yerel kanıt bekleyen kayıtlar ve kaynaklar arası çelişkiler raporlarda işaretlidir. [Araştırma dizini](research/README.md) · [Yöntem](research/YONTEM.md) · [Sonuç raporu](research/RAPOR.md) · [Kaynak taramasının sonuçları](research/YEDINCI-TUR.md).
 
 ## Kaynaklar ve lisanslar
 
@@ -68,21 +67,21 @@ node --test
   gruplar elle düzeltilmiş, 0 km² alanlı “Diğer” kategorisi arayüzden çıkarılmış ve il/ilçe sınırlarıyla eşleştirilmiştir. Türetilmiş etnik veri (`js/generated/`,
   `data/renk-paleti.json`, `data/manuel-inceleme.json`, `data/uretilen-ozet.json`) ve kaynak görsel aynı lisansla,
   **CC BY-SA 4.0** altında paylaşılır.
-- İl ve ilçe sınırları: [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0, tam çözünürlükten topolojik sadeleştirme).
+- İl ve ilçe sınırları: [geoBoundaries TUR ADM2 arşiv teslimi](https://github.com/wmgeolab/geoBoundaries/tree/9469f09/releaseData/gbOpen/TUR/ADM2) ile eşleşen 973 şekil adı. Arşiv metadatası kaynak olarak OpenStreetMap ve OSM Boundaries’i, lisans olarak ODbL 1.0’ı bildirir. Topolojik olarak sadeleştirilmiştir. [© OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright).
 - Komşu ülke kıyıları, uluslararası sınır çizgileri ve göl/baraj poligonları: [Natural Earth 10m](https://www.naturalearthdata.com/) (Public Domain / CC0).
-- Resmi anadil verileri ve akademik başvuru: Devlet İstatistik Enstitüsü (DİE / TÜİK), [24 Ekim 1965 Genel Nüfus Sayımı](https://en.wikipedia.org/wiki/1965_Turkish_census); P. A. Andrews (ed.), *Ethnic Groups in the Republic of Turkey*,
-  Wiesbaden: Reichert, 1989 (ve 2002 Supplement); Sevan Nişanyan, [Nişanyan Yeradları (`nisanyanmap.com`)](https://www.nisanyanmap.com/); [KONDA, Toplumsal Yapı Araştırması (2006)](https://konda.com.tr/report/97/who-are-we-social-structure-survey); Fuat Dündar, *Türkiye Nüfus Sayımlarında Azınlıklar* (1999); Otto Jastrow, Anadolu *Kıltu (Qeltu)* Arapçası diyalektoloji çalışmaları.
+- Sayım, saha ve arşiv çalışmalarının listesi [kaynakçada](research/KAYNAKLAR.md) yer alır. Bulguya özel sayfa, satır veya bölüm bilgileri [il raporlarında ve ilçelerin ayrı kayıtlarında](research/README.md) ve [topluluk profillerindedir](research/TOPLULUKLAR.md).
 
 ## Proje yapısı
 
 ```
 index.html, css/styles.css
-js/data.js            15 grup profili (alt gruplar, 1965 sayımı, tarihçe, harita notu) ve rota tanımları
-js/etnografya.js      81 il (1965 resmi anadil sayımı dahil) ve 683 ilçe etnografik araştırma katmanı
+js/data.js            Kaynak harita kategorileri ve rota tanımları
+js/etnografya.js      Önceki il ve ilçe kayıtları. Karşılaştırma arşivi, arayüze yüklenmez.
 js/mapEngine.js       Canvas harita motoru
 js/app.js             arayüz
-js/generated/         tools/build-data.mjs çıktısı (elle düzenlemeyin)
+js/generated/         Harita ve araştırma üretim çıktıları (elle düzenlemeyin)
 data/                 altlık, il listesi, düzeltmeler, renk paleti, elle doğrulama kararları
+research/             kaynak ve bulgu kayıtları, kapsam, Markdown ve JSON raporları
 tools/                veri hattı
 test/                 node --test
 ```

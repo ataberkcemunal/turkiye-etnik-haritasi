@@ -27,8 +27,13 @@ This license covers the application code only.
 The ethnic map layer is adapted from "Ethnic Structure of Turkish Republic" by Chepny
 (Wikimedia Commons, 2021, https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png),
 licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The source image in source/
-and the data derived from it (js/generated/, data/renk-paleti.json, data/manuel-inceleme.json,
+and the data derived from it (the classified map and area statistics in js/generated/, data/renk-paleti.json, data/manuel-inceleme.json,
 data/uretilen-ozet.json) are distributed under CC BY-SA 4.0. Changes: reclassified pixel colours, recoloured groups, manual
 corrections of small groups, matching to province/district boundaries, area statistics.
 
-Administrative boundaries come from geoBoundaries (CC BY 4.0).
+The administrative boundary layer is adapted from geoBoundaries TUR ADM2 and uses a topological simplification.
+The matching archive delivery (9469f09) lists OpenStreetMap and OSM Boundaries as its sources and ODbL 1.0 as the database license.
+© OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://github.com/wmgeolab/geoBoundaries/tree/9469f09/releaseData/gbOpen/TUR/ADM2
+Natural Earth context features are public domain: https://www.naturalearthdata.com/about/terms-of-use/

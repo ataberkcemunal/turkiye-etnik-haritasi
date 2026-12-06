@@ -39,10 +39,10 @@ test('ilçe adları: her ilin tek merkezi, il içinde tekrar yok, İngilizce/eks
     assert.equal(new Set(list.map((x) => x.n)).size, list.length, `${p.name} yinelenen ilçe`);
   }
   const names = new Set(d.map((x) => `${x.p}/${x.n}`));
-  for (const bad of ['Prince Islands', 'Imbros', 'Merkez', 'Giresun District', 'Ayvacik']) {
+  for (const bad of ['Prince Islands', 'Imbros', 'Merkez', 'Giresun District', 'Ayvacik', 'Karakeçeli', 'İbradi']) {
     assert.ok(![...names].some((n) => n.endsWith('/' + bad)), bad);
   }
-  for (const good of ['İstanbul/Adalar', 'İstanbul/Kadıköy', 'Çanakkale/Gökçeada', 'Adana/Yumurtalık', 'Balıkesir/Marmara', 'Giresun/Doğankent']) {
+  for (const good of ['İstanbul/Adalar', 'İstanbul/Kadıköy', 'Çanakkale/Gökçeada', 'Adana/Yumurtalık', 'Balıkesir/Marmara', 'Giresun/Doğankent', 'Kırıkkale/Karakeçili', 'Antalya/İbradı']) {
     assert.ok(names.has(good), good);
   }
 });
@@ -103,9 +103,7 @@ test('grup tanımları paletle ve istatistiklerle eşleşir (boş "Diğer" aray�
   for (const g of W.ETHNIC_GROUPS) {
     assert.equal(g.name, palette.siniflar[g.id].ad, `ad ${g.id}`);
     assert.ok(W.MAP_META.groupStats[g.id] && W.MAP_META.groupStats[g.id].km2 > 0, `istatistik ${g.id}`);
-    for (const field of ['family', 'subgroups', 'census1965', 'summary', 'history', 'mapNote']) {
-      assert.ok(typeof g[field] === 'string' && g[field].length > 20, `grup ${g.id} ${field}`);
-    }
+    assert.match(g.color, /^#[0-9a-f]{6}$/i);
     for (const c of g.compareWith) assert.ok(ids.includes(c));
   }
   for (const [id, st] of Object.entries(W.MAP_META.groupStats)) {
@@ -164,7 +162,7 @@ test('3580×1504 kayıpsız sınıflandırma: kurtarılan gerçek yerleşimler v
   assert.equal(distComp('Rize', 'İkizdere').get(11), undefined, 'İkizdere sahte Boşnaklar temizlenmeli');
 });
 
-test('etnografya katmanı: 81 il (1965 sayımı dahil) ve geçerli ilçe anahtarları', () => {
+test('karşılaştırma arşivi: eski il ve ilçe kayıtları korunur', () => {
   const E = W.ETNOGRAFYA;
   assert.ok(E && E.iller && E.ilceler);
   const provNames = new Set(W.TURKEY_PROVINCES.map((p) => p.name));
@@ -177,6 +175,7 @@ test('etnografya katmanı: 81 il (1965 sayımı dahil) ve geçerli ilçe anahtar
     assert.ok(p.c1965 && p.c1965.nufus > 50000 && Array.isArray(p.c1965.diller) && p.c1965.diller.length > 0, `c1965: ${name}`);
   }
   const distKeys = new Set(W.VECTOR_MAP_DATA.districts.map((d) => `${d.p}/${d.n}`));
+  distKeys.add('Kırıkkale/Karakeçeli'); // Önceki sürümdeki yazım, yalnız karşılaştırma arşivinde.
   const coveredProvs = new Set();
   const ilceKeys = Object.keys(E.ilceler);
   assert.ok(ilceKeys.length >= 600, `ilçe notu sayısı beklenenden az: ${ilceKeys.length}`);
