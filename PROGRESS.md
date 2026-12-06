@@ -272,3 +272,10 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   için işaret Türkiye'yi bir grubun rengiyle özdeşleştirmez. Ay-yıldız bilinçli olarak kullanılmadı.
 - `assets/apple-touch-icon.svg` artık betikten üretiliyor; favicon bağlantılarına önbellek etiketi (`?v=20261206-karo`).
 - Masaüstü açık/koyu tema ve 375 px mobilde denendi (mobilde amblem tasarım gereği gizli); konsolda hata yok.
+
+## 2026-12-06 — Ölçek çubuğu sol alt köşeye indi
+
+- Ölçek, alttan 96 px yukarıda boşlukta duruyordu (alt kenardaki rota şeridinden kalma pay). Artık sol alt köşede,
+  sağ alttaki durum kutusuyla aynı hizada. Durum kutusu içeriğe göre sola genişlediği için harita alanı 760 px'ten dar
+  olduğunda ölçek kutunun üstüne alınır. PNG çıktısındaki konum değişmedi.
+- 1280 px masaüstü ve 375 px mobilde denendi; konsolda hata yok.
