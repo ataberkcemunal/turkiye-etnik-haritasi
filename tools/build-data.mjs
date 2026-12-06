@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readPpm } from './lib/image.mjs';
 import {
-  parsePath, ringsToPath, fillRings, traceMask, simplifyRing, chaikin, components,
+  parsePath, ringsToPath, fillRings, traceLabelBoundaries, smoothArc, components,
   encodeRle, encodeRleWide, unionOutline, signedArea, bbox,
 } from './lib/geometry.mjs';
 import { normalizeDistricts, assignAdminRings } from './lib/admin.mjs';
@@ -190,8 +190,9 @@ for (const c of classIds) {
 }
 
 // ---------------------------------------------------------------------------
-// 5) Grup poligonları: sınıf maskesi kıyıdan biraz taşırılır (kırpma kara sınırıyla yapılır),
-//    piksel kenarlarından izlenir, sadeleştirilir ve yumuşatılır.
+// 5) Grup poligonları: sınıf maskesi kıyıdan biraz taşırılır (kırpma kara sınırıyla yapılır).
+//    Sınırlar gruplar arasında ortak yaylar olarak izlenir; her yay bir kez sadeleştirilip
+//    yumuşatıldığı için komşu iki grubun kenarı birebir örtüşür (arada boşluk kalmaz).
 // ---------------------------------------------------------------------------
 const grown = classes.slice();
 {
@@ -213,16 +214,11 @@ const grown = classes.slice();
   }
 }
 const groupPaths = {};
-const mask = new Uint8Array(W * H);
 const simpScale = S / (2000 / MAP_W);
-for (const c of classIds) {
-  if (c === 1) continue;
-  for (let i = 0; i < W * H; i++) mask[i] = grown[i] === c ? 1 : 0;
-  const rings = traceMask(mask, W, H)
-    .map((r) => simplifyRing(r, 0.7 * simpScale))
-    .filter((r) => r.length >= 3)
-    .map((r) => simplifyRing(chaikin(r, 1), 0.2 * simpScale).map(([x, y]) => [x / S, y / S]));
-  groupPaths[c] = ringsToPath(rings, 1);
+const boundaryRings = traceLabelBoundaries(grown, W, H, classIds.filter((c) => c !== 1),
+  (pts, closed) => smoothArc(pts, closed, 0.7 * simpScale, 0.2 * simpScale));
+for (const [c, rings] of boundaryRings) {
+  groupPaths[c] = ringsToPath(rings.map((r) => r.map(([x, y]) => [x / S, y / S])), 1);
 }
 
 // ---------------------------------------------------------------------------

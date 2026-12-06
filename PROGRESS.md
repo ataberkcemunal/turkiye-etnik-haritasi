@@ -220,3 +220,44 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 - Kaynakça 642 kayda ulaştı. Birikimli HTTP denetiminde 425 ana adres 2xx yanıtı verdi. [Kaynakça](research/KAYNAKLAR.md)
 - TUCBS katman tanımları ve ilgili mevzuat kaydedildi. HGM karşılaştırması bulunuyor. Yetkili sınır geometrileri veya eksiksiz onaylı tutanaklar elde edilemedi. [Sınır karşılaştırması](research/SINIR-KARSILASTIRMA.md)
 - 19 otomatik test, veri üretim hattı ve masaüstü ile 375 piksel Chrome kontrolleri tamamlandı. Bütün yerel bulgular ve 1965 sayım tabloları önceki kayıtlarıyla karşılaştırıldı. Hukuki sınır teyidi, güncel nüfus payları ve düşük güvenli bulguların bağımsız teyidi açık.
+
+## 2026-12-06 — Lejant çubukları, keşif rotaları ve büyütecin kaldırılması
+
+- PR #8: `.legend-bar-fill` satır içi `<span>` kaldığı için lejant yüzde çubukları 0×0 çiziliyordu; `display: block` eklendi.
+- PR #9: Alt şeritteki keşif rotaları (`REGIONAL_TOURS`, rota çekmecesi, arama sonuçları) ve büyüteç (düğmeler, `L` kısayolu, motorun büyüteç çizimi) kaldırıldı. İlgili CSS, test ve README satırları temizlendi.
+- `node --test` 18/18; canlı sitede ve yerelde denendi.
+
+## 2026-12-06 — Gruplar arasında ortak sınırlar (dal: `sinir-boslugu-duzeltme`)
+
+**Sorun:** Her grubun sınırı ayrı izlenip sadeleştiriliyor ve yumuşatılıyordu. Komşu iki grubun (ör. Kürtler–Zazalar,
+Kürtler–Araplar) kenarları örtüşmüyor, aradaki boşluktan Türkler rengindeki taban görünüyordu. Siverek–Hilvan
+görünümünde (%1446) iki grup arasındaki ince kırmızı şeritlerin 114'ünden 108'inin kaynak rasterde karşılığı yoktu.
+
+**Değişiklik:** `tools/lib/geometry.mjs` içindeki `traceLabelBoundaries`, etiket rasterindeki sınırları komşu
+etiketler arasında ortak yaylar olarak izler. Her yay bir kez sadeleştirilip (Douglas–Peucker, uçlar sabit) Chaikin ile
+yumuşatılır; iki komşu grup aynı çizgiyi kullanır. `tools/build-data.mjs` grup yollarını bununla üretir; eski
+grup başına `traceMask` + yumuşatma kaldırıldı. Toleranslar aynı (0,7 ve 0,2 × ölçek). `harita.js` 2,52 MB → 2,51 MB.
+
+**Doğrulama:** Aynı görünümde kaynakta karşılığı olmayan kırmızı şerit 108 → 0. Beş bölgede (Siverek, Doğu Karadeniz,
+Hatay, Bingöl–Muş, Trakya) kaynak rasterde 1,5 piksel içinde Türkler pikseli olmayan kırmızı 1 nokta. Ekrandaki renkler
+kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test` 18/18; veri üretimi deterministik.
+
+**Açık:** Kenar yumuşatması nedeniyle iki yayın birbirine çok yakın geçtiği yerlerde nadiren küçük kesişmeler olabilir.
+
+## 2026-12-06 — Lejant alt bilgisi sadeleştirildi
+
+- Alan/nüfus notu tek satıra, atıflar (Chepny / Wikimedia Commons CC BY-SA 4.0, © OpenStreetMap, geoBoundaries, Tüm kaynaklar) iki satıra indirildi. GitHub satırı kaldırıldı (üst çubukta var); araştırma tarihi Veri & Yöntem'deki araştırma dizini paragrafına taşındı. PNG çıktısındaki atıf değişmedi.
+- 312 px lejant genişliğinde atıflar 2 satır; `node --test` 18/18; konsolda hata yok.
+
+## 2026-12-06 — Yeni logo, favicon ve paylaşım görseli
+
+- Üç taslaktan (mozaik siluet, atlas ağı, T harfi) mozaik siluet seçildi. `tools/build-logo.mjs` siluetini `turkeyLand`
+  kara sınırından (Anadolu + Trakya) sadeleştirip yumuşatır; `assets/logo.svg`, `assets/favicon.svg`, `assets/og-image.svg`
+  ve başlık amblemini (index.html içindeki `logo:başla/bitir` işaretleri arası) üretir.
+- Renkler sitenin sıcak tonlarıdır; grup renklerinden (kırmızı/yeşil/sarı) uzak tutuldu. Dikey bantlar bayrak gibi
+  okunduğu için yamalı düzene geçildi; vurgu kırmızısı orta-kuzeye alındı ki yamalar bölge/grup gibi okunmasın.
+- Sitede favicon yoktu: SVG favicon, 32 px PNG yedeği, 180 px Apple simgesi, `theme-color`, Open Graph ve Twitter kartı
+  etiketleri eklendi (paylaşım görseli 1200×630 PNG).
+- Başlıktaki pusula yerine 46×20 px mozaik amblem; yama çizgileri başlık zemininin rengini alır (açık/koyu tema).
+- Masaüstü açık/koyu temada denendi; konsolda hata yok. Açık: paylaşım önizlemesi ancak yayından sonra sosyal
+  medya hata ayıklayıcılarıyla doğrulanabilir.

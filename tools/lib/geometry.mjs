@@ -238,6 +238,132 @@ export function traceMask(mask, w, h) {
   return rings;
 }
 
+/** Uçları sabit açık çizgi için Chaikin yumuşatma. */
+function chaikinOpen(pts) {
+  if (pts.length < 3) return pts;
+  const out = [pts[0]];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const p = pts[i];
+    const q = pts[i + 1];
+    if (i > 0) out.push([0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1]]);
+    if (i + 2 < pts.length) out.push([0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1]]);
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+/**
+ * Etiket rasterindeki tüm bölgelerin sınırlarını ortak yaylar (arc) olarak izler.
+ * İki etiketi ayıran her sınır bir kez sadeleştirilip yumuşatılır ve iki taraf da
+ * aynı çizgiyi kullanır; komşu bölgeler arasında boşluk ya da bindirme oluşmaz.
+ * Raster dışı 0 etiketi sayılır.
+ * @param {(pts: number[][], closed: boolean) => number[][]} smooth yay yumuşatıcı
+ *   (açık yaylarda uç noktalar korunmalıdır)
+ * @param {Iterable<number>} wanted halkaları istenen etiketler
+ * @returns {Map<number, number[][][]>} etiket -> halkalar (çift-tek kuralı)
+ */
+export function traceLabelBoundaries(labels, w, h, wanted, smooth) {
+  const W1 = w + 1;
+  const lab = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : labels[y * w + x]);
+  // Kenar yönü sabittir; A etiketi yönün bir yanında, B öbür yanında kalır.
+  // Böylece bir etiket tüm yaylarında aynı yanda olur ve halkalar uç uca eklenebilir.
+  const ea = [], eb = [], la = [], lb = [];
+  const inc = new Map();
+  const addEdge = (c0, c1, A, B) => {
+    const id = ea.length;
+    ea.push(c0); eb.push(c1); la.push(A); lb.push(B);
+    for (const c of [c0, c1]) {
+      const list = inc.get(c);
+      if (list) list.push(id);
+      else inc.set(c, [id]);
+    }
+  };
+  for (let y = 0; y <= h; y++) {
+    for (let x = 0; x < w; x++) {
+      const A = lab(x, y), B = lab(x, y - 1);
+      if (A !== B) addEdge(y * W1 + x, y * W1 + x + 1, A, B);
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x <= w; x++) {
+      const A = lab(x - 1, y), B = lab(x, y);
+      if (A !== B) addEdge(y * W1 + x, (y + 1) * W1 + x, A, B);
+    }
+  }
+
+  const used = new Uint8Array(ea.length);
+  const isNode = (c) => inc.get(c).length !== 2;
+  const xy = (v) => [v % W1, Math.floor(v / W1)];
+  const arcs = [];
+  const walk = (start, e) => {
+    const fwd0 = ea[e] === start;
+    const left = fwd0 ? la[e] : lb[e];
+    const right = fwd0 ? lb[e] : la[e];
+    const corners = [start];
+    let c = start;
+    for (;;) {
+      used[e] = 1;
+      c = ea[e] === c ? eb[e] : ea[e];
+      corners.push(c);
+      if (c === start || isNode(c)) break;
+      const list = inc.get(c);
+      e = list[0] === e ? list[1] : list[0];
+      if (used[e]) break;
+    }
+    const closed = c === start && !isNode(start);
+    let pts = corners.map(xy);
+    if (closed) pts.pop();
+    arcs.push({ s: start, e: c, closed, left, right, pts: smooth(pts, closed) });
+  };
+  for (const [c, list] of inc) {
+    if (list.length === 2) continue;
+    for (const e of list) if (!used[e]) walk(c, e);
+  }
+  for (let e = 0; e < ea.length; e++) if (!used[e]) walk(ea[e], e);
+
+  const out = new Map();
+  for (const id of wanted) {
+    const rings = [];
+    const byStart = new Map();
+    for (const a of arcs) {
+      if (a.left !== id && a.right !== id) continue;
+      const fwd = a.left === id;
+      const pts = fwd ? a.pts : a.pts.slice().reverse();
+      if (a.closed) {
+        if (pts.length >= 3) rings.push(pts);
+        continue;
+      }
+      const s = fwd ? a.s : a.e;
+      const list = byStart.get(s);
+      const item = { pts, end: fwd ? a.e : a.s };
+      if (list) list.push(item);
+      else byStart.set(s, [item]);
+    }
+    for (const [s, list] of byStart) {
+      while (list.length) {
+        let item = list.pop();
+        const ring = item.pts.slice(0, -1);
+        let guard = 0;
+        while (item.end !== s && guard++ < 1e6) {
+          const nextList = byStart.get(item.end);
+          if (!nextList || !nextList.length) break;
+          item = nextList.pop();
+          ring.push(...item.pts.slice(0, -1));
+        }
+        if (ring.length >= 3) rings.push(ring);
+      }
+    }
+    out.set(id, rings);
+  }
+  return out;
+}
+
+/** Ortak yay yumuşatıcı: sadeleştir, Chaikin ile yumuşat, yeniden sadeleştir. */
+export function smoothArc(pts, closed, tolA, tolB) {
+  if (closed) return simplifyRing(chaikin(simplifyRing(pts, tolA), 1), tolB);
+  return dp(chaikinOpen(dp(pts, tolA)), tolB);
+}
+
 /** 4-komşuluk bağlantılı bileşen etiketleme. Dönen dizi: etiketler + bileşen listesi. */
 export function components(mask, w, h, predicate) {
   const labels = new Int32Array(w * h).fill(-1);

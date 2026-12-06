@@ -875,9 +875,9 @@
   }
 
   function renderResearchSources() {
-    $('researchScope').textContent = `${research.totals.provincesWithFindings} il ve ${research.totals.districtsWithFindings} ilçede doğrudan kaynaklı yerel bulgu var. ${research.totals.historicalProvinceTables} tarihsel il tablosu ayrı gösteriliyor.`;
+    const researchDate = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(research.date));
+    $('researchScope').textContent = `${research.totals.provincesWithFindings} il ve ${research.totals.districtsWithFindings} ilçede doğrudan kaynaklı yerel bulgu var. ${research.totals.historicalProvinceTables} tarihsel il tablosu ayrı gösteriliyor. Son güncelleme: ${researchDate}.`;
     $('districtClaimReport').textContent = `${research.totals.districtClaimsReviewed} eski ilçe iddiasının denetimi`;
-    $('researchDate').textContent = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(research.date));
     $('researchSourceList').innerHTML = Object.values(research.sources).map((source) => `<li>
       <a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.author)}, ${esc(source.title)}</a>
       <span class="small">${esc(source.year ?? '')} · ${esc(source.kind)} · Erişim ${esc(source.accessed)}</span>
