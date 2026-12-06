@@ -279,3 +279,13 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   sağ alttaki durum kutusuyla aynı hizada. Durum kutusu içeriğe göre sola genişlediği için harita alanı 760 px'ten dar
   olduğunda ölçek kutunun üstüne alınır. PNG çıktısındaki konum değişmedi.
 - 1280 px masaüstü ve 375 px mobilde denendi; konsolda hata yok.
+
+## 2026-12-06 — Dar ekranda kompakt lejant
+
+- 860 px ve altında tam lejant soldaki çekmecede (☰) kaldığı için haritada lejant görünmüyordu. Harita üzerine sol alta
+  kompakt bir lejant kartı eklendi: 15 grubun rengi ve adı (alan sırasıyla, iki sütun); dokununca grup seçilir (ana
+  lejantla aynı davranış), "Ayrıntılı lejant →" çekmeceyi açar. Kart katlanabilir (renk noktalarına iner); tercih
+  `localStorage` `atlas_mapkey` anahtarında saklanır.
+- Kart açıkken güney kıyısını örtmesin diye ilk sığdırma kart yüksekliğinin üçte biri kadar yukarı kayar
+  (`engine.fitLift`; altlık görünümden küçükken `_clampView` de bu payı uygular). Geniş ekranda kart gizli, pay 0.
+- 375 px mobil, 650 px ve 1280 px masaüstünde, açık/koyu temada denendi; konsolda hata yok.
