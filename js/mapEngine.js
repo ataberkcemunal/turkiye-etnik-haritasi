@@ -9,7 +9,52 @@
   const FONT_SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
   const FONT_SERIF = 'Georgia, "Times New Roman", serif';
   const FONT_MONO = 'ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace';
+  /** Bu yakınlıktan (Türkiye görünümünün katı) itibaren bütün ilçe sınırları çizilir. */
+  const DISTRICT_ZOOM = 2.5;
   const KM_PER_DEG = (Math.PI / 180) * 6371.0088;
+  const districtMapLabel = (district) => district.m ? `${district.n} Merkez` : district.n;
+
+  // Üretilen poligon yolları yalnızca mutlak M/L koordinat çiftlerinden oluşur.
+  function polygonBounds(paths) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const path of paths) {
+      const nums = path.match(/-?\d+(?:\.\d+)?/g);
+      for (let i = 0; i + 1 < nums.length; i += 2) {
+        const x = +nums[i], y = +nums[i + 1];
+        x0 = Math.min(x0, x); y0 = Math.min(y0, y);
+        x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+      }
+    }
+    return { x0, y0, x1, y1 };
+  }
+
+  function wrapCanvasText(ctx, text, width) {
+    const lines = [];
+    let line = '';
+    for (const word of text.split(/\s+/)) {
+      const combined = line ? `${line} ${word}` : word;
+      if (ctx.measureText(combined).width <= width) {
+        line = combined;
+        continue;
+      }
+      if (line) lines.push(line);
+      if (ctx.measureText(word).width <= width) {
+        line = word;
+        continue;
+      }
+      line = '';
+      // Uzun kaynak bağlantılarını gerekirse sözcük içinde de böl.
+      for (const char of word) {
+        if (ctx.measureText(line + char).width > width) {
+          lines.push(line);
+          line = '';
+        }
+        line += char;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
 
   function decodeRle(rle, len) {
     const out = new Uint8Array(len);
@@ -54,28 +99,28 @@
       graticule: 'rgba(28, 52, 66, 0.11)', graticuleText: 'rgba(34, 58, 72, 0.7)',
       neighborFill: '#EAE4D7', neighborStroke: 'rgba(92, 84, 72, 0.42)', neighborBorder: 'rgba(110, 98, 82, 0.52)',
       turkeyDimFill: '#D6CFC1', turkeyBorder: 'rgba(30, 25, 21, 0.78)',
-      lakeFill: '#B3CFD8', lakeStroke: 'rgba(54, 96, 114, 0.55)', riverStroke: 'rgba(58, 114, 146, 0.48)',
+      lakeFill: '#B3CFD8', lakeStroke: 'rgba(34, 59, 70, 0.86)', riverStroke: 'rgba(58, 114, 146, 0.48)',
+      foreignLakeFill: '#D1DCDC', foreignLakeStroke: 'rgba(76, 103, 112, 0.38)',
       provinceCasing: 'rgba(255, 252, 244, 0.42)', provinceBorder: 'rgba(24, 18, 15, 0.68)',
       districtBorderLow: 'rgba(26, 20, 16, 0.25)', districtBorderHigh: 'rgba(24, 18, 15, 0.44)',
-      seaLabel: 'rgba(38, 76, 94, 0.6)', countryLabel: 'rgba(84, 76, 65, 0.72)',
-      neighborCity: 'rgba(72, 66, 58, 0.8)', lakeLabel: 'rgba(34, 72, 92, 0.8)',
+      countryLabel: 'rgba(84, 76, 65, 0.72)', neighborCity: 'rgba(72, 66, 58, 0.8)',
       cityText: '#1A1613', cityHalo: 'rgba(252, 249, 242, 0.88)', townText: '#231E1A', townHalo: 'rgba(252, 249, 242, 0.84)',
       scaleBg: 'rgba(251, 248, 242, 0.88)', scaleInk: '#1B1815',
-      select: '#111111', selectHalo: 'rgba(255,255,255,0.9)', hover: 'rgba(17,17,17,0.55)'
+      hover: 'rgba(17,17,17,0.55)'
     },
     dark: {
       seaTop: '#132433', seaBottom: '#0C1824', outside: '#0E141B', coastHalo: 'rgba(84, 152, 184, 0.16)',
       graticule: 'rgba(180, 212, 232, 0.08)', graticuleText: 'rgba(176, 200, 218, 0.62)',
       neighborFill: '#1B222C', neighborStroke: 'rgba(145, 160, 178, 0.24)', neighborBorder: 'rgba(155, 170, 188, 0.34)',
       turkeyDimFill: '#252E3A', turkeyBorder: 'rgba(242, 236, 224, 0.64)',
-      lakeFill: '#112230', lakeStroke: 'rgba(98, 154, 184, 0.48)', riverStroke: 'rgba(122, 184, 218, 0.38)',
+      lakeFill: '#112230', lakeStroke: 'rgba(127, 174, 193, 0.68)', riverStroke: 'rgba(122, 184, 218, 0.38)',
+      foreignLakeFill: '#222D35', foreignLakeStroke: 'rgba(153, 178, 190, 0.32)',
       provinceCasing: 'rgba(10, 14, 20, 0.55)', provinceBorder: 'rgba(248, 242, 232, 0.62)',
       districtBorderLow: 'rgba(248, 242, 232, 0.22)', districtBorderHigh: 'rgba(248, 242, 232, 0.38)',
-      seaLabel: 'rgba(138, 182, 206, 0.5)', countryLabel: 'rgba(186, 196, 210, 0.55)',
-      neighborCity: 'rgba(180, 190, 204, 0.7)', lakeLabel: 'rgba(146, 194, 218, 0.78)',
+      countryLabel: 'rgba(186, 196, 210, 0.55)', neighborCity: 'rgba(180, 190, 204, 0.7)',
       cityText: '#F6F2EA', cityHalo: 'rgba(12, 16, 22, 0.86)', townText: '#EAE3D6', townHalo: 'rgba(12, 16, 22, 0.82)',
       scaleBg: 'rgba(18, 24, 32, 0.86)', scaleInk: '#F2EDE4',
-      select: '#FFFFFF', selectHalo: 'rgba(0,0,0,0.85)', hover: 'rgba(255,255,255,0.6)'
+      hover: 'rgba(255,255,255,0.6)'
     }
   };
 
@@ -113,6 +158,7 @@
       this._buildVectorPaths();
 
       this.scale = 1;
+      this.manualZoom = false;
       this.fitScale = 1;
       this.minScale = 0.5;
       this.maxScale = 12;
@@ -127,7 +173,8 @@
       this.hoverGroupId = null;
       this.mode = 'highlight'; // 'highlight' | 'beacon' | 'original'
       this.showPins = false;
-      this.layers = { provinces: true, districts: true, graticule: true, labels: true };
+      // districts: true → bütün ilçe sınırları her zaman; false → yalnızca seçili ilde ve yakın görünümde.
+      this.layers = { provinces: true, districts: false, graticule: true, labels: true };
       this.activeProvince = null;
       this.activeDistrict = null;
       this.hoverDistrictIdx = -1;
@@ -174,16 +221,12 @@
         if (d) this.paths.groups.set(g.id, new Path2D(d));
       }
       // Altlığın kapsadığı kutu: görünüm bunun dışına kaydırılmaz (dışarısı veri yok, deniz değil)
-      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (const n of vd.neighbors) {
-        const nums = n.d.match(/-?\d+(?:\.\d+)?/g);
-        for (let i = 0; i + 1 < nums.length; i += 2) {
-          const x = +nums[i], y = +nums[i + 1];
-          if (x < x0) x0 = x; if (x > x1) x1 = x;
-          if (y < y0) y0 = y; if (y > y1) y1 = y;
-        }
-      }
-      this.extent = { x0, y0, x1, y1 };
+      this.extent = polygonBounds(vd.neighbors.map((n) => n.d));
+      const { x0, y0, x1, y1 } = this.extent;
+      this.paths.outsideLakes = new Path2D();
+      this.paths.outsideLakes.rect(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4);
+      this.paths.outsideLakes.addPath(this.paths.inlandLakes);
+      for (const lake of this.paths.extraLakes) this.paths.outsideLakes.addPath(lake);
     }
 
     // ---------------------------------------------------------------- dönüşümler
@@ -238,6 +281,23 @@
     }
 
     setTheme(theme) { this.theme = theme === 'dark' ? 'dark' : 'light'; this.invalidate(); }
+    /** Bütün ilçe sınırları: katman "her zaman" açıksa ya da görünüm yeterince yakınsa. */
+    _allDistrictsVisible(relZoom) { return this.layers.districts || (this.manualZoom && relZoom >= DISTRICT_ZOOM); }
+    /** Bir ilin ilçe sınırlarını tek yol olarak verir (önbellekli). */
+    _provinceDistrictPath(prov) {
+      if (!this._provDistrictPaths) this._provDistrictPaths = new Map();
+      let p = this._provDistrictPaths.get(prov.name);
+      if (!p) {
+        p = new Path2D();
+        this.districts.forEach((d, k) => { if (d.p === prov.name) p.addPath(this.paths.districtShapes[k]); });
+        this._provDistrictPaths.set(prov.name, p);
+      }
+      return p;
+    }
+    isDistrictSelectable(province, relZoom = this.scale / this.fitScale) {
+      return province === this.activeProvince || this._allDistrictsVisible(relZoom);
+    }
+
     setLayer(name, visible) {
       if (Object.prototype.hasOwnProperty.call(this.layers, name)) this.layers[name] = !!visible;
       this.invalidate();
@@ -255,6 +315,11 @@
       this.activeDistrict = index >= 0 ? index : null;
       if (index >= 0) this.activeProvince = this.provinceByName.get(this.districts[index].p) || null;
       this.invalidate();
+    }
+
+    _selectedPath() {
+      if (this.activeDistrict !== null) return this.paths.districtShapes[this.activeDistrict];
+      return this.activeProvince ? this.paths.provinceShapes[this.activeProvince.index] : null;
     }
 
     _getActiveFilterSet() {
@@ -348,6 +413,7 @@
 
     zoomBy(factor, ax = this.viewW / 2, ay = this.viewH / 2) {
       this.flight = null;
+      this.manualZoom = true;
       this._lastZoomT = performance.now();
       const next = Math.min(this.maxScale, Math.max(this.minScale, this.scale * factor));
       const r = next / this.scale;
@@ -369,6 +435,7 @@
     }
 
     _goTo(x, y, s, duration) {
+      this.manualZoom = false;
       if (!duration || this.reducedMotion) {
         this.flight = null;
         this.offsetX = x; this.offsetY = y; this.scale = s;
@@ -461,7 +528,7 @@
       this._render(ctx, this.offsetX, this.offsetY, this.scale, this.viewW, this.viewH, now, { skipBase: true });
       ctx.restore();
       // Nabız animasyonu yalnızca küme halkaları görünürken ve hareket azaltma kapalıyken sürer
-      const pulsing = !this.reducedMotion && (this._beaconsVisible(this._getActiveFilterSet()) || !!this.activeProvince);
+      const pulsing = !this.reducedMotion && this._beaconsVisible(this._getActiveFilterSet());
       if (animating || pulsing) this.invalidate();
     }
 
@@ -470,42 +537,33 @@
       const activeSet = opts.activeSet !== undefined ? opts.activeSet : this._getActiveFilterSet();
       const relZoom = scale / (opts.fitScale || this.fitScale);
       const isExport = !!opts.isExport;
+      const focusPath = opts.focusPath;
+      const hasHover = !isExport && this.hoverDistrictIdx >= 0;
       const pulse = this.reducedMotion || isExport ? 0.5 : 0.5 + 0.5 * Math.sin(now * 0.0042);
 
-      if (!opts.skipBase) this._renderBase(ctx, offsetX, offsetY, scale, viewW, viewH, pal, activeSet, relZoom, isExport);
+      if (!opts.skipBase) this._renderBase(ctx, offsetX, offsetY, scale, viewW, viewH, pal, activeSet, relZoom, isExport, focusPath);
 
-      // Üzerine gelme ve seçili il/ilçe vurgusu (önbelleğe alınmaz)
-      ctx.save();
-      ctx.translate(offsetX, offsetY);
-      ctx.scale(scale, scale);
-      ctx.lineJoin = 'round';
-      ctx.lineCap = 'round';
-      if (!isExport && this.hoverDistrictIdx >= 0 && relZoom >= 1.4) {
+      // Üzerine gelme çizgisi önbelleğe alınmaz.
+      if (hasHover) {
+        const hd = this.districts[this.hoverDistrictIdx];
+        const hp = this.provinceByName.get(hd.p);
         ctx.save();
+        ctx.translate(offsetX, offsetY);
+        ctx.scale(scale, scale);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.clip(this.paths.outsideLakes, 'evenodd');
         ctx.clip(this.paths.turkeyLand, 'nonzero');
         ctx.strokeStyle = pal.hover;
-        ctx.lineWidth = 1.4 / scale;
-        ctx.stroke(this.paths.districtShapes[this.hoverDistrictIdx]);
+        if (this.isDistrictSelectable(hp, relZoom)) {
+          ctx.lineWidth = 1.4 / scale;
+          ctx.stroke(this.paths.districtShapes[this.hoverDistrictIdx]);
+        } else if (hp) {
+          ctx.lineWidth = 1.8 / scale;
+          ctx.stroke(this.paths.provinceShapes[hp.index]);
+        }
         ctx.restore();
       }
-      if (this.activeProvince) {
-        const p = this.paths.provinceShapes[this.activeProvince.index];
-        ctx.strokeStyle = pal.selectHalo;
-        ctx.lineWidth = 4.5 / scale;
-        ctx.stroke(p);
-        ctx.strokeStyle = pal.select;
-        ctx.lineWidth = 2 / scale;
-        ctx.stroke(p);
-        if (this.activeDistrict !== null) {
-          const d = this.paths.districtShapes[this.activeDistrict];
-          ctx.setLineDash([3 / scale, 2 / scale]);
-          ctx.lineWidth = 1.6 / scale;
-          ctx.stroke(d);
-          ctx.setLineDash([]);
-        }
-      }
-      ctx.restore();
-
       const toScreen = (mx, my) => ({ x: offsetX + mx * scale, y: offsetY + my * scale });
 
       if (this.layers.graticule) {
@@ -528,7 +586,7 @@
       }
 
       // Küçük grupların kümelerini halka ile işaretle
-      if (activeSet && this.mode !== 'original') {
+      if (activeSet && !focusPath && this.mode !== 'original') {
         ctx.save();
         for (const cid of activeSet) {
           const st = this.meta.groupStats[String(cid)];
@@ -553,24 +611,37 @@
         ctx.restore();
       }
 
-      if (this.layers.labels || this.showPins) this._drawLabels(ctx, toScreen, scale, relZoom, pal, isExport, viewW, viewH);
-
+      let selectedLabel;
+      const selectedFont = `700 12px ${FONT_SANS}`;
       if (this.activeProvince) {
-        const pt = toScreen(this.activeProvince.x, this.activeProvince.y);
-        const label = this.activeDistrict !== null
-          ? `${this.activeProvince.name} · ${this.districts[this.activeDistrict].n}`
-          : `${this.activeProvince.plate} · ${this.activeProvince.name}`;
+        const district = this.districts[this.activeDistrict];
+        const place = district || this.activeProvince;
+        const pt = toScreen(place.x, place.y);
+        const label = district
+          ? districtMapLabel(district)
+          : this.activeProvince.name.toLocaleUpperCase('tr-TR');
         ctx.save();
-        ctx.font = `700 12px ${FONT_SANS}`;
-        const tw = ctx.measureText(label).width;
+        ctx.font = selectedFont;
+        const w = ctx.measureText(label).width + 16;
+        ctx.restore();
+        selectedLabel = { label, x: pt.x - w / 2, y: pt.y - 33, w, h: 21 };
+      }
+
+      if (this.layers.labels || this.showPins) {
+        this._drawLabels(ctx, toScreen, scale, relZoom, pal, isExport, viewW, viewH, selectedLabel);
+      }
+      if (selectedLabel) {
+        const { label, x, y, w, h } = selectedLabel;
+        ctx.save();
+        ctx.font = selectedFont;
         ctx.fillStyle = 'rgba(15, 20, 28, 0.92)';
         ctx.beginPath();
-        ctx.roundRect(pt.x - tw / 2 - 8, pt.y - 33, tw + 16, 21, 6);
+        ctx.roundRect(x, y, w, h, 6);
         ctx.fill();
         ctx.fillStyle = '#FBF8F2';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(label, pt.x, pt.y - 22.5);
+        ctx.fillText(label, x + w / 2, y + h / 2);
         ctx.restore();
       }
 
@@ -585,8 +656,11 @@
     _drawBaseCached(ctx, zooming, now) {
       const pal = MAP_THEMES[this.theme];
       const activeSet = this._getActiveFilterSet();
+      const relZoom = this.scale / this.fitScale;
+      const districtScope = this._allDistrictsVisible(relZoom) ? '*' : this.activeProvince?.name;
       const key = [this.theme, this.mode, activeSet ? [...activeSet].sort((a, b) => a - b).join(',') : '*',
-        JSON.stringify(this.layers), this.viewW, this.viewH, this.dpr].join('|');
+        JSON.stringify(this.layers), districtScope, this.activeProvince?.index, this.activeDistrict,
+        this.viewW, this.viewH, this.dpr].join('|');
       const c = this._baseCache;
       const s = this.scale;
       const dpr = this.dpr;
@@ -630,7 +704,7 @@
       cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cctx.clearRect(0, 0, w, h);
       const ox = this.offsetX + padX, oy = this.offsetY + padY;
-      this._renderBase(cctx, ox, oy, s, w, h, pal, activeSet, s / this.fitScale, false, false);
+      this._renderBase(cctx, ox, oy, s, w, h, pal, activeSet, relZoom, false);
       this._baseCache = { canvas: cv, key, s, ox, oy, w, h };
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -639,7 +713,7 @@
     }
 
     /** Görünümden bağımsız, önbelleğe alınabilen katmanlar: deniz, komşular, gruplar, sınırlar, göller. */
-    _renderBase(ctx, offsetX, offsetY, scale, viewW, viewH, pal, activeSet, relZoom, isExport) {
+    _renderBase(ctx, offsetX, offsetY, scale, viewW, viewH, pal, activeSet, relZoom, isExport, focusPath) {
       const sea = ctx.createLinearGradient(0, 0, 0, viewH);
       sea.addColorStop(0, pal.seaTop);
       sea.addColorStop(1, pal.seaBottom);
@@ -675,8 +749,8 @@
       ctx.strokeStyle = pal.neighborStroke;
       ctx.lineWidth = 0.85 / scale;
       for (const n of this.paths.neighbors) { ctx.fill(n); ctx.stroke(n); }
-      ctx.fillStyle = pal.lakeFill;
-      ctx.strokeStyle = pal.lakeStroke;
+      ctx.fillStyle = pal.foreignLakeFill;
+      ctx.strokeStyle = pal.foreignLakeStroke;
       ctx.lineWidth = 0.65 / scale;
       for (const fl of this.paths.foreignLakes) { ctx.fill(fl); ctx.stroke(fl); }
       ctx.strokeStyle = pal.neighborBorder;
@@ -702,6 +776,12 @@
       // Etnik gruplar (Türkiye sınırına kırpılır)
       ctx.save();
       ctx.clip(this.paths.turkeyLand, 'nonzero');
+      ctx.save();
+      if (focusPath) {
+        ctx.fillStyle = pal.turkeyDimFill;
+        ctx.fill(this.paths.turkeyLand, 'nonzero');
+        ctx.clip(focusPath, 'evenodd');
+      }
       if (!activeSet) {
         ctx.fillStyle = this._groupColor(this.groupById.get(1));
         ctx.fill(this.paths.turkeyLand, 'nonzero');
@@ -744,11 +824,29 @@
           ctx.restore();
         }
       }
+      ctx.restore();
 
-      if (this.layers.districts) {
+      // Seçili yerin dışındaki karayı soldur. Su, aşağıda kendi katmanında çizilir.
+      const selectedPath = !focusPath && this._selectedPath();
+      if (selectedPath) {
+        const surround = new Path2D();
+        surround.rect(-offsetX / scale, -offsetY / scale, viewW / scale, viewH / scale);
+        surround.addPath(selectedPath);
+        ctx.save();
+        ctx.globalAlpha = 0.54;
+        ctx.fillStyle = pal.turkeyDimFill;
+        ctx.fill(surround, 'evenodd');
+        ctx.restore();
+      }
+
+      if (!focusPath && this._allDistrictsVisible(relZoom)) {
         ctx.strokeStyle = relZoom >= 1.65 || isExport ? pal.districtBorderHigh : pal.districtBorderLow;
         ctx.lineWidth = (relZoom >= 2 ? 0.78 : 0.56) / scale;
         ctx.stroke(this.paths.districtBorders);
+      } else if (this.activeProvince) {
+        ctx.strokeStyle = pal.districtBorderHigh;
+        ctx.lineWidth = 0.78 / scale;
+        ctx.stroke(this._provinceDistrictPath(this.activeProvince));
       }
       if (this.layers.provinces) {
         ctx.strokeStyle = pal.provinceCasing;
@@ -760,7 +858,7 @@
       }
       ctx.fillStyle = pal.lakeFill;
       ctx.strokeStyle = pal.lakeStroke;
-      ctx.lineWidth = 0.7 / scale;
+      ctx.lineWidth = 1 / scale;
       ctx.fill(this.paths.inlandLakes, 'evenodd');
       ctx.stroke(this.paths.inlandLakes);
       for (const el of this.paths.extraLakes) { ctx.fill(el); ctx.stroke(el); }
@@ -773,9 +871,9 @@
       ctx.restore(); // harita uzayı sonu
     }
 
-    _drawLabels(ctx, toScreen, scale, relZoom, pal, isExport, viewW, viewH) {
+    _drawLabels(ctx, toScreen, scale, relZoom, pal, isExport, viewW, viewH, selectedLabel) {
       const vd = this.vdata;
-      const placed = [];
+      const placed = selectedLabel ? [selectedLabel] : [];
       const tryPlace = (x, y, w, h, force = false) => {
         const bx = x - w / 2, by = y - h / 2;
         if (!force && placed.some((r) => !(bx + w + 4 < r.x || bx > r.x + r.w + 4 || by + h + 2 < r.y || by > r.y + r.h + 2))) return false;
@@ -788,14 +886,6 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       if (this.layers.labels) {
-        ctx.fillStyle = pal.seaLabel;
-        for (const s of vd.seaLabels) {
-          if (s.minZoom && relZoom < s.minZoom) continue;
-          const pt = toScreen(s.x, s.y);
-          const fsz = Math.min(18, Math.max(9.5, s.size * Math.pow(relZoom, 0.22)));
-          ctx.font = `italic 600 ${fsz.toFixed(1)}px ${FONT_SERIF}`;
-          ctx.fillText(s.name.split('').join(' '), pt.x, pt.y);
-        }
         ctx.fillStyle = pal.countryLabel;
         ctx.font = `700 ${Math.min(13, Math.max(8.5, 9.5 * Math.pow(relZoom, 0.18))).toFixed(1)}px ${FONT_SANS}`;
         for (const c of vd.countryLabels) {
@@ -805,25 +895,38 @@
       }
       ctx.restore();
 
-      const showAll = this.showPins || relZoom >= 1.55 || isExport;
       const cand = [];
       for (const p of this.provinces) {
         const pt = toScreen(p.x, p.y);
         if (!onScreen(pt)) continue;
         const isSel = this.activeProvince === p;
-        const isHover = this.hoverProvince === p;
+        const isHover = !isExport && this.hoverProvince === p;
         const isMajor = MAJOR.has(p.name);
         if (!this.showPins && !this.layers.labels) continue;
-        if (!showAll && !isMajor && !isHover) continue;
         if (isSel) continue; // seçili il kendi etiketini taşır
         cand.push({ p, pt, isCapital: p.name === 'Ankara', isHover, isMajor, prio: isHover ? 4 : p.name === 'Ankara' ? 3 : isMajor ? 2 : 1 });
       }
       cand.sort((a, b) => b.prio - a.prio);
 
       ctx.save();
-      for (const { pt, isCapital, isHover, isMajor } of cand) {
-        // Şehir noktalarının kendisi de çakışma listesine işlenir (göl/ilçe adları noktanın üstüne binmesin)
-        placed.push({ x: pt.x - 6, y: pt.y - 6, w: 12, h: 12 });
+      const labelled = [];
+      const provinceFontSize = viewW < 500 ? 9.5 : 11;
+      for (const city of cand) {
+        const { p, pt, isCapital, isHover, isMajor } = city;
+        const label = p.name.toLocaleUpperCase('tr-TR');
+        const fsz = provinceFontSize + (isCapital ? 2 : isMajor ? 1 : 0);
+        const font = `${isMajor || isHover ? 800 : 700} ${fsz}px ${FONT_SANS}`;
+        ctx.font = font;
+        const tw = ctx.measureText(label).width;
+        const ly = pt.y - (isCapital ? 8 : 6);
+        // Öncelik sırasıyla il adı ve noktasına birlikte yer ayır.
+        const top = ly - fsz - 3;
+        const bottom = pt.y + (isCapital ? 6 : 4);
+        if (tryPlace(pt.x, (top + bottom) / 2, tw + 10, bottom - top, isHover)) {
+          labelled.push({ ...city, label, fsz, font, tw, ly });
+        }
+      }
+      for (const { pt, isCapital, isHover, isMajor } of this.showPins ? cand : labelled) {
         if (isCapital) {
           ctx.fillStyle = '#1A1613';
           ctx.strokeStyle = '#FBF8F2';
@@ -850,13 +953,8 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
       ctx.lineJoin = 'round';
-      for (const { p, pt, isCapital, isHover, isMajor, prio } of cand) {
-        const label = p.name;
-        const fsz = isCapital ? 12 : isMajor ? 11 : 10;
-        ctx.font = `${isCapital || isMajor || isHover ? 700 : 600} ${fsz}px ${FONT_SANS}`;
-        const tw = ctx.measureText(label).width;
-        const ly = pt.y - (isCapital ? 8 : 6);
-        if (!tryPlace(pt.x, ly - fsz / 2, tw + 8, fsz + 4, prio >= 4)) continue;
+      for (const { label, pt, isHover, fsz, font, tw, ly } of labelled) {
+        ctx.font = font;
         if (this.showPins || isHover) {
           ctx.fillStyle = 'rgba(15, 20, 28, 0.86)';
           ctx.beginPath();
@@ -873,46 +971,33 @@
       }
       ctx.restore();
 
-      // Göl adları şehir etiketlerinden SONRA yerleştirilir (şehir adları ve noktalarıyla çakışmaz)
-      if (this.layers.labels && (relZoom >= 1.15 || isExport)) {
-        ctx.save();
-        ctx.font = `italic 600 9.5px ${FONT_SERIF}`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.lineJoin = 'round';
-        for (const l of vd.lakeLabels) {
-          const minZ = l.minZoom || 1.15;
-          if (relZoom < minZ) continue;
-          const pt = toScreen(l.x, l.y);
-          if (!onScreen(pt)) continue;
-          const tw = ctx.measureText(l.name).width;
-          if (!tryPlace(pt.x, pt.y, tw + 10, 15)) continue;
-          ctx.strokeStyle = pal.lakeFill;
-          ctx.lineWidth = 2.8;
-          ctx.strokeText(l.name, pt.x, pt.y);
-          ctx.fillStyle = pal.lakeLabel;
-          ctx.fillText(l.name, pt.x, pt.y);
-        }
-        ctx.restore();
-      }
-
-      if (this.layers.labels && relZoom >= 2.15) {
+      const showAllDistrictNames = !(isExport && this.activeProvince) && this._allDistrictsVisible(relZoom) && relZoom >= 2.15;
+      if (this.layers.labels && (showAllDistrictNames || this.activeProvince)) {
         ctx.save();
         ctx.font = `500 9.5px ${FONT_SANS}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.lineJoin = 'round';
         if (!this._sortedDistricts) this._sortedDistricts = [...this.districts].sort((a, b) => (b.a || 0) - (a.a || 0));
+        const selectedDistrict = this.districts[this.activeDistrict];
         for (const d of this._sortedDistricts) {
-          if (d.m) continue; // merkez ilçe adı il adıyla aynıdır
+          if (d === selectedDistrict) continue; // Seçili ilçe kendi etiketini taşır.
+          if (!showAllDistrictNames && d.p !== this.activeProvince.name) continue;
           const pt = toScreen(d.x, d.y);
           if (!onScreen(pt)) continue;
-          if (!tryPlace(pt.x, pt.y, ctx.measureText(d.n).width + 7, 12)) continue;
+          const label = districtMapLabel(d);
+          const width = ctx.measureText(label).width + 7;
+          let y = pt.y;
+          if (!tryPlace(pt.x, y, width, 12)) {
+            if (!d.m) continue;
+            y += 16; // Aynı konumdaki il etiketiyle çakışan merkez ilçe adını aşağı al.
+            if (!tryPlace(pt.x, y, width, 12)) continue;
+          }
           ctx.strokeStyle = pal.townHalo;
-          ctx.lineWidth = 2.6;
-          ctx.strokeText(d.n, pt.x, pt.y);
+          ctx.lineWidth = 2.2;
+          ctx.strokeText(label, pt.x, y);
           ctx.fillStyle = pal.townText;
-          ctx.fillText(d.n, pt.x, pt.y);
+          ctx.fillText(label, pt.x, y);
         }
         ctx.font = `italic 500 9.5px ${FONT_SANS}`;
         ctx.textBaseline = 'bottom';
@@ -1082,7 +1167,7 @@
         this.zoomBy(Math.max(0.5, Math.min(2, factor)), pt.sx, pt.sy);
       }, { passive: false });
 
-      // Klavye: harita odaktayken ok tuşlarıyla kaydırma, Enter ile merkezdeki ilçeyi seçme
+      // Klavye: harita odaktayken ok tuşlarıyla kaydırma, Enter ile merkezdeki yeri seçme
       c.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const step = e.shiftKey ? 160 : 60;
@@ -1098,7 +1183,7 @@
     }
 
     // ---------------------------------------------------------------- dışa aktarma
-    /** Ekrandaki görünümü (seçimler, katmanlar ve sıralı 15 gruplu lejantla) PNG olarak döndürür. */
+    /** Seçili yeri veya genel görünümü lejantıyla PNG olarak döndürür. */
     exportViewPng(optsOrTitle, subtitleArg = '', footerArg = '') {
       const opts = typeof optsOrTitle === 'string'
         ? { title: optsOrTitle, subtitle: subtitleArg, footer: footerArg }
@@ -1108,6 +1193,7 @@
       const subtitle = opts.subtitle || '';
       const footer = opts.footer || '';
       const legendNote = opts.legendNote || '';
+      const researchRecords = opts.researchRecords ?? [];
       const hasFilter = !!opts.hasFilter;
       const legendItems = Array.isArray(opts.legendItems) && opts.legendItems.length
         ? opts.legendItems
@@ -1131,14 +1217,25 @@
       const padX = 24;
 
       // Dar mobil ekranlarda da okunaklı ve dengeli bir poster boyutu üret
-      const wideEnough = this.viewW >= 960;
+      const wideEnough = !this.activeProvince && this.viewW >= 960;
       const mw = wideEnough ? this.viewW : 1120;
       const mh = wideEnough ? this.viewH : 620;
       let ex = this.offsetX;
       let ey = this.offsetY;
       let es = this.scale;
       let eFit = this.fitScale;
-      if (!wideEnough) {
+      const focusPath = this._selectedPath();
+      if (this.activeProvince) {
+        const k = this.activeDistrict;
+        let [x0, y0, x1, y1] = this.activeProvince.bb;
+        if (k !== null) {
+          ({ x0, y0, x1, y1 } = polygonBounds([this.vdata.districtShapes[k]]));
+        }
+        es = Math.min((mw - 128) / (x1 - x0), (mh - 112) / (y1 - y0));
+        ex = (mw - (x0 + x1) * es) / 2;
+        ey = (mh - (y0 + y1) * es) / 2;
+        eFit = Math.min((mw - 48) / this.mapW, (mh - 56) / this.mapH);
+      } else if (!wideEnough) {
         const cx = (this.viewW / 2 - this.offsetX) / this.scale;
         const cy = (this.viewH / 2 - this.offsetY) / this.scale;
         const rel = this.fitScale > 0 ? this.scale / this.fitScale : 1;
@@ -1164,23 +1261,44 @@
       const legendH = legendTopPad + rows * rowH + 16;
       const footerLines = footer ? footer.split('\n') : [];
       const footerH = Math.max(46, 18 + footerLines.length * 16);
-      const totalH = headerH + mh + legendH + footerH;
-
-      const canvas = document.createElement('canvas');
-      canvas.width = mw * mult;
-      canvas.height = totalH * mult;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(mult, mult);
 
       const bgSurface = dark ? '#141921' : '#FBF8F2';
       const bgSubtle = dark ? '#1D2430' : '#EAE3D5';
       const inkPrimary = dark ? '#F2EDE4' : '#1B1815';
       const inkSecondary = dark ? '#B7AFA3' : '#534D46';
-      const inkMuted = dark ? '#827B72' : '#7C746B';
+      const inkMuted = dark ? '#A39A8F' : '#7C746B';
       const accent = dark ? '#E06062' : '#9E2A2B';
       const accentSoft = dark ? 'rgba(224, 96, 98, 0.16)' : 'rgba(158, 42, 43, 0.10)';
       const accentBorder = dark ? 'rgba(224, 96, 98, 0.42)' : 'rgba(158, 42, 43, 0.34)';
       const hairline = dark ? 'rgba(242, 237, 228, 0.12)' : 'rgba(27, 24, 21, 0.12)';
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const researchLines = [];
+      let researchY = 24;
+      const addResearchText = (text, font, color, lineHeight) => {
+        ctx.font = font;
+        for (const line of wrapCanvasText(ctx, text, mw - padX * 2)) {
+          researchLines.push({ line, font, color, y: researchY });
+          researchY += lineHeight;
+        }
+      };
+      if (researchRecords.length) {
+        addResearchText('ARAŞTIRMA KAYITLARI', `700 11px ${FONT_SANS}`, accent, 24);
+        for (const record of researchRecords) {
+          if (record.label) addResearchText(record.label, `700 13px ${FONT_SANS}`, inkPrimary, 20);
+          for (const paragraph of record.paragraphs) addResearchText(paragraph, `500 13px ${FONT_SANS}`, inkPrimary, 19);
+          for (const [index, source] of record.sources.entries()) {
+            addResearchText(`Kaynak ${index + 1} · ${source}`, `500 11.5px ${FONT_SANS}`, inkSecondary, 17);
+          }
+          researchY += 13;
+        }
+      }
+      const researchH = researchLines.length ? researchY : 0;
+      const totalH = headerH + mh + legendH + researchH + footerH;
+      canvas.width = mw * mult;
+      canvas.height = totalH * mult;
+      ctx.scale(mult, mult);
 
       // 1. Üst Başlık
       ctx.fillStyle = bgSurface;
@@ -1211,7 +1329,7 @@
 
       ctx.fillStyle = inkSecondary;
       ctx.font = `600 12.5px ${FONT_SANS}`;
-      ctx.fillText(subtitle, padX, 57);
+      ctx.fillText(subtitle, padX, 57, mw - padX * 2 - 320);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = inkMuted;
@@ -1230,7 +1348,8 @@
       ctx.beginPath();
       ctx.rect(0, 0, mw, mh);
       ctx.clip();
-      this._render(ctx, ex, ey, es, mw, mh, performance.now(), { isExport: true, fitScale: eFit });
+      const activeSet = this.mode !== 'original' && this.selectedGroups.size ? this.selectedGroups : null;
+      this._render(ctx, ex, ey, es, mw, mh, performance.now(), { isExport: true, fitScale: eFit, focusPath, activeSet });
       ctx.restore();
 
       // 3. Sıralı 15 Gruplu Harita Lejantı
@@ -1325,8 +1444,22 @@
         ctx.restore();
       });
 
-      // 4. Alt Kaynak & Lisans Şeridi
-      const fy = ly + legendH;
+      // 4. Seçili yerin araştırma kayıtları
+      const ry = ly + legendH;
+      if (researchH) {
+        ctx.fillStyle = bgSurface;
+        ctx.fillRect(0, ry, mw, researchH);
+        ctx.fillStyle = hairline;
+        ctx.fillRect(0, ry, mw, 1);
+        for (const { line, font, color, y } of researchLines) {
+          ctx.font = font;
+          ctx.fillStyle = color;
+          ctx.fillText(line, padX, ry + y);
+        }
+      }
+
+      // 5. Alt Kaynak & Lisans Şeridi
+      const fy = ry + researchH;
       ctx.fillStyle = dark ? '#0E1217' : '#1B1815';
       ctx.fillRect(0, fy, mw, footerH);
       ctx.fillStyle = 'rgba(251, 248, 242, 0.9)';
