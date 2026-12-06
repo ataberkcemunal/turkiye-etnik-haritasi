@@ -1765,7 +1765,7 @@ html, body {
   font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-sm);
 }
 .legend-row.empty .legend-name { font-style: italic; color: var(--ink-muted); }
-.legend-body, .legend-top, .legend-bar-track { display: block; }
+.legend-body, .legend-top, .legend-bar-track, .legend-bar-fill { display: block; }
 .legend-top { display: flex; }
 .legend-info-btn { margin-right: 6px; }
 .legend-row:focus-within .legend-info-btn { opacity: 1; }
