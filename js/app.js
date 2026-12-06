@@ -170,6 +170,14 @@
   // ------------------------------------------------------------------ lejant
   const groupsByArea = [...groups].sort((a, b) => gstat(b.id).km2 - gstat(a.id).km2 || a.id - b.id);
 
+  // Vurgu satıra girince değişir, ancak listenin tamamından çıkınca kalkar: satırdan satıra geçerken
+  // (aradaki boşluk dahil) vurgu doğrudan yeni gruba geçer, arada tüm harita görünmez.
+  const hoverLegendGroup = (id) => state.mode !== 'original' && engine.setHoverGroup(id);
+  els.legendList.addEventListener('mouseleave', () => engine.setHoverGroup(null));
+  els.legendList.addEventListener('focusout', (e) => {
+    if (!els.legendList.contains(e.relatedTarget)) engine.setHoverGroup(null);
+  });
+
   function renderLegend() {
     els.legendList.innerHTML = '';
     const maxPct = Math.max(...groupsByArea.map((g) => gstat(g.id).pct), 1);
@@ -199,10 +207,8 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         </button>`;
       const main = row.querySelector('.legend-main');
-      main.addEventListener('mouseenter', () => state.mode !== 'original' && engine.setHoverGroup(g.id));
-      main.addEventListener('mouseleave', () => engine.setHoverGroup(null));
-      main.addEventListener('focus', () => state.mode !== 'original' && engine.setHoverGroup(g.id));
-      main.addEventListener('blur', () => engine.setHoverGroup(null));
+      row.addEventListener('mouseenter', () => hoverLegendGroup(g.id));
+      main.addEventListener('focus', () => hoverLegendGroup(g.id));
       main.addEventListener('click', () => toggleGroupSelection(g.id));
       row.querySelector('.legend-info-btn').addEventListener('click', () => openGroupDrawer(g.id));
       els.legendList.appendChild(row);
