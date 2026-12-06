@@ -243,3 +243,8 @@ Hatay, Bingöl–Muş, Trakya) kaynak rasterde 1,5 piksel içinde Türkler pikse
 kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test` 18/18; veri üretimi deterministik.
 
 **Açık:** Kenar yumuşatması nedeniyle iki yayın birbirine çok yakın geçtiği yerlerde nadiren küçük kesişmeler olabilir.
+
+## 2026-12-06 — Lejant alt bilgisi sadeleştirildi
+
+- Alan/nüfus notu tek satıra, atıflar (Chepny / Wikimedia Commons CC BY-SA 4.0, © OpenStreetMap, geoBoundaries, Tüm kaynaklar) iki satıra indirildi. GitHub satırı kaldırıldı (üst çubukta var); araştırma tarihi Veri & Yöntem'deki araştırma dizini paragrafına taşındı. PNG çıktısındaki atıf değişmedi.
+- 312 px lejant genişliğinde atıflar 2 satır; `node --test` 18/18; konsolda hata yok.
