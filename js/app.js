@@ -160,6 +160,13 @@
     onProvinceClick: (prov) => selectProvince(prov, { fly: true }),
     onMapClick: (hit) => {
       if (hit.districtIndex >= 0) selectDistrict(hit.districtIndex, { fly: false });
+      // Türkiye dışına (deniz, komşu ülke) tıklama il/ilçe seçimini bırakır ve paneli kapatır;
+      // lejanttan seçilen grup filtreleri korunur.
+      else if (state.activeProvince || !els.inspectorDrawer.classList.contains('hidden')) {
+        clearSelection();
+        renderActiveChips();
+        closeDrawer();
+      }
     }
   });
   const provinces = engine.provinces;
