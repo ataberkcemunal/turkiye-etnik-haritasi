@@ -1,6 +1,6 @@
 # Eski ilçe notlarındaki oran ve çoğunluk iddiaları
 
-21 sayısal not ve 13 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde 427 ilçenin yerel kaydı ve kaynakçada 288 kayıt var.
+21 sayısal not ve 20 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde 514 ilçenin yerel kaydı ve kaynakçada 352 kayıt var.
 
 Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara sahiptir. Sayıların birbirine yakın olması eski iddianın kaynağını veya doğruluğunu göstermez. Örneğin Murgul’daki %74,27 kaynak görseldeki Gürcüler renginin alan payı, Kozluk’taki %25,16 ise Araplar renginin alan payıdır. Her iki oran da kaynak görselden okunur.
 
@@ -124,6 +124,22 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 [Yerel bulgular ve kaynakları](iller/27.md)
 
+## Giresun / Şebinkarahisar
+
+- **Arşiv iddiası:** Yerli Türkmen nüfusun ağırlıkta olduğu.
+- **Ölçek:** güncel ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Surp Asdvadzadzin üzerine inceleme Ermeni mirasını tarihsel kent ölçeğinde belgeliyor. Günümüz ilçe nüfusunun öz tanım dağılımını gösteren bir veri bulunamadı. [Hrant Dink Vakfı, Şabin Karahisar ve Surp Asdvadzadzin](https://hrantdink.org/tr/faaliyetler/projeler/kulturel-miras/237-kultur-varliklari-haritasindan-sebinkarahisar-surp-asdvadzadzin)
+
+[Yerel bulgular ve kaynakları](iller/28.md)
+
+## Giresun / Giresun
+
+- **Arşiv iddiası:** Çepni Türkmenleri ve yerli Karadeniz Türklerinin merkez ilçede ağırlıkta olduğu.
+- **Ölçek:** güncel ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Merkezdeki eski Katolik kilisesi tarihsel kurumsal mirasa ait. Bugünkü merkez ilçede Çepni aidiyeti veya etnik öz tanımı için temsili bir nüfus ölçümü bulunamadı. [Doğu Karadeniz Kültür Envanteri Projesi, Merkez ilçe, yapı kaydı ve tarihçe](https://www.karadeniz.gov.tr/eski-katolik-kilisesi/)
+
+[Yerel bulgular ve kaynakları](iller/28.md)
+
 ## Gümüşhane / Gümüşhane
 
 - **Arşiv iddiası:** 1965 sayımında il genelindeki Türkçe anadil payının %99’un üzerinde olduğu.
@@ -204,6 +220,22 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 [Yerel bulgular ve kaynakları](iller/52.md)
 
+## Rize / İkizdere
+
+- **Arşiv iddiası:** Yerli Türklerin çoğunlukta olduğu.
+- **Ölçek:** güncel ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Kura-i Seba’nın tarihsel nüfus sınıfları ile günümüz İkizdere’sindeki etnik öz tanım farklı kapsamda. Güncel dağılımı ölçen ilçe geneline uygulanabilir bir kaynak bulunamadı. [Ahmet Köksal, s. 126–127, 1876–1878 erkek nüfus kayıtlarının sınırları](https://dergipark.org.tr/tr/download/article-file/106435#page=28) · [Rize Belediyesi, Cumhuriyet Dönemi, Mapavri, Kura-i Seba ve Karadere nahiyeleri](https://www.rize.bel.tr/icerik/tarihce)
+
+[Yerel bulgular ve kaynakları](iller/53.md)
+
+## Rize / Kalkandere
+
+- **Arşiv iddiası:** Yerli Türk nüfusun ağırlıkta olduğu.
+- **Ölçek:** güncel ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Tarihsel Karadere cetveli eski nahiye sınırlarına ve dönem kategorilerine ait. Günümüz Kalkandere’sindeki öz tanımı ölçen temsili bir ilçe çalışması bulunamadı. [Ahmet Köksal, s. 126–127, 1876–1878 erkek nüfus kayıtlarının sınırları](https://dergipark.org.tr/tr/download/article-file/106435#page=28) · [Rize Belediyesi, Cumhuriyet Dönemi, Mapavri, Kura-i Seba ve Karadere nahiyeleri](https://www.rize.bel.tr/icerik/tarihce)
+
+[Yerel bulgular ve kaynakları](iller/53.md)
+
 ## Sivas / İmranlı
 
 - **Arşiv iddiası:** Kırsalın yarısından fazlasında Alevi Kürt köyleri bulunduğu.
@@ -211,6 +243,30 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 - **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %55,1. Harita bu renk içinde mezhep ayrımı sunmaz. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
 
 [Yerel bulgular ve kaynakları](iller/58.md)
+
+## Trabzon / Çaykara
+
+- **Arşiv iddiası:** İlçe nüfusunun tamamının Müslüman olduğu ve Türkçe ile Romeykayı birlikte yaşattığı.
+- **Ölçek:** ilçe nüfusu, inanç ve dil kullanımı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Saha derlemi seçili Çaykara köylerindeki konuşurları kapsıyor. İlçe nüfusunun tamamı için inanç veya iki dilli kullanım ölçümü bulunmadığı gibi, çalışma kendi örneklemi dışında dilsel genelleme yapmıyor. [Laurentia Schreiber, §1.4, s. 8; konuşur yerleşimleri için Ek A, Tablo A.1](https://fis.uni-bamberg.de/server/api/core/bitstreams/849fb476-0cb9-4f64-b984-0252e32d357c/content#page=26)
+
+[Yerel bulgular ve kaynakları](iller/61.md)
+
+## Trabzon / Yomra
+
+- **Arşiv iddiası:** Yerli Türklerin çoğunlukta olduğu.
+- **Ölçek:** güncel ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. 1835 tablosu tarihsel nahiye ve gayrimüslim erkek nüfusunu kapsıyor. Günümüz ilçesinde öz tanımı ölçen, ilçe geneline uygulanabilecek bir veri bulunamadı. [Nedim İpek, s. 404, Tablo 5, Yomra](https://isamveri.org/pdfsbv/D03344/2022_32/2022_32_IPEKN.pdf#page=8)
+
+[Yerel bulgular ve kaynakları](iller/61.md)
+
+## Trabzon / Vakfıkebir
+
+- **Arşiv iddiası:** Çepni veya diğer Oğuz Türkmen yerleşimlerinin ağırlıkta olduğu.
+- **Ölçek:** güncel yerleşim sayısı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Tarihsel çalışma Çepni geleneğini ve kazanın idari değişimini ele alıyor. Bugünkü ilçenin bütün yerleşimlerini aynı kimlik ölçütüyle değerlendiren bir döküm bulunamadı. [Necmettin Aygün, s. 41–49, kaza sınırı ve idari değişiklikler](https://www.academia.edu/1190128/Osmanl%C4%B1_Devletinde_%C4%B0dari_Taksimat_Alan%C4%B1ndaki_D%C3%BCzenlemelerin_Ta%C5%9Fradaki_Yans%C4%B1malar%C4%B1_Vakf%C4%B1kebir_%C5%9Earl%C4%B1_ve_Tonya_%C3%96rne%C4%9Fi_1840_1918_)
+
+[Yerel bulgular ve kaynakları](iller/61.md)
 
 ## Batman / Kozluk
 
@@ -278,7 +334,7 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 ## Sonraki inceleme kuyruğu
 
-222 kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.
+215 kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.
 
 | İl | İlçe | Mevcut yerel bulgu |
 | --- | --- | ---: |
@@ -368,8 +424,6 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Erzurum](iller/25.md) | Karaçoban | 1 |
 | [Erzurum](iller/25.md) | Uzundere | 1 |
 | [Gaziantep](iller/27.md) | Karkamış | 0 |
-| [Giresun](iller/28.md) | Şebinkarahisar | 0 |
-| [Giresun](iller/28.md) | Giresun | 0 |
 | [Giresun](iller/28.md) | Çamoluk | 0 |
 | [Gümüşhane](iller/29.md) | Kelkit | 2 |
 | [Hakkâri](iller/30.md) | Derecik | 0 |
@@ -377,17 +431,17 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Hakkâri](iller/30.md) | Şemdinli | 2 |
 | [Hakkâri](iller/30.md) | Hakkâri | 2 |
 | [Hakkâri](iller/30.md) | Çukurca | 1 |
-| [Hatay](iller/31.md) | Payas | 0 |
-| [Hatay](iller/31.md) | Kırıkhan | 0 |
+| [Hatay](iller/31.md) | Payas | 1 |
+| [Hatay](iller/31.md) | Kırıkhan | 2 |
 | [Hatay](iller/31.md) | Samandağ | 5 |
 | [Hatay](iller/31.md) | Dörtyol | 0 |
-| [Hatay](iller/31.md) | Erzin | 0 |
-| [Hatay](iller/31.md) | Belen | 0 |
+| [Hatay](iller/31.md) | Erzin | 1 |
+| [Hatay](iller/31.md) | Belen | 1 |
 | [Hatay](iller/31.md) | Defne | 1 |
-| [Hatay](iller/31.md) | Hassa | 0 |
+| [Hatay](iller/31.md) | Hassa | 2 |
 | [Isparta](iller/32.md) | Isparta | 1 |
 | [Isparta](iller/32.md) | Şarkikaraağaç | 1 |
-| [Mersin](iller/33.md) | Mut | 0 |
+| [Mersin](iller/33.md) | Mut | 1 |
 | [Kars](iller/36.md) | Selim | 0 |
 | [Kars](iller/36.md) | Digor | 0 |
 | [Kars](iller/36.md) | Akyaka | 0 |
@@ -401,17 +455,17 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Konya](iller/42.md) | Ereğli | 0 |
 | [Konya](iller/42.md) | Meram | 0 |
 | [Kütahya](iller/43.md) | Kütahya | 1 |
-| [Malatya](iller/44.md) | Kale | 0 |
-| [Malatya](iller/44.md) | Arapgir | 0 |
-| [Malatya](iller/44.md) | Darende | 0 |
-| [Malatya](iller/44.md) | Hekimhan | 0 |
-| [Malatya](iller/44.md) | Pütürge | 0 |
-| [Kahramanmaraş](iller/46.md) | Afşin | 0 |
-| [Kahramanmaraş](iller/46.md) | Onikişubat | 0 |
-| [Kahramanmaraş](iller/46.md) | Andırın | 0 |
-| [Kahramanmaraş](iller/46.md) | Çağlayancerit | 0 |
+| [Malatya](iller/44.md) | Kale | 2 |
+| [Malatya](iller/44.md) | Arapgir | 2 |
+| [Malatya](iller/44.md) | Darende | 2 |
+| [Malatya](iller/44.md) | Hekimhan | 2 |
+| [Malatya](iller/44.md) | Pütürge | 1 |
+| [Kahramanmaraş](iller/46.md) | Afşin | 1 |
+| [Kahramanmaraş](iller/46.md) | Onikişubat | 1 |
+| [Kahramanmaraş](iller/46.md) | Andırın | 1 |
+| [Kahramanmaraş](iller/46.md) | Çağlayancerit | 1 |
 | [Mardin](iller/47.md) | Derik | 2 |
-| [Mardin](iller/47.md) | Kızıltepe | 1 |
+| [Mardin](iller/47.md) | Kızıltepe | 2 |
 | [Mardin](iller/47.md) | Nusaybin | 2 |
 | [Mardin](iller/47.md) | Dargeçit | 2 |
 | [Mardin](iller/47.md) | Mazıdağı | 2 |
@@ -423,12 +477,10 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Nevşehir](iller/50.md) | Nevşehir | 1 |
 | [Niğde](iller/51.md) | Ulukışla | 1 |
 | [Niğde](iller/51.md) | Niğde | 1 |
-| [Ordu](iller/52.md) | Altınordu | 0 |
-| [Rize](iller/53.md) | İkizdere | 0 |
-| [Rize](iller/53.md) | Rize | 0 |
+| [Ordu](iller/52.md) | Altınordu | 1 |
+| [Rize](iller/53.md) | Rize | 1 |
 | [Rize](iller/53.md) | Fındıklı | 1 |
 | [Rize](iller/53.md) | Pazar | 1 |
-| [Rize](iller/53.md) | Kalkandere | 0 |
 | [Rize](iller/53.md) | Ardeşen | 1 |
 | [Rize](iller/53.md) | Hemşin | 1 |
 | [Sakarya](iller/54.md) | Kaynarca | 0 |
@@ -441,13 +493,10 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Siirt](iller/56.md) | Siirt | 1 |
 | [Sinop](iller/57.md) | Sinop | 1 |
 | [Sinop](iller/57.md) | Boyabat | 1 |
-| [Sivas](iller/58.md) | Hafik | 0 |
-| [Sivas](iller/58.md) | Sivas | 0 |
+| [Sivas](iller/58.md) | Hafik | 1 |
+| [Sivas](iller/58.md) | Sivas | 1 |
 | [Tokat](iller/60.md) | Almus | 0 |
 | [Tokat](iller/60.md) | Tokat | 1 |
-| [Trabzon](iller/61.md) | Çaykara | 1 |
-| [Trabzon](iller/61.md) | Yomra | 0 |
-| [Trabzon](iller/61.md) | Vakfıkebir | 0 |
 | [Trabzon](iller/61.md) | Of | 1 |
 | [Tunceli](iller/62.md) | Hozat | 1 |
 | [Tunceli](iller/62.md) | Ovacık | 1 |

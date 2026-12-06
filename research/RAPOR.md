@@ -2,7 +2,9 @@
 
 6 Aralık 2026 · Karşılaştırma tabanı `788d874`
 
-**Üçüncü tur.** Güncel araştırma kapsamı, ilk kez kayıt eklenen ilçeler ve ek denetim sonuçları [üçüncü tur raporunda](UCUNCU-TUR.md) yer alıyor.
+**Dördüncü tur.** Güncel kapsam, yerel kaynak eklenen ilçeler ve eski iddia denetimleri [dördüncü tur raporunda](DORDUNCU-TUR.md).
+
+**Üçüncü tur.** O turdaki araştırma kapsamı, ilk kez kayıt eklenen ilçeler ve ek denetim sonuçları [üçüncü tur raporunda](UCUNCU-TUR.md) yer alıyor.
 
 **İkinci tur:** İlçe iddialarının denetimi, güncel kapsam sayıları ve sonraki inceleme kuyruğu [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) belgesinde. Yeni bağlantılar da eklenince toplu HTTP kontrolünde 227 bağlantının 169’u 2xx yanıtı verdi. Kalan 58 bağlantıda erişim kısıtı, hız sınırı veya zaman aşımı görüldü. Aşağıdaki kapsam tablosu ilk araştırma sürümünü kaydeder.
 

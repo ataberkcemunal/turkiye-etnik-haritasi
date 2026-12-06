@@ -2,7 +2,7 @@
 
 Son kayıt tarihi 2026-12-06.
 
-[Genel rapor](RAPOR.md) · [Üçüncü araştırma turu](UCUNCU-TUR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)
+[Genel rapor](RAPOR.md) · [Dördüncü araştırma turu](DORDUNCU-TUR.md) · [Üçüncü araştırma turu](UCUNCU-TUR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)
 
 | İl | İlçe kaydı | Kayıtlı ilçe bulgusu |
 | --- | ---: | ---: |
@@ -33,12 +33,12 @@ Son kayıt tarihi 2026-12-06.
 | [Erzurum](iller/25.md) | 20 | 16 |
 | [Eskişehir](iller/26.md) | 14 | 0 |
 | [Gaziantep](iller/27.md) | 9 | 4 |
-| [Giresun](iller/28.md) | 16 | 11 |
+| [Giresun](iller/28.md) | 16 | 15 |
 | [Gümüşhane](iller/29.md) | 6 | 5 |
 | [Hakkâri](iller/30.md) | 5 | 4 |
-| [Hatay](iller/31.md) | 15 | 7 |
+| [Hatay](iller/31.md) | 15 | 13 |
 | [Isparta](iller/32.md) | 13 | 5 |
-| [Mersin](iller/33.md) | 13 | 1 |
+| [Mersin](iller/33.md) | 13 | 9 |
 | [İstanbul](iller/34.md) | 39 | 16 |
 | [İzmir](iller/35.md) | 30 | 12 |
 | [Kars](iller/36.md) | 8 | 3 |
@@ -49,24 +49,24 @@ Son kayıt tarihi 2026-12-06.
 | [Kocaeli](iller/41.md) | 12 | 9 |
 | [Konya](iller/42.md) | 31 | 7 |
 | [Kütahya](iller/43.md) | 13 | 3 |
-| [Malatya](iller/44.md) | 13 | 1 |
+| [Malatya](iller/44.md) | 13 | 13 |
 | [Manisa](iller/45.md) | 17 | 3 |
-| [Kahramanmaraş](iller/46.md) | 11 | 3 |
+| [Kahramanmaraş](iller/46.md) | 11 | 11 |
 | [Mardin](iller/47.md) | 10 | 10 |
 | [Muğla](iller/48.md) | 13 | 6 |
 | [Muş](iller/49.md) | 6 | 1 |
 | [Nevşehir](iller/50.md) | 8 | 7 |
 | [Niğde](iller/51.md) | 6 | 3 |
-| [Ordu](iller/52.md) | 19 | 4 |
-| [Rize](iller/53.md) | 12 | 5 |
+| [Ordu](iller/52.md) | 19 | 11 |
+| [Rize](iller/53.md) | 12 | 10 |
 | [Sakarya](iller/54.md) | 16 | 6 |
-| [Samsun](iller/55.md) | 17 | 2 |
+| [Samsun](iller/55.md) | 17 | 14 |
 | [Siirt](iller/56.md) | 7 | 7 |
-| [Sinop](iller/57.md) | 9 | 5 |
-| [Sivas](iller/58.md) | 17 | 2 |
+| [Sinop](iller/57.md) | 9 | 6 |
+| [Sivas](iller/58.md) | 17 | 17 |
 | [Tekirdağ](iller/59.md) | 11 | 7 |
 | [Tokat](iller/60.md) | 12 | 6 |
-| [Trabzon](iller/61.md) | 18 | 8 |
+| [Trabzon](iller/61.md) | 18 | 17 |
 | [Tunceli](iller/62.md) | 8 | 7 |
 | [Şanlıurfa](iller/63.md) | 13 | 8 |
 | [Uşak](iller/64.md) | 6 | 2 |
