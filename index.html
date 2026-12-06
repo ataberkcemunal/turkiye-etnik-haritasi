@@ -30,14 +30,14 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=20261206-logo2" />
+  <link rel="stylesheet" href="css/styles.css?v=20261207-hazirlayan" />
   <script defer src="js/generated/harita.js?v=20261206-sinir"></script>
   <script defer src="js/generated/raster.js?v=20261205-topo2"></script>
   <script defer src="js/generated/istatistik.js?v=20261205-topo2"></script>
   <script defer src="js/data.js?v=20261206-sade"></script>
   <script defer src="js/generated/arastirma.js?v=20261206-yedinci-tur"></script>
-  <script defer src="js/mapEngine.js?v=20261206-olcek"></script>
-  <script defer src="js/app.js?v=20261206-altbilgi"></script>
+  <script defer src="js/mapEngine.js?v=20261206-minilejant"></script>
+  <script defer src="js/app.js?v=20261207-modal3"></script>
 </head>
 <body>
   <!-- Üst Başlık / Masthead -->
@@ -66,7 +66,7 @@
         type="text"
         id="globalSearch"
         class="search-input"
-        placeholder="İl, ilçe, plaka veya grup ara (ör. 62, Lazlar, Midyat)"
+        placeholder="İl, ilçe, plaka veya grup ara (ör. 33, Türkler, İskenderun)"
         autocomplete="off"
         aria-label="İl, ilçe, plaka veya grup ara"
       />
@@ -195,6 +195,19 @@
         </label>
       </div>
 
+      <!-- Dar ekranda haritanın üzerinde duran kompakt lejant (tam lejant soldaki çekmecede) -->
+      <div class="map-key" id="mapKey">
+        <button type="button" class="map-key-head" id="btnMapKeyToggle" aria-expanded="true" aria-controls="mapKeyBody">
+          <span class="map-key-title">Lejant</span>
+          <span class="map-key-dots" id="mapKeyDots" aria-hidden="true"></span>
+          <svg class="map-key-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="map-key-body" id="mapKeyBody">
+          <div class="map-key-list" id="mapKeyList" role="group" aria-label="Gruplar"></div>
+          <button type="button" class="map-key-more" id="btnMapKeyMore">Ayrıntılı lejant →</button>
+        </div>
+      </div>
+
       <!-- Alt Canlı Telemetri -->
       <div class="stage-bottom-bar">
         <div class="telemetry-bar" id="telemetryBar">
@@ -231,6 +244,7 @@
         <div>
           <span class="modal-kicker">Veri, araştırma &amp; yöntem</span>
           <h2 id="modalTitle">Alan dağılımı, il/ilçe araştırmaları ve kaynakça</h2>
+          <p class="modal-byline">Hazırlayan: Ataberk Cem Ünal · <a class="source-link" href="https://github.com/ataberkcemunal" target="_blank" rel="noopener noreferrer">GitHub</a></p>
         </div>
         <button type="button" class="icon-btn" id="btnCloseModal" aria-label="Pencereyi kapat">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
