@@ -14,3 +14,13 @@ Yüzdeler, atlasın çizim uzunluğunun ilgili mesafe içinde kalan payı. İl �
 ## Yeniden üretim
 
 Ölçümde sitenin üretilmiş il ve ilçe yolları ile HGM dosyasındaki çizgi katmanları kullanıldı. Atlas koordinatları ters Mercator dönüşümüyle coğrafi koordinatlara, ardından HGM’nin metre cinsinden Albers koordinat sistemine çevrildi. Her çizgi parçası en çok 250 metrelik aralıklara bölündü. Aralıkların orta noktalarının en yakın HGM çizgisine uzaklığı çizgi uzunluğuyla ağırlıklandırıldı. HGM arşivinin SHA-256 özeti `da8efe4dcbe47e5e8a8a34068e1e729832420634b519fab62303b86254471284`. [Karşılaştırma betiği](../tools/compare-admin.py)
+
+## Altıncı turda incelenen idari belgeler
+
+| Yer | Belge bulgusu | Kaynak |
+| --- | --- | --- |
+| Antalya / İbradı ve Gündoğmuş | 3644 sayılı Kanun’un 1. maddesinin 13. bendi, İbradı’nın kuruluşunda ilçe merkezini ve bağlı yerleşimler için bir listeyi belirliyor. 2019 tarihli plan açıklaması iki ilçenin idari geçmişini veriyor ve Şekil 10’da ilçe sınırlarını gösteriyor. | [3644 sayılı Kanun](https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc073/kanuntbmmc073/kanuntbmmc07303644.pdf#page=1) · [Plan raporu, s. 14 / Şekil 10](https://webdosya.csb.gov.tr/db/antalya/duyurular/1_25000_plan_aciklama_raporu-20191002151627.pdf#page=15) |
+| Aksaray / Sultanhanı | YSK’nin 802 sayılı kararı, 694 sayılı KHK’nin 202. maddesindeki kuruluş hükmünü aktarıyor. İlçe, Sultanhanı beldesi ve ek listedeki köyden oluşuyor. Kuruluş hükmü 25 Ağustos 2017’de yürürlüğe girmiş. | [YSK kararı, s. 1](https://www.ysk.gov.tr/doc/karar/dosya/6003/2017-802.pdf#page=1) |
+| Karaman / Ayrancı | 3578 sayılı Kanun’un 2. maddesi Karaman’ın il olarak kurulmasını düzenliyor. Ayrancı ve bağlı yerleşimler (9) sayılı listede yer alıyor. | [3578 sayılı Kanun, ilgili liste](https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc072/kanuntbmmc072/kanuntbmmc07203578.pdf#page=23) |
+
+Kuruluş metinleri idari bağlılığı, plan raporu ise belirli bir tarihteki harita gösterimini belgeliyor. Sayısal ve yetkili sınır geometrisi ile bu ilçelerdeki farkların nedeni açık. Atlas çizgileri bu turda değiştirilmedi.

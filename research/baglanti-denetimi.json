@@ -745,7 +745,7 @@
   },
   {
     "id": "west-kabakoglu-2018",
-    "url": "https://tezara.org/theses/541415",
+    "url": "https://acikerisim.balikesir.edu.tr/server/api/core/bitstreams/af1995bb-a807-42b6-abde-2efab32bb7cc/content",
     "status": "200",
     "method": "HEAD"
   },
@@ -2564,6 +2564,504 @@
   {
     "id": "fifth-emen-beypazari",
     "url": "https://acikerisim.aku.edu.tr/items/9ff4147d-4da6-49fc-bd64-fff4c2275d26/full",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-acar-kastamonu",
+    "url": "https://tezara.org/theses/342256",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-serhosoglu-kastamonu",
+    "url": "https://acikerisim.kastamonu.edu.tr/server/api/core/bitstreams/359c6778-cbdd-4aa8-95c1-d28c2a40ac2d/content",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-yakup-kastamonu",
+    "url": "https://dergipark.org.tr/tr/download/article-file/1401623",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-deniz-zonguldak",
+    "url": "https://dergipark.org.tr/tr/download/article-file/112046",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-ogreten-ermeni",
+    "url": "https://dunyasavasi.ttk.gov.tr/upload/files/Ermeni_Kulliyat/5-Cilt/8-AhmetOGRETEN.pdf",
+    "status": "404",
+    "method": "GET"
+  },
+  {
+    "id": "r6-duran-eregli",
+    "url": "https://www.academia.edu/37841965/1869_1916_KASTAMONU_VE_BOLU_SALNAMELER%C4%B0NDE_ERE%C4%9EL%C4%B0_pdf",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-yakup-eregli",
+    "url": "https://www.academia.edu/90968137/Ere%C4%9Fli_Kazas%C4%B1nda_Orhan_Bey_D%C3%B6nemi_Vak%C4%B1flar%C4%B1",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-zonguldak-ilceler",
+    "url": "https://zonguldak.ktb.gov.tr/TR-92527/ilceler.html",
+    "status": "000",
+    "method": "GET"
+  },
+  {
+    "id": "r6-bartin-erdemnas",
+    "url": "https://tdk.gov.tr/wp-content/uploads/2019/12/SON-%C3%87ALI%C5%9ETAY-ADANA.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-yakup-karabuk",
+    "url": "https://dergipark.org.tr/en/pub/taksad/article/1716890",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-bilge-karabuk",
+    "url": "https://dergipark.org.tr/tr/download/article-file/6346299",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-karabuk-belediye",
+    "url": "https://www.karabuk.bel.tr/icerik.asp?i_id=40",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-yildizoz-bartin",
+    "url": "https://acikerisim.bartin.edu.tr/bitstream/handle/11772/410/Rabia%20y%C4%B1ld%C4%B1z%C3%B6z.pdf?isAllowed=y&sequence=1",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-cerkes-duzce-iskan",
+    "url": "https://www.academia.edu/28647943/%C3%87ERKES_ve_ABAZALARIN_D%C3%9CZCEDE_%C4%B0SK%C3%82NI_ve_KURULAN_YEN%C4%B0_YERLE%C5%9E%C4%B0MLER",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-benk-duzce4",
+    "url": "https://jinepsgazetesi.com/2024/09/duzce-4-turkiye-cerkesleri-42-bolum/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-benk-duzce6",
+    "url": "https://jinepsgazetesi.com/tr/haber-arsivi/duzce-6-turkiye-cerkesleri-44-bolum/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-bal-isk",
+    "url": "https://dergipark.org.tr/tr/download/article-file/2819676",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-bal-agiz",
+    "url": "https://acikerisim.balikesir.edu.tr/bitstreams/e4ed8dc1-ee9c-45d9-b625-5b4ac811a378/download",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-marmara-depr",
+    "url": "https://dergipark.org.tr/tr/download/article-file/3183115",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-w-can-girit",
+    "url": "https://acikerisim.comu.edu.tr/items/b84e91b0-22fe-487d-bca5-551345f19e91/full",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-can-yoruk",
+    "url": "https://dergipark.org.tr/tr/download/article-file/255390",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-w-can-pomak",
+    "url": "https://gcris.pau.edu.tr/bitstream/11499/1094/1/Veysel%20%C3%96ng%C3%BCl.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-bozca-tmt",
+    "url": "https://dergipark.org.tr/tr/pub/egetid/article/69067",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-bozca-kilise",
+    "url": "https://dergipark.org.tr/tr/pub/canakkalearastirmalari/article/419270",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-edir-isk",
+    "url": "https://www.scribd.com/document/902150740/trakya-ya-iskan-edilen-gocmenler-ve-bolgenin-sosyo-kulturel-yap%25C4%25B1s%25C4%25B1na-etkileri-1923-1960",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-edir-ttk",
+    "url": "https://www.ttk.gov.tr/karekod/trakyabolgesigocmenler.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-edir-pomak",
+    "url": "https://www.paradigmaakademiyayinlari.com/wp-content/uploads/2024/01/kesan-1.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-edir-enez",
+    "url": "https://nek.istanbul.edu.tr/ekos/TEZ/59474.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-sak-tez",
+    "url": "https://acikerisim.sakarya.edu.tr/bitstream/20.500.12619/77049/1/T06982.pdf",
+    "status": "404",
+    "method": "GET"
+  },
+  {
+    "id": "r6-w-sak-abh",
+    "url": "https://jinepsgazetesi.com/tr/haber-arsivi/turkiye-cerkesleri-sakarya-10-68-bolum/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-sak-ser",
+    "url": "https://cms.serdivan.bel.tr/uploads/Serdivan_Belediyesi_2020_2024_Stratejik_Plani_1_5b11c64ad9.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-sak-mim",
+    "url": "https://www.turkegitimindeksi.com/articles/33169/pdf/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-izm-cakir",
+    "url": "https://tdkturkdunyasi.gov.tr/eng/full-text-pdf/808/tur",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-izm-taht",
+    "url": "https://dergipark.org.tr/tr/download/article-file/3816215",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-w-man-goc",
+    "url": "https://dergipark.org.tr/tr/download/article-file/45764",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-w-man-ahmet",
+    "url": "https://ahmetli.gov.tr/tarihce",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-man-sari",
+    "url": "https://www.academia.edu/9025920/SARIG%C3%96L_A%C4%9EIZLARINDA_VURGU_VE_%C3%96L%C3%87%C3%9CNL%C3%9C_T%C3%9CRK%C3%87EDEN_FARKLILI%C4%9EININ_SEBEPLER%C4%B0_%C3%9CZER%C4%B0NE",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-w-man-kop",
+    "url": "https://www.manisakoprubasi.gov.tr/kaymakamligimizin-kisa-bir-tarihcesi",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-man-yunt",
+    "url": "https://www.academia.edu/35693447/GELENEK_%C4%B0LE_GELECEK_ARASINDA_KALMI%C5%9E_B%C4%B0R_B%C3%96LGE_YUNTDA%C4%9EI_SORUNLAR_VE_%C3%96NER%C4%B0LER_",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-w-savas-agiz",
+    "url": "https://tezara.org/theses/239345",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-izm-balc",
+    "url": "https://balcova.gov.tr/tarih",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-w-balc-bellek",
+    "url": "https://kentyasam.com.tr/wp/2026/09/06/balcikhavli-koyunden-balcovaya-uzanan-hafiza-mekani/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-ak-agri",
+    "url": "https://avesis.erciyes.edu.tr/yonetilen-tez/9d95e067-0a8f-45a0-ac17-f71f6d05ed72/agri-ili-agizlari-ve-soz-varligi-inceleme-metinler-sozluk",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-halacoglu-agri",
+    "url": "https://islamansiklopedisi.org.tr/agri",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-e-suataman-kars",
+    "url": "https://avesis.istanbul.edu.tr/yonetilen-tez/cd0f918e-0f93-4d30-aa4e-7e9f97afdf8e/kars-ili-agizlari-soz-varligi",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-aslan-selim",
+    "url": "https://dergipark.org.tr/en/download/article-file/206944",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-e-digor-beskilise",
+    "url": "https://www.digor.gov.tr/bes-kilise",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-kultur-cengilli",
+    "url": "https://www.kulturportali.gov.tr/turkiye/kars/kulturenvanteri/kagizman-cengll-klses",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-demirci-ardahan",
+    "url": "https://dergipark.org.tr/en/pub/egetdid/article/1062493",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-bozkurt-posof",
+    "url": "https://tezara.org/theses/581947",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-kilit-aralik",
+    "url": "https://i-rep.emu.edu.tr/items/cddfacc6-abda-44e8-8ca6-dee0fb629d87/full",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-bulak-van",
+    "url": "https://dergipark.org.tr/tr/download/article-file/712860",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-e-akman-van",
+    "url": "https://dergipark.org.tr/tr/download/article-file/3190995",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-e-tusba-mahalle",
+    "url": "https://www.tusba.gov.tr/mahallelerimiz",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-tas-caldiran",
+    "url": "https://tezara.org/theses/443624",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-muradiye-stefanos",
+    "url": "https://kulturenvanteri.com/yer/saint-stefanos-kilisesi/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-van-houshamadyan",
+    "url": "https://www.houshamadyan.org/tur/haritalar/van-vilayeti/van-kaza/din/kilise-ve-manastirlar-3.html",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-ciftci-mus",
+    "url": "https://dergipark.org.tr/tr/download/article-file/2983221",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-e-ozturk-toprak-mus",
+    "url": "https://dergipark.org.tr/tr/download/article-file/622491",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-e-bingul-mus",
+    "url": "https://dergipark.org.tr/tr/download/article-file/1417942",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-e-aghjayan-mus",
+    "url": "https://www.houshamadyan.org/tur/haritalar/bitlis-vilayeti/mushkaza/yerlesim-birimi/mushdemography.html",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-e-ozalper-malazgirt",
+    "url": "https://dergipark.org.tr/tr/download/article-file/4366480",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-adana-1831",
+    "url": "https://www.academia.edu/113142800/ADANA_DA_%C4%B0HT%C4%B0DA_HAREKETLER%C4%B0_1825_1856_",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-adana-heritage",
+    "url": "https://hrantdink.org/attachments/article/1398/Adana_Raporu_new.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-cukurova-yildirim",
+    "url": "https://dergipark.org.tr/tr/download/article-file/142980",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-saricam",
+    "url": "https://www.saricam.gov.tr/idari-yapi",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-imamoglu",
+    "url": "https://imamoglu.gov.tr/aa-imamoglu",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-pozanti",
+    "url": "https://acikerisim.aku.edu.tr/bitstreams/23132cce-6930-49e9-8e0c-138d59e4ed23/download",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-karaisali",
+    "url": "https://www.academia.edu/77843496/Karai_saliDa_Adana_Yerle%C5%9Fi_k_Hayata_Ge%C3%A7mi_%C5%9F_Konar_G%C3%B6%C3%A7erleri_n_Kir_Meskenleri_ni_n_K%C3%BClt%C3%BCrel_Co%C4%9Frafya_Anali_zi_",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-nusayriler",
+    "url": "https://makale.isam.org.tr/server/api/core/bitstreams/b7cdd25a-b765-4e77-83eb-06f751f1640d/content",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-antalya-erdem",
+    "url": "https://www.academia.edu/13410475/Antalya_ve_Y%C3%B6resi_A%C4%9F%C4%B1zlar%C4%B1_Giri%C5%9F_%C4%B0nceleme_Metinler_",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-antalya-muratpasa",
+    "url": "https://dergipark.org.tr/en/pub/aujfa/article/1485472",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-antalya-gazipasa",
+    "url": "https://www.academia.edu/75507218/K%C3%9C%C3%87%C3%9CKBALLI_Fatih_Numan_2020_Antalya_Gazipa%C5%9Fa_%C4%B0l%C3%A7esi_A%C4%9F%C4%B1zlar%C4%B1_Konya_Palet_Yay%C4%B1nlar%C4%B1_Tam_Metin_",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-karaman-dialect",
+    "url": "https://dergipark.org.tr/en/download/article-file/258476",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-osmaniye-dialect",
+    "url": "https://www.grafikeryayin.com/resimler/Grafiker-UluslararasiYayineviIndeksler2022.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-mersin-eker",
+    "url": "https://acikerisim.mersin.edu.tr/dosyalar/63f8be9843ef163f8be9843ef33dbe3a4f18a3e0dc4623494476d822af84736463f8be9843efe.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-mersin-berker",
+    "url": "https://acikerisim.mersin.edu.tr/dosyalar/63f8bef9678b763f8bef9678b956401b41bcc3eb0fdd757c2838b9a502142963f8bef9678c5.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-mersin-tor",
+    "url": "https://dergipark.org.tr/en/download/article-file/50318",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-hatay-dortyol",
+    "url": "https://isamveri.org/pdfsbv/G01256/2020/2020_GUNAYN.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-hatay-kumlu",
+    "url": "https://www.academia.edu/11482605/D_il_K%C3%BClt%C3%BCr_%C4%B0li%C5%9Fkisi_A%C3%A7%C4%B1s%C4%B1ndan_Hatayda_%C4%B0kidillilik_BILINGUALISM_IN_HATAY_IN_RELATION_TO_THE_LANGUAGE_and_CULTURE",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "r6-s-cukurova-karslilar",
+    "url": "https://atbal.meb.k12.tr/meb_iys_dosyalar/01/19/968975/dosyalar/2024_11/27192616_stratejkplan3.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-s-cukurova-5747",
+    "url": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc092/kanuntbmmc092/kanuntbmmc09205747.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "r6-ibradi-resmi",
+    "url": "https://www.ibradi.gov.tr/mahallerimiz",
     "status": "200",
     "method": "HEAD"
   }

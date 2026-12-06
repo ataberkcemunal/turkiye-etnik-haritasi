@@ -1,49 +1,365 @@
 {
-  "Ağrı/Tutak": {"iddia":"Karapapak/Terekeme ve Türkmen köylerinin yaklaşık dörtte bir oranında olduğu", "olcek":"köy sayısı", "haritaGrubu":1, "kategoriNotu":"Türkler rengi bu iki topluluğu tek başına ölçmez."},
-  "Artvin/Murgul": {"iddia":"Gürcülerin yaklaşık dörtte üçü oluşturduğu", "olcek":"paydası belirtilmeyen topluluk payı", "haritaGrubu":6},
-  "Bursa/İznik": {"iddia":"Gürcü köylerinin kırsal alanın dörtte birinden fazlasını oluşturduğu", "olcek":"kırsal yüzey", "haritaGrubu":6},
-  "Gaziantep/Nizip": {"iddia":"Kırsalın yaklaşık dörtte birinde Kürt köyleri bulunduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2},
-  "Gaziantep/Araban": {"iddia":"Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2},
-  "Gaziantep/Yavuzeli": {"iddia":"Kırsalın yaklaşık üçte birinde Kürt köyleri bulunduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2},
-  "Gaziantep/İslahiye": {"iddia":"Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2},
-  "Gümüşhane/Gümüşhane": {"iddia":"1965 sayımında il genelindeki Türkçe anadil payının %99’un üzerinde olduğu", "olcek":"1965 il geneli anadil beyanı", "tarihselIl":"Gümüşhane"},
-  "Kars/Sarıkamış": {"iddia":"Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2},
-  "Konya/Yunak": {"iddia":"Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2},
-  "Malatya/Doğanşehir": {"iddia":"Kırsalın yaklaşık dörtte birinde Kürt köyleri bulunduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2},
-  "Muş/Varto": {"iddia":"Alevi Zaza yerleşimlerinin ilçe alanının yarısından fazlasını oluşturduğu", "olcek":"ilçe yüzeyi", "haritaGrubu":4, "kategoriNotu":"Harita bu renk içinde mezhep ayrımı sunmaz."},
-  "Kahramanmaraş/Elbistan": {"iddia":"Alevi ve Sünni Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2, "kategoriNotu":"Harita bu renk içinde mezhep ayrımı sunmaz."},
-  "Ordu/Ünye": {"iddia":"Gürcü köylerinin kırsal alanın yaklaşık dörtte birini oluşturduğu", "olcek":"kırsal yüzey", "haritaGrubu":6},
-  "Sivas/İmranlı": {"iddia":"Kırsalın yarısından fazlasında Alevi Kürt köyleri bulunduğu", "olcek":"kırsal yüzey", "haritaGrubu":2, "kategoriNotu":"Harita bu renk içinde mezhep ayrımı sunmaz."},
-  "Batman/Kozluk": {"iddia":"Kıltu Arapçası konuşan nüfusun kırsalın dörtte birinde olduğu", "olcek":"kırsal nüfus veya yüzey payı", "haritaGrubu":3},
-  "Batman/Sason": {"iddia":"Arapça konuşulan köylerin kırsalın yaklaşık üçte birini oluşturduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":3},
-  "Ardahan/Göle": {"iddia":"Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2},
-  "Iğdır/Tuzluca": {"iddia":"Kırsal alanın yaklaşık yarısında Kürt, diğer yarısında Azerbaycan Türkü köyleri bulunduğu", "olcek":"kırsal yüzey", "haritaGrubu":2, "kategoriNotu":"Türkler rengi Azerbaycan Türkü yerleşimlerini ayrı bir sınıf olarak ölçmez."},
-  "Kilis/Musabeyli": {"iddia":"Kürt köylerinin kırsalın yaklaşık onda birini oluşturduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":2},
-  "Düzce/Gümüşova": {"iddia":"Abhaz ve Çerkes köylerinin kırsalın beşte birini oluşturduğu", "olcek":"kırsal yüzey veya köy payı", "haritaGrubu":5, "kategoriNotu":"Kuzey Kafkas halkları rengi Abhaz ve Çerkes topluluklarını ayrı ayrı ölçmez."},
-  "Bursa/Orhaneli": {"iddia":"Köylerin neredeyse tamamen Yörük ve Türkmen yerleşimi olduğu", "olcek":"köy payı", "nitel":true},
-  "Bursa/Keles": {"iddia":"Yörük ve Türkmen dağ köylerinin ağırlıkta olduğu", "olcek":"köy payı", "nitel":true},
-  "Çanakkale/Bayramiç": {"iddia":"Türkmen, Yörük ve Tahtacı köylerinin ağırlıkta olduğu", "olcek":"köy payı", "nitel":true},
-  "Kocaeli/Kandıra": {"iddia":"Manav Türklerinin büyük çoğunluğu oluşturduğu", "olcek":"paydası belirtilmeyen topluluk payı", "nitel":true},
-  "Konya/Çeltik": {"iddia":"Türkmen nüfusun çoğunlukta olduğu", "olcek":"ilçe nüfusu", "nitel":true},
-  "Düzce/Yığılca": {"iddia":"Manav ve Türkmen nüfusun çoğunlukta olduğu", "olcek":"ilçe nüfusu", "nitel":true},
-  "Diyarbakır/Çınar": {"iddia": "Kurmanci konuşan Kürt köylerinin ağırlıkta olduğu", "olcek": "köy sayısı", "nitel": true, "tur": 3},
-  "Diyarbakır/Bismil": {"iddia": "Kurmanci konuşan Kürtlerin ağırlıkta olduğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3},
-  "Diyarbakır/Silvan": {"iddia": "Nüfusun tamamına yakınının Kurmanci konuşan Kürtlerden oluştuğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3},
-  "Diyarbakır/Bağlar": {"iddia": "Nüfusun büyük çoğunluğunu Kurmanci ve Zazaca konuşan Kürt ve Zaza ailelerin oluşturduğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3},
-  "Diyarbakır/Hazro": {"iddia": "Köylerin büyük çoğunluğunun Kurmanci konuşan Kürt köyleri olduğu", "olcek": "köy sayısı", "nitel": true, "tur": 3},
-  "Şırnak/Güçlükonak": {"iddia": "Köylerin tamamına yakınının Kurmanci konuşan Kürt köyleri olduğu", "olcek": "köy sayısı", "nitel": true, "tur": 3},
-  "Gümüşhane/Torul": {"iddia": "Günümüzde nüfusun neredeyse tamamının yerli Türklerden oluştuğu", "olcek": "ilçe nüfusu", "nitel": true, "tur": 3},
-  "Trabzon/Yomra": {"iddia":"Yerli Türklerin çoğunlukta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
-  "Trabzon/Vakfıkebir": {"iddia":"Çepni veya diğer Oğuz Türkmen yerleşimlerinin ağırlıkta olduğu","olcek":"güncel yerleşim sayısı","nitel":true,"tur":4},
-  "Trabzon/Çaykara": {"iddia":"İlçe nüfusunun tamamının Müslüman olduğu ve Türkçe ile Romeykayı birlikte yaşattığı","olcek":"ilçe nüfusu, inanç ve dil kullanımı","nitel":true,"tur":4},
-  "Rize/Kalkandere": {"iddia":"Yerli Türk nüfusun ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
-  "Rize/İkizdere": {"iddia":"Yerli Türklerin çoğunlukta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
-  "Giresun/Şebinkarahisar": {"iddia":"Yerli Türkmen nüfusun ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
-  "Giresun/Giresun": {"iddia":"Çepni Türkmenleri ve yerli Karadeniz Türklerinin merkez ilçede ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":4},
-  "Afyonkarahisar/Afyonkarahisar": {"iddia":"Yerli Türkmen ve Yörük nüfusun merkez ilçede ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":5},
-  "Afyonkarahisar/Dinar": {"iddia":"Yörük ve Türkmen nüfusun ilçede ağırlıkta olduğu","olcek":"güncel ilçe nüfusu","nitel":true,"tur":5},
-  "Afyonkarahisar/Emirdağ": {"iddia":"Türkmen yerleşiminin ilçede yoğun olduğu","olcek":"güncel ilçe yerleşim dağılımı","nitel":true,"tur":5},
-  "Afyonkarahisar/İhsaniye": {"iddia":"İlçede çok sayıda Çerkes köyü bulunduğu ve örneklerin Abzeh veya Şapsığ olduğu","olcek":"güncel yerleşim sayısı ve topluluk bağlantısı","nitel":true,"tur":5},
-  "Kütahya/Kütahya": {"iddia":"Merkez ilçede yerli Türkmen ve Yörük nüfusun baskın olduğu","olcek":"güncel merkez ilçe nüfusu","nitel":true,"tur":5},
-  "Denizli/Çivril": {"iddia":"İlçenin ağırlıkla Türkmen, Yörük ve Alevi yerleşimlerinden oluştuğu","olcek":"güncel yerleşim sayısı ve inanç veya kimlik","nitel":true,"tur":5}
+  "Ağrı/Tutak": {
+    "iddia": "Karapapak/Terekeme ve Türkmen köylerinin yaklaşık dörtte bir oranında olduğu",
+    "olcek": "köy sayısı",
+    "haritaGrubu": 1,
+    "kategoriNotu": "Türkler rengi bu iki topluluğu tek başına ölçmez."
+  },
+  "Artvin/Murgul": {
+    "iddia": "Gürcülerin yaklaşık dörtte üçü oluşturduğu",
+    "olcek": "paydası belirtilmeyen topluluk payı",
+    "haritaGrubu": 6
+  },
+  "Bursa/İznik": {
+    "iddia": "Gürcü köylerinin kırsal alanın dörtte birinden fazlasını oluşturduğu",
+    "olcek": "kırsal yüzey",
+    "haritaGrubu": 6
+  },
+  "Gaziantep/Nizip": {
+    "iddia": "Kırsalın yaklaşık dörtte birinde Kürt köyleri bulunduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2
+  },
+  "Gaziantep/Araban": {
+    "iddia": "Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2
+  },
+  "Gaziantep/Yavuzeli": {
+    "iddia": "Kırsalın yaklaşık üçte birinde Kürt köyleri bulunduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2
+  },
+  "Gaziantep/İslahiye": {
+    "iddia": "Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2
+  },
+  "Gümüşhane/Gümüşhane": {
+    "iddia": "1965 sayımında il genelindeki Türkçe anadil payının %99’un üzerinde olduğu",
+    "olcek": "1965 il geneli anadil beyanı",
+    "tarihselIl": "Gümüşhane"
+  },
+  "Kars/Sarıkamış": {
+    "iddia": "Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2
+  },
+  "Konya/Yunak": {
+    "iddia": "Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2
+  },
+  "Malatya/Doğanşehir": {
+    "iddia": "Kırsalın yaklaşık dörtte birinde Kürt köyleri bulunduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2
+  },
+  "Muş/Varto": {
+    "iddia": "Alevi Zaza yerleşimlerinin ilçe alanının yarısından fazlasını oluşturduğu",
+    "olcek": "ilçe yüzeyi",
+    "haritaGrubu": 4,
+    "kategoriNotu": "Harita bu renk içinde mezhep ayrımı sunmaz."
+  },
+  "Kahramanmaraş/Elbistan": {
+    "iddia": "Alevi ve Sünni Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2,
+    "kategoriNotu": "Harita bu renk içinde mezhep ayrımı sunmaz."
+  },
+  "Ordu/Ünye": {
+    "iddia": "Gürcü köylerinin kırsal alanın yaklaşık dörtte birini oluşturduğu",
+    "olcek": "kırsal yüzey",
+    "haritaGrubu": 6
+  },
+  "Sivas/İmranlı": {
+    "iddia": "Kırsalın yarısından fazlasında Alevi Kürt köyleri bulunduğu",
+    "olcek": "kırsal yüzey",
+    "haritaGrubu": 2,
+    "kategoriNotu": "Harita bu renk içinde mezhep ayrımı sunmaz."
+  },
+  "Batman/Kozluk": {
+    "iddia": "Kıltu Arapçası konuşan nüfusun kırsalın dörtte birinde olduğu",
+    "olcek": "kırsal nüfus veya yüzey payı",
+    "haritaGrubu": 3
+  },
+  "Batman/Sason": {
+    "iddia": "Arapça konuşulan köylerin kırsalın yaklaşık üçte birini oluşturduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 3
+  },
+  "Ardahan/Göle": {
+    "iddia": "Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2
+  },
+  "Iğdır/Tuzluca": {
+    "iddia": "Kırsal alanın yaklaşık yarısında Kürt, diğer yarısında Azerbaycan Türkü köyleri bulunduğu",
+    "olcek": "kırsal yüzey",
+    "haritaGrubu": 2,
+    "kategoriNotu": "Türkler rengi Azerbaycan Türkü yerleşimlerini ayrı bir sınıf olarak ölçmez."
+  },
+  "Kilis/Musabeyli": {
+    "iddia": "Kürt köylerinin kırsalın yaklaşık onda birini oluşturduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 2
+  },
+  "Düzce/Gümüşova": {
+    "iddia": "Abhaz ve Çerkes köylerinin kırsalın beşte birini oluşturduğu",
+    "olcek": "kırsal yüzey veya köy payı",
+    "haritaGrubu": 5,
+    "kategoriNotu": "Kuzey Kafkas halkları rengi Abhaz ve Çerkes topluluklarını ayrı ayrı ölçmez."
+  },
+  "Bursa/Orhaneli": {
+    "iddia": "Köylerin neredeyse tamamen Yörük ve Türkmen yerleşimi olduğu",
+    "olcek": "köy payı",
+    "nitel": true
+  },
+  "Bursa/Keles": {
+    "iddia": "Yörük ve Türkmen dağ köylerinin ağırlıkta olduğu",
+    "olcek": "köy payı",
+    "nitel": true
+  },
+  "Çanakkale/Bayramiç": {
+    "iddia": "Türkmen, Yörük ve Tahtacı köylerinin ağırlıkta olduğu",
+    "olcek": "köy payı",
+    "nitel": true
+  },
+  "Kocaeli/Kandıra": {
+    "iddia": "Manav Türklerinin büyük çoğunluğu oluşturduğu",
+    "olcek": "paydası belirtilmeyen topluluk payı",
+    "nitel": true
+  },
+  "Konya/Çeltik": {
+    "iddia": "Türkmen nüfusun çoğunlukta olduğu",
+    "olcek": "ilçe nüfusu",
+    "nitel": true
+  },
+  "Düzce/Yığılca": {
+    "iddia": "Manav ve Türkmen nüfusun çoğunlukta olduğu",
+    "olcek": "ilçe nüfusu",
+    "nitel": true
+  },
+  "Diyarbakır/Çınar": {
+    "iddia": "Kurmanci konuşan Kürt köylerinin ağırlıkta olduğu",
+    "olcek": "köy sayısı",
+    "nitel": true,
+    "tur": 3
+  },
+  "Diyarbakır/Bismil": {
+    "iddia": "Kurmanci konuşan Kürtlerin ağırlıkta olduğu",
+    "olcek": "ilçe nüfusu",
+    "nitel": true,
+    "tur": 3
+  },
+  "Diyarbakır/Silvan": {
+    "iddia": "Nüfusun tamamına yakınının Kurmanci konuşan Kürtlerden oluştuğu",
+    "olcek": "ilçe nüfusu",
+    "nitel": true,
+    "tur": 3
+  },
+  "Diyarbakır/Bağlar": {
+    "iddia": "Nüfusun büyük çoğunluğunu Kurmanci ve Zazaca konuşan Kürt ve Zaza ailelerin oluşturduğu",
+    "olcek": "ilçe nüfusu",
+    "nitel": true,
+    "tur": 3
+  },
+  "Diyarbakır/Hazro": {
+    "iddia": "Köylerin büyük çoğunluğunun Kurmanci konuşan Kürt köyleri olduğu",
+    "olcek": "köy sayısı",
+    "nitel": true,
+    "tur": 3
+  },
+  "Şırnak/Güçlükonak": {
+    "iddia": "Köylerin tamamına yakınının Kurmanci konuşan Kürt köyleri olduğu",
+    "olcek": "köy sayısı",
+    "nitel": true,
+    "tur": 3
+  },
+  "Gümüşhane/Torul": {
+    "iddia": "Günümüzde nüfusun neredeyse tamamının yerli Türklerden oluştuğu",
+    "olcek": "ilçe nüfusu",
+    "nitel": true,
+    "tur": 3
+  },
+  "Trabzon/Yomra": {
+    "iddia": "Yerli Türklerin çoğunlukta olduğu",
+    "olcek": "güncel ilçe nüfusu",
+    "nitel": true,
+    "tur": 4
+  },
+  "Trabzon/Vakfıkebir": {
+    "iddia": "Çepni veya diğer Oğuz Türkmen yerleşimlerinin ağırlıkta olduğu",
+    "olcek": "güncel yerleşim sayısı",
+    "nitel": true,
+    "tur": 4
+  },
+  "Trabzon/Çaykara": {
+    "iddia": "İlçe nüfusunun tamamının Müslüman olduğu ve Türkçe ile Romeykayı birlikte yaşattığı",
+    "olcek": "ilçe nüfusu, inanç ve dil kullanımı",
+    "nitel": true,
+    "tur": 4
+  },
+  "Rize/Kalkandere": {
+    "iddia": "Yerli Türk nüfusun ağırlıkta olduğu",
+    "olcek": "güncel ilçe nüfusu",
+    "nitel": true,
+    "tur": 4
+  },
+  "Rize/İkizdere": {
+    "iddia": "Yerli Türklerin çoğunlukta olduğu",
+    "olcek": "güncel ilçe nüfusu",
+    "nitel": true,
+    "tur": 4
+  },
+  "Giresun/Şebinkarahisar": {
+    "iddia": "Yerli Türkmen nüfusun ağırlıkta olduğu",
+    "olcek": "güncel ilçe nüfusu",
+    "nitel": true,
+    "tur": 4
+  },
+  "Giresun/Giresun": {
+    "iddia": "Çepni Türkmenleri ve yerli Karadeniz Türklerinin merkez ilçede ağırlıkta olduğu",
+    "olcek": "güncel ilçe nüfusu",
+    "nitel": true,
+    "tur": 4
+  },
+  "Afyonkarahisar/Afyonkarahisar": {
+    "iddia": "Yerli Türkmen ve Yörük nüfusun merkez ilçede ağırlıkta olduğu",
+    "olcek": "güncel ilçe nüfusu",
+    "nitel": true,
+    "tur": 5
+  },
+  "Afyonkarahisar/Dinar": {
+    "iddia": "Yörük ve Türkmen nüfusun ilçede ağırlıkta olduğu",
+    "olcek": "güncel ilçe nüfusu",
+    "nitel": true,
+    "tur": 5
+  },
+  "Afyonkarahisar/Emirdağ": {
+    "iddia": "Türkmen yerleşiminin ilçede yoğun olduğu",
+    "olcek": "güncel ilçe yerleşim dağılımı",
+    "nitel": true,
+    "tur": 5
+  },
+  "Afyonkarahisar/İhsaniye": {
+    "iddia": "İlçede çok sayıda Çerkes köyü bulunduğu ve örneklerin Abzeh veya Şapsığ olduğu",
+    "olcek": "güncel yerleşim sayısı ve topluluk bağlantısı",
+    "nitel": true,
+    "tur": 5
+  },
+  "Kütahya/Kütahya": {
+    "iddia": "Merkez ilçede yerli Türkmen ve Yörük nüfusun baskın olduğu",
+    "olcek": "güncel merkez ilçe nüfusu",
+    "nitel": true,
+    "tur": 5
+  },
+  "Denizli/Çivril": {
+    "iddia": "İlçenin ağırlıkla Türkmen, Yörük ve Alevi yerleşimlerinden oluştuğu",
+    "olcek": "güncel yerleşim sayısı ve inanç veya kimlik",
+    "nitel": true,
+    "tur": 5
+  },
+  "Karabük/Karabük": {
+    "iddia": "Karabük kent nüfusunun ağırlıkla Batı Karadeniz ve çevre illerden göçen Türklerden oluştuğu",
+    "olcek": "Bugünkü kent veya ilçe nüfusu ve etnik kimlik",
+    "nitel": true,
+    "tur": 6
+  },
+  "Sakarya/Kaynarca": {
+    "iddia": "Yerli Manav nüfusun Kaynarca’da ağırlıkta olduğu",
+    "olcek": "güncel ilçe nüfusu",
+    "nitel": true,
+    "tur": 6
+  },
+  "Ağrı/Hamur": {
+    "iddia": "Neredeyse tüm köylerde Kurmanci konuşulduğu",
+    "olcek": "Eski ilçe geneli dil ve kimlik iddiası; seçili dil derlemeleri ve tarihsel birim kayıtları",
+    "nitel": true,
+    "tur": 6
+  },
+  "Ağrı/Patnos": {
+    "iddia": "Yerleşimlerin neredeyse tamamının Kurmanci konuştuğu",
+    "olcek": "Eski ilçe geneli dil ve kimlik iddiası; seçili dil derlemeleri ve tarihsel birim kayıtları",
+    "nitel": true,
+    "tur": 6
+  },
+  "Ağrı/Doğubayazıt": {
+    "iddia": "Kurmanci konuşan Kürtlerin ezici çoğunluk olduğu",
+    "olcek": "Eski ilçe geneli dil ve kimlik iddiası; seçili dil derlemeleri ve tarihsel birim kayıtları",
+    "nitel": true,
+    "tur": 6
+  },
+  "Ağrı/Taşlıçay": {
+    "iddia": "Kürt nüfusun baskın olduğu ve bazı Türk veya Azeri/Terekeme yerleşimleri bulunduğu",
+    "olcek": "Eski ilçe geneli dil ve kimlik iddiası; seçili dil derlemeleri ve tarihsel birim kayıtları",
+    "nitel": true,
+    "tur": 6
+  },
+  "Kars/Selim": {
+    "iddia": "Terekeme ve Türkmen köylerinin çoğunlukta olduğu",
+    "olcek": "Eski ilçe köy dağılımı iddiası; seçili toplulukla saha derlemesi",
+    "nitel": true,
+    "tur": 6
+  },
+  "Kars/Akyaka": {
+    "iddia": "İlçe köylerinin neredeyse tamamen Azeri ve Terekeme olduğu",
+    "olcek": "Eski ilçe köy dağılımı iddiası; amaçlı ağız araştırması",
+    "nitel": true,
+    "tur": 6
+  },
+  "Van/Tuşba": {
+    "iddia": "İlçe genelinde Kürt çoğunluğu ve Küresin yerleşimleri bulunduğu",
+    "olcek": "Eski güncel ilçe kimlik iddiası; yerleşim düzeyinde dil ve idari eşleştirme",
+    "nitel": true,
+    "tur": 6
+  },
+  "Van/Çaldıran": {
+    "iddia": "Kürt çoğunluğu ve ilçenin doğusunda Küresin/Azeri köyleri olduğu",
+    "olcek": "Eski ilçe kimlik oranı ve konum iddiası; iki ayrı dil kaynağı",
+    "nitel": true,
+    "tur": 6
+  },
+  "Muş/Bulanık": {
+    "iddia": "Kurmancî konuşan Kürt çoğunluğu ve farklı yerel topluluklar bulunduğu",
+    "olcek": "Eski güncel ilçe kimlik iddiası; tarihsel kaza ve köy kaynakları",
+    "nitel": true,
+    "tur": 6
+  },
+  "Muş/Korkut": {
+    "iddia": "Kurmancî konuşan Kürt çoğunluğu ile Hasköy sınırında Arapça konuşan köyler olduğu",
+    "olcek": "Eski ilçe geneli dil ve kimlik iddiası; dil örnekleri",
+    "nitel": true,
+    "tur": 6
+  },
+  "Muş/Malazgirt": {
+    "iddia": "Kurmancî konuşan Kürtlerin ezici çoğunlukta olduğu ve az sayıda Türk, Çerkes ve Çeçen köyü bulunduğu",
+    "olcek": "Eski güncel ilçe oranı; erken Cumhuriyet raporu",
+    "nitel": true,
+    "tur": 6
+  },
+  "Adana/İmamoğlu": {
+    "iddia": "İmamoğlu’nda Yörük/Türkmen çoğunluğu, muhacir ve tarım işçisi kökenli aileler",
+    "olcek": "Güncel ilçe nüfusu, etnik kimlik ve göç kökeni",
+    "nitel": true,
+    "tur": 6
+  },
+  "Adana/Aladağ": {
+    "iddia": "Aladağ yaylalarında Yörük ve Varsak Türkmen yerleşimlerinin ağırlığı",
+    "olcek": "Güncel ilçe kırsalı ve yerleşimlerin topluluk dağılımı",
+    "nitel": true,
+    "tur": 6
+  },
+  "Karaman/Ermenek": {
+    "iddia": "Ermenek’in tamamen yerli Yörük ve Türkmen yerleşimlerinden oluştuğu",
+    "olcek": "Güncel ilçe yerleşimlerinin topluluk kimliği",
+    "nitel": true,
+    "tur": 6
+  },
+  "Hatay/Dörtyol": {
+    "iddia": "Dörtyol’da Türkmen çoğunluğu ve kaynak görselde dağ köylerinde Gürcü etiketi",
+    "olcek": "Güncel ilçe nüfusu ile dağ köylerinde topluluk kimliği",
+    "nitel": true,
+    "tur": 6
+  }
 }

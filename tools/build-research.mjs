@@ -173,10 +173,10 @@ const totals = {
   districtClaimsQueued: majorityQueue.length,
 };
 
-const currentRound = 5;
+const currentRound = 6;
 const roundFindings = (place) => place.bulgular.filter((f) => f.tur === currentRound && !f.legacyClaimReview);
 const touched = (place) => roundFindings(place).length > 0;
-const first = (place) => touched(place) && place.bulgular.every((f) => f.tur === currentRound);
+const first = (place) => touched(place) && place.bulgular.every((f) => f.tur === currentRound || f.legacyClaimReview);
 const added = allDistricts.filter(first);
 const expanded = allDistricts.filter((d) => touched(d) && !first(d));
 const stronger = expanded.filter((d) => d.bulgular.filter((f) => f.tur !== currentRound && !f.legacyClaimReview).every((f) => ['düşük', 'belirsiz'].includes(f.confidence)) &&
@@ -185,17 +185,20 @@ const leads = added.filter((d) => roundFindings(d).every((f) => ['düşük', 'be
 const reviewedThisRound = priorityDistricts.filter((d) => d.iddiaDenetimi.tur === currentRound);
 const queuedWithContext = majorityQueue.filter((d) => (findingsByPlace[key(d.il, d.ilce)] ?? []).some((f) => f.tur === currentRound));
 const linkAudit = json('research/baglanti-denetimi.json');
-const fifthRound = [
-  '# Beşinci araştırma turu', '',
+const completeProvinces = provinces.filter(({ districts }) =>
+  districts.some(first) && districts.every((d) => d.bulgular.some((f) => !f.legacyClaimReview)));
+const sixthRound = [
+  '# Altıncı araştırma turu', '',
   `İlk yerel kayıt ${provinces.filter((p) => first(p.province)).length} il profili ve ${added.length} ilçe için eklendi. Önceden bulgusu bulunan ${expanded.length} ilçenin kaydı genişletildi. Toplamda ${totals.provincesWithFindings} il profili ve ${totals.districtsWithFindings} ilçede yerel kayıt var.`, '',
+  ...(completeProvinces.length ? [`Bu turla birlikte bütün ilçelerinde en az bir yerel kaynak kaydı bulunan iller ${completeProvinces.map(({ province }) => province.il).join(', ')}.`, ''] : []),
   ...(stronger.length ? [`Önceden yalnız düşük güvenli bulgusu bulunan ${stronger.length} ilçeye daha güçlü kaynak eklendi. ${stronger.map((d) => `${d.il} / ${d.ilce}`).join(', ')}.`, ''] : []),
   ...(leads.length ? [`Yeni yerel kaydı yalnız düşük güvenli bulgulardan oluşan ilçeler ${leads.map((d) => `${d.il} / ${d.ilce}`).join(', ')}.`, ''] : ['']),
   'Ağız örnekleri sahada kaydedilen dili, yapı envanterleri mimari mirası, Osmanlı cetvelleri ise tarihsel idari birimleri ve dönem kategorilerini belgeler. Bu turda güncel etnik nüfus payı hesaplanmadı.', '',
   `${reviewedThisRound.length} eski çoğunluk iddiası ilçe bazında değerlendirildi. İncelenen kaynaklar bu iddiaların hiçbirini aynı dönem ve ölçekte doğrulamadı. Kuyruktaki ${queuedWithContext.length} ilçe yeni yerel bağlam kazandı ve iddia düzeyinde inceleme bekliyor. [İddia denetimi ve kuyruk](ILCE-IDDIALARI.md)`, '',
   `Kaynakçaya ${sources.filter((s) => s.tur === currentRound).length} kaynak eklendi. Birikimli HTTP denetiminde ${linkAudit.length} bağlantının ${linkAudit.filter((s) => String(s.status).startsWith('2')).length} tanesi 2xx yanıtı verdi. [Bağlantı sonuçları](baglanti-denetimi.json) · [Kaynakça](KAYNAKLAR.md)`, '',
   `Yerel kayıt bekleyen ${totals.provinces - totals.provincesWithFindings} il profili ve ${totals.districts - totals.districtsWithFindings} ilçe var. Elle inceleme bekleyen ${totals.districtClaimsQueued} eski not, sözcük taramasıyla işaretlendi.`, '',
-  'TÜİK kütüphanesindeki özgün 1965 sayım cildinde Tablo 19’un 184–187. sayfaları okundu. Afyonkarahisar’da 502.248 kişiden 499.461’i, Artvin’de 210.065 kişiden 190.183’ü Türkçeyi anadil olarak bildirmiş. Her iki ilde Türkçe anadil yüzdesi il profiline yeniden eklendi. Tokat ve Tunceli’nin satırları da özgün ciltle doğrulandı. Dört satırın dil sütunları il toplamlarıyla eşleşiyor. [Özgün sayım tablosu](https://kutuphane.tuik.gov.tr/pdf/0015257.pdf#page=200) · [Doğrulanan satırların JSON kaydı](sayim-1965-asli.json)', '',
-  '81 il ve 973 ilçe çizgisi, HGM’nin 2026 gösterim verileriyle karşılaştırıldı. Hukuki sınır kayıtlarıyla teyit açık. [Sınır karşılaştırması](SINIR-KARSILASTIRMA.md)', '',
+  'Atlasın Antalya ilçe etiketindeki “İbradi” yazımı, Kaymakamlığın kullandığı “İbradı” biçimine düzeltildi. [İbradı Kaymakamlığı](https://www.ibradi.gov.tr/mahallerimiz)', '',
+  'HGM çizgilerine yakınlığın düşük çıktığı yerlerden İbradı, Sultanhanı ve Karaman / Ayrancı için kuruluş kayıtları bulundu. İbradı ve Gündoğmuş’un sınır çizimi Bakanlığın yayımladığı plan açıklamasında yer alıyor. [Sınır karşılaştırması ve belgeler](SINIR-KARSILASTIRMA.md#altıncı-turda-incelenen-idari-belgeler)', '',
   '| İl | Bu turda ilk bulgusu eklenen ilçeler | Mevcut kaydı genişletilen ilçeler |',
   '| --- | --- | --- |',
   ...provinces.filter((p) => p.districts.some(touched)).map(({ plate, province, districts }) => {
@@ -205,7 +208,7 @@ const fifthRound = [
     return `| [${province.il}](iller/${plate}.md) | ${newNames.join(', ') || '—'} | ${updatedNames.join(', ') || '—'} |`;
   }), '',
 ];
-write('research/BESINCI-TUR.md', fifthRound.join('\n'));
+write('research/ALTINCI-TUR.md', sixthRound.join('\n'));
 
 
 
@@ -234,7 +237,7 @@ for (const { plate, province, districts } of provinces) {
 writeJson('research/kayitlar.json', { date, totals, provinces, groups, sources, majorityQueue });
 write('research/KAYNAKLAR.md', '# Kaynakça\n\n' + sources.map((s) => `- ${s.author}. [${s.title}](${s.url}). ${s.year ?? 'Yayın yılı belirtilmemiş'}. ${s.kind}. Erişim ${s.accessed}.${s.alternateUrl ? ` [Diğer erişim adresi](${s.alternateUrl})` : ''}`).join('\n') + '\n');
 write('research/TOPLULUKLAR.md', '# Topluluk profilleri\n\n' + groups.map((g) => `## ${g.name}\n\n${g.aliases?.length ? `Arama adları: ${g.aliases.join(', ')}.\n\n` : ''}${g.findings.map(line).join('\n')}`).join('\n\n') + '\n');
-write('research/README.md', `# Araştırma dizini\n\nSon kayıt tarihi ${date}.\n\n[Genel rapor](RAPOR.md) · [Beşinci araştırma turu](BESINCI-TUR.md) · [Sınır karşılaştırması](SINIR-KARSILASTIRMA.md) · [Dördüncü araştırma turu](DORDUNCU-TUR.md) · [Üçüncü araştırma turu](UCUNCU-TUR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)\n\n| İl | İlçe kaydı | Kayıtlı ilçe bulgusu |\n| --- | ---: | ---: |\n${provinces.map(({plate, province, districts}) => `| [${province.il}](iller/${plate}.md) | ${districts.length} | ${districts.filter((d) => d.bulgular.length).length} |`).join('\n')}\n`);
+write('research/README.md', `# Araştırma dizini\n\nSon kayıt tarihi ${date}.\n\n[Genel rapor](RAPOR.md) · [Altıncı araştırma turu](ALTINCI-TUR.md) · [Beşinci araştırma turu](BESINCI-TUR.md) · [Sınır karşılaştırması](SINIR-KARSILASTIRMA.md) · [Dördüncü araştırma turu](DORDUNCU-TUR.md) · [Üçüncü araştırma turu](UCUNCU-TUR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)\n\n| İl | İlçe kaydı | Kayıtlı ilçe bulgusu |\n| --- | ---: | ---: |\n${provinces.map(({plate, province, districts}) => `| [${province.il}](iller/${plate}.md) | ${districts.length} | ${districts.filter((d) => d.bulgular.length).length} |`).join('\n')}\n`);
 write('research/ILCE-IDDIALARI.md', `# Eski ilçe notlarındaki oran ve çoğunluk iddiaları\n\n${totals.numericalClaimsReviewed} sayısal not ve ${totals.districtClaimsReviewed - totals.numericalClaimsReviewed} çoğunluk iddiası elle değerlendirildi. ${priorityDistricts.filter((d) => d.iddiaDenetimi.haritaGrubu).length} sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde ${totals.districtsWithFindings} ilçenin yerel kaydı ve kaynakçada ${totals.sources} kayıt var.\n\nBoyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara sahiptir. Sayıların birbirine yakın olması eski iddianın kaynağını veya doğruluğunu göstermez. Örneğin Murgul’daki %74,27 kaynak görseldeki Gürcüler renginin alan payı, Kozluk’taki %25,16 ise Araplar renginin alan payıdır. Her iki oran da kaynak görselden okunur.\n\n${priorityDistricts.map((d) => {
   const audit = d.iddiaDenetimi;
   const plate = provinces.find(({ province }) => province.il === d.il).plate;
