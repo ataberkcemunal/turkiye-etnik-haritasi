@@ -204,3 +204,11 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 - Veri üretimi ve 19 otomatik test geçti. Chrome’da masaüstü ve 375 piksel mobil görünümde arama, bağlantılar ve iki ilde Türkçe anadil yüzdesi doğrulandı. Birikimli HTTP denetiminde 300 bağlantı 2xx yanıtı verdi.
 - HGM 2026 çizgi katmanlarıyla 81 il ve 973 ilçe karşılaştırıldı. İl çevrelerinin %71,89’u ve ilçe çevrelerinin %70,80’i en yakın HGM çizgisine 1 km içinde. [Sınır karşılaştırması](research/SINIR-KARSILASTIRMA.md)
 - Yerel kayıt 52 il profili ve 328 ilçe için açık. Hukuki sınır kayıtlarıyla teyit ve en düşük yakınlık oranlarının yerel düzeyde incelenmesi açık.
+
+### 2026-12-06 — Altıncı araştırma turu
+
+- İlk yerel kaynak kaydı 20 il profili ve 132 ilçe için eklendi. Güzelbahçe’nin mevcut kaydı genişletildi. Toplam 49 il profili ve 777 ilçenin yerel kaydı var. Çukurova ve Balçova’nın ilk bulguları düşük güvenli olarak işaretlendi. [Altıncı tur raporu](research/ALTINCI-TUR.md)
+- 17 eski çoğunluk iddiası ek kaynaklarla incelendi. Toplam 64 iddia denetlendi, 194 eski not ön inceleme kuyruğunda. [İlçe iddiaları denetimi](research/ILCE-IDDIALARI.md)
+- İbradı’nın resmî yazımı uygulandı. İbradı, Sultanhanı ve Ayrancı için kuruluş belgeleri ve İbradı/Gündoğmuş için plan raporu kaydedildi. [Sınır karşılaştırması](research/SINIR-KARSILASTIRMA.md)
+- Harita ve araştırma üretim hattı yeniden çalıştırıldı. 19 otomatik test geçti. Chrome’da 1440 ve 375 pikselde İbradı araması, yeni kayıtlar ve eski iddia uyarıları doğrulandı. Birikimli kaynakça 511 kayıt içeriyor. HTTP denetiminde 354 bağlantı 2xx yanıtı verdi.
+- Yerel kayıt 32 il profili ve 196 ilçe için açık. Sınır farklarını yorumlamak için yetkili çizgi verisi ve güncel sınır tutanaklarıyla karşılaştırma açık.

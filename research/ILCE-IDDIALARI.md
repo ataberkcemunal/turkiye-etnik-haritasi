@@ -1,8 +1,24 @@
 # Eski ilçe notlarındaki oran ve çoğunluk iddiaları
 
-21 sayısal not ve 26 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde 645 ilçenin yerel kaydı ve kaynakçada 428 kayıt var.
+21 sayısal not ve 43 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde 777 ilçenin yerel kaydı ve kaynakçada 511 kayıt var.
 
 Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara sahiptir. Sayıların birbirine yakın olması eski iddianın kaynağını veya doğruluğunu göstermez. Örneğin Murgul’daki %74,27 kaynak görseldeki Gürcüler renginin alan payı, Kozluk’taki %25,16 ise Araplar renginin alan payıdır. Her iki oran da kaynak görselden okunur.
+
+## Adana / İmamoğlu
+
+- **Arşiv iddiası:** İmamoğlu’nda Yörük/Türkmen çoğunluğu, muhacir ve tarım işçisi kökenli aileler.
+- **Ölçek:** Güncel ilçe nüfusu, etnik kimlik ve göç kökeni.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. İlçe tarihçesi 19. yüzyılda Sırkıntı Türkmenlerinin iskânını aktarır. Bu olay bugünkü Yörük/Türkmen nüfus payını veya nottaki diğer göç kökenlerinin dağılımını ölçmez. [İmamoğlu Kaymakamlığı, Fırka-i İslâhiye ve Sırkıntı Türkmenlerinin iskânı](https://imamoglu.gov.tr/aa-imamoglu)
+
+[Yerel bulgular ve kaynakları](iller/01.md)
+
+## Adana / Aladağ
+
+- **Arşiv iddiası:** Aladağ yaylalarında Yörük ve Varsak Türkmen yerleşimlerinin ağırlığı.
+- **Ölçek:** Güncel ilçe kırsalı ve yerleşimlerin topluluk dağılımı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Akören ve çevresindeki araştırma tarihsel Yörük iskânı ile Ermeni ve Rum yapı mirasını belgeler. Günümüz kırsalında yerleşimlerin etnik dağılımını veya Varsak nüfus payını ölçmez. [Vahakn Keşişyan, Koray Löker ve Mehmet Polatel (yay. haz.), s. 98–100, Akören ve çevresinin sosyokültürel tarihi](https://hrantdink.org/attachments/article/1398/Adana_Raporu_new.pdf#page=100)
+
+[Yerel bulgular ve kaynakları](iller/01.md)
 
 ## Afyonkarahisar / İhsaniye
 
@@ -36,11 +52,43 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 [Yerel bulgular ve kaynakları](iller/03.md)
 
+## Ağrı / Hamur
+
+- **Arşiv iddiası:** Neredeyse tüm köylerde Kurmanci konuşulduğu.
+- **Ölçek:** Eski ilçe geneli dil ve kimlik iddiası; seçili dil derlemeleri ve tarihsel birim kayıtları.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Türkçe ağız çalışması seçilmiş konuşurları gösterir. Osmanlı kaydı tarihsel ve farklı idari kategorilere aittir. Eski nottaki güncel ilçe geneli çoğunluk iddiası bu kaynaklarla ölçülemez. [Züleyha Ak, Kurumsal özet; tezin Kapsam ve Sınırlılıklar bölümü, PDF s. 22, Hamur](https://avesis.erciyes.edu.tr/yonetilen-tez/9d95e067-0a8f-45a0-ac17-f71f6d05ed72/agri-ili-agizlari-ve-soz-varligi-inceleme-metinler-sozluk) · [Yusuf Halaçoğlu, 1288 (1871) Erzurum vilayeti salnamesi aktarımı, Hamur ile ilişkili tarihsel birim](https://islamansiklopedisi.org.tr/agri)
+
+[Yerel bulgular ve kaynakları](iller/04.md)
+
+## Ağrı / Patnos
+
+- **Arşiv iddiası:** Yerleşimlerin neredeyse tamamının Kurmanci konuştuğu.
+- **Ölçek:** Eski ilçe geneli dil ve kimlik iddiası; seçili dil derlemeleri ve tarihsel birim kayıtları.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Türkçe ağız çalışması seçilmiş konuşurları gösterir. Osmanlı kaydı tarihsel ve farklı idari kategorilere aittir. Eski nottaki güncel ilçe geneli çoğunluk iddiası bu kaynaklarla ölçülemez. [Züleyha Ak, Kurumsal özet; tezin Kapsam ve Sınırlılıklar bölümü, PDF s. 22, Patnos](https://avesis.erciyes.edu.tr/yonetilen-tez/9d95e067-0a8f-45a0-ac17-f71f6d05ed72/agri-ili-agizlari-ve-soz-varligi-inceleme-metinler-sozluk) · [Yusuf Halaçoğlu, 1288 (1871) Erzurum vilayeti salnamesi aktarımı, Patnos ile ilişkili tarihsel birim](https://islamansiklopedisi.org.tr/agri)
+
+[Yerel bulgular ve kaynakları](iller/04.md)
+
 ## Ağrı / Tutak
 
 - **Arşiv iddiası:** Karapapak/Terekeme ve Türkmen köylerinin yaklaşık dörtte bir oranında olduğu.
 - **Ölçek:** köy sayısı.
 - **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Türkler” renginin boyalı alan payı %30,47. Türkler rengi bu iki topluluğu tek başına ölçmez. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/04.md)
+
+## Ağrı / Doğubayazıt
+
+- **Arşiv iddiası:** Kurmanci konuşan Kürtlerin ezici çoğunluk olduğu.
+- **Ölçek:** Eski ilçe geneli dil ve kimlik iddiası; seçili dil derlemeleri ve tarihsel birim kayıtları.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Türkçe ağız çalışması seçilmiş konuşurları gösterir. Osmanlı kaydı tarihsel ve farklı idari kategorilere aittir. Eski nottaki güncel ilçe geneli çoğunluk iddiası bu kaynaklarla ölçülemez. [Züleyha Ak, Kurumsal özet; tezin Kapsam ve Sınırlılıklar bölümü, PDF s. 22, Doğubayazıt](https://avesis.erciyes.edu.tr/yonetilen-tez/9d95e067-0a8f-45a0-ac17-f71f6d05ed72/agri-ili-agizlari-ve-soz-varligi-inceleme-metinler-sozluk) · [Yusuf Halaçoğlu, 1288 (1871) Erzurum vilayeti salnamesi aktarımı, Doğubayazıt ile ilişkili tarihsel birim](https://islamansiklopedisi.org.tr/agri)
+
+[Yerel bulgular ve kaynakları](iller/04.md)
+
+## Ağrı / Taşlıçay
+
+- **Arşiv iddiası:** Kürt nüfusun baskın olduğu ve bazı Türk veya Azeri/Terekeme yerleşimleri bulunduğu.
+- **Ölçek:** Eski ilçe geneli dil ve kimlik iddiası; seçili dil derlemeleri ve tarihsel birim kayıtları.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Türkçe ağız çalışması seçilmiş konuşurları gösterir. Azerbaycan Türkçesi araştırması belirli yerleşimlere ilişkin varlık bulgusu sunar. Eski nottaki güncel ilçe geneli çoğunluk iddiası bu kaynaklarla ölçülemez. [Züleyha Ak, Kurumsal özet; tezin Kapsam ve Sınırlılıklar bölümü, PDF s. 22, Taşlıçay](https://avesis.erciyes.edu.tr/yonetilen-tez/9d95e067-0a8f-45a0-ac17-f71f6d05ed72/agri-ili-agizlari-ve-soz-varligi-inceleme-metinler-sozluk) · [Süleyman Efendioğlu, s. 815, Taşlıçay ve Yukarı Taşlıçay](https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/3/arastirmax-agri-ili-agizlari.pdf#page=8)
 
 [Yerel bulgular ve kaynakları](iller/04.md)
 
@@ -196,11 +244,35 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 [Yerel bulgular ve kaynakları](iller/29.md)
 
+## Hatay / Dörtyol
+
+- **Arşiv iddiası:** Dörtyol’da Türkmen çoğunluğu ve kaynak görselde dağ köylerinde Gürcü etiketi.
+- **Ölçek:** Güncel ilçe nüfusu ile dağ köylerinde topluluk kimliği.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Tarihsel Dörtyol cetvelleri farklı sınırlar ve Osmanlı cemaat kategorileri kullanır. Bu kayıt güncel Türkmen çoğunluğunu veya kaynak görseldeki Gürcü etiketiyle dağ köyleri arasındaki ilişkiyi doğrulamaz. [Nejla Günay, s. 1400–1401, Dörtyol kazası ve köyleri, Tablo II](https://isamveri.org/pdfsbv/G01256/2020/2020_GUNAYN.pdf#page=9)
+
+[Yerel bulgular ve kaynakları](iller/31.md)
+
 ## Kars / Sarıkamış
 
 - **Arşiv iddiası:** Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu.
 - **Ölçek:** kırsal yüzey veya köy payı.
 - **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %32,21. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/36.md)
+
+## Kars / Selim
+
+- **Arşiv iddiası:** Terekeme ve Türkmen köylerinin çoğunlukta olduğu.
+- **Ölçek:** Eski ilçe köy dağılımı iddiası; seçili toplulukla saha derlemesi.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Selim’deki mâni derlemesi Karapapak/Terekeme sözlü kültürünün varlığını belgeler. İlçedeki bütün köyler için bir kimlik dökümü veya oran sunmaz. [Erkan Aslan, s. 37 ve araştırma kapsamı](https://dergipark.org.tr/en/download/article-file/206944#page=1) · [Özlem Şuataman, Kurumsal özet, 2011–2014 saha derleme alanı, Selim](https://avesis.istanbul.edu.tr/yonetilen-tez/cd0f918e-0f93-4d30-aa4e-7e9f97afdf8e/kars-ili-agizlari-soz-varligi)
+
+[Yerel bulgular ve kaynakları](iller/36.md)
+
+## Kars / Akyaka
+
+- **Arşiv iddiası:** İlçe köylerinin neredeyse tamamen Azeri ve Terekeme olduğu.
+- **Ölçek:** Eski ilçe köy dağılımı iddiası; amaçlı ağız araştırması.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Akyaka ağız metinleri ilçede belirli dil özelliklerinin kullanımını gösterir. Tezin grup adları il örneklemi için kullanılmıştır ve ilçedeki bütün köylerin etnik dağılımını vermez. [Özlem Şuataman, Kurumsal özet, 2011–2014 saha derleme alanı, Akyaka](https://avesis.istanbul.edu.tr/yonetilen-tez/cd0f918e-0f93-4d30-aa4e-7e9f97afdf8e/kars-ili-agizlari-soz-varligi) · [Özgür Ay ve Hakan Yöyen, Kars ili ağızları, kapalı /ė/ dağılımı, Akyaka](https://tdkbelleten.gov.tr/tam-metin/1115/tur)
 
 [Yerel bulgular ve kaynakları](iller/36.md)
 
@@ -260,6 +332,30 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 [Yerel bulgular ve kaynakları](iller/49.md)
 
+## Muş / Bulanık
+
+- **Arşiv iddiası:** Kurmancî konuşan Kürt çoğunluğu ve farklı yerel topluluklar bulunduğu.
+- **Ölçek:** Eski güncel ilçe kimlik iddiası; tarihsel kaza ve köy kaynakları.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. 1877 anlatısı ve Osmanlı iskân çalışması yerel Ermeni ve Kafkas topluluklarına ilişkin dönemsel bağlam sunar. Güncel ilçe nüfusunun kimlik payları veya kaynak haritadaki Dom işareti bu tarihsel belgelerle doğrulanamaz. [Şeyhmus Bingül, s. 106, 1877 gezi anlatısı ve yer eşleştirmeleri, Liz / Erentepe](https://dergipark.org.tr/tr/download/article-file/1417942#page=6) · [Ahmet Öztürk ve Serap Toprak, s. 449–451, §2.3 göçmen köyleri, Bulanık kazası](https://dergipark.org.tr/tr/download/article-file/622491#page=13)
+
+[Yerel bulgular ve kaynakları](iller/49.md)
+
+## Muş / Korkut
+
+- **Arşiv iddiası:** Kurmancî konuşan Kürt çoğunluğu ile Hasköy sınırında Arapça konuşan köyler olduğu.
+- **Ölçek:** Eski ilçe geneli dil ve kimlik iddiası; dil örnekleri.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Dil araştırması Korkut’ta Arapça kullanımına ilişkin bağlam sunar. İlçenin çoğunluğu ve Hasköy sınırındaki köylerin dil dağılımı araştırmada ölçülen değişkenler değildir. [Fethullah Çiftçi, s. 117, Muş Arapçasının yerleşim ve dil teması bölümü, Korkut](https://dergipark.org.tr/tr/download/article-file/2983221#page=3)
+
+[Yerel bulgular ve kaynakları](iller/49.md)
+
+## Muş / Malazgirt
+
+- **Arşiv iddiası:** Kurmancî konuşan Kürtlerin ezici çoğunlukta olduğu ve az sayıda Türk, Çerkes ve Çeçen köyü bulunduğu.
+- **Ölçek:** Eski güncel ilçe oranı; erken Cumhuriyet raporu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Tarihsel rapor merkezde Kürtçe ve Türkçe kullanımını ve Karakaya’daki Karapapak/Terekeme haneleri belgeler. Bu kaynak güncel ilçe etnik çoğunluğunu veya köylerin güncel kimlik dağılımını ölçmez. [Mehmet Özalper, s. 1680, Cumhuriyet Arşivi BCA 490-1-0-0-273-1095-2-2 aktarımı, Karakaya ve ilçe merkezi](https://dergipark.org.tr/tr/download/article-file/4366480#page=4)
+
+[Yerel bulgular ve kaynakları](iller/49.md)
+
 ## Ordu / Ünye
 
 - **Arşiv iddiası:** Gürcü köylerinin kırsal alanın yaklaşık dörtte birini oluşturduğu.
@@ -283,6 +379,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 - **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Tarihsel Karadere cetveli eski nahiye sınırlarına ve dönem kategorilerine ait. Günümüz Kalkandere’sindeki öz tanımı ölçen temsili bir ilçe çalışması bulunamadı. [Ahmet Köksal, s. 126–127, 1876–1878 erkek nüfus kayıtlarının sınırları](https://dergipark.org.tr/tr/download/article-file/106435#page=28) · [Rize Belediyesi, Cumhuriyet Dönemi, Mapavri, Kura-i Seba ve Karadere nahiyeleri](https://www.rize.bel.tr/icerik/tarihce)
 
 [Yerel bulgular ve kaynakları](iller/53.md)
+
+## Sakarya / Kaynarca
+
+- **Arşiv iddiası:** Yerli Manav nüfusun Kaynarca’da ağırlıkta olduğu.
+- **Ölçek:** güncel ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Kaynarca’da Manav kırsal mimarisini belgeleyen yerinde inceleme, belirli yerleşimlerde konut ve ustalık geleneğini inceler. Sakarya kimlik tezi yerleşim listelerinde farklı toplulukları anmakla birlikte ilçe nüfusu için çoğunluk ölçümü sunmuyor. Eski nottaki 93 Harbi ile bağlantılı Hemşinli iskânı ayrıca arşiv kaydı gerektiriyor. [Mahmut Davulcu, s. 688–689, Kaynarca örnek alanları ve dipnot 3](https://www.turkegitimindeksi.com/articles/33169/pdf/#page=2) · [Handan Akyiğit, s. 186–187, Tablo 10 ve örneklem](https://acikerisim.sakarya.edu.tr/bitstream/20.500.12619/77049/1/T06982.pdf#page=201)
+
+[Yerel bulgular ve kaynakları](iller/54.md)
 
 ## Sivas / İmranlı
 
@@ -315,6 +419,30 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 - **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Tarihsel çalışma Çepni geleneğini ve kazanın idari değişimini ele alıyor. Bugünkü ilçenin bütün yerleşimlerini aynı kimlik ölçütüyle değerlendiren bir döküm bulunamadı. [Necmettin Aygün, s. 41–49, kaza sınırı ve idari değişiklikler](https://www.academia.edu/1190128/Osmanl%C4%B1_Devletinde_%C4%B0dari_Taksimat_Alan%C4%B1ndaki_D%C3%BCzenlemelerin_Ta%C5%9Fradaki_Yans%C4%B1malar%C4%B1_Vakf%C4%B1kebir_%C5%9Earl%C4%B1_ve_Tonya_%C3%96rne%C4%9Fi_1840_1918_)
 
 [Yerel bulgular ve kaynakları](iller/61.md)
+
+## Van / Tuşba
+
+- **Arşiv iddiası:** İlçe genelinde Kürt çoğunluğu ve Küresin yerleşimleri bulunduğu.
+- **Ölçek:** Eski güncel ilçe kimlik iddiası; yerleşim düzeyinde dil ve idari eşleştirme.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Alaköy ve Kasımoğlu’ndaki Küresin varlığına dair kayıt bulunur. Bu yerleşim kayıtları ilçenin etnik çoğunluğunu hesaplamaya izin vermez. [Hami Akman, s. 65, Van Küresin yerleşimleri, Alaköy ve Kasımoğlu](https://dergipark.org.tr/tr/download/article-file/3190995#page=3) · [Tuşba Kaymakamlığı, Mahalle listesi, Alaköy ve Kasımoğlu](https://www.tusba.gov.tr/mahallelerimiz)
+
+[Yerel bulgular ve kaynakları](iller/65.md)
+
+## Van / Çaldıran
+
+- **Arşiv iddiası:** Kürt çoğunluğu ve ilçenin doğusunda Küresin/Azeri köyleri olduğu.
+- **Ölçek:** Eski ilçe kimlik oranı ve konum iddiası; iki ayrı dil kaynağı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Çaldıran Kurmancî ağzı ile üç Küresin yerleşimi ayrı araştırmalarda belgelenir. Bu çalışmalar ilçenin tamamında çoğunluk, grup payı veya yerleşimlerin tek kimlikten oluştuğunu ölçmez. [Çetin Taş, Özet ve yöntem, YÖK Tez No 443624](https://tezara.org/theses/443624) · [Hami Akman, s. 65, Van Küresin yerleşimleri, Güngüren, Kilimli ve Umuttepe](https://dergipark.org.tr/tr/download/article-file/3190995#page=3)
+
+[Yerel bulgular ve kaynakları](iller/65.md)
+
+## Karaman / Ermenek
+
+- **Arşiv iddiası:** Ermenek’in tamamen yerli Yörük ve Türkmen yerleşimlerinden oluştuğu.
+- **Ölçek:** Güncel ilçe yerleşimlerinin topluluk kimliği.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Taşeli ağız tasnifi Ermenek’te kaydedilmiş konuşma örneklerini sınıflandırır. Bölge sınırı ve örneklem, ilçenin bütün yerleşimlerinin kimliğini ölçmez. [H. Ömer Karpuz ve İdris Nebi Uysal, s. 12–13, Taşeli ağız bölgesi ve Ermenek](https://dergipark.org.tr/en/download/article-file/258476#page=12)
+
+[Yerel bulgular ve kaynakları](iller/70.md)
 
 ## Batman / Kozluk
 
@@ -356,6 +484,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 [Yerel bulgular ve kaynakları](iller/76.md)
 
+## Karabük / Karabük
+
+- **Arşiv iddiası:** Karabük kent nüfusunun ağırlıkla Batı Karadeniz ve çevre illerden göçen Türklerden oluştuğu.
+- **Ölçek:** Bugünkü kent veya ilçe nüfusu ve etnik kimlik.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. 1944 fabrika kaydı işçilerin doğum bölgelerini verir. Bu kayıt günümüz kent nüfusunun etnik kimliğini veya eski nottaki çoğunluk iddiasını ölçmez. [Karabük Belediyesi, Karabük’ün Sosyal Yapısı, 1944 Demir-Çelik çalışanlarının doğum bölgeleri](https://www.karabuk.bel.tr/icerik.asp?i_id=40)
+
+[Yerel bulgular ve kaynakları](iller/78.md)
+
 ## Kilis / Musabeyli
 
 - **Arşiv iddiası:** Kürt köylerinin kırsalın yaklaşık onda birini oluşturduğu.
@@ -382,16 +518,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 ## Sonraki inceleme kuyruğu
 
-211 kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.
+194 kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.
 
 | İl | İlçe | Mevcut yerel bulgu |
 | --- | --- | ---: |
-| [Adana](iller/01.md) | Pozantı | 0 |
-| [Adana](iller/01.md) | İmamoğlu | 0 |
+| [Adana](iller/01.md) | Pozantı | 1 |
 | [Adana](iller/01.md) | Kozan | 1 |
-| [Adana](iller/01.md) | Feke | 0 |
+| [Adana](iller/01.md) | Feke | 1 |
 | [Adana](iller/01.md) | Saimbeyli | 1 |
-| [Adana](iller/01.md) | Aladağ | 0 |
 | [Adıyaman](iller/02.md) | Gölbaşı | 1 |
 | [Adıyaman](iller/02.md) | Adıyaman | 1 |
 | [Adıyaman](iller/02.md) | Kahta | 1 |
@@ -399,13 +533,9 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Adıyaman](iller/02.md) | Tut | 1 |
 | [Adıyaman](iller/02.md) | Çelikhan | 1 |
 | [Adıyaman](iller/02.md) | Samsat | 0 |
-| [Ağrı](iller/04.md) | Hamur | 0 |
-| [Ağrı](iller/04.md) | Ağrı | 0 |
-| [Ağrı](iller/04.md) | Patnos | 0 |
-| [Ağrı](iller/04.md) | Eleşkirt | 0 |
-| [Ağrı](iller/04.md) | Doğubayazıt | 0 |
-| [Ağrı](iller/04.md) | Taşlıçay | 0 |
-| [Ağrı](iller/04.md) | Diyadin | 0 |
+| [Ağrı](iller/04.md) | Ağrı | 2 |
+| [Ağrı](iller/04.md) | Eleşkirt | 2 |
+| [Ağrı](iller/04.md) | Diyadin | 2 |
 | [Amasya](iller/05.md) | Göynücek | 0 |
 | [Ankara](iller/06.md) | Kalecik | 2 |
 | [Antalya](iller/07.md) | Manavgat | 1 |
@@ -479,7 +609,6 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Hatay](iller/31.md) | Payas | 1 |
 | [Hatay](iller/31.md) | Kırıkhan | 2 |
 | [Hatay](iller/31.md) | Samandağ | 5 |
-| [Hatay](iller/31.md) | Dörtyol | 0 |
 | [Hatay](iller/31.md) | Erzin | 1 |
 | [Hatay](iller/31.md) | Belen | 1 |
 | [Hatay](iller/31.md) | Defne | 1 |
@@ -487,9 +616,7 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Isparta](iller/32.md) | Isparta | 1 |
 | [Isparta](iller/32.md) | Şarkikaraağaç | 1 |
 | [Mersin](iller/33.md) | Mut | 1 |
-| [Kars](iller/36.md) | Selim | 0 |
-| [Kars](iller/36.md) | Digor | 0 |
-| [Kars](iller/36.md) | Akyaka | 0 |
+| [Kars](iller/36.md) | Digor | 2 |
 | [Kastamonu](iller/37.md) | Kastamonu | 1 |
 | [Kastamonu](iller/37.md) | Araç | 1 |
 | [Kayseri](iller/38.md) | Develi | 1 |
@@ -514,10 +641,7 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Mardin](iller/47.md) | Dargeçit | 2 |
 | [Mardin](iller/47.md) | Mazıdağı | 2 |
 | [Muğla](iller/48.md) | Menteşe | 0 |
-| [Muş](iller/49.md) | Bulanık | 0 |
-| [Muş](iller/49.md) | Korkut | 0 |
-| [Muş](iller/49.md) | Malazgirt | 0 |
-| [Muş](iller/49.md) | Muş | 0 |
+| [Muş](iller/49.md) | Muş | 2 |
 | [Nevşehir](iller/50.md) | Nevşehir | 1 |
 | [Niğde](iller/51.md) | Ulukışla | 1 |
 | [Niğde](iller/51.md) | Niğde | 1 |
@@ -527,7 +651,6 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Rize](iller/53.md) | Pazar | 1 |
 | [Rize](iller/53.md) | Ardeşen | 1 |
 | [Rize](iller/53.md) | Hemşin | 1 |
-| [Sakarya](iller/54.md) | Kaynarca | 0 |
 | [Siirt](iller/56.md) | Tillo | 1 |
 | [Siirt](iller/56.md) | Baykan | 1 |
 | [Siirt](iller/56.md) | Pervari | 1 |
@@ -557,13 +680,11 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Şanlıurfa](iller/63.md) | Bozova | 0 |
 | [Şanlıurfa](iller/63.md) | Birecik | 1 |
 | [Uşak](iller/64.md) | Uşak | 0 |
-| [Van](iller/65.md) | Muradiye | 0 |
+| [Van](iller/65.md) | Muradiye | 1 |
 | [Van](iller/65.md) | Erciş | 3 |
 | [Van](iller/65.md) | Çatak | 1 |
-| [Van](iller/65.md) | Tuşba | 0 |
 | [Van](iller/65.md) | Gevaş | 2 |
 | [Van](iller/65.md) | Başkale | 1 |
-| [Van](iller/65.md) | Çaldıran | 0 |
 | [Van](iller/65.md) | Gürpınar | 1 |
 | [Van](iller/65.md) | Özalp | 1 |
 | [Van](iller/65.md) | Bahçesaray | 1 |
@@ -574,7 +695,6 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Bayburt](iller/69.md) | Bayburt | 0 |
 | [Bayburt](iller/69.md) | Demirözü | 0 |
 | [Bayburt](iller/69.md) | Aydıntepe | 0 |
-| [Karaman](iller/70.md) | Ermenek | 0 |
 | [Kırıkkale](iller/71.md) | Sulakyurt | 0 |
 | [Batman](iller/72.md) | Beşiri | 1 |
 | [Batman](iller/72.md) | Batman | 1 |
@@ -588,11 +708,10 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Bartın](iller/74.md) | Bartın | 1 |
 | [Ardahan](iller/75.md) | Çıldır | 1 |
 | [Ardahan](iller/75.md) | Hanak | 1 |
-| [Ardahan](iller/75.md) | Ardahan | 0 |
+| [Ardahan](iller/75.md) | Ardahan | 1 |
 | [Iğdır](iller/76.md) | Iğdır | 1 |
 | [Iğdır](iller/76.md) | Karakoyunlu | 1 |
 | [Karabük](iller/78.md) | Safranbolu | 1 |
-| [Karabük](iller/78.md) | Karabük | 0 |
 | [Kilis](iller/79.md) | Polateli | 1 |
 | [Kilis](iller/79.md) | Kilis | 1 |
 | [Osmaniye](iller/80.md) | Osmaniye | 1 |

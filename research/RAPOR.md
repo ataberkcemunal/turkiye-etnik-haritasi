@@ -2,6 +2,8 @@
 
 6 Aralık 2026 · Karşılaştırma tabanı `788d874`
 
+**Altıncı tur.** Batı Karadeniz, Marmara, Doğu Anadolu ve Akdeniz’de yerel kayıtlar genişletildi. Sınır karşılaştırmasında düşük yakınlık çıkan bazı ilçelerin kuruluş belgeleri incelendi. [Altıncı tur raporu](ALTINCI-TUR.md).
+
 **Beşinci tur.** Yerel kayıtlar genişletildi. 1965 sayımının özgün tablosundan Afyonkarahisar, Artvin, Tokat ve Tunceli satırları doğrulandı. [Beşinci tur raporu](BESINCI-TUR.md).
 
 **Dördüncü tur.** O turdaki kapsam, yerel kaynak eklenen ilçeler ve eski iddia denetimleri [dördüncü tur raporunda](DORDUNCU-TUR.md).
@@ -30,6 +32,7 @@
 
 | Yer veya veri | Önceki sürümden fark | Gerekçe ve kaynak |
 | --- | --- | --- |
+| Antalya / İbradı | “İbradi” yazımı harita, arama ve araştırma dizininde “İbradı” olarak düzeltildi. | Kaymakamlığın resmî ilçe ve mahalle adlandırması. [İbradı Kaymakamlığı](https://www.ibradi.gov.tr/mahallerimiz) |
 | Kırıkkale / Karakeçili | “Karakeçeli” yazımı düzeltildi. Veri üretim girdisi, arama ve üretilmiş harita adı güncellendi. | 973 ilçe adı derlemesinde bulunan tek eşleşmeme, Valiliğin kullandığı resmî adla çözüldü. [Kırıkkale Valiliği](https://www.kirikkale.gov.tr/karakecili) · [İdari ad derlemesi](https://github.com/sabrigunes/turkey-administrative-units-dataset) |
 | Şırnak / Silopi | Herbol için eski Boğazören eşleştirmesi kaldırıldı. Tarihsel Keldani kaydında Herbol Aksu ile ilişkilendirildi. | Ertaş’ın yerleşim araştırmasında karşılaştırılan adlar. [Makale](https://isamveri.org/pdfdrg/D295406/2021/2021_ERTASK.pdf#page=10) |
 | Tokat ve Tunceli | Eski dil sayıları toplam nüfusu aşıyordu. Tarihsel tablonun kaynaklı payları ve karşılaştırma notu eklendi. | İki ilin satırları beşinci turda özgün cilt üzerinden doğrulandı. [DİE Yayın No. 568, Tablo 19, basılı s. 186–187](https://kutuphane.tuik.gov.tr/pdf/0015257.pdf#page=202) |

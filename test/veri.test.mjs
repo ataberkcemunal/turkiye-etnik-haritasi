@@ -39,10 +39,10 @@ test('ilçe adları: her ilin tek merkezi, il içinde tekrar yok, İngilizce/eks
     assert.equal(new Set(list.map((x) => x.n)).size, list.length, `${p.name} yinelenen ilçe`);
   }
   const names = new Set(d.map((x) => `${x.p}/${x.n}`));
-  for (const bad of ['Prince Islands', 'Imbros', 'Merkez', 'Giresun District', 'Ayvacik', 'Karakeçeli']) {
+  for (const bad of ['Prince Islands', 'Imbros', 'Merkez', 'Giresun District', 'Ayvacik', 'Karakeçeli', 'İbradi']) {
     assert.ok(![...names].some((n) => n.endsWith('/' + bad)), bad);
   }
-  for (const good of ['İstanbul/Adalar', 'İstanbul/Kadıköy', 'Çanakkale/Gökçeada', 'Adana/Yumurtalık', 'Balıkesir/Marmara', 'Giresun/Doğankent', 'Kırıkkale/Karakeçili']) {
+  for (const good of ['İstanbul/Adalar', 'İstanbul/Kadıköy', 'Çanakkale/Gökçeada', 'Adana/Yumurtalık', 'Balıkesir/Marmara', 'Giresun/Doğankent', 'Kırıkkale/Karakeçili', 'Antalya/İbradı']) {
     assert.ok(names.has(good), good);
   }
 });
