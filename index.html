@@ -15,14 +15,14 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=20261206-sade" />
+  <link rel="stylesheet" href="css/styles.css?v=20261206-altbilgi" />
   <script defer src="js/generated/harita.js?v=20261206-sinir"></script>
   <script defer src="js/generated/raster.js?v=20261205-topo2"></script>
   <script defer src="js/generated/istatistik.js?v=20261205-topo2"></script>
   <script defer src="js/data.js?v=20261206-sade"></script>
   <script defer src="js/generated/arastirma.js?v=20261206-yedinci-tur"></script>
   <script defer src="js/mapEngine.js?v=20261206-sade"></script>
-  <script defer src="js/app.js?v=20261206-sade"></script>
+  <script defer src="js/app.js?v=20261206-altbilgi"></script>
 </head>
 <body>
   <!-- Üst Başlık / Masthead -->
@@ -116,26 +116,15 @@
       <div class="rail-footer">
         <div class="rail-footer-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span>Yüzdeler haritada boyanan <strong>eşit alanlı yüzeyin</strong> (km²) payıdır; <strong>nüfus oranı değildir</strong>.</span>
+          <span>Yüzdeler alan payıdır, <strong>nüfus oranı değildir</strong>.</span>
         </div>
-        <div class="rail-source" aria-label="Kaynak özeti">
-          <div class="rail-source-row">
-            <span class="rail-source-label">Harita:</span>
-            <span><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny / Wikimedia Commons</a> <span class="nowrap">(<a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)</span></span>
-          </div>
-          <div class="rail-source-row">
-            <span class="rail-source-label">Araştırma:</span>
-            <span><time id="researchDate" datetime="2026-12-06"></time></span>
-          </div>
-          <div class="rail-source-row rail-source-foot">
-            <span><span class="rail-source-label">Altlık:</span> <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a> · <a class="source-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap katkıcıları</a> · <a class="source-link" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span>
-            <button type="button" class="source-more-btn" id="btnOpenSourcesModal">Tüm kaynaklar →</button>
-          </div>
-          <div class="rail-source-row">
-            <span class="rail-source-label">GitHub:</span>
-            <a class="source-link" href="https://github.com/ataberkcemunal/turkiye-etnik-haritasi" target="_blank" rel="noopener noreferrer">ataberkcemunal/turkiye-etnik-haritasi</a>
-          </div>
-        </div>
+        <p class="rail-source" aria-label="Kaynaklar">
+          <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny / Wikimedia Commons</a>
+          <span class="nowrap">(<a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)</span><br />
+          <a class="source-link nowrap" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a> ·
+          <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a> ·
+          <button type="button" class="source-more-btn" id="btnOpenSourcesModal">Tüm kaynaklar →</button>
+        </p>
       </div>
     </aside>
 
