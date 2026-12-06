@@ -51,6 +51,10 @@ node --test
 
 İnceleme araçları: `tools/review-sheet.mjs` (aday bileşen listesi) ve `tools/inceleme-paftasi.py` (8x pafta).
 
+Logo: `node tools/build-logo.mjs` siluetini haritanın kara sınırından üretir ve `assets/logo.svg`, `assets/favicon.svg`,
+`assets/og-image.svg` dosyalarını ve `index.html` başlığındaki amblemi yazar. PNG'ler (`apple-touch-icon.png` 180 px,
+`favicon-32.png`, `og-image.png` 1200×630) bu SVG'lerin tarayıcıda çizilmiş kopyalarıdır; SVG değişirse yeniden çevrilmelidir.
+
 ## Bilinen sınırlamalar
 
 - **Harita kaynağı:** Boyalı alan tek bir görselden ölçülür. Bir rengin kapsamı görselin sınıflandırmasını izler. Ayrı topluluk profillerinde literatür ve kimlik konusundaki farklı sınıflandırmalar ele alınır.
@@ -68,6 +72,7 @@ node --test
   `data/renk-paleti.json`, `data/manuel-inceleme.json`, `data/uretilen-ozet.json`) ve kaynak görsel aynı lisansla,
   **CC BY-SA 4.0** altında paylaşılır.
 - İl ve ilçe sınırları: [geoBoundaries TUR ADM2 arşiv teslimi](https://github.com/wmgeolab/geoBoundaries/tree/9469f09/releaseData/gbOpen/TUR/ADM2) ile eşleşen 973 şekil adı. Arşiv metadatası kaynak olarak OpenStreetMap ve OSM Boundaries’i, lisans olarak ODbL 1.0’ı bildirir. Topolojik olarak sadeleştirilmiştir. [© OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright).
+- Logo ve favicon: Türkiye silueti yukarıdaki geoBoundaries/OSM kökenli kara sınırından sadeleştirilmiştir; mozaik yamaları ve renkleri hiçbir bölgeyi ya da grubu temsil etmez.
 - Komşu ülke kıyıları, uluslararası sınır çizgileri ve göl/baraj poligonları: [Natural Earth 10m](https://www.naturalearthdata.com/) (Public Domain / CC0).
 - Sayım, saha ve arşiv çalışmalarının listesi [kaynakçada](research/KAYNAKLAR.md) yer alır. Bulguya özel sayfa, satır veya bölüm bilgileri [il raporlarında ve ilçelerin ayrı kayıtlarında](research/README.md) ve [topluluk profillerindedir](research/TOPLULUKLAR.md).
 
@@ -75,6 +80,7 @@ node --test
 
 ```
 index.html, css/styles.css
+assets/               logo, favicon ve paylaşım görseli (tools/build-logo.mjs)
 js/data.js            Kaynak harita kategorileri ve renkler
 js/etnografya.js      Önceki il ve ilçe kayıtları. Karşılaştırma arşivi, arayüze yüklenmez.
 js/mapEngine.js       Canvas harita motoru
