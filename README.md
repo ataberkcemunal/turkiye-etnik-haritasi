@@ -2,6 +2,8 @@
 
 🌐 **Canlı sürüm (GitHub Pages):** https://ataberkcemunal.github.io/turkiye-etnik-haritasi/
 
+Hazırlayan: **Ataberk Cem Ünal** ([@ataberkcemunal](https://github.com/ataberkcemunal))
+
 Wikimedia Commons'taki **“Türkiye Etnik Haritası (kütüğe göre)”** görselinin ([Chepny, 2021, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)), 81 il ve 973 ilçe
 sınırıyla eşleştirilmiş, eşit alanlı (km²) ölçümlerle incelenebilen etkileşimli sürümü. Bağımlılık ve derleme
 adımı gerektirmeyen statik bir sayfadır.
