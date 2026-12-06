@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Türkiye Etnik Haritası — etkileşimli atlas</title>
   <meta name="description" content="Wikimedia Commons’taki “Türkiye Etnik Haritası (kütüğe göre)” görselinin il ve ilçe sınırlarıyla eşleştirilmiş, eşit alanlı ölçümlerle incelenebilen etkileşimli sürümü." />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="light" />
   <link rel="icon" href="assets/favicon-32.png?v=20261206-karo" sizes="32x32" type="image/png" />
   <link rel="icon" href="assets/favicon.svg?v=20261206-karo" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261206-karo" />
-  <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0E1217" media="(prefers-color-scheme: dark)" />
+  <meta id="themeColor" name="theme-color" content="#F4EFE6" data-light="#F4EFE6" data-dark="#0E1217" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:title" content="Türkiye Etnik Haritası — etkileşimli atlas" />
@@ -22,22 +21,24 @@
   <meta property="og:image:alt" content="Kırmızı karo içinde beyaz Türkiye silueti ve “Türkiye Etnik Haritası” yazısı" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
-    // Tema, ilk boyamadan önce uygulanır (kayıtlı tercih, yoksa sistem teması)
+    // Açık tema varsayılandır. Kayıtlı koyu temayı ilk boyamadan önce uygula.
     (function () {
-      var t = null;
-      try { t = localStorage.getItem('atlas_theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
+      try {
+        if (localStorage.getItem('atlas_theme') !== 'dark') return;
+        document.documentElement.dataset.theme = 'dark';
+        const themeColor = document.getElementById('themeColor');
+        themeColor.content = themeColor.dataset.dark;
+      } catch (_) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=20261207-hazirlayan" />
+  <link rel="stylesheet" href="css/styles.css?v=20261207-acik-tema" />
   <script defer src="js/generated/harita.js?v=20261206-sinir"></script>
   <script defer src="js/generated/raster.js?v=20261205-topo2"></script>
   <script defer src="js/generated/istatistik.js?v=20261205-topo2"></script>
   <script defer src="js/data.js?v=20261206-sade"></script>
   <script defer src="js/generated/arastirma.js?v=20261206-yedinci-tur"></script>
-  <script defer src="js/mapEngine.js?v=20261206-minilejant"></script>
-  <script defer src="js/app.js?v=20261207-modal3"></script>
+  <script defer src="js/mapEngine.js?v=20261207-merkez-etiketleri"></script>
+  <script defer src="js/app.js?v=20261207-araclar"></script>
 </head>
 <body>
   <!-- Üst Başlık / Masthead -->
@@ -81,7 +82,7 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
         <span>Veri &amp; Yöntem</span>
       </button>
-      <button type="button" class="tool-btn" id="btnExportPng" title="Lejantlı görünümü PNG olarak indir">
+      <button type="button" class="tool-btn" id="btnExportPng" title="Seçili yeri veya harita görünümünü PNG olarak indir">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span class="hide-md">PNG</span>
       </button>
@@ -116,7 +117,7 @@
       </div>
 
       <p class="rail-hint">
-        Bir gruba <strong>tıklayarak</strong> haritada ayırın; birden fazla grup seçerek karşılaştırın. Haritada bir ilçeye tıklayınca o ilçenin dağılımı açılır.
+        Bir gruba <strong>tıklayarak</strong> haritada ayırın; birden fazla grup seçerek karşılaştırın. Dağılımı görmek için haritada önce ili, ardından ilçeyi seçin.
       </p>
 
       <!-- 15 Etnik Grup Listesi -->
@@ -140,7 +141,7 @@
 
     <!-- Etkileşimli Harita Sahnesi -->
     <section class="map-stage" id="mapStage" aria-label="Etkileşimli Türkiye Etnik Haritası">
-      <canvas id="mapCanvas" tabindex="0" role="img" aria-label="Türkiye etnik haritası. Ok tuşlarıyla kaydırın, + ve - ile yakınlaştırın, Enter ile ortadaki ilçeyi seçin. Aynı bilgiler arama kutusu, lejant ve Veri ve Yöntem tablosuyla da erişilebilir."></canvas>
+      <canvas id="mapCanvas" tabindex="0" role="img" aria-label="Türkiye etnik haritası. Ok tuşlarıyla kaydırın, + ve - ile yakınlaştırın, Enter ile ortadaki ili veya ilçeyi seçin. Aynı bilgiler arama kutusu, lejant ve Veri ve Yöntem tablosuyla da erişilebilir."></canvas>
 
       <!-- Üst Sol Aktif Filtre Çipleri -->
       <div class="active-filters-bar hidden" id="activeFiltersBar">
@@ -163,9 +164,6 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
         </button>
         <div class="ctrl-divider"></div>
-        <button type="button" class="map-ctrl-btn" id="btnTogglePins" title="81 İl İşaretçilerini Göster / Gizle (P)" aria-pressed="false" aria-label="İl işaretçileri">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </button>
         <button type="button" class="map-ctrl-btn" id="btnLayers" title="Harita katmanları" aria-expanded="false" aria-controls="layersPopover" aria-label="Harita katmanları">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
         </button>
@@ -182,8 +180,8 @@
           <span>İl Sınırları (81 İl)</span>
         </label>
         <label class="layer-toggle">
-          <input type="checkbox" data-layer="districts" checked />
-          <span>İlçe Sınırları (973 İlçe)</span>
+          <input type="checkbox" data-layer="districts" />
+          <span>Tüm ilçe sınırlarını her zaman göster</span>
         </label>
         <label class="layer-toggle">
           <input type="checkbox" data-layer="graticule" checked />

@@ -320,3 +320,91 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 
 - Arama kutusundaki örnekler "62, Lazlar, Midyat" → "33, Türkler, İskenderun" (üçü de azınlık odaklıydı; aynı üç
   arama türü — plaka, grup, ilçe — daha tarafsız örneklerle). Üçü de sonuç veriyor; 375 px'te sığıyor (292/295 px).
+
+## 2026-12-07 — Harita dışına tıklayınca seçim kalkar
+
+- Türkiye dışına (deniz, komşu ülke) tıklama artık il/ilçe seçimini kaldırıyor ve bilgi panelini kapatıyor
+  (`onMapClick`, `districtIndex < 0`). Lejanttan seçilen grup filtreleri korunur; sürükleme seçimi etkilemez.
+- Denendi: Kulu seç → denize tıkla (seçim ve panel kalktı); Kürtler + Kulu → denize tıkla (Kürtler kaldı);
+  Kulu seçiliyken denizden sürükleme (seçim kaldı). Konsolda hata yok.
+
+## 2026-12-07 — İl ve ilçe sınırları aşamalı açılıyor
+
+- Türkiye görünümünde il sınırları ve sığan il adları gösterilir. İl seçimi yakınlaşıp yalnızca o ilin ilçe
+  sınırlarını ve sığan ilçe adlarını açar. Seçili ildeki bir sonraki tıklama ilçeyi seçer. Arama doğrudan ilçeye gider.
+- Elle 2,5 kat yakınlaşınca tüm ilçe sınırları açılır. Katmanlar menüsü bunları her yakınlıkta gösterme seçeneği
+  sunar. Türkiye dışına tıklama paneli kapatıp ülke görünümüne döner ve grup filtrelerini korur.
+- Mobilde il ve ilçe paneli haritanın altında açılır. Kompakt lejant panel açıkken gizlenir ve tam lejanta menüden
+  erişilir. İl adları ve işaretleri çakışmayı azaltmak için öncelik sırasıyla birlikte yerleştirilir.
+- Doğrulama: `node --test` 18/18. Chrome'da `file://` ile 1280 px masaüstü ve 375 px dokunmatik görünümde
+  Konya → Çumra → Karaman, harita dışına tıklama, İskenderun araması, elle yakınlaştırma, katman anahtarı ve
+  PNG indirme denendi. Masaüstünde sürükleme ve grup filtresinin korunması da doğrulandı. Konsolda hata yok.
+- Açık sorun: Test edilen akışlarda açık sorun bulunmadı. Sonraki adım: dal yerelde incelenebilir.
+
+## 2026-12-07 — Seçili yerin PNG çıktısı ve göl yüzeyleri
+
+- İl veya ilçe seçiliyken PNG seçimin tam sınırını kadraja alır ve etnik renkleri o yerde gösterir. Lejant seçili
+  yerin boyalı kara alanı paylarını ve km² değerlerini kullanır. Genel PNG indirmesi ekrandaki kadrajı kullanır.
+- Seçili yerin araştırma bulguları, kaynak konumları ve adresleri PNG'ye eklenir. İlgili ilde 1965 anadil verileri
+  ve ilgili ilçede önceki notun denetimi de yer alır.
+- Panelde poligonun toplamı “idari alan” olarak etiketlendi. Üzerine gelme ve seçim çizgileri altlıkta çizilen
+  göl yüzeylerinden kırpılır. Alan yüzdelerinin mevcut göl/baraj maskesi korundu.
+- Doğrulama: `node --test` 18/18. Chrome'da masaüstü ve 375 px mobilde Türkiye, Van, İskenderun, Konak ve
+  Samandağ PNG'leri indirildi. Kadraj, lejant rakamları, kaynak ve lisans metinleri ile il/ilçe seçim akışı doğrulandı.
+- Açık sorun: Göl maskesinin ayrıntısı altlık verisiyle sınırlı. Sonraki adım: PNG örnekleri yerelde incelenebilir.
+
+## 2026-12-07 — Açık tema varsayılan
+
+- Kayıtlı tercih yoksa atlas açık temada başlar. Üst çubuktan seçilen tema kaydedilir, tarayıcı arayüzünün renk
+  bilgisi ve yerleşik kontroller de seçili temayı izler.
+- Doğrulama: `node --test` 18/18. Chrome'da 1280 px masaüstü ve 375 px dokunmatik görünümde koyu sistemle
+  ilk açılış, tema geçişleri ve sayfa yenilendikten sonra kayıtlı tercihler denendi.
+- Açık sorun: Test edilen akışlarda açık sorun bulunmadı. Sonraki adım: değişiklik yerelde incelenebilir.
+
+## 2026-12-07 — Göl ve baraj kıyıları belirginleştirildi
+
+- Su kıyı çizgisi her iki temada 1 piksele çıkarıldı. Açık temada koyu mavi-gri, koyu temada daha belirgin
+  mavi-gri kullanıldı. Kıyı çizgisi il sınırından daha ince kalır.
+- Doğrulama: `node --test` 18/18. Van Gölü çevresi Chrome'da 1280 px açık ve 375 px koyu temada
+  kontrol edildi. Her iki temada PNG çıktısı da doğrulandı.
+- Açık sorun: Test edilen görünümlerde açık sorun bulunmadı. Sonraki adım: kıyı çizgisi yerelde incelenebilir.
+
+## 2026-12-07 — Kara alanı vurgusu ve sade su katmanı
+
+- Seçili il veya ilçe kendi renklerini korur. Ekranda çevredeki kara soldurularak seçim gösterilir. Önceki
+  kalın seçim çizgisi kaldırıldı. Kıyılar ve normal idari çizgiler kendi stilleriyle çizilir.
+- Deniz ve göl adları harita ile PNG çıktısından kaldırıldı. Su geometrisi, idari veri ve yüzdeler korunur.
+- Doğrulama: `node --test` 18/18. Chrome'da 1280 px açık ve 375 px koyu temada Türkiye, Van ve Erciş
+  görünümleri ile Van PNG'si kontrol edildi. Su yüzeyinin rengi ve ilçe adları doğrulandı.
+- Açık sorun: Test edilen akışlarda açık sorun bulunmadı. Sonraki adım: yeni görünüm yerelde incelenebilir.
+
+## 2026-12-07 — İl işaretçileri düğmesi kaldırıldı
+
+- Düğme harita araç çubuğundan kaldırıldı. İl işaretçileri `P` kısayoluyla açılıp kapanabiliyor.
+- Doğrulama: `node --test` 18/18. Chrome'da 1280 px masaüstü ve 375 px mobil görünümde araç çubuğu,
+  kısayol ve il/ilçe seçim akışı kontrol edildi.
+- Açık sorun: Test edilen akışlarda açık sorun bulunmadı. Sonraki adım: araç çubuğu yerelde incelenebilir.
+
+## 2026-12-07 — İl ve ilçe etiketleri ayrıştırıldı
+
+- Haritada ve PNG'de il adları Türkçe büyük harflerle ve kalın yazılır. İlçe adları normal yazımda ve daha
+  ince bir konturla gösterilir. Seçili yerin koyu etiketi için çakışma hesabında yer ayrılır.
+- Doğrulama: `node --test` 18/18. Chrome'da 1280 px açık ve 375 px koyu temada Konya ve komşu il etiketleri,
+  Çumra seçimi ve PNG indirme akışı denendi.
+- Açık sorun: Test edilen akışlarda açık sorun bulunmadı. Sonraki adım: etiket ayrımı yerelde incelenebilir.
+
+## 2026-12-07 — Türkiye dışındaki göller geri plana alındı
+
+- Komşu ülkelerdeki göllerin dolgusu kara zeminine yaklaştırıldı ve kıyı çizgileri inceltildi. Türkiye'deki
+  göllerin çizim stili korundu.
+- Doğrulama: `node --test` 18/18. Yerel Chrome'da 1280 px açık ve 375 px koyu temada, ekranda ve Van PNG'sinde
+  Türkiye içi ve dışı göllerin ayrı stillerle çizildiği doğrulandı.
+- Açık sorun: Test edilen görünümlerde açık sorun bulunmadı. Sonraki adım: yeni tonlar yerelde incelenebilir.
+
+## 2026-12-07 — Merkez ilçe adları ve plakasız harita etiketleri
+
+- Seçili il etiketi yalnızca büyük harfli il adını gösterir. Aynı adlı merkez ilçe “Bilecik Merkez”
+  biçiminde, diğer ilçeler kendi adıyla etiketlenir. Plaka il bilgi panelinde ve plaka aramasında kullanılır.
+- Doğrulama: `node --test` 18/18. Chrome'da 1280 px masaüstü ve 375 px mobilde 11 ile Bilecik araması,
+  Bilecik Merkez ve Çumra seçimi ile PNG çıktısı kontrol edildi.
+- Açık sorun: Test edilen akışlarda açık sorun bulunmadı. Sonraki adım: etiketler yerelde incelenebilir.
