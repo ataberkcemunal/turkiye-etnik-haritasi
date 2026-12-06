@@ -1,0 +1,91 @@
+{
+  "Afyonkarahisar": {
+    "pdfPage": 200,
+    "total": 502248,
+    "counts": {
+      "Türkçe": 499461,
+      "Acemce": 13,
+      "Arapça": 19,
+      "Arnavutça": 2,
+      "Boşnakça": 14,
+      "Çerkesçe": 2169,
+      "Gürcüce": 2,
+      "Kürtçe": 125,
+      "Lazca": 1,
+      "Pomakça": 16,
+      "Zazaca": 1,
+      "Ermenice": 2,
+      "Yahudice (sayım terimi)": 1,
+      "Rumca": 169,
+      "Almanca": 11,
+      "İngilizce": 8,
+      "Fransızca": 2,
+      "Bulgarca": 7,
+      "Rusça": 2,
+      "Sırpça": 2,
+      "Diğer": 221
+    }
+  },
+  "Artvin": {
+    "pdfPage": 200,
+    "total": 210065,
+    "counts": {
+      "Türkçe": 190183,
+      "Abazaca": 18,
+      "Arapça": 4,
+      "Arnavutça": 1,
+      "Boşnakça": 1,
+      "Gürcüce": 7698,
+      "Kürtçe": 46,
+      "Lazca": 12090,
+      "Pomakça": 1,
+      "Ermenice": 1,
+      "Rumca": 4,
+      "Almanca": 8,
+      "İngilizce": 6,
+      "Rusça": 2,
+      "Diğer": 2
+    }
+  },
+  "Tokat": {
+    "pdfPage": 202,
+    "total": 495352,
+    "counts": {
+      "Türkçe": 483948,
+      "Abazaca": 13,
+      "Acemce": 15,
+      "Arapça": 7,
+      "Arnavutça": 964,
+      "Çerkesçe": 5934,
+      "Gürcüce": 412,
+      "Kürtçe": 3974,
+      "Lazca": 2,
+      "Ermenice": 45,
+      "Almanca": 16,
+      "İngilizce": 3,
+      "Rusça": 2,
+      "Diğer": 17
+    }
+  },
+  "Tunceli": {
+    "pdfPage": 202,
+    "total": 154175,
+    "counts": {
+      "Türkçe": 120553,
+      "Abazaca": 4,
+      "Acemce": 31,
+      "Arapça": 20,
+      "Arnavutça": 8,
+      "Boşnakça": 10,
+      "Çerkesçe": 28,
+      "Kürtçe": 33431,
+      "Kırdaşça": 12,
+      "Pomakça": 18,
+      "Zazaca": 7,
+      "Ermenice": 4,
+      "Almanca": 17,
+      "İngilizce": 20,
+      "Sırpça": 12
+    }
+  }
+}

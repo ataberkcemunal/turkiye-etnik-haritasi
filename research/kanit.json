@@ -69,9 +69,9 @@
       "author": "Devlet İstatistik Enstitüsü",
       "title": "24 Ekim 1965 Genel Nüfus Sayımı. Nüfusun Sosyal ve Ekonomik Nitelikleri (Yayın No. 568)",
       "year": 1969,
-      "url": "https://ci.nii.ac.jp/ncid/BA27291349",
+      "url": "https://kutuphane.tuik.gov.tr/pdf/0015257.pdf",
       "accessed": "2026-12-06",
-      "kind": "Birincil yayının katalog kaydı. Cildin tamamına erişilmedi."
+      "kind": "Birincil yayın, TÜİK kütüphanesindeki taranmış cilt"
     },
     {
       "id": "hgm",
@@ -3295,6 +3295,766 @@
       "kind": "akademik makale",
       "accessed": "2026-12-06",
       "tur": 4
+    },
+    {
+      "id": "r5-yurekturk-afyon",
+      "author": "Gülden Yürektürk",
+      "title": "Türk–Yunan Nüfus Mübadelesi Sürecinde Tasfiye Talepnameleri’ne Göre Afyonkarahisar’a Yerleştirilen Mübadiller",
+      "year": 2019,
+      "url": "https://www.afyon.bel.tr/upload/tr/dosya/icerikyonetimi/669/04112019153534-2.pdf",
+      "kind": "Sempozyum bildirisi, Cumhuriyet Arşivi tasfiye talepnameleri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-polat-ermeni-afyon",
+      "author": "Zelkif Polat",
+      "title": "Tanzimat’tan Cumhuriyet’e Afyonkarahisar’da Ermeniler (1839–1923)",
+      "year": 2011,
+      "url": "https://acikerisim.aku.edu.tr/bitstreams/ba8d5e21-95a7-49b4-bb76-cc620d1f5f08/download",
+      "kind": "Doktora tezi, Osmanlı nüfus kayıtları ve mahkeme sicilleri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-boz-afyon",
+      "author": "Erdoğan Boz",
+      "title": "Afyonkarahisar İli Ağızları, Türkiye Türkçesi Ağızlarından Seçmeler",
+      "year": 2022,
+      "url": "https://www.academia.edu/98720431/Afyonkarahisar_%C4%B0li_A%C4%9F%C4%B1zlar%C4%B1_TDK",
+      "kind": "TDK kitap bölümü, konuşma derlemleri ve ağız karşılaştırması",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-yilmaz-ihsaniye",
+      "author": "Mehmet Yılmaz",
+      "title": "İscehisar ve İhsaniye Ağzı",
+      "year": 2006,
+      "url": "https://acikerisim.aku.edu.tr/items/08a84af3-5a4c-4580-af82-f90e6288c504",
+      "kind": "Yüksek lisans tezi, iki ilçenin köylerinde saha derlemesi",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-dinar-basmakci",
+      "author": "Talat Dinar",
+      "title": "Başmakçı ve Dazkırı İlçeleri Ağzı",
+      "year": 2008,
+      "url": "https://www.academia.edu/25114958/Ba%C5%9Fmak%C3%A7%C4%B1_ve_Dazk%C4%B1r%C4%B1_%C4%B0l%C3%A7eleri_A%C4%9Fz%C4%B1",
+      "kind": "Makale, Türkçe ağız saha derlemesi",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-ozkan-hocalar",
+      "author": "İbrahim Özkan",
+      "title": "Sandıklı ve Yöresi Ağızlarının Özellikleri ve Ağız Bölgeleri",
+      "year": 2002,
+      "url": "https://tdkbelleten.gov.tr/tam-metin-pdf/696/tur",
+      "kind": "TDK Belleten makalesi, ağız metinleri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-solmaz-cobanlar",
+      "author": "Erhan Solmaz",
+      "title": "Bolvadin, Çay ve Çobanlar İlçeleri Ağızları (Ses Bilgisi)",
+      "year": 2008,
+      "url": "https://turkishstudies.net/turkishstudies?makale_id=13615&mod=makale_tr_ozet",
+      "kind": "Makale, ilçe merkezleri ve köylerinde ağız çalışması",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-uysal-evciler",
+      "author": "Bilal Uysal",
+      "title": "Dinar ve Evciler Yöresi Ağzı",
+      "year": 2007,
+      "url": "https://tezara.org/theses/211972",
+      "kind": "Yüksek lisans tezi, saha örneklemini gösteren akademik künye",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-sir-kutahya",
+      "author": "A. Nur Sır Dündar",
+      "title": "Kütahya ve Yöresi Ağızları Söz Varlığında Bitki Adları",
+      "year": 2020,
+      "url": "https://dergipark.org.tr/tr/download/article-file/1501267",
+      "kind": "Hakemli makale, yer adı verilen derlemeler ve saha tezlerinin incelenmesi",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-guler-hisarcik",
+      "author": "Mustafa Güler",
+      "title": "Ahi Resul Zâviyesi ve Hisarcık’a Ait Belgeler",
+      "year": 2002,
+      "url": "https://isamveri.org/pdfdrg/D02422/2002_1/2002_1_GULERM.pdf",
+      "kind": "Hakemli makale, tarihsel kurum ve arşiv kayıtları",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-cavdar-tarih",
+      "author": "Çavdarhisar Kaymakamlığı",
+      "title": "Tarihçe",
+      "year": null,
+      "url": "https://cavdarhisar.gov.tr/tarihce",
+      "kind": "Resmî yerel tarih özeti",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-bildirici-denizli",
+      "author": "Yusuf Ziya Bildirici",
+      "title": "Denizli’de Mübadillerin Yerleşim Sorunları",
+      "year": 2020,
+      "url": "https://dergipark.org.tr/tr/download/article-file/1482231",
+      "kind": "Hakemli makale, Cumhuriyet Arşivi iskân kayıtları",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-tok-denizli-guney",
+      "author": "Turgut Tok",
+      "title": "Denizli İli Güney ve Güneybatı Bölgesi Ağızları",
+      "year": 2002,
+      "url": "https://tezara.org/theses/116806",
+      "kind": "Doktora tezi, saha kapsamını gösteren akademik künye",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-temizkan-cardak",
+      "author": "Abdullah Temizkan",
+      "title": "Kafkasya Muhacirlerinin Denizli’de İskânı",
+      "year": 2007,
+      "url": "https://makale.isam.org.tr/server/api/core/bitstreams/47f2c442-5866-497a-bd57-6f4c46d54f20/content",
+      "kind": "Sempozyum bildirisi, Osmanlı iskân yazışmaları",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-benk-cardak",
+      "author": "Ahmet Cevat Benk",
+      "title": "Denizli – Türkiye Çerkesleri (9. Bölüm)",
+      "year": 2021,
+      "url": "https://jinepsgazetesi.com/2021/10/denizli-turkiye-cerkesleri-9-bolum/",
+      "kind": "Topluluk araştırması, sözlü tarih ve yerleşim dosyası",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "r5-pamukkale-karahayit",
+      "author": "Pamukkale Belediyesi",
+      "title": "Karahayıt Mahallesi imar duyurusu",
+      "year": 2026,
+      "url": "https://www.pamukkale.bel.tr/y-974-imar-mudurlugunden-duyuru--karahayit-",
+      "kind": "Resmî güncel ilçe ve mahalle eşleştirmesi",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-yakut-2020",
+      "author": "Kemal Yakut",
+      "title": "İttihad-ı Anasırdan Husumete: 1914 Rum Göçü",
+      "year": 2020,
+      "url": "https://dergipark.org.tr/tr/download/article-file/1481967",
+      "kind": "Hakemli makale, diplomatik raporlar ve Osmanlı dönemi kayıtları",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-ugur-kaya-2022",
+      "author": "Maide Uğur ve Gazanfer Kaya",
+      "title": "İzmir Buca’daki Tarihi Levanten Konutlarının Yeniden İşlevlendirilmesi ve Soylulaştırma",
+      "year": 2022,
+      "url": "https://dergipark.org.tr/tr/download/article-file/2564486",
+      "kind": "Hakemli makale, konut dokusu ve yerleşim tarihçesi",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-yikmis-2026",
+      "author": "Meral Salman Yıkmış",
+      "title": "The Ethnography of the Oblivion of the Traditional Alevi-Tahtacı Belief in Narlıdere",
+      "year": 2026,
+      "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/sena.70025",
+      "kind": "Hakemli etnografi, 2021–2022 Narlıdere saha görüşmeleri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-gungor-2020",
+      "author": "Selin Güngör",
+      "title": "Spatial Constructions of Identity: Anatolian Tahtacı Communities",
+      "year": 2020,
+      "url": "https://www.academia.edu/127338039/SPATIAL_CONSTRUCTIONS_OF_IDENTITY_ANATOLIAN_TAHTACI_COMMUNITIES",
+      "kind": "Yaşar Üniversitesi yüksek lisans tezi, yerinde inceleme ve görüşmeler",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-aliaga-ktb",
+      "author": "İzmir İl Kültür ve Turizm Müdürlüğü",
+      "title": "Aliağa",
+      "year": null,
+      "url": "https://izmir.ktb.gov.tr/TR-77438/aliaga.html",
+      "kind": "Resmî ilçe tarihçesi, Osmanlı belgeleri ve mübadele anlatısı",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-golde-2023",
+      "author": "Esra Eken Güney, F. Nurşen Kul ve Leyla Aksu Kılıç",
+      "title": "20. Yüzyıl Dönümünde Gölde (İncesu): Tarihsel ve Mekansal Bir Okuma",
+      "year": 2023,
+      "url": "https://dergipark.org.tr/tr/pub/cihannuma/article/1333522",
+      "kind": "Hakemli makale, Osmanlı arşivleri ve mübadil görüşmeleri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-tepekaya-2006",
+      "author": "Muzaffer Tepekaya",
+      "title": "19. Yüzyılın İkinci Yarısında Kırım ve Kafkasya’dan Göç Hareketleri ve Saruhan (Manisa) Sancağı’na Göçler",
+      "year": 2006,
+      "url": "https://dergipark.org.tr/en/download/article-file/406272",
+      "kind": "Hakemli makale, Osmanlı arşivleri ve iskân belgeleri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-aditatar-2022",
+      "author": "Funda Adıtatar",
+      "title": "On Dokuzuncu Yüzyılda Aydın Vilayetinin Mülki Teşkilatı ve Nüfusu",
+      "year": 2022,
+      "url": "https://dergipark.org.tr/en/download/article-file/2331680",
+      "kind": "Hakemli makale, 1893 Osmanlı nüfus icmal defteri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-ozkan-celik-2020",
+      "author": "Elif Yıldızer Özkan ve Hayat Zengin Çelik",
+      "title": "The Settlement of the Emigrants in İzmir Between 1923–1930 According to the Treaty of Lausanne and Liquidation Requisitions",
+      "year": 2020,
+      "url": "https://dergipark.org.tr/tr/download/article-file/1466297",
+      "kind": "Hakemli makale, 6.414 Cumhuriyet Arşivi tasfiye talepnamesi",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-oguz-2013",
+      "author": "İsmail Oğuz",
+      "title": "20. Yüzyıl Başlarında Demirci’de Gayrimüslim Nüfus",
+      "year": 2013,
+      "url": "https://dergipark.org.tr/tr/download/article-file/45767",
+      "kind": "Hakemli makale, nüfus defterleri ve Aydın vilayet salnameleri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-koday-akbas-2018",
+      "author": "Saliha Koday, Zeki Koday ve Ferdi Akbaş",
+      "title": "Gördes Büyükşehir İlçesinde Nüfus Hareketleri",
+      "year": 2018,
+      "url": "https://dergipark.org.tr/en/download/article-file/458035",
+      "kind": "Hakemli makale, nüfus tarihi ve Osmanlı salnameleri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-devletarsivleri-1530",
+      "author": "Başbakanlık Devlet Arşivleri Genel Müdürlüğü",
+      "title": "166 Numaralı Muhâsebe-i Vilâyet-i Anadolu Defteri (937/1530): Dizin ve Tıpkıbasım",
+      "year": 1995,
+      "url": "https://www.devletarsivleri.gov.tr/varliklar/dosyalar/eskisiteden/yayinlar/osmanli-arsivi-yayinlar/166_numarali_muhasebei_vilayeti_anadolu_defteri_937_1530%28t%C4%B1pk%C4%B1bas%C4%B1m%29.pdf",
+      "kind": "Birincil Osmanlı tahrir defteri tıpkıbasımı ve akademik dizin",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-ciglibel-2024",
+      "author": "Çiğli Belediyesi",
+      "title": "Çiğli Gezi Rehberi",
+      "year": null,
+      "url": "https://www.cigli.bel.tr/harita/gezirehberi.pdf",
+      "kind": "Resmî belediye yayını, yerel tarihçe",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-berber-bayrakli",
+      "author": "Engin Berber",
+      "title": "Yunan İşgali Yıllarında Karşıyaka Belediyesi ve Etkinlikleri",
+      "year": null,
+      "url": "https://www.academia.edu/104799071/%C4%B0%C5%9Fgal_Y%C4%B1llar%C4%B1nda_Kar%C5%9F%C4%B1yaka_Belediyesi",
+      "kind": "Akademik çalışma, İzmir Yunan idaresinin belediye kayıtları",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-dogtekin-2018",
+      "author": "Abdullah Doğtekin",
+      "title": "19. Yüzyıl Ortalarında Alaşehir Kazası’nda Eğitim ve Eğitim Kurumları",
+      "year": 2018,
+      "url": "https://www.academia.edu/88830468/19_Y%C3%BCzy%C4%B1l_Ortalar%C4%B1nda_Ala%C5%9Fehir_Kazas%C4%B1_nda_E%C4%9Fitim_ve_E%C4%9Fitim_Kurumlar%C4%B1",
+      "kind": "Akademik makale, maarif ve vilayet salnameleri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-berber-koldere-2013",
+      "author": "Ferhat Berber",
+      "title": "Temettüât Kayıtlarına Göre Manisa Koldere Çiftliği/Köyü’nün Sosyo-Ekonomik Durumu (1844–1845)",
+      "year": 2013,
+      "url": "https://dergipark.org.tr/tr/pub/gav/article/86392",
+      "kind": "Hakemli makale, Osmanlı temettüat defteri",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-sehzadeler-municipality",
+      "author": "Şehzadeler Belediyesi",
+      "title": "Şehzadeler İlçesi 1/1000’lik İmar Planları (1. Etap)",
+      "year": 2022,
+      "url": "https://www.sehzadeler.bel.tr/tr/Duyurular/Detay/272",
+      "kind": "Resmî idari mahalle eşleştirmesi",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-guney-tasci-2026",
+      "author": "Esra Eken Güney ve Burcu Taşcı",
+      "title": "Kınık (İzmir) Geleneksel Konut Dokusunun İncelenmesi ve Koruma Bağlamında Değerlendirilmesi",
+      "year": 2026,
+      "url": "https://aris.gov.tr/tam-metin/974/tur",
+      "kind": "Hakemli makale, kent tarihi ve mimari saha çalışması",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "west5-incirliova-municipality",
+      "author": "İncirliova Belediyesi",
+      "title": "İncirliova Tarihi",
+      "year": null,
+      "url": "https://incirliova.bel.tr/sayfa/incirliova-tarihi",
+      "kind": "Resmî ilçe tarihçesi, mübadele ve yerleşim",
+      "accessed": "2026-12-06",
+      "tur": 5
+    },
+    {
+      "id": "erdal-konya-2019",
+      "author": "Cafer Erdal",
+      "title": "Türk Kültüründe Büyüler (Konya Örneği)",
+      "year": 2019,
+      "url": "https://acikerisim.erbakan.edu.tr/server/api/core/bitstreams/2e65ac5e-4bc7-4f58-b9f2-40082e2bb9ac/content#page=15",
+      "accessed": "2026-12-06",
+      "kind": "Necmettin Erbakan Üniversitesi yüksek lisans tezi, halkbilimi saha görüşmeleri ve gözlemleri",
+      "tur": 5
+    },
+    {
+      "id": "sargin-tuzlukcu-2009",
+      "author": "Sevil Sargın",
+      "title": "Uygulamalı Bir Kültür Coğrafyası Çalışması: Tuzlukçu’da Tatar Köyleri (Konya)",
+      "year": 2009,
+      "url": "https://dergipark.org.tr/en/pub/sbe/article/1398411",
+      "accessed": "2026-12-06",
+      "kind": "Hakemli kültür coğrafyası çalışması",
+      "tur": 5
+    },
+    {
+      "id": "mangir-ilgin-2020",
+      "author": "Ahu Fatma Mangır",
+      "title": "Ilgına Yerleşmiş Kırım Türklerinin Geleneksel Yaşam Tarzları ve Kadın Giysilerinden Örnekler",
+      "year": 2020,
+      "url": "https://dergipark.org.tr/tr/pub/susbed/article/925109",
+      "accessed": "2026-12-06",
+      "kind": "Hakemli kültür çalışması, alan görüşmeleri ve kıyafet envanteri",
+      "tur": 5
+    },
+    {
+      "id": "semiz-konya-2019",
+      "author": "Esra Semiz",
+      "title": "XIX. Yüzyılda Konya Vilayeti’nde Meydana Gelen Salgın Hastalıklar ve Etkileri",
+      "year": 2019,
+      "url": "https://www.academia.edu/44074109/XIX_Y%C3%9CZYILDA_KONYA_V%C4%B0LAYET%C4%B0_NDE_MEYDANA_GELEN_SALGIN_HASTALIKLAR_VE_ETK%C4%B0LER%C4%B0",
+      "accessed": "2026-12-06",
+      "kind": "Selçuk Üniversitesi yüksek lisans tezi, Osmanlı nüfus cetveli aktarımı",
+      "tur": 5
+    },
+    {
+      "id": "patat-tomarza-2020",
+      "author": "Perihan Patat",
+      "title": "Tomarza I-3432 Numaralı Nüfus Defteri, Tomarza II-3433 Numaralı Nüfus Defteri Transkripsiyon ve Değerlendirilmesi",
+      "year": 2020,
+      "url": "https://avesis.erciyes.edu.tr/yonetilen-tez/387189ea-d89d-4390-8b42-1b42c13f5e00/tomarza-i-3432-numarali-nufus-defteri-tomarza-ii-3433-numarali-nufus-defteri-transkripsiyon-ve-degerlendirilmesi",
+      "accessed": "2026-12-06",
+      "kind": "Erciyes Üniversitesi tez özeti ve Osmanlı nüfus defteri transkripsiyonu",
+      "tur": 5
+    },
+    {
+      "id": "adibelli-kayseri-2009",
+      "author": "Ramazan Adıbelli",
+      "title": "XIX. Yüzyılda Ermeni Milliyetçiliğinin Doğuşunda Misyonerlik Faaliyetlerinin Rolü: Kayseri Örneği",
+      "year": 2009,
+      "url": "https://dergipark.org.tr/tr/download/article-file/219467#page=10",
+      "accessed": "2026-12-06",
+      "kind": "Hakemli tarih araştırması, 1914 sayım tablosu ve idari birimler",
+      "tur": 5
+    },
+    {
+      "id": "temizkan-catalkilic-pinarbasi-2020",
+      "author": "Abdullah Temizkan ve Didem Çatalkılıç",
+      "title": "Bir Hafıza Mekanı Olarak Uzunyayla’nın Pınarbaşı İlçesine Bağlı Abaza ve Çerkes Köyleri",
+      "year": 2020,
+      "url": "https://dergipark.org.tr/en/download/article-file/2258718#page=1",
+      "accessed": "2026-12-06",
+      "kind": "Hakemli araştırma, Tübitak 115K357 sözlü tarih ve köy araştırması",
+      "tur": 5
+    },
+    {
+      "id": "koramaz-vadisi-2020",
+      "author": "Mustafa Özbek, Umut Soysal ve Doğan Koçer",
+      "title": "Osmanlı’dan Günümüze Koramaz Vadisi Tarihi",
+      "year": 2020,
+      "url": "https://www.kayseri.bel.tr/uploads/pdf/koramaz_vadisi_tarihi.pdf#page=82",
+      "accessed": "2026-12-06",
+      "kind": "Belediye araştırma kitabı, Osmanlı nüfus defterleri ve yerel arşiv",
+      "tur": 5
+    },
+    {
+      "id": "kaski-erkilet-gesi",
+      "author": "Kayseri Büyükşehir Belediyesi Su ve Kanalizasyon İdaresi",
+      "title": "Veznelerimiz",
+      "year": null,
+      "url": "https://www.kaski.gov.tr/veznelerimiz",
+      "accessed": "2026-12-06",
+      "kind": "Resmî hizmet dizini, mahalle ve ilçe eşleştirmesi",
+      "tur": 5
+    },
+    {
+      "id": "hdv-kayseri-2016",
+      "author": "Hrant Dink Vakfı",
+      "title": "Ermeni ve Rum Kültür Varlıklarıyla Kayseri",
+      "year": 2016,
+      "url": "https://hrantdink.org/tr/hdv-yayinlari/31-kulturel-miras/192-ermeni-ve-rum-kultur-varliklariyla-kayseri",
+      "accessed": "2026-12-06",
+      "kind": "Saha araştırması ve kültürel miras envanteri",
+      "tur": 5
+    },
+    {
+      "id": "bulbul-goller-konya-2025",
+      "author": "Ömer Bülbül",
+      "title": "Konya İli Göller Yöresi Ağızları (Ses Bilgisi-Metin-Gramatikal Dizin)",
+      "year": 2025,
+      "url": "https://tezara.org/theses/918561",
+      "accessed": "2026-12-06",
+      "kind": "Ankara Hacı Bayram Veli Üniversitesi doktora tezi, saha derlemeleri ve açık tez özeti",
+      "tur": 5
+    },
+    {
+      "id": "kocamaz-taskent-2013",
+      "author": "İhsan Kocamaz",
+      "title": "Konya İli, Taşkent İlçesi ve Köyleri Ağzı",
+      "year": 2013,
+      "url": "https://doczz.net/doc/126719/konya-ili--ta%C5%9Fkent-il%C3%A7esi-ve-k%C3%B6yleri-a%C4%9Fz%C4%B1",
+      "accessed": "2026-12-06",
+      "kind": "Selçuk Üniversitesi yüksek lisans tezi, saha metinleri ve kamuya açık kopya",
+      "tur": 5
+    },
+    {
+      "id": "ayva-guneysinir-2006",
+      "author": "Aziz Ayva",
+      "title": "Konya Dağ Köyleri Ağızlarından Derlenen Fiiller",
+      "year": 2006,
+      "url": "https://dergipark.org.tr/en/download/article-file/1722284#page=1",
+      "accessed": "2026-12-06",
+      "kind": "Hakemli ağız araştırması, Mehmet Ali köyü saha derlemeleri",
+      "tur": 5
+    },
+    {
+      "id": "ceker-cumra-2015",
+      "author": "Mustafa Çeker",
+      "title": "Çumra Havalisi Yörükleri Ağzı",
+      "year": 2015,
+      "url": "https://acikerisim.erbakan.edu.tr/items/086a43fb-5747-4a6c-b5eb-246750b9b624/full",
+      "accessed": "2026-12-06",
+      "kind": "Necmettin Erbakan Üniversitesi yüksek lisans tezi, köy derlemeleri",
+      "tur": 5
+    },
+    {
+      "id": "aydin-bashuyuk-2019",
+      "author": "Nilgün Aydın",
+      "title": "Göçmen Folkloru Bağlamında Başhüyük’e (Konya) Yerleşen Karaçay-Malkar Türkleri Üzerine Bir Değerlendirme",
+      "year": 2019,
+      "url": "https://dergipark.org.tr/tr/pub/sutad/article/855795",
+      "accessed": "2026-12-06",
+      "kind": "Hakemli yerleşim tarihi ve folklor araştırması",
+      "tur": 5
+    },
+    {
+      "id": "unesco-ivriz-2017",
+      "author": "Türkiye’nin UNESCO Daimî Temsilciliği",
+      "title": "Ivriz Cultural Landscape",
+      "year": 2017,
+      "url": "https://whc.unesco.org/en/tentativelists/6244",
+      "accessed": "2026-12-06",
+      "kind": "UNESCO Geçici Liste dosyası, yerleşim ve kültürel peyzaj tanımı",
+      "tur": 5
+    },
+    {
+      "id": "budak-sariz-2020",
+      "author": "Ayşe Budak",
+      "title": "Kültürel Belleğin Yinelenmesi: Kayseri’de Koçgiri Aşireti’nin Yerleştiği Köylerde Bezemeli Mezar Taşları",
+      "year": 2020,
+      "url": "https://dergipark.org.tr/en/pub/tkhcbva/article/1157463",
+      "accessed": "2026-12-06",
+      "kind": "Hakemli yerleşim tarihi ve mezar taşı alan araştırması",
+      "tur": 5
+    },
+    {
+      "id": "kartal-kayseri-cizye-2017",
+      "author": "Kazım Kartal",
+      "title": "1848/1849 (1264) Tarihli Cizye Defterine Göre Kayseri’deki Rum ve Ermeni Nüfusun Sosyo-Ekonomik Yapısı",
+      "year": 2017,
+      "url": "https://dergipark.org.tr/en/download/article-file/1520792#page=10",
+      "accessed": "2026-12-06",
+      "kind": "Hakemli arşiv araştırması, BOA NFS.d. 2050",
+      "tur": 5
+    },
+    {
+      "id": "tasciyan-felahiye-2015",
+      "author": "Vahe Taşçıyan",
+      "title": "Yozgat – Okullar",
+      "year": 2015,
+      "url": "https://www.houshamadyan.org/tur/haritalar/ankara-vilayeti/yozgat-sancagi/egitimi-ve-spor/okullar.html",
+      "accessed": "2026-12-06",
+      "kind": "Houshamadyan tarih projesi, eğitim ve cemaat arşivleri",
+      "tur": 5
+    },
+    {
+      "id": "balta-kuzu-germir-2024",
+      "author": "Evangelia Balta ve Gözde Kuzu Dinçbaş",
+      "title": "Ottoman and Karamanli Archival Material and Refugee Testimonies Write the History of the Rums of Germir/Kermira (Kayseri)",
+      "year": 2024,
+      "url": "https://evangeliabalta.com/wp-content/uploads/2024/11/2.BALTA_KUZU.pdf#page=27",
+      "accessed": "2026-12-06",
+      "kind": "Akademik kitap bölümü, 19. yüzyıl arşiv kaynakları ve sözlü tarih",
+      "tur": 5
+    },
+    {
+      "id": "alan-hacilar-2012",
+      "author": "Mustafa Alan",
+      "title": "Hacılar Ağzı (İnceleme-Metinler-Sözlük)",
+      "year": 2012,
+      "url": "https://tezara.org/theses/323437",
+      "accessed": "2026-12-06",
+      "kind": "Erciyes Üniversitesi yüksek lisans tezi özeti, 2010–2011 derlemeleri",
+      "tur": 5
+    },
+    {
+      "id": "elgun-akkisla-1993",
+      "author": "Abdullah Elgün",
+      "title": "Akkışla ve Yöresi Ağızları: Dil-Folklor-Etnik Unsurlar",
+      "year": 1993,
+      "url": "https://tezara.org/theses/26476",
+      "accessed": "2026-12-06",
+      "kind": "Erciyes Üniversitesi yüksek lisans tezi kaydı, tam metin erişimi yok",
+      "tur": 5
+    },
+    {
+      "id": "akbaba-konya-2025",
+      "author": "Refika Akbaba",
+      "title": "19. ve 20. Yüzyılda Konya’da Yaşamış Gayrimüslimlerin Sosyal ve Kültürel Hayatları ve Mezarlıkları",
+      "year": 2025,
+      "url": "https://acikerisim.erbakan.edu.tr/items/148a17c3-20fb-4898-830e-cc20f60a8205",
+      "accessed": "2026-12-06",
+      "kind": "Necmettin Erbakan Üniversitesi yüksek lisans tezi, tarih ve mezarlık araştırması",
+      "tur": 5
+    },
+    {
+      "id": "konya-cevre-2020",
+      "author": "Konya Çevre ve Şehircilik İl Müdürlüğü",
+      "title": "Konya İli 2020 Yılı Çevre Durum Raporu",
+      "year": 2021,
+      "url": "https://webdosya.csb.gov.tr/db/ced/icerikler/2020_konya_cdr-20210623132858.pdf#page=96",
+      "accessed": "2026-12-06",
+      "kind": "Kurumsal rapor, mahalle ve ilçe eşleştirmesi",
+      "tur": 5
+    },
+    {
+      "id": "selcuklu-sille-ktb",
+      "author": "Konya İl Kültür ve Turizm Müdürlüğü",
+      "title": "Selçuklu",
+      "year": null,
+      "url": "https://konya.ktb.gov.tr/TR-370552/selcuklu.html",
+      "accessed": "2026-12-06",
+      "kind": "Kurumsal kültürel miras ve ilçe kaydı",
+      "tur": 5
+    },
+    {
+      "id": "yoruk-derbent-2020",
+      "author": "Doğan Yörük",
+      "title": "XVI. Yüzyılda Tatlarhisarı/Derbent",
+      "year": 2020,
+      "url": "https://www.academia.edu/44482686/_XVI_Y%C3%BCzy%C4%B1lda_Tatlarhisar%C4%B1_Derbent_Alada%C4%9F%C4%B1n_%C4%B0ncisi_Derbent_Palet_Yay_Konya_2020_s_75_85",
+      "accessed": "2026-12-06",
+      "kind": "Osmanlı tahrir defterlerine dayalı tarih kitabı bölümü",
+      "tur": 5
+    },
+    {
+      "id": "konyapedia-emirgazi",
+      "author": "Adem Zengin, Konyapedia",
+      "title": "Emirgazi",
+      "year": null,
+      "url": "https://www.konyapedia.com/makale/1264/emirgazi",
+      "accessed": "2026-12-06",
+      "kind": "Yerel ansiklopedi, kültürel miras kaydı",
+      "tur": 5
+    },
+    {
+      "id": "yalihuyuk-sarikecili-2018",
+      "author": "Anadolu Ajansı",
+      "title": "Başkan Koçer, Sarıkeçili Yörüklerini Ziyaret Etti",
+      "year": 2018,
+      "url": "https://www.haberler.com/guncel/baskan-kocer-sarikecili-yoruklerini-ziyaret-etti-11066941-haberi/",
+      "accessed": "2026-12-06",
+      "kind": "Yerel bir ziyareti ve mevsimlik çadır konaklamasını belgeleyen dönem haberi",
+      "tur": 5
+    },
+    {
+      "id": "ataizi-sozer-kadinhani-2017",
+      "author": "Dilek Erenoğlu Ataizi ve Burak Sözer",
+      "title": "Kadınhanı ve Çevresi Türkmen-Yörük Ağzı",
+      "year": 2017,
+      "url": "https://doi.org/10.22464/diyalektolog.163",
+      "accessed": "2026-12-06",
+      "kind": "Hakemli dilbilim araştırması, dört köyde ağız derlemeleri",
+      "tur": 5
+    },
+    {
+      "id": "fifth-dogru-manav",
+      "author": "Fatih Doğru",
+      "title": "Eskişehir İli Manav Ağızlarının Genel Özellikleri",
+      "year": 2017,
+      "url": "https://dergipark.org.tr/en/download/article-file/323387#page=5",
+      "accessed": "2026-12-06",
+      "kind": "akademik makale",
+      "tur": 5
+    },
+    {
+      "id": "fifth-sert-yoruk",
+      "author": "Göksel Sert",
+      "title": "Eskişehir İli Yörük Ağızlarının Genel Özellikleri",
+      "year": 2018,
+      "url": "https://dergipark.org.tr/tr/download/article-file/538474#page=5",
+      "accessed": "2026-12-06",
+      "kind": "akademik makale",
+      "tur": 5
+    },
+    {
+      "id": "fifth-ilbas-balkan",
+      "author": "Songül İlbaş",
+      "title": "Eskişehir İli Balkan Muhacir Ağızları ve Karakteristik Özellikleri",
+      "year": 2019,
+      "url": "https://dergipark.org.tr/tr/download/article-file/823516",
+      "accessed": "2026-12-06",
+      "kind": "akademik makale",
+      "tur": 5
+    },
+    {
+      "id": "fifth-boz-karacay",
+      "author": "Erdoğan Boz ve Semra Günay Aktaş",
+      "title": "Diasporada Karaçay Türkçesinin Kullanımı: Eskişehir Örneği",
+      "year": 2016,
+      "url": "https://dergipark.org.tr/en/download/article-file/227848",
+      "accessed": "2026-12-06",
+      "kind": "akademik makale",
+      "tur": 5
+    },
+    {
+      "id": "fifth-yolcu-kirim",
+      "author": "Mehmet Ali Yolcu (ed.)",
+      "title": "Eskişehir’de Kırım Tatarları: Diaspora, Kültürel Miras ve Kimlik",
+      "year": 2016,
+      "url": "https://www.academia.edu/31651912/Eski%C5%9Fehirde_K%C4%B1r%C4%B1m_Tatarlar%C4%B1_Diaspora_K%C3%BClt%C3%BCrel_Miras_ve_Kimlik_Crimean_Tatars_in_Eski%C5%9Fehir_Diaspora_Cultural_Heritage_and_Identity_",
+      "accessed": "2026-12-06",
+      "kind": "akademik saha araştırması kitabı",
+      "tur": 5
+    },
+    {
+      "id": "fifth-mahmudiye-tarihce",
+      "author": "Mahmudiye Kaymakamlığı",
+      "title": "Tarihçe",
+      "year": null,
+      "url": "https://www.mahmudiye.gov.tr/tarihce",
+      "accessed": "2026-12-06",
+      "kind": "resmî ilçe tarihçesi",
+      "tur": 5
+    },
+    {
+      "id": "fifth-simsek-mektep",
+      "author": "Muttalip Şimşek",
+      "title": "Ankara Sancağı’nda Yaşayan Gayrimüslimlerin Eğitim-Öğretim Faaliyetleri (19. Yüzyılın Sonları ile 20. Yüzyılın Başlarında)",
+      "year": 2016,
+      "url": "https://isamveri.org/pdfdrg/D03843/2016_15/2016_15_SIMSEKM.pdf#page=6",
+      "accessed": "2026-12-06",
+      "kind": "akademik makale",
+      "tur": 5
+    },
+    {
+      "id": "fifth-sincan-estanos",
+      "author": "Sincan Belediyesi",
+      "title": "Sincan Tarih ve Kültür Atlası",
+      "year": null,
+      "url": "https://www.sincan.bel.tr/sincan-tarih-kultur-atlasi/files/basic-html/page725.html",
+      "accessed": "2026-12-06",
+      "kind": "belediye tarih ve kültür atlası",
+      "tur": 5
+    },
+    {
+      "id": "fifth-hosanli-yahudi",
+      "author": "Deniz Avcı Hosanlı ve A. Güliz Bilgin Altınöz",
+      "title": "Ankara İstiklal (Yahudi) Mahallesi: Tarihi, Dokusu ve Konutları",
+      "year": 2016,
+      "url": "https://dergipark.org.tr/en/pub/tubaked/article/810016",
+      "accessed": "2026-12-06",
+      "kind": "akademik makale",
+      "tur": 5
+    },
+    {
+      "id": "fifth-pustu-cumhuriyet",
+      "author": "Yunus Pustu",
+      "title": "Atatürk Dönemi’nde Ankara’ya Göçmen İskânı (1923-1938)",
+      "year": 2022,
+      "url": "https://pdf.journalagent.com/jas/pdfs/JAS_10_1_45_72.pdf",
+      "accessed": "2026-12-06",
+      "kind": "akademik makale",
+      "tur": 5
+    },
+    {
+      "id": "fifth-coskun-cubuk",
+      "author": "Armağan Coşkun",
+      "title": "Türk Din Müziği Ekseninde Ankara’da Cem Âşık / Zâkirlik Kurumu",
+      "year": 2026,
+      "url": "https://dergipark.org.tr/en/download/article-file/5443144#page=14",
+      "accessed": "2026-12-06",
+      "kind": "akademik makale",
+      "tur": 5
+    },
+    {
+      "id": "fifth-emen-beypazari",
+      "author": "Huriye Emen",
+      "title": "166 ve 68 Numaralı Tahrir Defterlerine Göre XVI. Yüzyılda Beypazarı Kazası",
+      "year": 2008,
+      "url": "https://acikerisim.aku.edu.tr/items/9ff4147d-4da6-49fc-bd64-fff4c2275d26/full",
+      "accessed": "2026-12-06",
+      "kind": "üniversite tez arşivi",
+      "tur": 5
     }
   ],
   "groups": [
@@ -19200,6 +19960,4138 @@
             }
           ],
           "tur": 4
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": null,
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Osmanlı cemaat kayıtları ve Cumhuriyet dönemi tasfiye talepnameleri Afyonkarahisar’da farklı dönemlerde farklı nüfus hareketlerini belgeler. Her kaynak kendi idari kapsamı ve kayıt amacıyla değerlendirilir.",
+          "communities": [
+            "Ermeniler",
+            "Rumlar",
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-polat-ermeni-afyon",
+              "locator": "s. 40–41, 19. yüzyıl sonu ve 20. yüzyıl başı kaza tabloları",
+              "page": 55
+            },
+            {
+              "id": "r5-yurekturk-afyon",
+              "locator": "s. 1232–1233, 1923 sonrası iskân ve Tablo 2",
+              "page": 623
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Afyonkarahisar",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Tasfiye talepnamelerinin incelendiği bildiride Afyonkarahisar kent merkezi mübadele sonrası iskân yerleri arasında kayıtlı. Tarama mal tasfiyesi kaydı bulunan haneleri kapsar ve iskân edilenlerin tümünün sayımını sunmaz.",
+          "communities": [
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-yurekturk-afyon",
+              "locator": "s. 1232–1233, 1923 sonrası iskân ve Tablo 2",
+              "page": 623
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "confidence": "yüksek",
+          "text": "Osmanlı sayımını aktaran tez, 1906–1907 dönemindeki Afyonkarahisar kaydında Rum ve Ermeni kategorilerini gösterir. Sayımın tarihsel idari sınırları ve kayıt sınıfları geçerlidir.",
+          "communities": [
+            "Rumlar",
+            "Ermeniler"
+          ],
+          "refs": [
+            {
+              "id": "r5-polat-ermeni-afyon",
+              "locator": "s. 40–41, 19. yüzyıl sonu ve 20. yüzyıl başı kaza tabloları",
+              "page": 55
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "method",
+          "confidence": "orta",
+          "text": "Osmanlı kaza tablosu tarihsel dini ve cemaatsel kategoriler sunuyor. İlçenin bugünkü etnik öz tanım dağılımını ölçen temsili bir veri bulunamadı.",
+          "communities": [],
+          "refs": [
+            {
+              "id": "r5-polat-ermeni-afyon",
+              "locator": "s. 40–41, 19. yüzyıl sonu ve 20. yüzyıl başı kaza tabloları",
+              "page": 55
+            }
+          ],
+          "legacyClaimReview": true,
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Şuhut",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Tasfiye talepnamelerinin incelendiği bildiride Şuhut mübadele sonrası iskân yerleri arasında kayıtlı. Tarama mal tasfiyesi kaydı bulunan haneleri kapsar ve iskân edilenlerin tümünün sayımını sunmaz.",
+          "communities": [
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-yurekturk-afyon",
+              "locator": "s. 1232–1233, 1923 sonrası iskân ve Tablo 2",
+              "page": 623
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Dinar",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Tasfiye talepnamelerinin incelendiği bildiride Dinar mübadele sonrası iskân yerleri arasında kayıtlı. Tarama mal tasfiyesi kaydı bulunan haneleri kapsar ve iskân edilenlerin tümünün sayımını sunmaz.",
+          "communities": [
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-yurekturk-afyon",
+              "locator": "s. 1232–1233, 1923 sonrası iskân ve Tablo 2",
+              "page": 623
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "confidence": "yüksek",
+          "text": "Osmanlı sayımını aktaran tez, 1906–1907 dönemindeki Dinar kaydında Rum ve Ermeni kategorilerini gösterir. Sayımın tarihsel idari sınırları ve kayıt sınıfları geçerlidir.",
+          "communities": [
+            "Rumlar",
+            "Ermeniler"
+          ],
+          "refs": [
+            {
+              "id": "r5-polat-ermeni-afyon",
+              "locator": "s. 40–41, 19. yüzyıl sonu ve 20. yüzyıl başı kaza tabloları",
+              "page": 55
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Afyonkarahisar ağız incelemesi, Dinar’ın Yapağılı ve Gencali yerleşimlerini Çerkes ağızları bölümünde anıyor. Bölüm ilçenin Çerkes nüfus oranını ölçmüyor.",
+          "communities": [
+            "Çerkes dilleri"
+          ],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "s. 95–96, Çerkes Ağızları"
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "method",
+          "confidence": "orta",
+          "text": "Dil araştırması seçilmiş yerleşimlerin dil örneklerini verir. Geç Osmanlı kaza cetveli tarihsel cemaatleri kapsar. Güncel öz tanım dağılımını ölçen bir kaynak bulunamadı.",
+          "communities": [],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "s. 95–96, Çerkes Ağızları"
+            },
+            {
+              "id": "r5-polat-ermeni-afyon",
+              "locator": "s. 40–41, 19. yüzyıl sonu ve 20. yüzyıl başı kaza tabloları",
+              "page": 55
+            }
+          ],
+          "legacyClaimReview": true,
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Sandıklı",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Tasfiye talepnamelerinin incelendiği bildiride Sandıklı mübadele sonrası iskân yerleri arasında kayıtlı. Tarama mal tasfiyesi kaydı bulunan haneleri kapsar ve iskân edilenlerin tümünün sayımını sunmaz.",
+          "communities": [
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-yurekturk-afyon",
+              "locator": "s. 1232–1233, 1923 sonrası iskân ve Tablo 2",
+              "page": 623
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "confidence": "yüksek",
+          "text": "Osmanlı sayımını aktaran tez, 1906–1907 dönemindeki Sandıklı kaydında Rum ve Ermeni kategorilerini gösterir. Sayımın tarihsel idari sınırları ve kayıt sınıfları geçerlidir.",
+          "communities": [
+            "Rumlar",
+            "Ermeniler"
+          ],
+          "refs": [
+            {
+              "id": "r5-polat-ermeni-afyon",
+              "locator": "s. 40–41, 19. yüzyıl sonu ve 20. yüzyıl başı kaza tabloları",
+              "page": 55
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "TDK ağız sınıflandırması Alacami’deki Boşnak ağzını ayrı başlık altında kaydeder. Yerel dil kaydı güncel konuşur sayısı veya ilçe nüfus payı vermez.",
+          "communities": [
+            "Boşnakça"
+          ],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "s. 95–96, Alacami Boşnak Ağzı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Sinanpaşa",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Tasfiye talepnamelerinin incelendiği bildiride tarihsel Sincanlı mübadele sonrası iskân yerleri arasında kayıtlı. Tarama mal tasfiyesi kaydı bulunan haneleri kapsar ve iskân edilenlerin tümünün sayımını sunmaz.",
+          "communities": [
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-yurekturk-afyon",
+              "locator": "s. 1232–1233, 1923 sonrası iskân ve Tablo 2",
+              "page": 623
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "İscehisar",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Tasfiye talepnamelerinin incelendiği bildiride İscehisar mübadele sonrası iskân yerleri arasında kayıtlı. Tarama mal tasfiyesi kaydı bulunan haneleri kapsar ve iskân edilenlerin tümünün sayımını sunmaz.",
+          "communities": [
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-yurekturk-afyon",
+              "locator": "s. 1232–1233, 1923 sonrası iskân ve Tablo 2",
+              "page": 623
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "İscehisar’ın köyleri ağız araştırmasına dâhil edilmiştir. Ayrı dil sınıflandırmasında Doğlat’taki Karaçay ağzı yer alır. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Karaçay Türkçesi"
+          ],
+          "refs": [
+            {
+              "id": "r5-yilmaz-ihsaniye",
+              "locator": "Özet, derleme kapsamı"
+            },
+            {
+              "id": "r5-boz-afyon",
+              "locator": "s. 95–96, Doğlat Karaçay Ağzı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Bolvadin",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "yüksek",
+          "text": "Osmanlı sayımını aktaran tez, 1906–1907 dönemindeki Bolvadin kaydında Rum ve Ermeni kategorilerini gösterir. Sayımın tarihsel idari sınırları ve kayıt sınıfları geçerlidir.",
+          "communities": [
+            "Rumlar",
+            "Ermeniler"
+          ],
+          "refs": [
+            {
+              "id": "r5-polat-ermeni-afyon",
+              "locator": "s. 40–41, 19. yüzyıl sonu ve 20. yüzyıl başı kaza tabloları",
+              "page": 55
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Hocalar",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Sandıklı yöresinin ağız çalışması Hocalar’daki köylerden alınmış dil malzemesini ayrı ele alır. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-ozkan-hocalar",
+              "locator": "Özet ve ağız bölgeleri bölümü",
+              "page": 1
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Kızılören",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "TDK kitap bölümü, Kızılören’e bağlı Yenibelkavak’taki Nogay ağzını yerel ağız grupları arasında kaydeder. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Nogay Türkçesi"
+          ],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "s. 95–96, Yenibelkavak Nogay Ağzı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "İhsaniye",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Ağız tezinde İhsaniye’nin merkez ve köylerindeki örnekler incelenmiştir. TDK derlemesi Orhanlı’dan 2007 tarihli bir görüşmeyi Balkan-Oğuz ağızları altında yayımlar. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Balkan-Oğuz ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-yilmaz-ihsaniye",
+              "locator": "Özet, derleme kapsamı"
+            },
+            {
+              "id": "r5-boz-afyon",
+              "locator": "Örnek Metinler, metin 4, Orhanlı"
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Afyonkarahisar ağızları çalışması Sarıcaova’yı Çerkes ağızları listesinde kaydeder. Çalışma listedeki yerleşimlerden hareketle ilçenin nüfus bileşimini hesaplamaz.",
+          "communities": [
+            "Çerkes dilleri"
+          ],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "s. 95–96, Çerkes Ağızları"
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "method",
+          "confidence": "orta",
+          "text": "Sarıcaova için Çerkes ağzı ve Orhanlı için Balkan-Oğuz ağzı kaydı var. Bu çalışmalar köy sayısı, adı geçen başka yerleşimler veya Abzeh ve Şapsığ alt grupları için toplu bir doğrulama vermiyor.",
+          "communities": [],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "s. 95–96, Çerkes Ağızları"
+            },
+            {
+              "id": "r5-yilmaz-ihsaniye",
+              "locator": "Özet, kapsam ve yöntem"
+            }
+          ],
+          "legacyClaimReview": true,
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Bayat",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Afyonkarahisar ağızları incelemesi Bayat merkez araştırmasını ve Bayat olarak etiketlenmiş Türkçe örnekleri kaydeder. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "s. 81–83, ilçe kaynağı ve AFA/BY örnek kodu"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Emirdağ",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Yayımlanmış ağız metni Gömü’de 2007’de derlenmiş bir görüşmeyi Yörük-Türkmen ağızları bölümünde ele alır. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Yörük-Türkmen ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "Örnek Metinler, metin 3, Gömü"
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "method",
+          "confidence": "orta",
+          "text": "Gömü’deki konuşma kaydı belirli örneklemdeki bir ağız çeşidini belgeliyor. Türkmen aidiyetini bugünkü ilçenin tüm yerleşimlerinde araştıran bir döküm bulunamadı.",
+          "communities": [],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "Örnek Metinler, metin 3, Gömü"
+            }
+          ],
+          "legacyClaimReview": true,
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Sultandağı",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Karapınar’da derlenen 2006 tarihli konuşma örneği, ağız araştırmasında Karabağ ağzı kapsamında değerlendirilmiştir. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Karabağ ağzı"
+          ],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "Örnek Metinler, metin 5, Karapınar"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Çay",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Afyonkarahisar ağızları sınıflandırması Çay’ın Orhaniye köyündeki Kırım-Tatar ağzını yer adıyla kaydeder. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Kırım Tatar Türkçesi"
+          ],
+          "refs": [
+            {
+              "id": "r5-boz-afyon",
+              "locator": "s. 95–96, Orhaniye Kırım-Tatar Ağzı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Çobanlar",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Türkçe ağız araştırması, Çobanlar merkez ve köylerindeki konuşma örneklerinin ses özelliklerini inceler. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-solmaz-cobanlar",
+              "locator": "Özet, çalışma sahası ve ses bilgisi"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Dazkırı",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Başmakçı ve Dazkırı ağız çalışması, Dazkırı’ya bağlı Aşağı Yenice, Yukarı Yenice ve Kızılören köylerindeki belirli dilbilgisi özelliklerini kaydeder. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-dinar-basmakci",
+              "locator": "Ek-fiil bölümü, Dazkırı örnekleri"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Evciler",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Dinar ve Evciler üzerine tezde, Evciler’in ilçe merkezi ve bağlı yerleşimlerinden Türkçe konuşma örnekleri derlenmiştir. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-uysal-evciler",
+              "locator": "Tez no. 211972, özet ve derleme alanı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Afyonkarahisar",
+      "district": "Başmakçı",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Başmakçı merkez ve köylerinde kaydedilen konuşma örnekleri Dazkırı ile birlikte karşılaştırmalı ses ve biçim incelemesine alınmıştır. Kayıt, çalışmanın derleme kapsamına ait bir dil bulgusudur.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-dinar-basmakci",
+              "locator": "Özet ve derleme alanı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Altıntaş",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Kütahya ağızları üzerine makale, Neşe Aydın’ın saha çalışmasında ilçeye bağlı 23 köy için Türkçe dil malzemesi derlendiğini kaydeder. Bu bilgi konuşma kayıtlarının coğrafi kapsamıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-sir-kutahya",
+              "locator": "s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları",
+              "page": 4
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Aslanapa",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Kütahya ağızları üzerine makale, Özcan Yavaş’ın saha çalışmasında ilçeye bağlı 17 köy için Türkçe dil malzemesi derlendiğini kaydeder. Bu bilgi konuşma kayıtlarının coğrafi kapsamıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-sir-kutahya",
+              "locator": "s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları",
+              "page": 4
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Domaniç",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Kütahya ağızları üzerine makale, Beytullah Bekar’ın saha çalışmasında ilçeye bağlı 21 köy için Türkçe dil malzemesi derlendiğini kaydeder. Bu bilgi konuşma kayıtlarının coğrafi kapsamıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-sir-kutahya",
+              "locator": "s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları",
+              "page": 4
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Emet",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Kütahya ağızları üzerine makale, Dilek Öztürk’ın saha çalışmasında Emet ve ilçeye bağlı 16 köy için Türkçe dil malzemesi derlendiğini kaydeder. Bu bilgi konuşma kayıtlarının coğrafi kapsamıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-sir-kutahya",
+              "locator": "s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları",
+              "page": 4
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Tavşanlı",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Kütahya ağızları üzerine makale, Mustafa Tayşi’ın saha çalışmasında ilçeye bağlı 20 köy için Türkçe dil malzemesi derlendiğini kaydeder. Bu bilgi konuşma kayıtlarının coğrafi kapsamıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-sir-kutahya",
+              "locator": "s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları",
+              "page": 4
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Pazarlar",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Kütahya ağızları üzerine makale, Ali Yumurtacı’ın saha çalışmasında ilçe merkezi ve 8 köy için Türkçe dil malzemesi derlendiğini kaydeder. Bu bilgi konuşma kayıtlarının coğrafi kapsamıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-sir-kutahya",
+              "locator": "s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları",
+              "page": 4
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Dumlupınar",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Kütahya ağızları üzerine makale, Fatma Ekici’ın saha çalışmasında ilçeye bağlı 10 köy için Türkçe dil malzemesi derlendiğini kaydeder. Bu bilgi konuşma kayıtlarının coğrafi kapsamıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-sir-kutahya",
+              "locator": "s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları",
+              "page": 4
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Şaphane",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Kütahya ağızları üzerine makale, Elvan Maral Demirci’ın saha çalışmasında ilçeye bağlı 9 köy için Türkçe dil malzemesi derlendiğini kaydeder. Bu bilgi konuşma kayıtlarının coğrafi kapsamıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-sir-kutahya",
+              "locator": "s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları",
+              "page": 4
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Hisarcık",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Yerel tarih araştırması Hisarcık’taki Ahi Resul Zâviyesi ile ilgili vakıf belgelerini inceler. Belgeler tarihsel kurumun varlığını ve idari bağlamını gösterir.",
+          "communities": [
+            "Ahilik mirası"
+          ],
+          "refs": [
+            {
+              "id": "r5-guler-hisarcik",
+              "locator": "s. 117–119 ve yerel vakıf belgeleri",
+              "page": 2
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Çavdarhisar",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "düşük",
+          "text": "Kaymakamlığın yerel tarihçesi, Çavdar Tatarlarını Aizanoi çevresindeki tarihsel yerleşime bağlar. Bu aktarım günümüzdeki ilçeye ilişkin topluluk nüfusu vermez.",
+          "communities": [
+            "Tarihsel Çavdar Tatarları"
+          ],
+          "refs": [
+            {
+              "id": "r5-cavdar-tarih",
+              "locator": "Tarihçe, Çavdar Tatarları ve Aizanoi"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": null,
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Cumhuriyet Arşivi iskân belgeleri, Denizli’nin farklı kazalarına mübadil hanelerin yerleştirilmesini kaydeder. Yer değiştirmeler ve eksik kayıtlar, iskân belgelerinin kapsamını sınırlar.",
+          "communities": [
+            "Mübadiller",
+            "Rumlar"
+          ],
+          "refs": [
+            {
+              "id": "r5-bildirici-denizli",
+              "locator": "s. 52, mübadillerin kökeni ve iskân edilen kazalar",
+              "page": 6
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Çal",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "yüksek",
+          "text": "Arşiv belgelerine dayanan iskân çalışmasında Kavala kökenli mübadillerin Çal’a yerleştirilmesi kaydedilir. Bulgular Cumhuriyet’in ilk yıllarındaki zorunlu göç sürecine aittir.",
+          "communities": [
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-bildirici-denizli",
+              "locator": "s. 52, mübadillerin kökeni ve iskân edilen kazalar",
+              "page": 6
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Honaz",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "yüksek",
+          "text": "Arşiv belgelerine dayanan iskân çalışmasında Grebene’nin Hisarlı ve Vraşno köyleri kökenli mübadillerin Honaz’a yerleştirilmesi kaydedilir. Bulgular Cumhuriyet’in ilk yıllarındaki zorunlu göç sürecine aittir.",
+          "communities": [
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-bildirici-denizli",
+              "locator": "s. 52, mübadillerin kökeni ve iskân edilen kazalar",
+              "page": 6
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Sarayköy",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "yüksek",
+          "text": "Arşiv belgelerine dayanan iskân çalışmasında Florina ve çevre köyleri kökenli mübadillerin Sarayköy’e yerleştirilmesi kaydedilir. Bulgular Cumhuriyet’in ilk yıllarındaki zorunlu göç sürecine aittir.",
+          "communities": [
+            "Mübadiller"
+          ],
+          "refs": [
+            {
+              "id": "r5-bildirici-denizli",
+              "locator": "s. 52, mübadillerin kökeni ve iskân edilen kazalar",
+              "page": 6
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Buldan",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Mübadele çalışması, tarihsel Buldan kazası için Rum nüfus kaydını ikincil bir kaynaktan aktarır. Kayıt dönemin kaza ölçeğine aittir ve günümüz ilçesi için kullanılmaz.",
+          "communities": [
+            "Rumlar"
+          ],
+          "refs": [
+            {
+              "id": "r5-bildirici-denizli",
+              "locator": "s. 52, Toker’den aktarılan Rum nüfus dağılımı",
+              "page": 6
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Beyağaç",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Denizli’nin güney ve güneybatı ağızları üzerine 2002 tarihli çalışma Beyağaç ilçesini Türkçe konuşma metinlerinin derleme alanına alır. Bulgular kaydedilen konuşma örnekleriyle sınırlıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-tok-denizli-guney",
+              "locator": "Tez no. 116806, özet ve altı ilçelik derleme sahası"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Çameli",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Denizli’nin güney ve güneybatı ağızları üzerine 2002 tarihli çalışma Çameli ilçesini Türkçe konuşma metinlerinin derleme alanına alır. Bulgular kaydedilen konuşma örnekleriyle sınırlıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-tok-denizli-guney",
+              "locator": "Tez no. 116806, özet ve altı ilçelik derleme sahası"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Kale",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Denizli’nin güney ve güneybatı ağızları üzerine 2002 tarihli çalışma Kale ilçesini Türkçe konuşma metinlerinin derleme alanına alır. Bulgular kaydedilen konuşma örnekleriyle sınırlıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-tok-denizli-guney",
+              "locator": "Tez no. 116806, özet ve altı ilçelik derleme sahası"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Serinhisar",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Denizli’nin güney ve güneybatı ağızları üzerine 2002 tarihli çalışma Serinhisar ilçesini Türkçe konuşma metinlerinin derleme alanına alır. Bulgular kaydedilen konuşma örnekleriyle sınırlıdır.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "r5-tok-denizli-guney",
+              "locator": "Tez no. 116806, özet ve altı ilçelik derleme sahası"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Babadağ",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Denizli’de Türkçe zaman eklerini inceleyen çalışma, Babadağ’ı ilçe kodlarıyla gösterilen derleme sahasına dahil eder. Bu kayıt dil malzemesinin coğrafi kaynağını gösterir.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "yildirim-tdk-ayranci",
+              "locator": "s. 679–685, derleme kapsamı ve Bd. ilçe kodu",
+              "page": 686
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Baklan",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Denizli’de Türkçe zaman eklerini inceleyen çalışma, Baklan’ı ilçe kodlarıyla gösterilen derleme sahasına dahil eder. Bu kayıt dil malzemesinin coğrafi kaynağını gösterir.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "yildirim-tdk-ayranci",
+              "locator": "s. 679–685, derleme kapsamı ve Bk. ilçe kodu",
+              "page": 686
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Bekilli",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Denizli’de Türkçe zaman eklerini inceleyen çalışma, Bekilli’ı ilçe kodlarıyla gösterilen derleme sahasına dahil eder. Bu kayıt dil malzemesinin coğrafi kaynağını gösterir.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "yildirim-tdk-ayranci",
+              "locator": "s. 679–685, derleme kapsamı ve Bl. ilçe kodu",
+              "page": 686
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Bozkurt",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Denizli’de Türkçe zaman eklerini inceleyen çalışma, Bozkurt’ı ilçe kodlarıyla gösterilen derleme sahasına dahil eder. Bu kayıt dil malzemesinin coğrafi kaynağını gösterir.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "yildirim-tdk-ayranci",
+              "locator": "s. 679–685, derleme kapsamı ve Bz. ilçe kodu",
+              "page": 686
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Güney",
+      "findings": [
+        {
+          "period": "current",
+          "confidence": "orta",
+          "text": "Denizli’de Türkçe zaman eklerini inceleyen çalışma, Güney’ı ilçe kodlarıyla gösterilen derleme sahasına dahil eder. Bu kayıt dil malzemesinin coğrafi kaynağını gösterir.",
+          "communities": [
+            "Türkçe ağızları"
+          ],
+          "refs": [
+            {
+              "id": "yildirim-tdk-ayranci",
+              "locator": "s. 679–685, derleme kapsamı ve G. ilçe kodu",
+              "page": 686
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Çardak",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Osmanlı yazışmalarına dayanan çalışma, Denizli’ye sevk edilen muhacirlerden bazılarının önce geçici olarak kent çevresine, ardından Çardak’ın Hayriye köyüne iskân edildiğini kaydeder. Topluluk araştırması da Hayriye yerleşimini ayrıca belgeler.",
+          "communities": [
+            "Çerkesler"
+          ],
+          "refs": [
+            {
+              "id": "r5-temizkan-cardak",
+              "locator": "s. 289, Denizli merkezden Hayriye’ye iskân ve Kafkas muhacirleri",
+              "page": 6
+            },
+            {
+              "id": "r5-benk-cardak",
+              "locator": "Hayriye bölümü, yerleşim ve topluluk tarihi"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Pamukkale",
+      "findings": [
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "Arşiv çalışması 1862’de Denizli’ye sevk edilen Kafkas muhacirlerinin Karahayıt Çiftliği’ne iskân edilmesi kararını kaydeder. Karahayıt bugün Pamukkale’ye bağlıdır. Karar bir sevk ve iskân belgesidir, güncel köy bileşimini ölçmez.",
+          "communities": [
+            "Kafkas muhacirleri"
+          ],
+          "refs": [
+            {
+              "id": "r5-temizkan-cardak",
+              "locator": "s. 289, Karahayıt Çiftliği iskânı",
+              "page": 6
+            },
+            {
+              "id": "r5-pamukkale-karahayit",
+              "locator": "Duyurunun başında Pamukkale ve Karahayıt idari eşleştirmesi"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kütahya",
+      "district": "Kütahya",
+      "findings": [
+        {
+          "period": "method",
+          "confidence": "orta",
+          "text": "Kütahya ağızları çalışması söz varlığını, tarihsel derlemeleri ve örnek yerleşimleri inceliyor. Merkez ilçenin etnik öz tanım dağılımını gösteren bir ölçüm bulunamadı.",
+          "communities": [],
+          "refs": [
+            {
+              "id": "r5-sir-kutahya",
+              "locator": "s. 3–4, Kütahya ve yöresi ağız çalışmalarının kaynak ve örneklem açıklamaları",
+              "page": 4
+            }
+          ],
+          "legacyClaimReview": true,
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Denizli",
+      "district": "Çivril",
+      "findings": [
+        {
+          "period": "method",
+          "confidence": "orta",
+          "text": "Ağız çalışmasının Çivril’e ait örnekleri yerel dil özelliği verir. Çalışma, ilçenin bütün yerleşimlerinde inanç ve kimlik dağılımını ölçmüyor.",
+          "communities": [],
+          "refs": [
+            {
+              "id": "yildirim-tdk-ayranci",
+              "locator": "s. 679–685, derleme kapsamı ve Çv. ilçe kodu",
+              "page": 686
+            }
+          ],
+          "legacyClaimReview": true,
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Dikili",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1914 göçüne ilişkin İngiliz diplomatik raporlarını inceleyen makale, Dikili’yi Bergama çevresiyle birlikte Rum göçünün yaşandığı bir bölge ve Midilli’ye geçiş limanı olarak kaydediyor. Rapor, Bergama ve Dikili’nin göç tahminini birlikte veriyor.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "west5-yakut-2020",
+              "locator": "s. 37–38, Dikili üzerinden sevk ve 7–10 Haziran 1914 göç tablosu"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Foça",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1914 yılına ait İngiliz diplomatik raporları, Foça bölgesindeki yerleşik Rum nüfusun Haziran 1914’teki göçünü kaydediyor. Raporun bölge tanımı dönemin idari ve coğrafi kapsamına ait.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-yakut-2020",
+              "locator": "s. 37–38, 11–12 Haziran 1914 göç tablosu"
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Mübadeleye ait tasfiye talepnamelerinde Foça, Limni’den gelen mübadillerin yerleştiği başlıca merkez olarak tespit ediliyor. Bu kayıt mübadil iskânına ilişkin.",
+          "communities": [
+            "Yunanistan mübadilleri"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-ozkan-celik-2020",
+              "locator": "s. 604 ve 609, Şekil 7 ve Grafik 11, kırsal iskân ve Limni mübadilleri"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Karaburun",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1914 yılına ait İngiliz diplomatik raporları, Karaburun bölgesindeki Rum sakinlerin Haziran 1914’teki göçünü ayrı satırda kaydediyor.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-yakut-2020",
+              "locator": "s. 37–38, 12–16 Haziran 1914 göç tablosu"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Buca",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Buca’daki tarihsel Levanten varlığı konutlar üzerinden belgeleniyor. Makale ayrıca Buca’nın Rum sakinlerinin mübadeleyle ayrılışını ve Yunanistan’dan gelen mübadillerin yerleşimini kaydediyor. Levanten topluluğundaki göç başka bir süreçte yaşandı.",
+          "communities": [
+            "Levantenler",
+            "Rumlar",
+            "Yunanistan mübadilleri"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-ugur-kaya-2022",
+              "locator": "s. 176 ve 190, Levanten konut çalışması ve mübadele tarihçesi"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Narlıdere",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2021–2022 saha çalışması, Narlıdere’de Alevi Tahtacı topluluğunun yerel varlığını ve Yanyatır Ocağı’nın kuşaklar arasındaki dönüşümünü görüşmelerle belgeliyor.",
+          "communities": [
+            "Tahtacılar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-yikmis-2026",
+              "locator": "s. 321–323, saha kapsamı ve Yanyatır Ocağı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Güzelbahçe",
+      "findings": [
+        {
+          "period": "current",
+          "text": "Yaka Mahallesi’ndeki Tahtacı Kültür Evi, 2020 tarihli tez araştırmasının ziyaret ettiği alanlardan biri. Tez, kültür evinin yerel Tahtacı topluluğunun kültürel temsiliyle ilişkisini inceliyor.",
+          "communities": [
+            "Tahtacılar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-gungor-2020",
+              "locator": "Aim and Scope ve Güzelbahçe Yaka Mahallesi Tahtacı Cultural House bölümü"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Aliağa",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "İl müdürlüğü tarihçesi, bugünkü Aliağa merkezinin yerindeki Kilise Pınarı köyünde yaşayan Rum çiftçilerin Osmanlı kayıtlarında geçtiğini aktarıyor. Tarihçe 1924’te Yunanistan’dan gelen mübadillerin Aliağa’ya yerleştirildiğini de kaydediyor.",
+          "communities": [
+            "Rumlar",
+            "Yunanistan mübadilleri"
+          ],
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "west5-aliaga-ktb",
+              "locator": "İlçe tarihçesi, Kilise Pınarı ve 1924 mübadil iskânı"
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Cumhuriyet Arşivi tasfiye talepnamelerine dayanan incelemede Aliağa, Yanya’dan gelen mübadillerin yerleştiği kırsal yerlerden biri olarak geçiyor.",
+          "communities": [
+            "Yunanistan mübadilleri"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-ozkan-celik-2020",
+              "locator": "s. 611, Grafik 14, Yanya mübadilleri ve Aliağa"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Kula",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Kula’nın İncesu yerleşiminin eski adı Gölde’dir. Çalışma, burada yaşamış Rum cemaatinin yerleşim ve yapı tarihini Osmanlı kaynakları ve Yunanistan’da Gölde kökenli mübadillerle yapılmış arşiv görüşmeleri üzerinden belgeliyor.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-golde-2023",
+              "locator": "Öz, Gölde/İncesu yerleşim tarihçesi ve Gölde’li Rum mübadil görüşmeleri"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Soma",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Osmanlı arşivleri ve vakıf kayıtlarını inceleyen çalışma, Soma kazasında Kafkas göçmenleri için Yeni Hamidiye köyünün kurulmasını ve bu topluluğun vakıf kurmasını kaydediyor.",
+          "communities": [
+            "Kafkas muhacirleri"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-tepekaya-2006",
+              "locator": "s. 469–470, Yeni Hamidiye köyü ve Kafkas göçmen vakfı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Gaziemir",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1893 nüfus icmal defterine dayanan araştırmada bugünkü Gaziemir’in tarihsel çekirdeği Seydiköy’de Rum ve Müslüman sakinler ayrı kayıt kategorilerinde yer alıyor.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-aditatar-2022",
+              "locator": "s. 22, Grafik IX, Seydiköy satırı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Kemalpaşa",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1893 Osmanlı icmal defterinde Nif adıyla anılan bugünkü Kemalpaşa çevresinde Rum sakinler kayıtlı. Grafik dönemin idari ve nüfus kategorilerini kullanıyor.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-aditatar-2022",
+              "locator": "s. 22, Grafik IX, Nif satırı"
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Mübadele tasfiye talepnamelerine göre Kemalpaşa’nın kırsal yerleşimlerine Yunanistan’dan mübadiller iskân edildi. Yanya kökenli mübadillerin iskân yerleri arasında Kemalpaşa ayrıca gösteriliyor.",
+          "communities": [
+            "Yunanistan mübadilleri"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-ozkan-celik-2020",
+              "locator": "s. 604–605, Şekil 7 ve Grafik 4, kırsal iskân; s. 611, Grafik 14"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Ödemiş",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1893 Osmanlı nüfus icmal defterinde Ödemiş kazasındaki Rum cemaati ayrı kayıt kategorisinde görülüyor. Tarihsel Ödemiş kazasının sınırları bugünkü ilçe sınırlarından farklıydı.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-aditatar-2022",
+              "locator": "s. 23, Grafik X, Ödemiş kazası satırı"
+            }
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Tasfiye talepnameleriyle yapılan inceleme, Selanik ve Limni’den gelen mübadillerin iskân yerleri arasında Ödemiş’i kaydediyor.",
+          "communities": [
+            "Yunanistan mübadilleri"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-ozkan-celik-2020",
+              "locator": "s. 608–609, Grafik 8 ve 11, Selanik ve Limni mübadilleri"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Seferihisar",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1893 nüfus icmal defterini inceleyen araştırma Seferihisar kazasında yaşayan Rum ve Müslüman sakinleri ayrı kayıt kategorilerinde gösteriyor.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-aditatar-2022",
+              "locator": "s. 23, Grafik X, Seferihisar kazası satırı"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Turgutlu",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1893 Osmanlı nüfus icmal defterinde, bugünkü Turgutlu’nun tarihsel karşılığı olan Kasaba kazasında Ermeni ve Yahudi toplulukları ayrı kayıt kalemlerinde yer alıyor.",
+          "communities": [
+            "Ermeniler",
+            "Yahudiler"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-aditatar-2022",
+              "locator": "s. 23–24, Saruhan Sancağı, Kasaba kazası"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Demirci",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "20. yüzyıl başında Demirci kasabasındaki Rum ve Ermeni sakinler, nüfus defterleri ve Aydın Vilayet Salnameleri temelinde belgeleniyor. Çalışma özellikle Demirci kaza merkezini ele alıyor.",
+          "communities": [
+            "Rumlar",
+            "Ermeniler"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-oguz-2013",
+              "locator": "s. 218–222, Demirci kasabasının nüfus defterleri ve gayrimüslim cemaatleri"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Gördes",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Gördes’in 1835 ve 1842 Osmanlı nüfus kayıtlarını inceleyen makale, tarihsel kazada Rum sakinlerin kayıtlı olduğunu gösteriyor. Kaza sınırları bugünkü ilçe sınırlarından farklıydı.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-koday-akbas-2018",
+              "locator": "s. 527, Tablo 1.1, 1835 ve 1842 Gördes kazası nüfus kayıtları"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Selendi",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1530 Osmanlı tahrir defterinde Çarıklı Yörük cemaati tarihsel Selendi kazasında kayıtlı. Defter cemaatin dönemin idari ve vergisel düzenindeki yerini gösteriyor.",
+          "communities": [
+            "Yörükler"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-devletarsivleri-1530",
+              "locator": "Dizin s. 76, Saruhân Livâsı, Selendi’de Çarıklı cemaati, defter s. 337"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Gölmarmara",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1530 tahrir defterinde bugünkü Gölmarmara’ya karşılık gelen Marmara nahiyesinde Ala İnekli ve Akça-köy Yörük cemaatleri kayıtlı. Tarihsel nahiyenin sınırları bugünkü ilçe sınırlarından farklıydı.",
+          "communities": [
+            "Yörükler"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-devletarsivleri-1530",
+              "locator": "Dizin s. 76, Saruhân Livâsı, Marmara nahiyesinde Ala İnekli ve Akça-köy cemaatleri, defter s. 340"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Çiğli",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Belediye tarihçesine göre Çiğli köyünde 19. yüzyılın sonlarında Rum ve Türk sakinler birlikte yaşıyordu. Tarihçede 1893 Balkan göçü ve erken Cumhuriyet mübadil iskânı ayrı olarak anılıyor.",
+          "communities": [
+            "Rumlar",
+            "Balkan muhacirleri",
+            "Yunanistan mübadilleri"
+          ],
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "west5-ciglibel-2024",
+              "locator": "PDF s. 1, Çiğli Belediyesi’nin yerleşim tarihçesi"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Bayraklı",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "İşgal idaresinin kayıtları üzerinden yapılan çalışma, Bayraklı köyünde Rum, Ermeni ve İtalyan sakinleri belgeliyor. Salhane’deki Rum cemaati ve Bayraklı’daki Ortodoks kilisesi ile okulu ayrıca anılıyor.",
+          "communities": [
+            "Rumlar",
+            "Ermeniler",
+            "İtalyanlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-berber-bayrakli",
+              "locator": "Salhane ve Bayraklı köyü, dipnotlar 51–55"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Alaşehir",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Alaşehir kaza merkezinde Rum cemaatine ait erkek ve kız okulları 1897–1908 arası Aydın vilayet salnamelerinde öğretmenleri ve öğrencileriyle kayıtlı.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-dogtekin-2018",
+              "locator": "Alaşehir Gayrimüslim Mektepleri, Tablo 9, 1897–1908 Rum okulları"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Saruhanlı",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Saruhanlı’nın bugünkü Koldere yerleşimindeki Rum haneler, 1844–1845 temettüat defterinde kayıtlı. Çalışma Koldere’nin çiftlikten köye dönüşümünü ve yerel üretim ilişkilerini bu defter üzerinden inceliyor.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-berber-koldere-2013",
+              "locator": "Öz ve 1844–1845 Koldere temettüat kayıt çözümlemesi"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Manisa",
+      "district": "Şehzadeler",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "19. yüzyılın ikinci yarısında Manisa merkezdeki İbrahim Çelebi Mahallesi’ne yerleştirilen Kafkas muhacirleri, dinî ve sosyal kurumlar için vakıf kurdu. Mahalle bugün Şehzadeler sınırlarında.",
+          "communities": [
+            "Kafkas muhacirleri"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-tepekaya-2006",
+              "locator": "s. 469, İbrahim Çelebi Mahallesi Kafkas göçmenleri ve dipnot 56"
+            },
+            {
+              "id": "west5-sehzadeler-municipality",
+              "locator": "İlçeye bağlı mahalleler, İbrahim Çelebi Mahallesi"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "İzmir",
+      "district": "Kınık",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Mimari saha çalışması, Kınık Türkcedit Mahallesi’ndeki 19. yüzyıl Rum ve Ermeni topluluklarını, mahalledeki kilise ve okul kayıtlarıyla birlikte ele alıyor.",
+          "communities": [
+            "Rumlar",
+            "Ermeniler"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west5-guney-tasci-2026",
+              "locator": "Kınık yerleşiminin tarihsel gelişimi ve Türkcedit Mahallesi"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Aydın",
+      "district": "Karacasu",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Karacasu, erken Cumhuriyet mübadele çalışmasında ayrı kaza olarak ele alınıyor. 1929 tarihli iskân haberinde Karacasu’da 33 aileye adi iskân çerçevesinde mal verildiği kayıtlı. Bu idari sayı yerleşik nüfusa ilişkin bir oran vermiyor.",
+          "communities": [
+            "Mübadiller ve muhacirler"
+          ],
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "west-gunes-2025",
+              "locator": "s. 343–344, mübadele kapsamı ve 8 Temmuz 1929 tarihli Anadolu gazetesi, dipnot 54"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Aydın",
+      "district": "İncirliova",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "İncirliova belediye tarihçesi, mübadele öncesi kasabadaki Rum sakinleri ve 1923 sonrası İncirliova’ya yerleştirilen mübadilleri kaydediyor.",
+          "communities": [
+            "Rumlar",
+            "Yunanistan mübadilleri"
+          ],
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "west5-incirliova-municipality",
+              "locator": "Yerel tarihçe, 1919 ve Türk-Yunan Nüfus Mübadelesi bölümleri"
+            },
+            {
+              "id": "west-gunes-2025",
+              "locator": "s. 342–343, Rum nüfusun ayrıldığı yerler arasında İncirliova"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Aydın",
+      "district": "Germencik",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Erken Cumhuriyet döneminin demografik değişimini inceleyen makale, Rum sakinlerin ayrıldığı yerler arasında Germencik ve bugün aynı ilçeye bağlı Ortaklar’ı ayrı ayrı anıyor.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "west-gunes-2025",
+              "locator": "s. 342–343, mübadele öncesi ve sırasında Rum nüfusun ayrıldığı yerler"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Aydın",
+      "district": "Yenipazar",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Yenipazar, erken Cumhuriyet mübadele çalışmasında mübadele kapsamındaki nahiyeler ve Rum sakinlerin ayrıldığı yerler arasında kaydediliyor.",
+          "communities": [
+            "Rumlar"
+          ],
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "west-gunes-2025",
+              "locator": "s. 342–343, 1923 mübadele kapsamı ve Rumların ayrıldığı yerler"
+            }
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Ahırlı",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Ahırlı ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Ahırlı"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2017 tarihli halkbilimi çalışması, Ahırlı çevresini konargöçer Sarıkeçili Yörüklerinin yazı geçirdikleri bölgeler arasında gösterir. Kayıt araştırma dönemindeki mevsimlik hareketi belgeler.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "fourth-horzumlu-yoruk",
+              "locator": "s. 246–247, §2.3, yaz ve kış güzergâhları"
+            }
+          ],
+          "communities": [
+            "Sarıkeçili Yörükleri"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Akşehir",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Akşehir ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Akşehir"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "1881/82–1893 Osmanlı sayımı, tarihsel Akşehir kazası satırında Rum Ortodoks ve Ermeni Gregoryen kategorilerinde kayıt içerir. Kaza sınırları ve sınıflandırma döneme aittir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "semiz-konya-2019",
+              "locator": "s. 59, Tablo 2, Akşehir kazası"
+            }
+          ],
+          "communities": [
+            "Rum Ortodoks toplulukları",
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Altınekin",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Altınekin ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Altınekin"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Bozkır",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Bozkır ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Bozkır"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "1881/82–1893 Osmanlı sayımı, tarihsel Bozkır kazası satırında Rum Ortodoks kategorilerinde kayıt içerir. Kaza sınırları ve sınıflandırma döneme aittir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "semiz-konya-2019",
+              "locator": "s. 59, Tablo 2, Bozkır kazası"
+            }
+          ],
+          "communities": [
+            "Rum Ortodoks toplulukları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2017 tarihli halkbilimi çalışması, Bozkır çevresini konargöçer Sarıkeçili Yörüklerinin yazı geçirdikleri bölgeler arasında gösterir. Kayıt araştırma dönemindeki mevsimlik hareketi belgeler.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "fourth-horzumlu-yoruk",
+              "locator": "s. 246–247, §2.3, yaz ve kış güzergâhları"
+            }
+          ],
+          "communities": [
+            "Sarıkeçili Yörükleri"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Çumra",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Çumra ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Çumra"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2015 tarihli ağız araştırması, Çumra havalisinde Arıkören, Okçu, Erentepe ve Yörükcamili dâhil Yörük yerleşimleri arasında yürütülen görüşmelerden yerel Türkçe ağız örnekleri kaydeder.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "ceker-cumra-2015",
+              "locator": "Tez no. 414483, yöntem ve sekiz derleme yerleşimi"
+            }
+          ],
+          "communities": [
+            "Yörükler",
+            "Türkçe konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Doğanhisar",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Doğanhisar ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Doğanhisar"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Ereğli",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Ereğli ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Ereğli"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "1881/82–1893 Osmanlı sayımı, tarihsel Ereğli kazası satırında Rum Ortodoks ve Ermeni Gregoryen kategorilerinde kayıt içerir. Kaza sınırları ve sınıflandırma döneme aittir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "semiz-konya-2019",
+              "locator": "s. 59, Tablo 2, Ereğli kazası"
+            }
+          ],
+          "communities": [
+            "Rum Ortodoks toplulukları",
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Hadim",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Hadim ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Hadim"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Ilgın",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Ilgın ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Ilgın"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "1881/82–1893 Osmanlı sayımı, tarihsel Ilgın kazası satırında Rum Ortodoks kategorilerinde kayıt içerir. Kaza sınırları ve sınıflandırma döneme aittir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "semiz-konya-2019",
+              "locator": "s. 59, Tablo 2, Ilgın kazası"
+            }
+          ],
+          "communities": [
+            "Rum Ortodoks toplulukları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2020 tarihli saha çalışmasında Ilgın’a yerleşen Kırım Tatarlarının yerel olarak Balalar adıyla anılan topluluğuna ait düğün giyimi örnekleri, görüşmeler ve giysi koleksiyonları üzerinden belgelenir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "mangir-ilgin-2020",
+              "locator": "s. 250–252, özet ve araştırma yöntemi"
+            }
+          ],
+          "communities": [
+            "Kırım Tatarları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Kadınhanı",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Kadınhanı ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Kadınhanı"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2017 tarihli ağız araştırması, Kolukısa ve Hacımehmetli’yi Türkmen, Pusat ve Saçıkara’yı Yörük derleme yerleşimleri olarak tanımlar ve köylerden Türkçe konuşma örnekleri sunar.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "ataizi-sozer-kadinhani-2017",
+              "locator": "s. 191–193, özet ve derleme köyleri"
+            }
+          ],
+          "communities": [
+            "Türkmenler",
+            "Yörükler",
+            "Türkçe konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Karatay",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Karatay ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Karatay"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Meram",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Meram ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Meram"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "19. ve 20. yüzyıl başını ele alan tarih çalışması, Konya’nın Sahipata ve Konevi mahallelerinde gayrimüslim komşuluklarını kaydeder. İki mahalle günümüzde Meram’a bağlıdır.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "akbaba-konya-2025",
+              "locator": "Tez özeti, Sahipata ve Konevi mahalleleri"
+            },
+            {
+              "id": "konya-cevre-2020",
+              "locator": "Evsel atık toplama merkezleri, Konevi ve Sahipata-Meram satırları"
+            }
+          ],
+          "communities": [
+            "Tarihsel gayrimüslim topluluklar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Sarayönü",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Sarayönü ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Sarayönü"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "2019 tarihli tarih ve folklor araştırması, Kuzey Kafkasya’dan 1905’te başlayan göçün ardından Karaçay-Malkar topluluğunun Başhüyük’e yerleşimini ve burada aktarılan geçiş dönemi geleneklerini belgeler.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "aydin-bashuyuk-2019",
+              "locator": "Özet, göç ve Başhüyük’te yerleşim"
+            }
+          ],
+          "communities": [
+            "Karaçay-Malkarlar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Selçuklu",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Selçuklu ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Selçuklu"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Tarih ve mezarlık araştırması, 19. ve 20. yüzyıl başı Konya’sında Sille’de Rumların yaşadığını ve mezarlık kullanımının bazı örneklerde Müslümanlarla ortak olduğunu kaydeder. Sille, bugünkü Selçuklu ilçesindedir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "akbaba-konya-2025",
+              "locator": "Tez özeti, Sille ve mezarlık kullanımı"
+            },
+            {
+              "id": "selcuklu-sille-ktb",
+              "locator": "Sille yerleşimi ve kültürel miras"
+            }
+          ],
+          "communities": [
+            "Rum Ortodoks toplulukları",
+            "Müslüman topluluklar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Tuzlukçu",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2019 tarihli halkbilimi tezi, Tuzlukçu ilçesini yerel inanış anlatılarının ve uygulamalarının görüşme veya gözlem yoluyla kaydedildiği saha içinde gösterir. Kayıtlar yerel sözlü kültürü belgeler.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "erdal-konya-2019",
+              "locator": "s. 3–4, çalışma sınırları ve yöntem, Tuzlukçu"
+            }
+          ],
+          "communities": [
+            "Yerel sözlü kültür"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "2009 tarihli kültür coğrafyası araştırması, Tuzlukçu’ya yerleşen Kırım Tatarlarına ait yerel kültür pratiklerini köy ölçeğinde belgeler. İnceleme dönemindeki yerel örnekleri kapsar.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "sargin-tuzlukcu-2009",
+              "locator": "Makale özeti, Tuzlukçu örneklemi ve köy kültürü"
+            }
+          ],
+          "communities": [
+            "Kırım Tatarları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Hüyük",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2025 tarihli doktora araştırması, Hüyük ilçesini seçilen mahallelerde Türkçe ağız örneklerinin ses kaydına alındığı çalışma alanları arasında gösterir. Bulgular yerel konuşma örneklerini kapsar.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "bulbul-goller-konya-2025",
+              "locator": "Tez no. 918561, özet, saha ve metin bölümü"
+            }
+          ],
+          "communities": [
+            "Türkçe konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Derebucak",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2025 tarihli doktora araştırması, Derebucak ilçesini seçilen mahallelerde Türkçe ağız örneklerinin ses kaydına alındığı çalışma alanları arasında gösterir. Bulgular yerel konuşma örneklerini kapsar.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "bulbul-goller-konya-2025",
+              "locator": "Tez no. 918561, özet, saha ve metin bölümü"
+            }
+          ],
+          "communities": [
+            "Türkçe konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Taşkent",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "2013 tarihli ağız çalışması, Taşkent merkezi, dört kasaba ve bir köyden alınan Türkçe konuşma örneklerini çözümleyip metin olarak yayımlar. Bulgular sözlü dil örneklerini kapsar.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "kocamaz-taskent-2013",
+              "locator": "Söz başı, s. v, derlenen metinler ve yerleşimler"
+            }
+          ],
+          "communities": [
+            "Türkçe konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Güneysınır",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "2006’da yayımlanan ağız araştırması, ilçeye bağlı Mehmet Ali köyünde derlenen Türkçe fiilleri, yerel söyleyişleri ve kullanım örneklerini kaydeder. Kayıt köy ölçeğindedir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "ayva-guneysinir-2006",
+              "locator": "s. 97–100, derleme sahası ve Mehmet Ali köyü"
+            }
+          ],
+          "communities": [
+            "Türkçe konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Halkapınar",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "İvriz’deki kültürel peyzaj dosyası, yerleşimin yakınında Orta Bizans dönemine tarihlenen bir manastırı belgeler. Yapı, dönemin yerel Hristiyan dini mirasına bir örnektir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "unesco-ivriz-2017",
+              "locator": "Tanım, İvriz köyü ve Orta Bizans manastırı"
+            }
+          ],
+          "communities": [
+            "Tarihsel Hristiyan toplulukları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Tomarza",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "KAYTAM’daki NFS 3432 ve 3433 defterlerini inceleyen tez, 1844–1845 dolaylarında Tomarza kazasında Cücün ve Aşağı Mahalle dâhil birden çok yerleşimde Ermeni erkek nüfusunun kaydedildiğini gösterir. Tarih, defter içindeki kayıtlardan tahmin edilmiştir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "patat-tomarza-2020",
+              "locator": "Tez özeti, 3432 ve 3433 numaralı defterler ve içerik"
+            }
+          ],
+          "communities": [
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Bünyan",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1914 Osmanlı nüfus tablosu, tarihsel Bünyanhamid kazasında Rum ve Ermeni kategorilerinde kayıt içerir. Dönemin kazası bugünkü ilçe sınırlarından daha genişti.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "adibelli-kayseri-2009",
+              "locator": "s. 321–322, Tablo 4 ve Bünyanhamid satırı"
+            }
+          ],
+          "communities": [
+            "Rum Ortodoks toplulukları",
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Pınarbaşı",
+      "findings": [
+        {
+          "period": "current",
+          "text": "Uzunyayla’nın Pınarbaşı’na bağlı köylerinde yürütülen 2020 tarihli araştırma, Abaza ve Çerkes topluluklarının ortak hafıza mekânlarını, düğün ve konuk ağırlama pratiklerini ve iç göçün etkisini belgeler.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "temizkan-catalkilic-pinarbasi-2020",
+              "locator": "s. 423–427, saha kapsamı ve yöntem"
+            }
+          ],
+          "communities": [
+            "Abazalar",
+            "Çerkesler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Talas",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "19. yüzyıl Osmanlı nüfus defterlerinde Talas’ın Ermeni ve Rum mahalleleri ayrı ayrı kaydedilir. Örneğin Ciğerci Ermeni, Arslan Rum, Mihal ise her iki topluluğun kaydedildiği mahalleler arasındadır.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "koramaz-vadisi-2020",
+              "locator": "§6.7, Ermeni ve Rum mahalleleri, Talas"
+            },
+            {
+              "id": "hdv-kayseri-2016",
+              "locator": "Talas Taksiarhis Kilisesi ve envanter kapsamı"
+            }
+          ],
+          "communities": [
+            "Ermeniler",
+            "Rum Ortodoks toplulukları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Melikgazi",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "19. yüzyıl Osmanlı nüfus defterlerinde Ermeni nüfusu belgelenen Gesi, günümüzde Melikgazi’deki yerleşim alanlarındandır. Bulgu tarihsel Gesi kaydını gösterir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "koramaz-vadisi-2020",
+              "locator": "§6.7, Gesi ve diğer nüfus kayıtları"
+            },
+            {
+              "id": "kaski-erkilet-gesi",
+              "locator": "Melikgazi, Gesi Cumhuriyet Mahallesi satırı"
+            }
+          ],
+          "communities": [
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Kocasinan",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "19. yüzyıl Osmanlı nüfus defterlerinde Ermeni nüfusu belgelenen Erkilet, günümüzde Kocasinan’dadır. Bulgu tarihsel Erkilet yerleşimini kapsar.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "koramaz-vadisi-2020",
+              "locator": "§6.7, Erkilet nüfus kaydı"
+            },
+            {
+              "id": "kaski-erkilet-gesi",
+              "locator": "Erkilet, Kocasinan hizmet kaydı"
+            }
+          ],
+          "communities": [
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Yeşilhisar",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "19. yüzyıl nüfus defterleri, bugünkü Yeşilhisar ile ilişkili tarihsel Karahisar-ı Develi’de Rum nüfusu kaydeder. İdari eşleştirme tarih araştırmasında ayrıca açıklanmıştır.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "koramaz-vadisi-2020",
+              "locator": "§6.7, Karahisar-ı Develi nüfus kaydı"
+            },
+            {
+              "id": "adibelli-kayseri-2009",
+              "locator": "s. 322, Karahisar nahiyesi ve günümüz eşleştirmesi"
+            }
+          ],
+          "communities": [
+            "Rum Ortodoks toplulukları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Sarız",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Gümüşali, Sancakağıl, Altısöğüt ve Ördekli’deki mezar taşlarını inceleyen araştırma, bu yerleşimlerde 19. yüzyılın ikinci yarısında Alevi inancına mensup Kürt Koçgiri topluluklarının iskânını kaydeder.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "budak-sariz-2020",
+              "locator": "Özet ve Sarız köylerinin yerleşim tarihçesi"
+            }
+          ],
+          "communities": [
+            "Kürtler",
+            "Koçgiri toplulukları",
+            "Alevi topluluklar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Sarıoğlan",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1848–1849 cizye defteri, Sarıoğlan yerleşiminde Ermeni mükellefleri kaydeder. Defter, dönemin vergiye tâbi nüfusunun bir bölümünü gösterir.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "kartal-kayseri-cizye-2017",
+              "locator": "s. 455–457, Tablo 4, Sarıoğlan yerleşimi"
+            }
+          ],
+          "communities": [
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Felahiye",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Osmanlı dönemi eğitim arşivlerini inceleyen çalışma, bugünkü Felahiye olan Rumdigin’de Ermeni cemaat okullarını ve Ermeni Protestan cemaatinin ayrı okulunu kaydeder. Bilgiler tarihsel yerleşim ve eğitim kurumlarını kapsar.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "tasciyan-felahiye-2015",
+              "locator": "Rumdigin (günümüzde Felahiye) bölümü, cemaat ve okul arşivleri"
+            }
+          ],
+          "communities": [
+            "Ermeniler",
+            "Ermeni Protestan toplulukları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Özvatan",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "19. yüzyıl hane yapısı üzerine arşiv çalışması, bugünkü Özvatan olan Çukur yerleşimindeki tarihsel Rum hanelerini kaydeder. Bulgu, dönemin yerleşimi ve belgelenen hanelerle sınırlıdır.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "balta-kuzu-germir-2024",
+              "locator": "s. 256, Çukur (bugünkü Özvatan) ve dn. 61"
+            }
+          ],
+          "communities": [
+            "Rum Ortodoks toplulukları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Hacılar",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "2010–2011’de Hacılar’da yapılan görüşmelere dayanan ağız tezi, ilçedeki Türkçe konuşma örneklerinin ses ve biçim özelliklerini inceler. Bulgular araştırmanın derleme örnekleriyle sınırlıdır.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "alan-hacilar-2012",
+              "locator": "Tez no. 323437, ön söz ve tez özeti, 2010–2011 derlemeleri"
+            }
+          ],
+          "communities": [
+            "Türkçe konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Kayseri",
+      "district": "Akkışla",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1993 tarihli dil ve folklor tezi, Akkışla’yı Türkiye Türkçesi ağızları üzerine yerel bir incelemenin konusu olarak kaydeder. Açık tez künyesi çalışmanın alanını gösterir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "elgun-akkisla-1993",
+              "locator": "Tez no. 26476, başlık, disiplin ve araştırma alanı"
+            }
+          ],
+          "communities": [
+            "Türkçe konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Akören",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017 tarihli halkbilimi çalışması, Akören çevresini konargöçer Sarıkeçili Yörüklerinin yazı geçirdikleri bölgeler arasında gösterir. Kayıt araştırma dönemindeki mevsimlik hareketi belgeler.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "fourth-horzumlu-yoruk",
+              "locator": "s. 246–247, §2.3, yaz ve kış güzergâhları"
+            }
+          ],
+          "communities": [
+            "Sarıkeçili Yörükleri"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Derbent",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Tahrir defterlerini inceleyen tarih çalışması, bugünkü Derbent’le ilişkilendirdiği Tatlarhisarı’nda 1518 ve 1524 tarihli imam kayıtları saptar. Kayıtlar yerel Müslüman dinî hayatını belgeler.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "yoruk-derbent-2020",
+              "locator": "Nüfus bölümü, 1518 ve 1524 imam kayıtları"
+            }
+          ],
+          "communities": [
+            "Müslüman topluluklar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Emirgazi",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Konya Büyükşehir Belediyesinin yerel ansiklopedi kaydı, Karaören’de Bizans dönemine atfedilen bir kilise kalıntısı gösterir. Yapı, yerel Hristiyan dinî mirasının bir örneğidir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "konyapedia-emirgazi",
+              "locator": "VI. Turizm, Karaören kilise kalıntısı"
+            }
+          ],
+          "communities": [
+            "Tarihsel Hristiyan toplulukları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Konya",
+      "district": "Yalıhüyük",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2018 tarihli yerel haber, yazın Yalıhüyük Yaylası’nda konaklayan Sarıkeçili Yörüklerini kaydeder. Kayıt mevsimlik konaklamayı gösterir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "yalihuyuk-sarikecili-2018",
+              "locator": "19 Temmuz 2018, haber girişi, Yalıhüyük Yaylası ziyareti"
+            }
+          ],
+          "communities": [
+            "Sarıkeçili Yörükleri"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Alpu",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Alpu ilçesindeki Ağaçhisar ve Bozan yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Alpu satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Alpu ilçesindeki Alapınar ve Arıkaya yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "Balkan muhacir ağızları araştırması, Alpu ilçesindeki Bahçecik yerleşimlerini konuşma derlemelerinin ilk alt ağız bölgesinde gösteriyor. Bu sınıflandırma dil örneklerine dayanıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-ilbas-balkan",
+              "locator": "s. 1398, I. alt ağız bölgesinin derleme yerleri"
+            }
+          ],
+          "communities": [
+            "Balkan muhacir ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2015 yazında Kırım Tatar halk kültürünü inceleyen saha programı, Alpu ilçesindeki Aktepe ve Işıkören yerleşimlerini kapsadı. Bulgular çalışmanın ziyaret ettiği yerler ve görüşmeleriyle sınırlı.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-yolcu-kirim",
+              "locator": "Tuğba Gönel Sönmez, “Aynı Kültürel Kimlik İçinde Öteki”, s. 76 dn. 1, proje sahası"
+            }
+          ],
+          "communities": [
+            "Kırım Tatarları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Beylikova",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Beylikova ilçesindeki Akköprü ve Halilbağı yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Beylikova satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan ağız araştırması, Beylikova ilçesindeki Süleymaniye yerleşimlerinde Yörük topluluklarının varlığını kaydediyor. Bu yerleşimlerden konuşma örneği alınmamış.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1609–1610, derleme dışında kalan saha noktaları"
+            }
+          ],
+          "communities": [
+            "Yörükler"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "Balkan muhacir ağızları araştırması, Beylikova ilçesindeki Aşağıiğdeağacı ve Emircik yerleşimlerini konuşma derlemelerinin ilk alt ağız bölgesinde gösteriyor. Bu sınıflandırma dil örneklerine dayanıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-ilbas-balkan",
+              "locator": "s. 1398, I. alt ağız bölgesinin derleme yerleri"
+            }
+          ],
+          "communities": [
+            "Balkan muhacir ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Dil atlasına dayanan çalışma, Beylikova ilçesindeki Süleymaniye (Erten) yerleşimlerini Karaçayların tarihsel yerleşim alanları arasında kaydediyor. Makale yerel Karaçay Türkçesi kullanımını da inceliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-boz-karacay",
+              "locator": "s. 146–147, iskân anlatısı ve Harita 1"
+            }
+          ],
+          "communities": [
+            "Karaçaylar"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2015 yazında Kırım Tatar halk kültürünü inceleyen saha programı, Beylikova ilçesindeki İkipınar ve Sultaniye yerleşimlerini kapsadı. Bulgular çalışmanın ziyaret ettiği yerler ve görüşmeleriyle sınırlı.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-yolcu-kirim",
+              "locator": "Tuğba Gönel Sönmez, “Aynı Kültürel Kimlik İçinde Öteki”, s. 76 dn. 1, proje sahası"
+            }
+          ],
+          "communities": [
+            "Kırım Tatarları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Günyüzü",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Günyüzü ilçesindeki Atlas ve Gecek yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Günyüzü satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Günyüzü ilçesindeki Kayakent yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Han",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Han ilçesindeki Gökçekuyu ve Kayı yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Han satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Han ilçesindeki Akdere ve Peçene yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Dil atlasına dayanan çalışma, Han ilçesindeki Yazılıkaya, Gökçeyayla ve Akhisar yerleşimlerini Karaçayların tarihsel yerleşim alanları arasında kaydediyor. Makale yerel Karaçay Türkçesi kullanımını da inceliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-boz-karacay",
+              "locator": "s. 146–147, iskân anlatısı ve Harita 1"
+            }
+          ],
+          "communities": [
+            "Karaçaylar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "İnönü",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, İnönü ilçesindeki Dereyalak ve Esnemez yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, İnönü satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, İnönü ilçesindeki Dutluca ve Yukarıkuzfındık yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "Balkan muhacir ağızları araştırması, İnönü ilçesindeki Kümbet ve Seyitali yerleşimlerini konuşma derlemelerinin ilk alt ağız bölgesinde gösteriyor. Bu sınıflandırma dil örneklerine dayanıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-ilbas-balkan",
+              "locator": "s. 1398, I. alt ağız bölgesinin derleme yerleri"
+            }
+          ],
+          "communities": [
+            "Balkan muhacir ağzı konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Mihalgazi",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Mihalgazi ilçesindeki Alpagut ve Sakarıılıca yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Mihalgazi satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Mihalıççık",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Mihalıççık ilçesindeki Adahisar ve Gürleyik yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Mihalıççık satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Mihalıççık ilçesindeki Karaçam yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Odunpazarı",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Odunpazarı ilçesindeki Avdan ve Süpren yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Odunpazarı satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Odunpazarı ilçesindeki Kuyucak ve Musalar yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "Balkan muhacir ağızları araştırması, Odunpazarı ilçesindeki Gümele ve Kanlıpınar yerleşimlerini konuşma derlemelerinin ilk alt ağız bölgesinde gösteriyor. Bu sınıflandırma dil örneklerine dayanıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-ilbas-balkan",
+              "locator": "s. 1398, I. alt ağız bölgesinin derleme yerleri"
+            }
+          ],
+          "communities": [
+            "Balkan muhacir ağzı konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Sarıcakaya",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Sarıcakaya ilçesindeki Dağküplü ve Mayıslar yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Sarıcakaya satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Sarıcakaya ilçesindeki Beyyayla ve Güneyköy yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Seyitgazi",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Seyitgazi ilçesindeki Kesenler ve Kırka yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Seyitgazi satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Seyitgazi ilçesindeki Çatören ve Göcenoluk yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "Balkan muhacir ağızları araştırması, Seyitgazi ilçesindeki Çukurca ve Fethiye yerleşimlerini konuşma derlemelerinin ilk alt ağız bölgesinde gösteriyor. Bu sınıflandırma dil örneklerine dayanıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-ilbas-balkan",
+              "locator": "s. 1398, I. alt ağız bölgesinin derleme yerleri"
+            }
+          ],
+          "communities": [
+            "Balkan muhacir ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2015 yazında Kırım Tatar halk kültürünü inceleyen saha programı, Seyitgazi ilçesindeki Değişören ve Çukurağıl yerleşimlerini kapsadı. Bulgular çalışmanın ziyaret ettiği yerler ve görüşmeleriyle sınırlı.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-yolcu-kirim",
+              "locator": "Tuğba Gönel Sönmez, “Aynı Kültürel Kimlik İçinde Öteki”, s. 76 dn. 1, proje sahası"
+            }
+          ],
+          "communities": [
+            "Kırım Tatarları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Sivrihisar",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Sivrihisar ilçesindeki Aşağı Kepen ve Kaymaz yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Sivrihisar satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Sivrihisar ilçesindeki Dumluca ve Karacaören yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "Balkan muhacir ağızları araştırması, Sivrihisar ilçesindeki Aydınlı ve Bahçecik yerleşimlerini konuşma derlemelerinin ilk alt ağız bölgesinde gösteriyor. Bu sınıflandırma dil örneklerine dayanıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-ilbas-balkan",
+              "locator": "s. 1398, I. alt ağız bölgesinin derleme yerleri"
+            }
+          ],
+          "communities": [
+            "Balkan muhacir ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Dil atlasına dayanan çalışma, Sivrihisar ilçesindeki Yakapınar (Ertuğrul) yerleşimlerini Karaçayların tarihsel yerleşim alanları arasında kaydediyor. Makale yerel Karaçay Türkçesi kullanımını da inceliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-boz-karacay",
+              "locator": "s. 146–147, iskân anlatısı ve Harita 1"
+            }
+          ],
+          "communities": [
+            "Karaçaylar"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2015 yazında Kırım Tatar halk kültürünü inceleyen saha programı, Sivrihisar ilçesindeki Karakaya ve Yaverören yerleşimlerini kapsadı. Bulgular çalışmanın ziyaret ettiği yerler ve görüşmeleriyle sınırlı.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-yolcu-kirim",
+              "locator": "Tuğba Gönel Sönmez, “Aynı Kültürel Kimlik İçinde Öteki”, s. 76 dn. 1, proje sahası"
+            }
+          ],
+          "communities": [
+            "Kırım Tatarları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Geç Osmanlı maarif kayıtlarına dayanan araştırma, tarihî Sivrihisar kazasında Ermeni cemaatine ait bir sıbyan mektebi bulunduğunu kaydediyor. Bulgu okulun kayıtlı olduğu kaza ve döneme ait.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-simsek-mektep",
+              "locator": "s. 366 ve dn. 14, 1891–1907 maarif salnameleri"
+            }
+          ],
+          "communities": [
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Tepebaşı",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2017’de yayımlanan dil araştırması, Tepebaşı ilçesindeki Muttalip ve Yakakayı yerleşimlerini yerel Manav ağızlarının belgelendiği noktalar arasında gösteriyor. Kayıt yerel konuşma biçimlerine ilişkindir.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-dogru-manav",
+              "locator": "s. 832 ve Harita 1, Tepebaşı satırı"
+            }
+          ],
+          "communities": [
+            "Manav ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Tepebaşı ilçesindeki Turgutlar ve Yörükakçayır yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Çifteler",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan dil araştırması, Çifteler ilçesindeki Sadıroğlu yerleşimlerinden derlenen Yörük ağzı örneklerine yer veriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1608–1609, metin derlenen yerleşimler"
+            }
+          ],
+          "communities": [
+            "Yörük ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "Balkan muhacir ağızları araştırması, Çifteler ilçesindeki Eminekin ve Orhaniye yerleşimlerini konuşma derlemelerinin ilk alt ağız bölgesinde gösteriyor. Bu sınıflandırma dil örneklerine dayanıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-ilbas-balkan",
+              "locator": "s. 1398, I. alt ağız bölgesinin derleme yerleri"
+            }
+          ],
+          "communities": [
+            "Balkan muhacir ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Dil atlası çalışması Belpınar’ı Karaçay yerleşimleri arasında kaydediyor. Çalışmada yerleşimin ne zaman ve hangi güzergâhtan kurulduğuna ilişkin farklı anlatılar aktarılıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-boz-karacay",
+              "locator": "s. 146–147, iskân anlatısı ve Harita 1"
+            }
+          ],
+          "communities": [
+            "Karaçaylar"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2015 yazında Kırım Tatar halk kültürünü inceleyen saha programı, Çifteler ilçesindeki Hayriye ve Ilıcabaşı yerleşimlerini kapsadı. Bulgular çalışmanın ziyaret ettiği yerler ve görüşmeleriyle sınırlı.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-yolcu-kirim",
+              "locator": "Tuğba Gönel Sönmez, “Aynı Kültürel Kimlik İçinde Öteki”, s. 76 dn. 1, proje sahası"
+            }
+          ],
+          "communities": [
+            "Kırım Tatarları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Eskişehir",
+      "district": "Mahmudiye",
+      "findings": [
+        {
+          "period": "current",
+          "text": "2018’de yayımlanan ağız araştırması, Mahmudiye ilçesindeki Fahriye ve Mesudiye yerleşimlerinde Yörük topluluklarının varlığını kaydediyor. Bu yerleşimlerden konuşma örneği alınmamış.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-sert-yoruk",
+              "locator": "s. 1609–1610, derleme dışında kalan saha noktaları"
+            }
+          ],
+          "communities": [
+            "Yörükler"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "Balkan muhacir ağızları araştırması, Mahmudiye ilçesindeki Kaymazyayla ve Yeniköy yerleşimlerini konuşma derlemelerinin ilk alt ağız bölgesinde gösteriyor. Bu sınıflandırma dil örneklerine dayanıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-ilbas-balkan",
+              "locator": "s. 1398, I. alt ağız bölgesinin derleme yerleri"
+            }
+          ],
+          "communities": [
+            "Balkan muhacir ağzı konuşurları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2015 yazında Kırım Tatar halk kültürünü inceleyen saha programı, Mahmudiye ilçesindeki Hamidiye ve Mesudiye yerleşimlerini kapsadı. Bulgular çalışmanın ziyaret ettiği yerler ve görüşmeleriyle sınırlı.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-yolcu-kirim",
+              "locator": "Tuğba Gönel Sönmez, “Aynı Kültürel Kimlik İçinde Öteki”, s. 76 dn. 1, proje sahası"
+            }
+          ],
+          "communities": [
+            "Kırım Tatarları"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Kaymakamlık tarihçesi, 1880’lerde Kafkasya’dan gelen Çerkeslerin Atikçerkez mahallesini kurduğunu kaydediyor. Daha sonraki göçler, Işıklar ve Yeni mahallelerinin gelişiminde ayrı bir aşama olarak aktarılıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-mahmudiye-tarihce",
+              "locator": "Atikçerkez (Işıklar) ve Muhacir (Yeni) mahalleleri"
+            }
+          ],
+          "communities": [
+            "Çerkesler",
+            "Muhacir topluluklar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Akyurt",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Bozca’nın (Samut) mevcut yerleşimine önce Abaza, ardından Çerkes muhacirlerin yerleştirildiği arşiv ve görüşmelere dayanan araştırmada kaydediliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 604 ve dn. 43, Bozca görüşmesi"
+            }
+          ],
+          "communities": [
+            "Abazalar",
+            "Çerkesler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Ayaş",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Oltan ve Tekke’ye yerleştirilen Çerkes muhacirler, Ankara iskân tarihini inceleyen araştırmada kayıtlı. Çalışma Oltan’ı Şapsığ yerleşimi olarak da anıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 605, Oltan ve Tekke, Şapsığ kaydı"
+            }
+          ],
+          "communities": [
+            "Çerkesler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Bala",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Kartaltepe mahallesi Çerkes iskânıyla, Ahmetçayırı ise Tatar iskânıyla ilişkilendiriliyor. Bilgiler tarihsel yerleşimlere ait.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 602 ve 605, Ahmetçayırı ve Kartaltepe"
+            }
+          ],
+          "communities": [
+            "Çerkesler",
+            "Tatarlar"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Osmanlı dönemindeki göçleri inceleyen araştırma, Tatarhöyük (Şedidhöyük) yerleşimini Nogay iskânı kapsamında kaydediyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 601–602, Nogay yerleşimleri ve tarihî iskân"
+            }
+          ],
+          "communities": [
+            "Nogaylar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Çubuk",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Arşiv ve görüşmelere dayanan araştırma, Dumlupınar köyünde Çerkes iskânını ve tarihî Çubuk kazasının Karagöl mevkiinde Çerkes muhacir kaydını belgeliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 605, Dumlupınar ve Karagöl"
+            }
+          ],
+          "communities": [
+            "Çerkesler"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "current",
+          "text": "2026 tarihli dinî müzik araştırması, Çubuk’ta Sele, Susuz ve Meşeli dâhil çeşitli yerleşimlerde Alevi ocakları ile bağlantılı cem ve zâkirlik geleneklerini inceliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-coskun-cubuk",
+              "locator": "s. 230, “Ankara / Çubuk Alevi Köylerinde Dinî Müzik Uygulamaları”"
+            }
+          ],
+          "communities": [
+            "Alevi toplulukları"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Elmadağ",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Karacahasan’da 19. yüzyılın sonlarında Çerkes aile iskânı, Edige’de ise 20. yüzyıl başında Tatar ailelerin yerleşmesi kaydediliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 602 ve 605, Edige ve Karacahasan"
+            }
+          ],
+          "communities": [
+            "Çerkesler",
+            "Tatarlar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Etimesgut",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Fevziye yerleşimi, Osmanlı dönemindeki Bosna göçünü inceleyen çalışmada Boşnak muhacirlerin iskân yerlerinden biri olarak kaydediliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 609–610, Fevziye"
+            }
+          ],
+          "communities": [
+            "Boşnaklar"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "1920’lerin sonunda Bulgaristan’dan gelen Türk ailelerin Ahimesut örnek köyüne iskânı, dönem basını ve saha çalışması üzerinden belgeleniyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-pustu-cumhuriyet",
+              "locator": "s. 52–54, Ahimesut örnek köyü"
+            }
+          ],
+          "communities": [
+            "Bulgaristan göçmenleri"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Gölbaşı",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Arşiv ve saha araştırması İkizce, Gökçehöyük ve Hacımuratlı’da Çerkes iskânını belgeliyor. İkizce ve Gökçehöyük’te Cumhuriyet dönemindeki sonraki iskân da ayrı kayda geçmiş.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 604–605, Çerkes iskânı ve 1936 ek iskânı"
+            }
+          ],
+          "communities": [
+            "Çerkesler",
+            "Bulgaristan göçmenleri",
+            "Tatarlar"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Osmanlı dönemindeki göçleri inceleyen araştırma, Ahiboz yerleşimini Nogay iskânı kapsamında kaydediyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 601–602, Nogay yerleşimleri ve tarihî iskân"
+            }
+          ],
+          "communities": [
+            "Nogaylar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Haymana",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Osmanlı iskân araştırması, Ahırlıkuyu ve Çayraz’daki Tatar yerleşimlerini ve Kesikkavak’taki Boşnak iskânını kaydediyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 602 ve 609–610, Ahırlıkuyu, Çayraz ve Kesikkavak"
+            }
+          ],
+          "communities": [
+            "Tatarlar",
+            "Boşnaklar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Kahramankazan",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Dağyaka (Teşrek) arşiv ve saha çalışmasında 19. yüzyıl Çerkes iskânıyla ilişkilendiriliyor. Araştırma burada Şapsığ topluluğunu kaydediyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 604–605, Şapsığ yerleşim kayıtları"
+            }
+          ],
+          "communities": [
+            "Çerkesler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Keçiören",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Araştırmada Sarıbeyler’in (Lezgi) Kırım’dan Dobruca üzerinden gelen Tatar muhacirlerle ilişkisi kaydediliyor. Sarıbeyler’in alternatif yer adı kendi başına bir etnik aidiyet kanıtı sağlamıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 599–602, Tatar yerleşimleri tablosu ve Sarıbeyler"
+            }
+          ],
+          "communities": [
+            "Tatarlar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Pursaklar",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Osmanlı iskânını inceleyen çalışma, bugünkü Pursaklar sınırlarındaki Alacöören’e (Mahmudiye) aralarında Varna ve Razgrad çevresinden gelenlerin de bulunduğu Bulgaristan muhacirlerinin yerleştirildiğini kaydediyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 610–611, Tablo 6 ve s. 627–628, günümüz ilçe bağlantısı"
+            }
+          ],
+          "communities": [
+            "Bulgaristan göçmenleri"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Şereflikoçhisar",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "İstiklal mahallesi, Osmanlı döneminden bugüne Ankara iskânını inceleyen çalışmada tarihsel Çerkes yerleşimlerinden biri olarak kaydediliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 605 ve 627, İstiklal Mahallesi"
+            }
+          ],
+          "communities": [
+            "Çerkesler"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Osmanlı dönemindeki göçleri inceleyen araştırma, Akın, Şeker ve Doğankaya yerleşimlerini Nogay iskânı kapsamında kaydediyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "pustu-2020",
+              "locator": "s. 601–602, Nogay yerleşimleri ve tarihî iskân"
+            }
+          ],
+          "communities": [
+            "Nogaylar"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Nallıhan",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Geç Osmanlı maarif kayıtlarına dayanan araştırma, tarihî Nallıhan kazasında Ermeni cemaatine ait bir sıbyan mektebi bulunduğunu kaydediyor. Bulgu okulun kayıtlı olduğu kaza ve döneme ait.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-simsek-mektep",
+              "locator": "s. 366 ve dn. 14, 1891–1907 maarif salnameleri"
+            }
+          ],
+          "communities": [
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Kalecik",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Geç Osmanlı maarif kayıtlarına dayanan araştırma, tarihî Kalecik kazasında Ermeni cemaatine ait bir sıbyan mektebi bulunduğunu kaydediyor. Bulgu okulun kayıtlı olduğu kaza ve döneme ait.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-simsek-mektep",
+              "locator": "s. 366 ve dn. 14, 1891–1907 maarif salnameleri"
+            }
+          ],
+          "communities": [
+            "Ermeniler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Sincan",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Tarihî Zir kazasının İstanos kasabasında Ermeni cemaatine ait sıbyan mektepleri kayda geçmiş. Sincan’ın tarih atlası bu yerleşimin geç Osmanlı salnamesindeki tasvirini de yayımlıyor.",
+          "confidence": "yüksek",
+          "refs": [
+            {
+              "id": "fifth-simsek-mektep",
+              "locator": "s. 366 ve dn. 14, Zir/Estanos okulları"
+            },
+            {
+              "id": "fifth-sincan-estanos",
+              "locator": "Atlas s. 725, Zir kazasının merkezi İstanos"
+            }
+          ],
+          "communities": [
+            "Ermeniler"
+          ],
+          "tur": 5
+        },
+        {
+          "period": "historical",
+          "text": "Sincanköy’e 1930’ların sonunda Romanya’dan Türk göçmenlerin iskânı, dönemin örnek köy çalışmaları arasında belgeleniyor. Döneme ait kaynakların iskân sayıları farklılık gösteriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-pustu-cumhuriyet",
+              "locator": "s. 55–56, Sincanköy ve farklı iskân kayıtları"
+            }
+          ],
+          "communities": [
+            "Romanya göçmenleri"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Altındağ",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Ankara’nın eski İstiklal (Yahudi) Mahallesi’nde Yahudi cemaatinin tarihsel varlığı, sinagog ve konut dokusu üzerine araştırmada belgeleniyor. Araştırma mahallenin 16. yüzyıldan 20. yüzyıl başlarına uzanan tarihini inceliyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-hosanli-yahudi",
+              "locator": "Öz, Yahudi Mahallesi ve sinagog"
+            }
+          ],
+          "communities": [
+            "Yahudiler"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Beypazarı",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "1530 tahririni inceleyen tez, Beypazarı merkezinde Ermeniler adıyla kayda geçen bir mahalle belgeliyor. Bulgu tarihî yer adını ve kayıt dönemini gösteriyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-emen-beypazari",
+              "locator": "Türkçe öz, 1530 tahriri ve mahalle listesi"
+            }
+          ],
+          "communities": [
+            "Ermeniler (tarihî mahalle kaydı)"
+          ],
+          "tur": 5
+        }
+      ]
+    },
+    {
+      "province": "Ankara",
+      "district": "Polatlı",
+      "findings": [
+        {
+          "period": "historical",
+          "text": "Kırım kökenli Tatar ailelerin 1920’lerde Dobruca üzerinden gelip Yenidoğan’a iskânı Cumhuriyet Arşivi kayıtlarında yer alıyor. Çalışma köyün kuruluş sürecini ve kayıtlar arasındaki farklılıkları ele alıyor.",
+          "confidence": "orta",
+          "refs": [
+            {
+              "id": "fifth-pustu-cumhuriyet",
+              "locator": "s. 49–50, Yenidoğan bölümü, BCA 272.0.0.11/22.115.27"
+            }
+          ],
+          "communities": [
+            "Kırım Tatarları"
+          ],
+          "tur": 5
         }
       ]
     }

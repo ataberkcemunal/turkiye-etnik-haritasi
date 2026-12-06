@@ -2,19 +2,19 @@
 
 Son kayıt tarihi 2026-12-06.
 
-[Genel rapor](RAPOR.md) · [Dördüncü araştırma turu](DORDUNCU-TUR.md) · [Üçüncü araştırma turu](UCUNCU-TUR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)
+[Genel rapor](RAPOR.md) · [Beşinci araştırma turu](BESINCI-TUR.md) · [Sınır karşılaştırması](SINIR-KARSILASTIRMA.md) · [Dördüncü araştırma turu](DORDUNCU-TUR.md) · [Üçüncü araştırma turu](UCUNCU-TUR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)
 
 | İl | İlçe kaydı | Kayıtlı ilçe bulgusu |
 | --- | ---: | ---: |
 | [Adana](iller/01.md) | 15 | 5 |
 | [Adıyaman](iller/02.md) | 9 | 6 |
-| [Afyonkarahisar](iller/03.md) | 18 | 0 |
+| [Afyonkarahisar](iller/03.md) | 18 | 18 |
 | [Ağrı](iller/04.md) | 8 | 1 |
 | [Amasya](iller/05.md) | 7 | 0 |
-| [Ankara](iller/06.md) | 25 | 9 |
+| [Ankara](iller/06.md) | 25 | 19 |
 | [Antalya](iller/07.md) | 19 | 7 |
 | [Artvin](iller/08.md) | 9 | 7 |
-| [Aydın](iller/09.md) | 17 | 7 |
+| [Aydın](iller/09.md) | 17 | 11 |
 | [Balıkesir](iller/10.md) | 20 | 7 |
 | [Bilecik](iller/11.md) | 8 | 2 |
 | [Bingöl](iller/12.md) | 8 | 8 |
@@ -25,13 +25,13 @@ Son kayıt tarihi 2026-12-06.
 | [Çanakkale](iller/17.md) | 12 | 8 |
 | [Çankırı](iller/18.md) | 12 | 3 |
 | [Çorum](iller/19.md) | 14 | 13 |
-| [Denizli](iller/20.md) | 19 | 4 |
+| [Denizli](iller/20.md) | 19 | 18 |
 | [Diyarbakır](iller/21.md) | 17 | 17 |
 | [Edirne](iller/22.md) | 9 | 4 |
 | [Elazığ](iller/23.md) | 11 | 9 |
 | [Erzincan](iller/24.md) | 9 | 8 |
 | [Erzurum](iller/25.md) | 20 | 16 |
-| [Eskişehir](iller/26.md) | 14 | 0 |
+| [Eskişehir](iller/26.md) | 14 | 14 |
 | [Gaziantep](iller/27.md) | 9 | 4 |
 | [Giresun](iller/28.md) | 16 | 15 |
 | [Gümüşhane](iller/29.md) | 6 | 5 |
@@ -40,17 +40,17 @@ Son kayıt tarihi 2026-12-06.
 | [Isparta](iller/32.md) | 13 | 5 |
 | [Mersin](iller/33.md) | 13 | 9 |
 | [İstanbul](iller/34.md) | 39 | 16 |
-| [İzmir](iller/35.md) | 30 | 12 |
+| [İzmir](iller/35.md) | 30 | 26 |
 | [Kars](iller/36.md) | 8 | 3 |
 | [Kastamonu](iller/37.md) | 20 | 8 |
-| [Kayseri](iller/38.md) | 16 | 3 |
+| [Kayseri](iller/38.md) | 16 | 16 |
 | [Kırklareli](iller/39.md) | 8 | 6 |
 | [Kırşehir](iller/40.md) | 7 | 4 |
 | [Kocaeli](iller/41.md) | 12 | 9 |
-| [Konya](iller/42.md) | 31 | 7 |
-| [Kütahya](iller/43.md) | 13 | 3 |
+| [Konya](iller/42.md) | 31 | 31 |
+| [Kütahya](iller/43.md) | 13 | 13 |
 | [Malatya](iller/44.md) | 13 | 13 |
-| [Manisa](iller/45.md) | 17 | 3 |
+| [Manisa](iller/45.md) | 17 | 13 |
 | [Kahramanmaraş](iller/46.md) | 11 | 11 |
 | [Mardin](iller/47.md) | 10 | 10 |
 | [Muğla](iller/48.md) | 13 | 6 |

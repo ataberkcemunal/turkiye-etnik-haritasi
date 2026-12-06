@@ -195,3 +195,12 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 - 7 eski çoğunluk iddiası daha incelendi. Kaynaklar iddiaları ilgili dönem, sınır ve ölçüm biriminde doğrulamadı. Toplam 41 iddia denetlendi, 215 not ön inceleme kuyruğunda. [İlçe iddiaları denetimi](research/ILCE-IDDIALARI.md)
 - Harita ve araştırma üretimi tamamlandı. 19 test geçti. Chrome’da 1440 ve 375 piksel genişlikte dizin, arama, Yomra’nın tarihsel bulgusu ve denetim notu doğrulandı. Birikimli HTTP denetiminde 252 bağlantı 2xx yanıtı verdi.
 - 53 il profili ile 459 ilçeye yerel kayıt eklenmesi, Afyonkarahisar ve Artvin’in 1965 anadil tablolarının asıl ciltte incelenmesi ve idari sınırların geometrik karşılaştırması açık.
+
+## 2026-12-06 — Yerel araştırmanın beşinci turu ve özgün 1965 tablosu
+
+- 1 il profili ve 131 ilçeye ilk yerel kayıt, 9 ilçeye ek bulgu eklendi. Afyonkarahisar, Eskişehir, Kayseri ve Konya’nın tüm ilçelerinde en az bir yerel kaynak kaydı var. Kaynakça 428 kayda ulaştı. [Beşinci tur raporu](research/BESINCI-TUR.md)
+- Altı eski çoğunluk ve yerleşim iddiası değerlendirildi. Kaynakların dönem ve örneklem kapsamı iddiaları doğrulamadı. Toplam 47 iddia denetlendi, 211 eski not ön inceleme kuyruğunda. [İlçe iddiaları denetimi](research/ILCE-IDDIALARI.md)
+- TÜİK’in yayımladığı 1965 sayım cildinde Tablo 19’un basılı 184–187. sayfaları görüntüden kontrol edildi. Afyonkarahisar (499.461) ve Artvin (190.183) Türkçe anadil beyanları doğrulandı. Sayılar il toplamlarıyla karşılaştırılıp profil yüzdeleri yeniden eklendi. Tokat ve Tunceli satırları da özgün kaynaktan doğrulandı. [Doğrulanmış satırlar](research/sayim-1965-asli.json)
+- Veri üretimi ve 19 otomatik test geçti. Chrome’da masaüstü ve 375 piksel mobil görünümde arama, bağlantılar ve iki ilde Türkçe anadil yüzdesi doğrulandı. Birikimli HTTP denetiminde 300 bağlantı 2xx yanıtı verdi.
+- HGM 2026 çizgi katmanlarıyla 81 il ve 973 ilçe karşılaştırıldı. İl çevrelerinin %71,89’u ve ilçe çevrelerinin %70,80’i en yakın HGM çizgisine 1 km içinde. [Sınır karşılaştırması](research/SINIR-KARSILASTIRMA.md)
+- Yerel kayıt 52 il profili ve 328 ilçe için açık. Hukuki sınır kayıtlarıyla teyit ve en düşük yakınlık oranlarının yerel düzeyde incelenmesi açık.
