@@ -18,6 +18,7 @@ const { TURKEY_PROVINCES, VECTOR_MAP_DATA, ETHNIC_GROUPS, ETNOGRAFYA, ATLAS_STAT
 const { date, sources, places, groups } = json('research/kanit.json');
 const historical = json('research/sayim-1965.json');
 const survey = json('research/anket-kapsami.json');
+const districtClaimInput = json('research/iddia-denetimi.json');
 const officialPlaceNames = new Map(TURKEY_PROVINCES.map((p) => [norm(p.name), p.name]));
 for (const d of VECTOR_MAP_DATA.districts) {
   officialPlaceNames.set(norm(key(d.p, d.n)), key(d.p, d.n));
@@ -61,6 +62,31 @@ const censusDifference = {
 
 const provinceHistory = {};
 const group2026 = Object.fromEntries(ETHNIC_GROUPS.map((group) => [group.id, group.name]));
+const percent = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+const majorityTerms = /çoğun|tamam(?:ı|en)|hakim|hâkim|baskın|ağırlık|homojen|egemen|başat/iu;
+
+function reviewDistrictClaim(input, comp, findings) {
+  if (!input) return null;
+  if (input.nitel) {
+    const review = findings.find((finding) => finding.legacyClaimReview);
+    assert(review, input.iddia);
+    return { ...input, durum: 'Eski çoğunluk ifadesi doğrulanamadı', metin: review.text, refs: review.refs };
+  }
+  if (input.tarihselIl) {
+    const table = historical[norm(input.tarihselIl)];
+    const share = table.shares.find(([label]) => label === 'Türkçe')[1];
+    assert(share > 99, input.tarihselIl);
+    return { ...input, durum: 'Tarihsel il ölçeğinde destekleniyor',
+      metin: `1965 aktarımındaki %${percent.format(share)} dönemin Gümüşhane il tablosuna aittir. Modern merkez ilçenin demografik yapısını ölçmez.`,
+      refs: [{ id: 'livny-census', locator: `Sheet1, satır ${table.row}; yıl 1965` }, { id: 'dundar', locator: 's. 218, anadil tablosu', page: 220 }] };
+  }
+  const area = comp.find(([id]) => id === input.haritaGrubu)?.[1] ?? 0;
+  return { ...input, durum: 'Eski oran doğrulanamadı', haritaAlani: area,
+    metin: [`Kaynak görselde “${group2026[input.haritaGrubu]}” renginin boyalı alan payı %${percent.format(area)}.`,
+      input.kategoriNotu, 'İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor.'].filter(Boolean).join(' '),
+    refs: [{ id: 'commons', locator: 'Kaynak görsel ve atlasın ürettiği ilçe alan tablosu' }] };
+}
+
 function makePlace(p, d, comp) {
   const name = key(p.name, d?.n);
   const previousKey = name === 'Kırıkkale/Karakeçili' ? 'Kırıkkale/Karakeçeli' : name;
@@ -70,6 +96,8 @@ function makePlace(p, d, comp) {
   const surveyRow = d ? survey.districts[surveyKey] : survey.provinces[surveyKey];
   const findings = findingsByPlace[name] ?? [];
   const inspected = [{ id: 'commons', locator: 'Kaynak görsel ve atlasın türetilmiş alanı' }, ...findings.flatMap((f) => f.refs)];
+  const claim = reviewDistrictClaim(districtClaimInput[name], comp, findings);
+  if (claim) inspected.push(...claim.refs);
   const corrections = [];
   if (name !== previousKey) {
     corrections.push('İlçe adı Karakeçeli yerine Karakeçili olarak düzeltildi.');
@@ -88,6 +116,7 @@ function makePlace(p, d, comp) {
   return {
     il: p.name, ilce: d?.n ?? null, merkez: !!d?.m, durum: findings.length ? 'Yerel kanıt var, inceleme açık' : 'Yerel kanıt kaydı yok, inceleme açık',
     oncekiNot: before, arastirilanTopluluklar: [...new Set(findings.flatMap((f) => f.communities ?? []))],
+    iddiaDenetimi: claim,
     bulgular: findings, sayim1965: d ? null : provinceHistory[p.name] ?? null, anketIncelemesi: surveyRow ?? null,
     kaynaklar: [...new Map(inspected.map((ref) => [JSON.stringify(ref), ref])).values()],
     kaynakHaritaAlanPayi: comp.map(([id, pct]) => ({ id, grup: group2026[id], yuzde: pct })),
@@ -103,6 +132,19 @@ const provinces = TURKEY_PROVINCES.map((p, index) => ({
   province: makePlace(p, null, ATLAS_STATS.provinces[index].comp),
   districts: VECTOR_MAP_DATA.districts.flatMap((d, di) => d.p === p.name ? [makePlace(p, d, ATLAS_STATS.districts[di])] : []),
 }));
+const priorityDistricts = provinces.flatMap((p) => p.districts).filter((d) => d.iddiaDenetimi);
+assert.equal(priorityDistricts.length, Object.keys(districtClaimInput).length, 'İlçe denetim anahtarları eşleşmeli');
+assert(priorityDistricts.every((d) => d.oncekiNot), 'Denetim kaydı eski bir ilçe notuna dayanmalı');
+const majorityQueue = provinces.flatMap((p) => p.districts
+  .filter((d) => !d.iddiaDenetimi && d.oncekiNot && majorityTerms.test(d.oncekiNot))
+  .map((d) => ({ il: d.il, ilce: d.ilce, plaka: p.plate, yerelBulguSayisi: d.bulgular.length })));
+const districtClaimReviews = Object.fromEntries(priorityDistricts.map((d) => [key(d.il, d.ilce), {
+  durum: d.iddiaDenetimi.durum,
+  metin: d.iddiaDenetimi.tarihselIl
+    ? '1965 anadil bulgusu dönemin Gümüşhane il sınırları için geçerlidir. Merkez ilçenin oranı olarak kullanılamaz.'
+    : d.iddiaDenetimi.metin,
+  refs: d.iddiaDenetimi.refs,
+}]));
 const totals = {
   provinces: provinces.length,
   districts: VECTOR_MAP_DATA.districts.length,
@@ -114,13 +156,17 @@ const totals = {
   legacyDistrictNotes: provinces.flatMap((p) => p.districts).filter((d) => d.oncekiNot).length,
   groups: groups.length,
   sources: sources.length,
+  districtClaimsReviewed: priorityDistricts.length,
+  numericalClaimsReviewed: priorityDistricts.filter((d) => !d.iddiaDenetimi.nitel).length,
+  districtClaimsQueued: majorityQueue.length,
 };
 
 const report = (p, record) => [
   `### ${record.ilce ? record.ilce + (record.merkez ? ' (merkez)' : '') : p}`,
   '', `**Durum:** ${record.durum}.`,
   `**Topluluklar:** ${record.arastirilanTopluluklar.join(', ') || 'Yerel kanıt dosyasına kaydedilmiş topluluk yok.'}`,
-  '', ...record.bulgular.map(line),
+  '', ...record.bulgular.filter((f) => !f.legacyClaimReview).map(line),
+  ...(record.iddiaDenetimi ? ['', `**Eski iddia denetimi · ${record.iddiaDenetimi.durum}.** ${record.iddiaDenetimi.metin} ${record.iddiaDenetimi.refs.map(link).join(' · ')}`] : []),
   ...(record.sayim1965 ? ['', `**1965 anadil aktarımı:** ${link(record.sayim1965.ref)}. Dönemin il sınırları.`, record.sayim1965.shares.slice(0, 5).map(([name, pct]) => `${name} %${pct}`).join(' · '), record.sayim1965.difference ?? ''] : []),
   '', `**İncelenen kaynaklar:** ${record.kaynaklar.map(link).join(' · ')}`,
   `**Kaynak görsel alanı:** ${record.kaynakHaritaAlanPayi.slice(0, 4).map((c) => `${c.grup} %${c.yuzde}`).join(' · ')}`,
@@ -137,9 +183,14 @@ mkdirSync(new URL('research/iller/', root), { recursive: true });
 for (const { plate, province, districts } of provinces) {
   write(`research/iller/${plate}.md`, `# ${province.il}\n\n[İl dizinine dön](../README.md)\n\n${report(province.il, province)}\n## İlçeler\n\n${districts.map((d) => report(province.il, d)).join('\n')}`);
 }
-writeJson('research/kayitlar.json', { date, totals, provinces, groups, sources });
+writeJson('research/kayitlar.json', { date, totals, provinces, groups, sources, majorityQueue });
 write('research/KAYNAKLAR.md', '# Kaynakça\n\n' + sources.map((s) => `- ${s.author}. [${s.title}](${s.url}). ${s.year ?? 'Yayın yılı belirtilmemiş'}. ${s.kind}. Erişim ${s.accessed}.`).join('\n') + '\n');
 write('research/TOPLULUKLAR.md', '# Topluluk profilleri\n\n' + groups.map((g) => `## ${g.name}\n\n${g.aliases?.length ? `Arama adları: ${g.aliases.join(', ')}.\n\n` : ''}${g.findings.map(line).join('\n')}`).join('\n\n') + '\n');
-write('research/README.md', `# Araştırma dizini\n\nSon kayıt tarihi ${date}.\n\n[Genel rapor](RAPOR.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)\n\n| İl | İlçe kaydı | Kayıtlı ilçe bulgusu |\n| --- | ---: | ---: |\n${provinces.map(({plate, province, districts}) => `| [${province.il}](iller/${plate}.md) | ${districts.length} | ${districts.filter((d) => d.bulgular.length).length} |`).join('\n')}\n`);
-write('js/generated/arastirma.js', '// Üretim: node tools/build-research.mjs\nwindow.ATLAS_RESEARCH = ' + JSON.stringify({ date, groups, findingsByPlace, provinceHistory, totals, sources: sourceById }) + ';\n');
+write('research/README.md', `# Araştırma dizini\n\nSon kayıt tarihi ${date}.\n\n[Genel rapor](RAPOR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)\n\n| İl | İlçe kaydı | Kayıtlı ilçe bulgusu |\n| --- | ---: | ---: |\n${provinces.map(({plate, province, districts}) => `| [${province.il}](iller/${plate}.md) | ${districts.length} | ${districts.filter((d) => d.bulgular.length).length} |`).join('\n')}\n`);
+write('research/ILCE-IDDIALARI.md', `# Eski ilçe notlarındaki oran ve çoğunluk iddiaları\n\n${totals.numericalClaimsReviewed} sayısal not ve ${totals.districtClaimsReviewed - totals.numericalClaimsReviewed} çoğunluk iddiası elle değerlendirildi. ${priorityDistricts.filter((d) => d.iddiaDenetimi.haritaGrubu).length} sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. İkinci tur sonunda kaynaklı yerel bulgu sayısı ${totals.districtsWithFindings} ilçeye, kaynakça ${totals.sources} kayda ulaştı.\n\nBoyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara sahiptir. Sayıların birbirine yakın olması eski iddianın kaynağını veya doğruluğunu göstermez. Örneğin Murgul’daki %74,27 kaynak görseldeki Gürcüler renginin alan payı, Kozluk’taki %25,16 ise Araplar renginin alan payıdır. Her iki oran da kaynak görselden okunur.\n\n${priorityDistricts.map((d) => {
+  const audit = d.iddiaDenetimi;
+  const plate = provinces.find(({ province }) => province.il === d.il).plate;
+  return `## ${d.il} / ${d.ilce}\n\n- **Arşiv iddiası:** ${audit.iddia}.\n- **Ölçek:** ${audit.olcek}.\n- **Sonuç:** ${audit.durum}. ${audit.metin} ${audit.refs.map(link).join(' · ')}\n\n[Yerel bulgular ve kaynakları](iller/${plate}.md)\n`;
+}).join('\n')}\n## Sonraki inceleme kuyruğu\n\n${majorityQueue.length} kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.\n\n| İl | İlçe | Mevcut yerel bulgu |\n| --- | --- | ---: |\n${majorityQueue.map((d) => `| [${d.il}](iller/${d.plaka}.md) | ${d.ilce} | ${d.yerelBulguSayisi} |`).join('\n')}\n`);
+write('js/generated/arastirma.js', '// Üretim: node tools/build-research.mjs\nwindow.ATLAS_RESEARCH = ' + JSON.stringify({ date, groups, findingsByPlace, provinceHistory, districtClaimReviews, totals, sources: sourceById }) + ';\n');
 console.log(totals);

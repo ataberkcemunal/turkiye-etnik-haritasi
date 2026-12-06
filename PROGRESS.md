@@ -174,3 +174,10 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 - Karakeçili ilçe adı resmî yazıma getirildi. Tarihsel anadil tablosu 67 eski il için ayrı bir bağlama alındı. Tokat ve Tunceli sayım notları ile Silopi’de Herbol eşleştirmesi düzeltildi. Afyonkarahisar ve Artvin aktarım farkları işaretlendi.
 - Kaynak görsel RGB düzeyinde doğrulandı, harita ve araştırma verileri yeniden üretildi, 17 test geçti. Chrome’da 1440 ve 375 pikselde harita, arama, profiller, kaynaklar ve araştırma dizini kontrol edildi.
 - Açık işler yerel kanıtı kaydedilmemiş 57 il ve 691 ilçenin incelemesi, yalnız tek dönemi kapsayan kayıtların genişletilmesi, 1965 sayımındaki uyuşmazlıkların asıl ciltte kontrolü ve idari poligonların resmî paftalarla karşılaştırılmasıdır.
+
+## 2026-12-06 — Öncelikli ilçe iddialarının ikinci turu
+
+- 21 sayısal not ve 6 çoğunluk ifadesi elle denetlendi. Yirmi sayısal ilçe veya kırsal pay iddiası, altı çoğunluk ifadesiyle birlikte doğrulanamadı. Gümüşhane örneği tarihsel il anadil tablosuyla destekleniyor. 229 eski not sonraki inceleme için sözcük temelli ön elemede işaretli.
+- Kaynaklı yerel bulgu bulunan ilçe sayısı 282’den 304’e, merkezi kayıt sayısı 181’den 227’ye yükseldi. [İlçe bazlı gerekçeler ve kaynaklar](research/ILCE-IDDIALARI.md)
+- Denetim sonuçları ilçe profiline, JSON’a ve Markdown raporlarına işlendi. 18 test geçti. Chrome’da masaüstü ve 375 px görünümde harita, arama, bulgular ve ilçe denetim notu çalıştı.
+- Afyonkarahisar ve Artvin için kullanılan tarihsel aktarımlar arasındaki uyuşmazlık açık. Asıl cildin ilgili tablosunun erişilebilir bir kopyası bu turda bulunamadı.

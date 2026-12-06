@@ -645,7 +645,8 @@
     if (fly) engine.flyTo(d.x, d.y, Math.max(3.5, Math.min(8, 60 / Math.sqrt(Math.max(d.a, 30)) * 2.2)));
 
     const comp = stats.districts[k];
-    const findings = research.findingsByPlace[`${d.p}/${d.n}`];
+    const findings = research.findingsByPlace[`${d.p}/${d.n}`]?.filter((finding) => !finding.legacyClaimReview);
+    const claimReview = research.districtClaimReviews[`${d.p}/${d.n}`];
 
     openDrawer('İlçe', `
       <div class="profile-hero">
@@ -654,6 +655,11 @@
       </div>
       <div class="drawer-section"><h4>Haritadaki alan dağılımı</h4>${compositionHtml(comp)}</div>
       <div class="drawer-section"><h4>İlçeye ilişkin araştırma kayıtları</h4>${findingsHtml(findings)}</div>
+      ${claimReview ? `<div class="drawer-section">
+        <h4>Önceki notun denetimi</h4>
+        <p><strong>${esc(claimReview.durum)}.</strong> ${esc(claimReview.metin)}</p>
+        <p class="small">${claimReview.refs.map(citationHtml).join(' · ')}</p>
+      </div>` : ''}
       <div class="drawer-cta-row">
         <button type="button" class="primary-btn" data-prov-name="${esc(d.p)}">${esc(d.p)} ilini incele</button>
         <button type="button" class="secondary-btn" id="btnDistReset">Tüm Türkiye</button>
@@ -988,6 +994,7 @@
 
   function renderResearchSources() {
     $('researchScope').textContent = `${research.totals.provincesWithFindings} il ve ${research.totals.districtsWithFindings} ilçede doğrudan kaynaklı yerel bulgu var. ${research.totals.historicalProvinceTables} tarihsel il tablosu ayrı gösteriliyor.`;
+    $('districtClaimReport').textContent = `${research.totals.districtClaimsReviewed} eski ilçe iddiasının denetimi`;
     $('researchDate').textContent = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(research.date));
     $('researchSourceList').innerHTML = Object.values(research.sources).map((source) => `<li>
       <a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.author)}, ${esc(source.title)}</a>
