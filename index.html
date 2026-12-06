@@ -6,6 +6,21 @@
   <title>Türkiye Etnik Haritası — etkileşimli atlas</title>
   <meta name="description" content="Wikimedia Commons’taki “Türkiye Etnik Haritası (kütüğe göre)” görselinin il ve ilçe sınırlarıyla eşleştirilmiş, eşit alanlı ölçümlerle incelenebilen etkileşimli sürümü." />
   <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E1217" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="Türkiye Etnik Haritası — etkileşimli atlas" />
+  <meta property="og:description" content="Wikimedia Commons’taki “Türkiye Etnik Haritası (kütüğe göre)” görselinin il ve ilçe sınırlarıyla eşleştirilmiş, eşit alanlı ölçümlerle incelenebilen etkileşimli sürümü." />
+  <meta property="og:url" content="https://ataberkcemunal.github.io/turkiye-etnik-haritasi/" />
+  <meta property="og:image" content="https://ataberkcemunal.github.io/turkiye-etnik-haritasi/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sıcak tonlu parçalara bölünmüş Türkiye silueti ve “Türkiye Etnik Haritası” yazısı" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script>
     // Tema, ilk boyamadan önce uygulanır (kayıtlı tercih, yoksa sistem teması)
     (function () {
@@ -15,14 +30,14 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=20261206-sade" />
-  <script defer src="js/generated/harita.js?v=20261206-arastirma"></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261206-logo2" />
+  <script defer src="js/generated/harita.js?v=20261206-sinir"></script>
   <script defer src="js/generated/raster.js?v=20261205-topo2"></script>
   <script defer src="js/generated/istatistik.js?v=20261205-topo2"></script>
   <script defer src="js/data.js?v=20261206-sade"></script>
   <script defer src="js/generated/arastirma.js?v=20261206-yedinci-tur"></script>
   <script defer src="js/mapEngine.js?v=20261206-sade"></script>
-  <script defer src="js/app.js?v=20261206-sade"></script>
+  <script defer src="js/app.js?v=20261206-altbilgi"></script>
 </head>
 <body>
   <!-- Üst Başlık / Masthead -->
@@ -32,14 +47,9 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <div class="brand-emblem" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.4" opacity="0.45"/>
-          <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2.5" opacity="0.5"/>
-          <path d="M16 4L18.6 13.4L28 16L18.6 18.6L16 28L13.4 18.6L4 16L13.4 13.4L16 4Z" fill="currentColor" opacity="0.16"/>
-          <path d="M16 4L18.2 14L16 16L13.8 14L16 4Z" fill="#9E2A2B"/>
-          <path d="M16 28L18.2 18L16 16L13.8 18L16 28Z" fill="currentColor" opacity="0.65"/>
-          <circle cx="16" cy="16" r="2" fill="currentColor"/>
-        </svg>
+        <!-- logo:başla -->
+        <svg width="46" height="20.1" viewBox="0 0 96 42" fill="none"><clipPath id="te"><path d="M56.6,35.7L55.7,35.5L55.0,35.5L54.6,35.8L54.4,36.4L54.4,37.4L54.3,38.2L54.0,39.0L53.4,39.8L52.7,40.5L52.1,40.8L51.5,40.8L51.0,40.3L50.5,39.6L50.3,38.8L50.3,38.2L50.6,37.6L51.2,37.0L51.5,36.5L51.7,36.0L51.6,35.5L51.4,35.1L50.9,34.9L50.4,35.0L49.7,35.3L48.8,35.9L48.0,36.3L47.1,36.4L46.2,36.2L45.4,35.8L44.5,35.7L43.6,35.9L42.7,36.5L41.8,37.4L40.8,38.2L39.6,38.8L38.3,39.3L36.8,39.7L35.1,39.6L33.3,39.1L31.2,38.2L28.9,36.9L27.1,35.9L25.7,35.2L24.7,34.9L24.2,34.9L23.7,35.2L23.3,35.7L23.0,36.5L22.7,37.5L22.3,38.2L21.7,38.8L20.9,39.2L20.0,39.3L18.9,39.1L17.7,38.5L16.3,37.7L14.7,36.5L13.4,35.7L12.4,35.4L11.6,35.5L11.0,36.0L10.7,36.2L10.4,36.3L10.4,36.1L10.5,35.8L10.4,35.5L10.0,35.4L9.3,35.5L8.4,35.7L8.0,35.8L8.1,35.6L8.8,35.1L9.9,34.5L10.5,34.1L10.4,33.9L9.7,33.8L8.3,33.9L7.4,33.9L7.0,33.8L7.0,33.5L7.5,33.0L7.6,32.5L7.5,31.9L7.0,31.3L6.2,30.7L5.6,30.0L5.4,29.5L5.4,28.9L5.7,28.4L5.6,27.9L5.1,27.4L4.2,26.9L3.0,26.4L2.0,25.9L1.5,25.4L1.4,24.7L1.6,24.0L1.9,23.7L2.1,23.7L2.4,23.9L2.8,24.5L3.2,24.9L3.7,25.1L4.2,25.1L4.8,24.9L5.2,24.6L5.2,24.4L4.9,24.1L4.4,23.7L4.0,23.4L4.0,23.0L4.2,22.7L4.6,22.3L4.8,21.8L4.7,21.3L4.4,20.7L3.8,20.1L3.5,19.5L3.4,18.9L3.6,18.4L4.0,18.0L4.1,17.6L3.7,17.5L3.0,17.5L1.9,17.6L1.0,17.5L0.5,17.1L0.4,16.5L0.5,15.6L1.0,14.8L1.8,14.0L2.8,13.1L4.3,12.3L5.9,11.8L7.7,11.5L9.8,11.4L12.1,11.6L13.7,11.6L14.6,11.6L14.9,11.4L14.6,11.1L14.7,10.8L15.3,10.4L16.3,10.1L17.8,9.8L18.6,9.6L18.9,9.4L18.6,9.2L17.8,9.1L17.1,8.8L16.6,8.4L16.3,7.8L16.2,7.1L16.7,6.6L18.0,6.4L20.0,6.3L22.7,6.5L25.3,6.3L28.0,5.6L30.7,4.5L33.3,2.9L35.9,1.7L38.3,0.9L40.6,0.4L42.7,0.3L44.4,0.3L45.6,0.6L46.4,1.1L46.7,1.7L47.2,2.2L47.9,2.6L48.7,2.8L49.8,2.8L50.6,3.1L51.3,3.5L51.9,4.0L52.3,4.7L53.2,5.4L54.7,6.1L56.7,6.7L59.2,7.3L61.4,7.7L63.4,7.8L65.0,7.7L66.4,7.3L67.7,7.2L68.8,7.2L69.9,7.3L70.9,7.7L72.0,7.6L73.4,7.3L74.9,6.6L76.7,5.6L78.3,4.8L79.9,4.2L81.5,3.8L82.9,3.7L84.2,3.8L85.5,4.0L86.6,4.6L87.5,5.3L88.3,6.3L89.0,7.5L89.4,9.1L89.7,10.8L90.2,12.4L91.1,13.7L92.3,14.7L93.8,15.5L94.8,16.0L95.4,16.3L95.6,16.3L95.4,16.1L95.0,16.1L94.5,16.3L93.8,16.8L93.1,17.5L92.7,18.4L92.6,19.6L92.9,21.0L93.5,22.7L93.9,24.2L94.0,25.4L93.9,26.4L93.5,27.1L93.4,27.7L93.4,28.2L93.7,28.6L94.2,28.9L94.7,29.3L95.0,29.9L95.3,30.7L95.5,31.6L95.5,32.4L95.3,33.0L94.9,33.4L94.3,33.7L93.8,33.8L93.4,33.7L93.1,33.3L92.8,32.7L92.2,32.3L91.2,31.9L89.9,31.7L88.2,31.6L85.9,31.8L82.9,32.3L79.3,33.1L75.1,34.2L71.5,34.9L68.6,35.3L66.4,35.3L64.8,35.0L63.3,34.8L62.0,34.8L60.7,35.1L59.6,35.5L58.6,35.8L57.6,35.8ZM4.7,10.7L3.1,12.0L2.1,12.8L1.7,13.0L2.0,12.6L2.8,11.7L3.2,11.0L3.1,10.4L2.6,10.0L1.5,9.7L1.0,9.3L0.8,8.7L1.1,7.8L1.9,6.8L2.4,5.8L2.5,5.0L2.4,4.2L2.1,3.5L1.9,2.9L1.9,2.4L2.1,1.9L2.4,1.5L3.2,1.2L4.3,1.0L5.7,0.9L7.5,0.8L8.9,1.0L9.9,1.4L10.6,2.0L10.8,2.8L11.3,3.5L12.0,4.2L12.9,4.7L14.0,5.2L14.8,5.7L15.2,6.2L15.2,6.7L14.8,7.2L14.3,7.5L13.7,7.6L13.0,7.6L12.2,7.4L11.3,7.3L10.4,7.4L9.5,7.7L8.5,8.1L7.4,8.7L6.2,9.6Z"/></clipPath><g clip-path="url(#te)"><path d="M-9.6,-4.2L23.0,-4.2L20.2,22.8L-9.6,24.9Z" fill="#3E5A6E"/><path d="M-9.6,24.9L20.2,22.8L29.8,45.7L-9.6,45.7Z" fill="#E3C9A0"/><path d="M23.0,-4.2L50.9,-4.2L45.1,19.5L20.2,22.8Z" fill="#9E2A2B"/><path d="M20.2,22.8L45.1,19.5L55.7,45.7L29.8,45.7Z" fill="#C97B5A"/><path d="M50.9,-4.2L75.8,-4.2L70.1,23.7L45.1,19.5Z" fill="#8A9A8B"/><path d="M45.1,19.5L70.1,23.7L77.8,45.7L55.7,45.7Z" fill="#E3C9A0"/><path d="M75.8,-4.2L105.6,-4.2L105.6,45.7L77.8,45.7L70.1,23.7Z" fill="#3E5A6E"/><g fill="none" stroke="var(--bg-surface)" stroke-width="1.80" stroke-linejoin="round"><path d="M-9.6,-4.2L23.0,-4.2L20.2,22.8L-9.6,24.9Z"/><path d="M-9.6,24.9L20.2,22.8L29.8,45.7L-9.6,45.7Z"/><path d="M23.0,-4.2L50.9,-4.2L45.1,19.5L20.2,22.8Z"/><path d="M20.2,22.8L45.1,19.5L55.7,45.7L29.8,45.7Z"/><path d="M50.9,-4.2L75.8,-4.2L70.1,23.7L45.1,19.5Z"/><path d="M45.1,19.5L70.1,23.7L77.8,45.7L55.7,45.7Z"/><path d="M75.8,-4.2L105.6,-4.2L105.6,45.7L77.8,45.7L70.1,23.7Z"/></g></g></svg>
+        <!-- logo:bitir -->
       </div>
       <div class="brand-text">
         <div class="brand-title-row">
@@ -116,26 +126,15 @@
       <div class="rail-footer">
         <div class="rail-footer-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span>Yüzdeler haritada boyanan <strong>eşit alanlı yüzeyin</strong> (km²) payıdır; <strong>nüfus oranı değildir</strong>.</span>
+          <span>Yüzdeler alan payıdır, <strong>nüfus oranı değildir</strong>.</span>
         </div>
-        <div class="rail-source" aria-label="Kaynak özeti">
-          <div class="rail-source-row">
-            <span class="rail-source-label">Harita:</span>
-            <span><a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny / Wikimedia Commons</a> <span class="nowrap">(<a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)</span></span>
-          </div>
-          <div class="rail-source-row">
-            <span class="rail-source-label">Araştırma:</span>
-            <span><time id="researchDate" datetime="2026-12-06"></time></span>
-          </div>
-          <div class="rail-source-row rail-source-foot">
-            <span><span class="rail-source-label">Altlık:</span> <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a> · <a class="source-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap katkıcıları</a> · <a class="source-link" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span>
-            <button type="button" class="source-more-btn" id="btnOpenSourcesModal">Tüm kaynaklar →</button>
-          </div>
-          <div class="rail-source-row">
-            <span class="rail-source-label">GitHub:</span>
-            <a class="source-link" href="https://github.com/ataberkcemunal/turkiye-etnik-haritasi" target="_blank" rel="noopener noreferrer">ataberkcemunal/turkiye-etnik-haritasi</a>
-          </div>
-        </div>
+        <p class="rail-source" aria-label="Kaynaklar">
+          <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png" target="_blank" rel="noopener noreferrer">Chepny / Wikimedia Commons</a>
+          <span class="nowrap">(<a class="source-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>)</span><br />
+          <a class="source-link nowrap" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a> ·
+          <a class="source-link" href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a> ·
+          <button type="button" class="source-more-btn" id="btnOpenSourcesModal">Tüm kaynaklar →</button>
+        </p>
       </div>
     </aside>
 

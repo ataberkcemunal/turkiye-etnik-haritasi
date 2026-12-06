@@ -136,15 +136,13 @@ html, body {
 }
 
 .brand-emblem {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
   display: grid;
   place-items: center;
-  color: var(--ink-primary);
   flex-shrink: 0;
+}
+
+.brand-emblem svg {
+  display: block;
 }
 
 .brand-text {
@@ -649,31 +647,12 @@ html, body {
 }
 
 .rail-source {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  margin: 0;
   font-size: 0.68rem;
-  line-height: 1.42;
+  line-height: 1.5;
   color: var(--ink-muted);
   padding-top: 6px;
   border-top: 1px dashed var(--border-hairline);
-}
-
-.rail-source-row {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-}
-
-.rail-source-label {
-  font-weight: 700;
-  color: var(--ink-secondary);
-  flex-shrink: 0;
-}
-
-.rail-source-foot {
-  justify-content: space-between;
-  margin-top: 2px;
 }
 
 .nowrap {
