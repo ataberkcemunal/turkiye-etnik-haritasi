@@ -1084,5 +1084,281 @@
     "url": "https://dergipark.org.tr/tr/pub/sarkiat/article/319718",
     "status": "200",
     "method": "HEAD"
+  },
+  {
+    "id": "karaoglu-tutak-2020",
+    "url": "https://dergipark.org.tr/tr/download/article-file/872801",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "efendioglu-agri-2009",
+    "url": "https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/3/arastirmax-agri-ili-agizlari.pdf#page=8",
+    "status": "000",
+    "method": "GET"
+  },
+  {
+    "id": "gok-murgul-2008",
+    "url": "https://dergipark.org.tr/tr/download/article-file/20564#page=13",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "taskin-kaya-artvin-2019",
+    "url": "https://www.researchgate.net/publication/376851227_19_YUZYIL_ARTVIN_DEMOGRAFISI_UZERINE_BAZI_DEGERLENDIRMELER",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "aydin-kars-2020",
+    "url": "https://tezara.org/theses/639561",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "badem-erme-kars-2013",
+    "url": "https://kebikecdergi.wordpress.com/wp-content/uploads/2013/08/08_badem.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "celik-balci-dogansehir-2015",
+    "url": "https://isamveri.org/pdfdrg/D03540/2015_12/2015_12_CELIKH_BALCIS.pdf#page=3",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "mazlumder-surgu-2012",
+    "url": "https://www.mazlumder.org/webimage/RAPOR%2C%20SON%20HAL%C4%B0%281%29.pdf#page=1",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "aksut-elbistan-2017",
+    "url": "https://abked.de/tr/article/download/38/27/53",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "haran-alkan-kantarma-2019",
+    "url": "https://abakus.inonu.edu.tr/server/api/core/bitstreams/46753187-bd9d-4b9e-905d-efe2f65f66be/content#page=33",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "binay-isik-krom-2022",
+    "url": "https://jrtr.org/index.php/jrtr/article/view/315",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "dokap-krom-env",
+    "url": "https://karadeniz.gov.tr/krom-vadisi-yerlesimi/",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "kara-unye-2021",
+    "url": "https://earsiv.odu.edu.tr/jspui/bitstream/11489/666/1/10309840.pdf",
+    "status": "000",
+    "method": "GET"
+  },
+  {
+    "id": "aktas-unye-gurcu-2026",
+    "url": "https://dergipark.org.tr/en/pub/osmed/article/1800346",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "dogruoz-sarp-gole-2026",
+    "url": "https://dergipark.org.tr/tr/download/article-file/5765207",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "arslan-topcu-kars-2012",
+    "url": "https://dergipark.org.tr/tr/download/article-file/106408#page=19",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-aydin-perker-2015",
+    "url": "https://dergipark.org.tr/tr/download/article-file/70623#page=2",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-ozlu-2015",
+    "url": "https://www.academia.edu/31218752/19_Y%C3%BCzy%C4%B1lda_Bir_Bat%C4%B1_Karadeniz_Kenti_G%C3%BCm%C3%BC%C5%9Fabad_G%C3%BCm%C3%BC%C5%9Fova_Sosyal_K%C3%BClt%C3%BCrel_ve_%C4%B0ktisadi_Durum_Zeynel_%C3%96zl%C3%BC_pdf_kitap_pdf",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "west2-milli-2026",
+    "url": "https://acikerisim.kastamonu.edu.tr/server/api/core/bitstreams/3569066c-6892-41a1-8d96-0864bad21043/content#page=102",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-gumusova-admin",
+    "url": "https://gumusova.gov.tr/koy-ve-mahalle-muhtarlari-iletisim-bilgileri",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-urun-yunak",
+    "url": "https://www.konyapedia.com/makale/3653/yunak",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-yunak-sosyal-2023",
+    "url": "https://www.aksehirtso.org.tr/uploaded/dosya/Yunak%20Sosyal%20Doku%20Analizi.pdf#page=20",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-birnebun-yunak",
+    "url": "https://birnebun.eu/wp-content/uploads/2023/12/birnebunweb11.pdf#page=27",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-apak-2025",
+    "url": "https://yayin.okuokut.org/catalog/book/73/chapter/457",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-gulec-2017",
+    "url": "https://dergipark.org.tr/tr/pub/susbed/article/924848",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-olcucu-2021",
+    "url": "https://dedekorkutdergisi.com.tr/index.php/pub/article/view/322",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-bilyaz-2019",
+    "url": "https://acikerisim.balikesir.edu.tr/server/api/core/bitstreams/f0b136d9-b484-4364-8d8a-264beab8571e/content",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-aygun-2019",
+    "url": "https://dergipark.org.tr/tr/download/article-file/884852",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-yalcin-2022",
+    "url": "https://dergipark.org.tr/tr/download/article-file/2309282#page=3",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "west2-salia-celebi-2021",
+    "url": "https://dspace.nplg.gov.ge/bitstream/1234/364172/1/History_Archaeology_Ethnology_2021_N6.pdf#page=104",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "south-gultekin-cepni-2014",
+    "url": "https://dergipark.org.tr/tr/download/article-file/2580995",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "south-canpolat-yavuzeli-2025",
+    "url": "https://dergipark.org.tr/tr/pub/gunaad/article/1702796",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "south-kazci-antep-kilis-2026",
+    "url": "https://dergipark.org.tr/tr/download/article-file/5830008",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "south-karlangic-islahiye-2022",
+    "url": "https://dergipark.org.tr/tr/download/article-file/2633947",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "south-halacoglu-firka-1996",
+    "url": "https://islamansiklopedisi.org.tr/firka-i-islahiyye",
+    "status": "403",
+    "method": "GET"
+  },
+  {
+    "id": "south-yorulmaz-sason-2022",
+    "url": "https://dergipark.org.tr/tr/download/article-file/2688747",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "south-martirosyan-sasun-2021",
+    "url": "https://www.houshamadyan.org/tur/haritalar/bitlis-vilayeti/sason/yerlesim-birimi/demografi.html",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "south-tanyol-binamlisi-1961",
+    "url": "https://dergipark.org.tr/tr/download/article-file/4803",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "south-tanyol-barak-1952",
+    "url": "https://dergipark.org.tr/en/pub/iusosyoloji/article/5132",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "south-sanda-asiretler-2022",
+    "url": "https://dergipark.org.tr/tr/download/article-file/2858233",
+    "status": "429",
+    "method": "GET"
+  },
+  {
+    "id": "south-dogan-yoruk-1999",
+    "url": "https://tezara.org/theses/87643",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "varto-yalcinkaya-2019",
+    "url": "https://isamveri.org/pdfdrg/D03540/2019_19/2019_19_YALCINKAYAF.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "imranli-ucar-2018",
+    "url": "https://acikerisim.msgsu.edu.tr/xmlui/bitstream/handle/20.500.14124/2773/533532.pdf?isAllowed=y&sequence=1",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "tuzluca-ay-yoyen-2025",
+    "url": "https://tdkbelleten.gov.tr/tam-metin/1115/tur",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "tuzluca-kavaklicesme-2010",
+    "url": "https://www.atauni.edu.tr/yuklemeler/424fcc7535b34a70dfc4cdb5ba5e4376.pdf",
+    "status": "200",
+    "method": "HEAD"
+  },
+  {
+    "id": "musabeyli-tarihce",
+    "url": "https://musabeyli.gov.tr/tarihce",
+    "status": "200",
+    "method": "HEAD"
   }
 ]

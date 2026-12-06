@@ -45,3 +45,28 @@ test('bütün lejant kategorilerinin araştırma profili, bulguların kaynak atf
   }
   assert.equal(JSON.stringify(ATLAS_RESEARCH.totals), JSON.stringify(records.totals));
 });
+
+test('denetlenen iddialarda harita alanı ve tarihsel il sayımı ayrı tutulur', () => {
+  const districts = records.provinces.flatMap((p) => p.districts);
+  const reviewed = districts.filter((d) => d.iddiaDenetimi);
+  const historical = reviewed.filter((d) => d.iddiaDenetimi.tarihselIl);
+  const explicitQuantifier = /[%‰]\s*\d|\d\s*[%‰]|yüzde|binde|(?:üçte|dörtte|beşte|altıda|yedide|sekizde|dokuzda|onda)\s|\byarı(?:sı|sına|sını|dan|mı)|\d+(?:[.,]\d+)?\s+(?:kişi|hane|köy|aile)|[¼½¾⅓⅔]|\d\s*\/\s*\d/iu;
+  assert.equal(reviewed.length, 27);
+  assert.deepEqual(reviewed.filter((d) => !d.iddiaDenetimi.nitel), districts.filter((d) => d.oncekiNot && explicitQuantifier.test(d.oncekiNot)));
+  assert.deepEqual(historical.map((d) => d.ilce), ['Gümüşhane']);
+  assert.equal(historical[0].iddiaDenetimi.haritaAlani, undefined);
+  assert.equal(historical[0].sayim1965, null);
+  const pending = new Set(records.majorityQueue.map((d) => `${d.il}/${d.ilce}`));
+  assert.equal(pending.size, records.totals.districtClaimsQueued);
+  for (const d of reviewed) {
+    const audit = d.iddiaDenetimi;
+    const key = `${d.il}/${d.ilce}`;
+    assert(!pending.has(key), key);
+    assert(d.oncekiNot.includes(' ') && ATLAS_RESEARCH.districtClaimReviews[key], key);
+    if (audit.haritaGrubu) {
+      assert.equal(audit.durum, 'Eski oran doğrulanamadı');
+      assert.equal(audit.haritaAlani, d.kaynakHaritaAlanPayi.find((entry) => entry.id === audit.haritaGrubu).yuzde);
+    }
+  }
+  assert(!('iddia' in ATLAS_RESEARCH.districtClaimReviews['Artvin/Murgul']));
+});

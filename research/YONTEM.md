@@ -6,6 +6,10 @@
 4. **Harita karşılaştırması.** Boya sınıfını kaynak görüntünün gözlemi olarak kaydet. Bir topluluğun bir yerleşimde belgelenmesi o yerin tamamı için renk veya çoğunluk kararı doğurmaz. Piksel işleme hatası görsel karşılaştırmayla doğrulanırsa gerekçesi `data/manuel-inceleme.json` dosyasına eklenir ve türetilmiş dosyalar yeniden üretilir.
 5. **Kayıt ve yayın öncesi kontrol.** İl ve ilçe kayıtlarını tekil anahtar, kaynak kimliği, bağlantı ve güven etiketi açısından denetle. Arayüz, Markdown ve JSON aynı kanıt dosyasından üretilir. Tam sayım, etnik kimliğe dayalı bir örneklem ve boyalı yüzey birbirine çevrilmez.
 
+## Eski notların denetimi
+
+Eski ilçe notları sayısal pay ve çoğunluk ifadeleri için tarandı. İlk öncelik grubundaki açık oranlar elle okundu. Her oran için kaynak, dönem ve payda arandı. Aynı ilçenin boyalı alanı yalnızca karşılaştırma için verildi. Bir saha çalışmasında bir topluluğun kaydedilmesi, eski nottaki oranı destekleyen bir ölçüm sayılmadı. Çoğunluk sözcükleriyle işaretlenen kalan kayıtlar bir inceleme kuyruğu oluşturur. [Sonuçlar ve inceleme kuyruğu](ILCE-IDDIALARI.md)
+
 ## Güven düzeyleri
 
 | Düzey | Kapsam |

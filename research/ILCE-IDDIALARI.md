@@ -1,0 +1,457 @@
+# Eski ilçe notlarındaki oran ve çoğunluk iddiaları
+
+21 sayısal not ve 6 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. İkinci tur sonunda kaynaklı yerel bulgu sayısı 304 ilçeye, kaynakça 227 kayda ulaştı.
+
+Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara sahiptir. Sayıların birbirine yakın olması eski iddianın kaynağını veya doğruluğunu göstermez. Örneğin Murgul’daki %74,27 kaynak görseldeki Gürcüler renginin alan payı, Kozluk’taki %25,16 ise Araplar renginin alan payıdır. Her iki oran da kaynak görselden okunur.
+
+## Ağrı / Tutak
+
+- **Arşiv iddiası:** Karapapak/Terekeme ve Türkmen köylerinin yaklaşık dörtte bir oranında olduğu.
+- **Ölçek:** köy sayısı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Türkler” renginin boyalı alan payı %30,47. Türkler rengi bu iki topluluğu tek başına ölçmez. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/04.md)
+
+## Artvin / Murgul
+
+- **Arşiv iddiası:** Gürcülerin yaklaşık dörtte üçü oluşturduğu.
+- **Ölçek:** paydası belirtilmeyen topluluk payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Gürcüler” renginin boyalı alan payı %74,27. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/08.md)
+
+## Bursa / İznik
+
+- **Arşiv iddiası:** Gürcü köylerinin kırsal alanın dörtte birinden fazlasını oluşturduğu.
+- **Ölçek:** kırsal yüzey.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Gürcüler” renginin boyalı alan payı %27,92. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/16.md)
+
+## Bursa / Keles
+
+- **Arşiv iddiası:** Yörük ve Türkmen dağ köylerinin ağırlıkta olduğu.
+- **Ölçek:** köy payı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Keles için önceki “Yörük-Türkmen ağırlığı” iddiasını ve Boşnak veya Gürcü kökenine ilişkin nicelik ifadesini sınayacak temsil gücü belgelenmiş bir ilçe araştırması bulunamadı. Yerel inanışlar üzerine saha çalışması belirli ziyaret yerleriyle sınırlı. Açık ilçe anketi Yörük ve Türkmen kimliğini ayrı belirtmiyor. [Melda Medine Güleç, Öz ve araştırma amacı, nitel saha kapsamı](https://dergipark.org.tr/tr/pub/susbed/article/924848) · [Avital Livny (derleyen), KONDA (temel veri), Ethnicity_Ilceler_KONDA.xlsx, Bursa/Keles satırları](https://drive.google.com/file/d/1vjHF8Kolv_4YxGruvdmR9T7Ok9U2jOVh/view)
+
+[Yerel bulgular ve kaynakları](iller/16.md)
+
+## Bursa / Orhaneli
+
+- **Arşiv iddiası:** Köylerin neredeyse tamamen Yörük ve Türkmen yerleşimi olduğu.
+- **Ölçek:** köy payı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Önceki ilçe notundaki “neredeyse tamamen” ifadesi için güncel, temsil gücü belgelenmiş bir köy ya da kişi payı bulunamadı. Tarih ve kültür çalışması yerel geleneği belgeliyor ve ilçeden dışarıya göçü anlatıyor. Açık örneklemdeki ilçe satırları Yörük veya Türkmen kimliğini ayrı ölçmüyor. [Adem Apak, s. 143–145, çalışmanın kapsamı ve Orhaneli’de göç](https://yayin.okuokut.org/catalog/book/73/chapter/457) · [Avital Livny (derleyen), KONDA (temel veri), Ethnicity_Ilceler_KONDA.xlsx, Bursa/Orhaneli satırları](https://drive.google.com/file/d/1vjHF8Kolv_4YxGruvdmR9T7Ok9U2jOVh/view)
+
+[Yerel bulgular ve kaynakları](iller/16.md)
+
+## Çanakkale / Bayramiç
+
+- **Arşiv iddiası:** Türkmen, Yörük ve Tahtacı köylerinin ağırlıkta olduğu.
+- **Ölçek:** köy payı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Önceki ilçe notundaki köylerin çoğunluğuna ilişkin ifade doğrulanamadı. Ağız araştırmasının listesi, Tahtacı varlığı kaydedilen köy, mahalle ve mevkileri bir arada veriyor. Bu liste bütün ilçe köylerini veya ilçe nüfusundaki kimlik dağılımını ölçmüyor. [Hasan Çağrı Ölçücü, s. 127, çalışma alanı ve yerleşim türlerini kapsayan tablo](https://dedekorkutdergisi.com.tr/index.php/pub/article/view/322) · [Avital Livny (derleyen), KONDA (temel veri), Ethnicity_Ilceler_KONDA.xlsx, Çanakkale/Bayramiç satırları](https://drive.google.com/file/d/1vjHF8Kolv_4YxGruvdmR9T7Ok9U2jOVh/view)
+
+[Yerel bulgular ve kaynakları](iller/17.md)
+
+## Gaziantep / Nizip
+
+- **Arşiv iddiası:** Kırsalın yaklaşık dörtte birinde Kürt köyleri bulunduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %26,64. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/27.md)
+
+## Gaziantep / Araban
+
+- **Arşiv iddiası:** Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %34,8. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/27.md)
+
+## Gaziantep / Yavuzeli
+
+- **Arşiv iddiası:** Kırsalın yaklaşık üçte birinde Kürt köyleri bulunduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %31,73. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/27.md)
+
+## Gaziantep / İslahiye
+
+- **Arşiv iddiası:** Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %33,88. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/27.md)
+
+## Gümüşhane / Gümüşhane
+
+- **Arşiv iddiası:** 1965 sayımında il genelindeki Türkçe anadil payının %99’un üzerinde olduğu.
+- **Ölçek:** 1965 il geneli anadil beyanı.
+- **Sonuç:** Tarihsel il ölçeğinde destekleniyor. 1965 aktarımındaki %99,12 dönemin Gümüşhane il tablosuna aittir. Modern merkez ilçenin demografik yapısını ölçmez. [Avital Livny (derleyen), Devlet İstatistik Enstitüsü (temel veri), Sheet1, satır 177; yıl 1965](https://drive.google.com/file/d/1Nj7Iiv2RY26OlNUn1pMTwILMYjoDTed6/view) · [Fuat Dündar, s. 218, anadil tablosu](https://kentstratejileri.com/wp-content/uploads/2023/10/fuad-dundar-turkiye-nufus-sayimlarinda-azinliklar-civi-yazilari.pdf#page=220)
+
+[Yerel bulgular ve kaynakları](iller/29.md)
+
+## Kars / Sarıkamış
+
+- **Arşiv iddiası:** Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %32,21. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/36.md)
+
+## Kocaeli / Kandıra
+
+- **Arşiv iddiası:** Manav Türklerinin büyük çoğunluğu oluşturduğu.
+- **Ölçek:** paydası belirtilmeyen topluluk payı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Önceki “büyük çoğunluk” ifadesi ve diğer toplulukların köy sayılarına ilişkin ifade doğrulanamadı. Kandıra ağız tezi Manav konuşurlarını hedefleyerek derleme yapıyor. Açık ilçe anketi Manav öz kimliğini ayrı ölçmüyor. [Betül Bilyaz, PDF s. 6 ve 20, çalışma kapsamı ve saha seçimi](https://acikerisim.balikesir.edu.tr/server/api/core/bitstreams/f0b136d9-b484-4364-8d8a-264beab8571e/content) · [Avital Livny (derleyen), KONDA (temel veri), Ethnicity_Ilceler_KONDA.xlsx, Kocaeli/Kandıra satırları](https://drive.google.com/file/d/1vjHF8Kolv_4YxGruvdmR9T7Ok9U2jOVh/view)
+
+[Yerel bulgular ve kaynakları](iller/41.md)
+
+## Konya / Yunak
+
+- **Arşiv iddiası:** Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %29,74. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/42.md)
+
+## Konya / Çeltik
+
+- **Arşiv iddiası:** Türkmen nüfusun çoğunlukta olduğu.
+- **Ölçek:** ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Önceki Türkmen çoğunluğu ve Kürt köylerinin sayısı iddiaları incelenen kaynaklarla doğrulanamadı. Kaynak görseldeki %8,95, Kürtler renginin Çeltik kara alanındaki payı. Açık ilçe anketi derlemesinde Çeltik satırı bulunamadı. [Türkiye Etnik Haritası projesi (türetim), Chepny (kaynak görsel), Konya/Çeltik, kategori 2, %8,95 kara alanı](https://github.com/ataberkcemunal/turkiye-etnik-haritasi/blob/788d874625485423bd991e74e142154e204b0a4b/js/generated/istatistik.js) · [Erhat Yalçın, s. 148–149, saha kapsamı](https://dergipark.org.tr/tr/download/article-file/2309282#page=3) · [Avital Livny (derleyen), KONDA (temel veri), Ethnicity_Ilceler_KONDA.xlsx, Konya ilçelerine göre kayıt kontrolü](https://drive.google.com/file/d/1vjHF8Kolv_4YxGruvdmR9T7Ok9U2jOVh/view)
+
+[Yerel bulgular ve kaynakları](iller/42.md)
+
+## Malatya / Doğanşehir
+
+- **Arşiv iddiası:** Kırsalın yaklaşık dörtte birinde Kürt köyleri bulunduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %23,92. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/44.md)
+
+## Kahramanmaraş / Elbistan
+
+- **Arşiv iddiası:** Alevi ve Sünni Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %31,79. Harita bu renk içinde mezhep ayrımı sunmaz. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/46.md)
+
+## Muş / Varto
+
+- **Arşiv iddiası:** Alevi Zaza yerleşimlerinin ilçe alanının yarısından fazlasını oluşturduğu.
+- **Ölçek:** ilçe yüzeyi.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Zazalar” renginin boyalı alan payı %54,09. Harita bu renk içinde mezhep ayrımı sunmaz. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/49.md)
+
+## Ordu / Ünye
+
+- **Arşiv iddiası:** Gürcü köylerinin kırsal alanın yaklaşık dörtte birini oluşturduğu.
+- **Ölçek:** kırsal yüzey.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Gürcüler” renginin boyalı alan payı %25,56. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/52.md)
+
+## Sivas / İmranlı
+
+- **Arşiv iddiası:** Kırsalın yarısından fazlasında Alevi Kürt köyleri bulunduğu.
+- **Ölçek:** kırsal yüzey.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %55,1. Harita bu renk içinde mezhep ayrımı sunmaz. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/58.md)
+
+## Batman / Kozluk
+
+- **Arşiv iddiası:** Kıltu Arapçası konuşan nüfusun kırsalın dörtte birinde olduğu.
+- **Ölçek:** kırsal nüfus veya yüzey payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Araplar” renginin boyalı alan payı %25,16. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/72.md)
+
+## Batman / Sason
+
+- **Arşiv iddiası:** Arapça konuşulan köylerin kırsalın yaklaşık üçte birini oluşturduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Araplar” renginin boyalı alan payı %29,87. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/72.md)
+
+## Ardahan / Göle
+
+- **Arşiv iddiası:** Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %31,04. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/75.md)
+
+## Iğdır / Tuzluca
+
+- **Arşiv iddiası:** Kırsal alanın yaklaşık yarısında Kürt, diğer yarısında Azerbaycan Türkü köyleri bulunduğu.
+- **Ölçek:** kırsal yüzey.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %51,76. Türkler rengi Azerbaycan Türkü yerleşimlerini ayrı bir sınıf olarak ölçmez. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/76.md)
+
+## Kilis / Musabeyli
+
+- **Arşiv iddiası:** Kürt köylerinin kırsalın yaklaşık onda birini oluşturduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kürtler” renginin boyalı alan payı %10,84. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/79.md)
+
+## Düzce / Yığılca
+
+- **Arşiv iddiası:** Manav ve Türkmen nüfusun çoğunlukta olduğu.
+- **Ölçek:** ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Önceki Manav veya Türkmen çoğunluğu iddiası ve belirli Laz köylerine bağlanan 93 Harbi iskânı incelenen ilçe ölçekli kaynaklarla doğrulanamadı. Atlasın kaynak görselinde %4,61 Gürcüler ve %0,75 Lazlar renklerinin kara alanı payları. Açık 2010–2015 anket derlemesinde Yığılca kaydı bulunamadı. [Türkiye Etnik Haritası projesi (türetim), Chepny (kaynak görsel), Düzce/Yığılca, kategori 6, %4,61 ve kategori 7, %0,75 kara alanı](https://github.com/ataberkcemunal/turkiye-etnik-haritasi/blob/788d874625485423bd991e74e142154e204b0a4b/js/generated/istatistik.js) · [Maka Salia-Beşiroğlu ve Fevzi Çelebi, s. 103–104, seçili görüşmeler ve yerleşim kapsamı](https://dspace.nplg.gov.ge/bitstream/1234/364172/1/History_Archaeology_Ethnology_2021_N6.pdf#page=104) · [Avital Livny (derleyen), KONDA (temel veri), Ethnicity_Ilceler_KONDA.xlsx, Düzce ilçelerine göre kayıt kontrolü](https://drive.google.com/file/d/1vjHF8Kolv_4YxGruvdmR9T7Ok9U2jOVh/view)
+
+[Yerel bulgular ve kaynakları](iller/81.md)
+
+## Düzce / Gümüşova
+
+- **Arşiv iddiası:** Abhaz ve Çerkes köylerinin kırsalın beşte birini oluşturduğu.
+- **Ölçek:** kırsal yüzey veya köy payı.
+- **Sonuç:** Eski oran doğrulanamadı. Kaynak görselde “Kuzey Kafkas halkları” renginin boyalı alan payı %22,59. Kuzey Kafkas halkları rengi Abhaz ve Çerkes topluluklarını ayrı ayrı ölçmez. İncelenen kaynaklar eski nottaki oranı aynı dönem, coğrafya ve ölçüm birimiyle doğrulamıyor. [Chepny, Kaynak görsel ve atlasın ürettiği ilçe alan tablosu](https://commons.wikimedia.org/wiki/File:Ethnic_Structure_of_Turkish_Repuclic.png)
+
+[Yerel bulgular ve kaynakları](iller/81.md)
+
+## Sonraki inceleme kuyruğu
+
+229 kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.
+
+| İl | İlçe | Mevcut yerel bulgu |
+| --- | --- | ---: |
+| [Adana](iller/01.md) | Pozantı | 0 |
+| [Adana](iller/01.md) | İmamoğlu | 0 |
+| [Adana](iller/01.md) | Kozan | 1 |
+| [Adana](iller/01.md) | Feke | 0 |
+| [Adana](iller/01.md) | Saimbeyli | 0 |
+| [Adana](iller/01.md) | Aladağ | 0 |
+| [Adıyaman](iller/02.md) | Gölbaşı | 0 |
+| [Adıyaman](iller/02.md) | Adıyaman | 0 |
+| [Adıyaman](iller/02.md) | Kahta | 0 |
+| [Adıyaman](iller/02.md) | Sincik | 0 |
+| [Adıyaman](iller/02.md) | Tut | 0 |
+| [Adıyaman](iller/02.md) | Çelikhan | 0 |
+| [Adıyaman](iller/02.md) | Samsat | 0 |
+| [Afyonkarahisar](iller/03.md) | Afyonkarahisar | 0 |
+| [Afyonkarahisar](iller/03.md) | Dinar | 0 |
+| [Ağrı](iller/04.md) | Hamur | 0 |
+| [Ağrı](iller/04.md) | Ağrı | 0 |
+| [Ağrı](iller/04.md) | Patnos | 0 |
+| [Ağrı](iller/04.md) | Eleşkirt | 0 |
+| [Ağrı](iller/04.md) | Doğubayazıt | 0 |
+| [Ağrı](iller/04.md) | Taşlıçay | 0 |
+| [Ağrı](iller/04.md) | Diyadin | 0 |
+| [Amasya](iller/05.md) | Göynücek | 0 |
+| [Ankara](iller/06.md) | Kalecik | 1 |
+| [Antalya](iller/07.md) | Manavgat | 1 |
+| [Artvin](iller/08.md) | Arhavi | 1 |
+| [Artvin](iller/08.md) | Yusufeli | 0 |
+| [Artvin](iller/08.md) | Ardanuç | 1 |
+| [Artvin](iller/08.md) | Kemalpaşa | 1 |
+| [Aydın](iller/09.md) | Germencik | 0 |
+| [Bingöl](iller/12.md) | Bingöl | 0 |
+| [Bingöl](iller/12.md) | Karlıova | 0 |
+| [Bingöl](iller/12.md) | Genç | 0 |
+| [Bingöl](iller/12.md) | Solhan | 1 |
+| [Bitlis](iller/13.md) | Tatvan | 0 |
+| [Bitlis](iller/13.md) | Adilcevaz | 0 |
+| [Bitlis](iller/13.md) | Bitlis | 0 |
+| [Bitlis](iller/13.md) | Hizan | 0 |
+| [Bitlis](iller/13.md) | Güroymak | 0 |
+| [Bolu](iller/14.md) | Bolu | 0 |
+| [Burdur](iller/15.md) | Burdur | 1 |
+| [Çankırı](iller/18.md) | Çankırı | 0 |
+| [Çorum](iller/19.md) | Sungurlu | 1 |
+| [Çorum](iller/19.md) | Çorum | 1 |
+| [Çorum](iller/19.md) | İskilip | 1 |
+| [Çorum](iller/19.md) | Ortaköy | 1 |
+| [Denizli](iller/20.md) | Çivril | 1 |
+| [Diyarbakır](iller/21.md) | Çınar | 0 |
+| [Diyarbakır](iller/21.md) | Ergani | 0 |
+| [Diyarbakır](iller/21.md) | Bismil | 0 |
+| [Diyarbakır](iller/21.md) | Silvan | 0 |
+| [Diyarbakır](iller/21.md) | Çermik | 0 |
+| [Diyarbakır](iller/21.md) | Sur | 0 |
+| [Diyarbakır](iller/21.md) | Lice | 1 |
+| [Diyarbakır](iller/21.md) | Dicle | 0 |
+| [Diyarbakır](iller/21.md) | Kayapınar | 0 |
+| [Diyarbakır](iller/21.md) | Hani | 0 |
+| [Diyarbakır](iller/21.md) | Bağlar | 0 |
+| [Diyarbakır](iller/21.md) | Hazro | 0 |
+| [Elazığ](iller/23.md) | Elazığ | 0 |
+| [Elazığ](iller/23.md) | Maden | 1 |
+| [Elazığ](iller/23.md) | Sivrice | 1 |
+| [Elazığ](iller/23.md) | Palu | 1 |
+| [Elazığ](iller/23.md) | Keban | 1 |
+| [Elazığ](iller/23.md) | Arıcak | 1 |
+| [Elazığ](iller/23.md) | Alacakaya | 1 |
+| [Elazığ](iller/23.md) | Ağın | 0 |
+| [Erzincan](iller/24.md) | Kemah | 0 |
+| [Erzincan](iller/24.md) | Refahiye | 0 |
+| [Erzincan](iller/24.md) | Erzincan | 0 |
+| [Erzincan](iller/24.md) | Çayırlı | 0 |
+| [Erzincan](iller/24.md) | Ilıç | 0 |
+| [Erzincan](iller/24.md) | Otlukbeli | 0 |
+| [Erzurum](iller/25.md) | Olur | 0 |
+| [Erzurum](iller/25.md) | İspir | 0 |
+| [Erzurum](iller/25.md) | Tekman | 0 |
+| [Erzurum](iller/25.md) | Karayazı | 0 |
+| [Erzurum](iller/25.md) | Aşkale | 0 |
+| [Erzurum](iller/25.md) | Tortum | 0 |
+| [Erzurum](iller/25.md) | Şenkaya | 0 |
+| [Erzurum](iller/25.md) | Oltu | 0 |
+| [Erzurum](iller/25.md) | Hınıs | 0 |
+| [Erzurum](iller/25.md) | Pasinler | 0 |
+| [Erzurum](iller/25.md) | Aziziye | 0 |
+| [Erzurum](iller/25.md) | Narman | 0 |
+| [Erzurum](iller/25.md) | Yakutiye | 0 |
+| [Erzurum](iller/25.md) | Pazaryolu | 0 |
+| [Erzurum](iller/25.md) | Palandöken | 0 |
+| [Erzurum](iller/25.md) | Karaçoban | 0 |
+| [Erzurum](iller/25.md) | Uzundere | 0 |
+| [Gaziantep](iller/27.md) | Karkamış | 0 |
+| [Giresun](iller/28.md) | Şebinkarahisar | 0 |
+| [Giresun](iller/28.md) | Giresun | 0 |
+| [Giresun](iller/28.md) | Çamoluk | 0 |
+| [Gümüşhane](iller/29.md) | Kelkit | 0 |
+| [Gümüşhane](iller/29.md) | Torul | 0 |
+| [Hakkâri](iller/30.md) | Derecik | 0 |
+| [Hakkâri](iller/30.md) | Yüksekova | 0 |
+| [Hakkâri](iller/30.md) | Şemdinli | 0 |
+| [Hakkâri](iller/30.md) | Hakkâri | 0 |
+| [Hakkâri](iller/30.md) | Çukurca | 0 |
+| [Hatay](iller/31.md) | Payas | 0 |
+| [Hatay](iller/31.md) | Kırıkhan | 0 |
+| [Hatay](iller/31.md) | Samandağ | 5 |
+| [Hatay](iller/31.md) | Dörtyol | 0 |
+| [Hatay](iller/31.md) | Erzin | 0 |
+| [Hatay](iller/31.md) | Belen | 0 |
+| [Hatay](iller/31.md) | Defne | 0 |
+| [Hatay](iller/31.md) | Hassa | 0 |
+| [Isparta](iller/32.md) | Isparta | 1 |
+| [Isparta](iller/32.md) | Şarkikaraağaç | 1 |
+| [Mersin](iller/33.md) | Mut | 0 |
+| [Kars](iller/36.md) | Selim | 0 |
+| [Kars](iller/36.md) | Digor | 0 |
+| [Kars](iller/36.md) | Akyaka | 0 |
+| [Kastamonu](iller/37.md) | Kastamonu | 1 |
+| [Kastamonu](iller/37.md) | Araç | 1 |
+| [Kayseri](iller/38.md) | Develi | 1 |
+| [Kırşehir](iller/40.md) | Kırşehir | 0 |
+| [Kırşehir](iller/40.md) | Mucur | 0 |
+| [Kırşehir](iller/40.md) | Boztepe | 0 |
+| [Kocaeli](iller/41.md) | Dilovası | 0 |
+| [Konya](iller/42.md) | Ereğli | 0 |
+| [Konya](iller/42.md) | Meram | 0 |
+| [Kütahya](iller/43.md) | Kütahya | 1 |
+| [Malatya](iller/44.md) | Kale | 0 |
+| [Malatya](iller/44.md) | Arapgir | 0 |
+| [Malatya](iller/44.md) | Darende | 0 |
+| [Malatya](iller/44.md) | Hekimhan | 0 |
+| [Malatya](iller/44.md) | Pütürge | 0 |
+| [Kahramanmaraş](iller/46.md) | Afşin | 0 |
+| [Kahramanmaraş](iller/46.md) | Onikişubat | 0 |
+| [Kahramanmaraş](iller/46.md) | Andırın | 0 |
+| [Kahramanmaraş](iller/46.md) | Çağlayancerit | 0 |
+| [Mardin](iller/47.md) | Derik | 0 |
+| [Mardin](iller/47.md) | Kızıltepe | 0 |
+| [Mardin](iller/47.md) | Nusaybin | 0 |
+| [Mardin](iller/47.md) | Dargeçit | 0 |
+| [Mardin](iller/47.md) | Mazıdağı | 0 |
+| [Muğla](iller/48.md) | Menteşe | 0 |
+| [Muş](iller/49.md) | Bulanık | 0 |
+| [Muş](iller/49.md) | Korkut | 0 |
+| [Muş](iller/49.md) | Malazgirt | 0 |
+| [Muş](iller/49.md) | Muş | 0 |
+| [Nevşehir](iller/50.md) | Nevşehir | 0 |
+| [Niğde](iller/51.md) | Ulukışla | 1 |
+| [Niğde](iller/51.md) | Niğde | 1 |
+| [Ordu](iller/52.md) | Altınordu | 0 |
+| [Rize](iller/53.md) | İkizdere | 0 |
+| [Rize](iller/53.md) | Rize | 0 |
+| [Rize](iller/53.md) | Fındıklı | 1 |
+| [Rize](iller/53.md) | Pazar | 1 |
+| [Rize](iller/53.md) | Kalkandere | 0 |
+| [Rize](iller/53.md) | Ardeşen | 1 |
+| [Rize](iller/53.md) | Hemşin | 1 |
+| [Sakarya](iller/54.md) | Kaynarca | 0 |
+| [Siirt](iller/56.md) | Tillo | 1 |
+| [Siirt](iller/56.md) | Baykan | 0 |
+| [Siirt](iller/56.md) | Pervari | 1 |
+| [Siirt](iller/56.md) | Eruh | 0 |
+| [Siirt](iller/56.md) | Şirvan | 0 |
+| [Siirt](iller/56.md) | Kurtalan | 0 |
+| [Siirt](iller/56.md) | Siirt | 1 |
+| [Sinop](iller/57.md) | Sinop | 0 |
+| [Sinop](iller/57.md) | Boyabat | 0 |
+| [Sivas](iller/58.md) | Hafik | 0 |
+| [Sivas](iller/58.md) | Sivas | 0 |
+| [Tokat](iller/60.md) | Almus | 0 |
+| [Tokat](iller/60.md) | Tokat | 1 |
+| [Trabzon](iller/61.md) | Çaykara | 1 |
+| [Trabzon](iller/61.md) | Yomra | 0 |
+| [Trabzon](iller/61.md) | Vakfıkebir | 0 |
+| [Trabzon](iller/61.md) | Of | 1 |
+| [Tunceli](iller/62.md) | Hozat | 0 |
+| [Tunceli](iller/62.md) | Ovacık | 0 |
+| [Tunceli](iller/62.md) | Pülümür | 0 |
+| [Tunceli](iller/62.md) | Tunceli | 0 |
+| [Tunceli](iller/62.md) | Çemişgezek | 0 |
+| [Tunceli](iller/62.md) | Nazımiye | 1 |
+| [Şanlıurfa](iller/63.md) | Karaköprü | 0 |
+| [Şanlıurfa](iller/63.md) | Viranşehir | 0 |
+| [Şanlıurfa](iller/63.md) | Akçakale | 0 |
+| [Şanlıurfa](iller/63.md) | Suruç | 0 |
+| [Şanlıurfa](iller/63.md) | Ceylanpınar | 0 |
+| [Şanlıurfa](iller/63.md) | Harran | 0 |
+| [Şanlıurfa](iller/63.md) | Bozova | 0 |
+| [Şanlıurfa](iller/63.md) | Birecik | 0 |
+| [Uşak](iller/64.md) | Uşak | 0 |
+| [Van](iller/65.md) | Muradiye | 0 |
+| [Van](iller/65.md) | Erciş | 2 |
+| [Van](iller/65.md) | Çatak | 0 |
+| [Van](iller/65.md) | Tuşba | 0 |
+| [Van](iller/65.md) | Gevaş | 0 |
+| [Van](iller/65.md) | Başkale | 0 |
+| [Van](iller/65.md) | Çaldıran | 0 |
+| [Van](iller/65.md) | Gürpınar | 0 |
+| [Van](iller/65.md) | Özalp | 1 |
+| [Van](iller/65.md) | Bahçesaray | 0 |
+| [Van](iller/65.md) | İpekyolu | 0 |
+| [Yozgat](iller/66.md) | Sorgun | 0 |
+| [Aksaray](iller/68.md) | Aksaray | 1 |
+| [Aksaray](iller/68.md) | Eskil | 0 |
+| [Bayburt](iller/69.md) | Bayburt | 0 |
+| [Bayburt](iller/69.md) | Demirözü | 0 |
+| [Bayburt](iller/69.md) | Aydıntepe | 0 |
+| [Karaman](iller/70.md) | Ermenek | 0 |
+| [Kırıkkale](iller/71.md) | Sulakyurt | 0 |
+| [Batman](iller/72.md) | Beşiri | 1 |
+| [Batman](iller/72.md) | Batman | 1 |
+| [Batman](iller/72.md) | Hasankeyf | 1 |
+| [Şırnak](iller/73.md) | Şırnak | 0 |
+| [Şırnak](iller/73.md) | Beytüşşebap | 1 |
+| [Şırnak](iller/73.md) | İdil | 1 |
+| [Şırnak](iller/73.md) | Silopi | 2 |
+| [Şırnak](iller/73.md) | Güçlükonak | 0 |
+| [Şırnak](iller/73.md) | Cizre | 1 |
+| [Şırnak](iller/73.md) | Uludere | 1 |
+| [Bartın](iller/74.md) | Bartın | 0 |
+| [Ardahan](iller/75.md) | Çıldır | 1 |
+| [Ardahan](iller/75.md) | Hanak | 1 |
+| [Ardahan](iller/75.md) | Ardahan | 0 |
+| [Iğdır](iller/76.md) | Iğdır | 1 |
+| [Iğdır](iller/76.md) | Karakoyunlu | 1 |
+| [Karabük](iller/78.md) | Safranbolu | 0 |
+| [Karabük](iller/78.md) | Karabük | 0 |
+| [Kilis](iller/79.md) | Polateli | 0 |
+| [Kilis](iller/79.md) | Kilis | 0 |
+| [Osmaniye](iller/80.md) | Osmaniye | 0 |
+| [Osmaniye](iller/80.md) | Düziçi | 0 |
