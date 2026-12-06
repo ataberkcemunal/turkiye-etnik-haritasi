@@ -320,3 +320,10 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 
 - Arama kutusundaki örnekler "62, Lazlar, Midyat" → "33, Türkler, İskenderun" (üçü de azınlık odaklıydı; aynı üç
   arama türü — plaka, grup, ilçe — daha tarafsız örneklerle). Üçü de sonuç veriyor; 375 px'te sığıyor (292/295 px).
+
+## 2026-12-07 — Harita dışına tıklayınca seçim kalkar
+
+- Türkiye dışına (deniz, komşu ülke) tıklama artık il/ilçe seçimini kaldırıyor ve bilgi panelini kapatıyor
+  (`onMapClick`, `districtIndex < 0`). Lejanttan seçilen grup filtreleri korunur; sürükleme seçimi etkilemez.
+- Denendi: Kulu seç → denize tıkla (seçim ve panel kalktı); Kürtler + Kulu → denize tıkla (Kürtler kaldı);
+  Kulu seçiliyken denizden sürükleme (seçim kaldı). Konsolda hata yok.
