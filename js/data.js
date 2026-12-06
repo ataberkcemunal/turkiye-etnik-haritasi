@@ -1,4 +1,4 @@
-// Kaynak harita kategorileri, renkler ve keşif rotaları.
+// Kaynak harita kategorileri ve renkler.
 
 window.SOURCES = {
   "map": {
@@ -24,65 +24,4 @@ window.ETHNIC_GROUPS = [
   {"id":13,"name":"Pomaklar/Torbeşler","color":"#8E44AD","compareWith":[11,10,1]},
   {"id":14,"name":"Süryaniler","color":"#6FA8DC","compareWith":[3,2,1]},
   {"id":15,"name":"Ulahlar/Karakaçanlar","color":"#C9A227","compareWith":[10,13,1]}
-];
-
-// Keşif rotaları: konum ve yakınlaştırma, verilen illerin poligon sınırlarından hesaplanır.
-// Rotanın açıklamasındaki grup alanları da çalışma anında veriden üretilir.
-window.REGIONAL_TOURS = [
-  {
-    id: 'dogu-karadeniz',
-    title: 'Doğu Karadeniz',
-    subtitle: 'Laz, Hemşinli, Gürcü ve Rum (Romeyka) alanları',
-    provinces: ['Trabzon', 'Rize', 'Artvin'],
-    groups: [7, 8, 6, 9]
-  },
-  {
-    id: 'yukari-firat',
-    title: 'Yukarı Fırat',
-    subtitle: 'Tunceli, Bingöl, Elazığ çevresi',
-    provinces: ['Tunceli', 'Bingöl', 'Elazığ'],
-    groups: [4, 2]
-  },
-  {
-    id: 'tur-abdin',
-    title: 'Tur Abdin & Harran',
-    subtitle: 'Mardin, Şırnak ve Şanlıurfa ovaları',
-    provinces: ['Mardin', 'Şırnak', 'Şanlıurfa', 'Batman'],
-    groups: [14, 3, 2]
-  },
-  {
-    id: 'trakya-marmara',
-    title: 'Trakya & Güney Marmara',
-    subtitle: 'Balkan göçmeni topluluklar ve Gökçeada',
-    provinces: ['Edirne', 'Kırklareli', 'Tekirdağ', 'Çanakkale', 'Balıkesir', 'Bursa'],
-    groups: [13, 11, 10, 9, 12, 15]
-  },
-  {
-    id: 'uzunyayla',
-    title: 'Uzunyayla & Orta Anadolu',
-    subtitle: 'Kafkas köyleri ve Orta Anadolu Kürt yerleşimleri',
-    provinces: ['Kayseri', 'Sivas', 'Kırşehir', 'Ankara', 'Konya', 'Aksaray'],
-    groups: [5, 2, 4, 11]
-  },
-  {
-    id: 'hatay-cukurova',
-    title: 'Hatay & Çukurova',
-    subtitle: 'Arap, Kafkas, Vakıflı ve Balkan izleri',
-    provinces: ['Hatay', 'Adana', 'Osmaniye', 'Mersin'],
-    groups: [3, 5, 8, 11, 10]
-  },
-  {
-    id: 'dogu-anadolu',
-    title: 'Doğu Anadolu',
-    subtitle: 'Van, Ağrı, Kars, Iğdır, Erzurum, Ardahan',
-    provinces: ['Van', 'Ağrı', 'Kars', 'Iğdır', 'Erzurum', 'Ardahan'],
-    groups: [2, 4, 8, 12]
-  },
-  {
-    id: 'ege',
-    title: 'Ege',
-    subtitle: 'Balkan, Kafkas, Rum/Giritli ve Roman izleri',
-    provinces: ['İzmir', 'Manisa', 'Aydın', 'Denizli', 'Muğla'],
-    groups: [11, 10, 13, 9, 5, 12]
-  }
 ];

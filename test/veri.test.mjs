@@ -111,15 +111,6 @@ test('grup tanımları paletle ve istatistiklerle eşleşir (boş "Diğer" aray�
   }
 });
 
-test('keşif rotalarındaki iller ve gruplar geçerli', () => {
-  const names = new Set(W.TURKEY_PROVINCES.map((p) => p.name));
-  const ids = new Set(W.ETHNIC_GROUPS.map((g) => g.id));
-  for (const t of W.REGIONAL_TOURS) {
-    for (const p of t.provinces) assert.ok(names.has(p), `${t.id}: ${p}`);
-    for (const g of t.groups) assert.ok(ids.has(g), `${t.id}: grup ${g}`);
-  }
-});
-
 test('bilinen yerleşimler beklenen gruba düşer (örnek noktalar)', () => {
   // [enlem, boylam, beklenen grup] — kaynak haritada açıkça görülen çekirdek alanlar
   const samples = [

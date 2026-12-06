@@ -14,8 +14,8 @@ adımı gerektirmeyen statik bir sayfadır.
 - İl ve ilçe çekmecelerinde boyalı alan dağılımı ve o birime ilişkin kaynaklı bulgular. 1965 anadil aktarımı yalnızca tarihsel il panelinde ayrı başlık altında yer alır.
 - Harita lejantındaki kategoriler ve araştırmayla belgelenen diğer topluluklar için arama ve ayrı profiller. Kaynak haritada alan ölçümü olan renkler filtrelenebilir.
 - **Veri & Yöntem** içinde 81 il ve 973 ilçeyi kapsayan dizin, kayıt durumu, literatür bulguları ve ortak kaynakça. Dizin kapsamı ve yerel kanıt sayıları ayrı gösterilir.
-- Grup filtreleri, küme halkaları, keşif rotaları, büyüteç, katmanlar
-- Arama: il, ilçe, plaka (`6` → Ankara), grup (alt grup adları dahil: `Çerkes`, `Hemşin`, `Nusayri`…) ve rota; Türkçe karakterlere duyarsız
+- Grup filtreleri, küme halkaları, katmanlar
+- Arama: il, ilçe, plaka (`6` → Ankara), grup (alt grup adları dahil: `Çerkes`, `Hemşin`, `Nusayri`…); Türkçe karakterlere duyarsız
 - Ekrandaki görünümü PNG olarak indirme
 - Açık/koyu tema (sistem tercihini izler), klavye ile kullanım, `prefers-reduced-motion` desteği
 
@@ -75,7 +75,7 @@ node --test
 
 ```
 index.html, css/styles.css
-js/data.js            Kaynak harita kategorileri ve rota tanımları
+js/data.js            Kaynak harita kategorileri ve renkler
 js/etnografya.js      Önceki il ve ilçe kayıtları. Karşılaştırma arşivi, arayüze yüklenmez.
 js/mapEngine.js       Canvas harita motoru
 js/app.js             arayüz

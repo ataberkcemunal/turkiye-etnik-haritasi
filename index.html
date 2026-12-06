@@ -15,14 +15,14 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=20261206-lejant" />
+  <link rel="stylesheet" href="css/styles.css?v=20261206-sade" />
   <script defer src="js/generated/harita.js?v=20261206-arastirma"></script>
   <script defer src="js/generated/raster.js?v=20261205-topo2"></script>
   <script defer src="js/generated/istatistik.js?v=20261205-topo2"></script>
-  <script defer src="js/data.js?v=20261206-arastirma"></script>
+  <script defer src="js/data.js?v=20261206-sade"></script>
   <script defer src="js/generated/arastirma.js?v=20261206-yedinci-tur"></script>
-  <script defer src="js/mapEngine.js?v=20261205-hiz"></script>
-  <script defer src="js/app.js?v=20261206-ilce-denetimi"></script>
+  <script defer src="js/mapEngine.js?v=20261206-sade"></script>
+  <script defer src="js/app.js?v=20261206-sade"></script>
 </head>
 <body>
   <!-- Üst Başlık / Masthead -->
@@ -56,9 +56,9 @@
         type="text"
         id="globalSearch"
         class="search-input"
-        placeholder="İl, ilçe, plaka, grup veya rota ara (ör. 62, Lazlar, Midyat)"
+        placeholder="İl, ilçe, plaka veya grup ara (ör. 62, Lazlar, Midyat)"
         autocomplete="off"
-        aria-label="İl, ilçe, plaka, grup veya rota ara"
+        aria-label="İl, ilçe, plaka veya grup ara"
       />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <button type="button" class="search-clear hidden" id="btnClearSearch" aria-label="Aramayı temizle">×</button>
@@ -67,10 +67,6 @@
 
     <!-- Sağ Araç Çubuğu -->
     <div class="topbar-actions">
-      <button type="button" class="tool-btn" id="btnLoupeTop" title="Büyüteç (L)" aria-pressed="false">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        <span>Büyüteç</span>
-      </button>
       <button type="button" class="tool-btn" id="btnAnalytics" title="Alan istatistikleri ve yöntem" aria-haspopup="dialog">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
         <span>Veri &amp; Yöntem</span>
@@ -174,9 +170,6 @@
         <button type="button" class="map-ctrl-btn" id="btnLayers" title="Harita katmanları" aria-expanded="false" aria-controls="layersPopover" aria-label="Harita katmanları">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
         </button>
-        <button type="button" class="map-ctrl-btn" id="btnLoupeMap" title="Optik Büyüteç Lensi (L)" aria-pressed="false" aria-label="Büyüteç">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </button>
         <button type="button" class="map-ctrl-btn" id="btnFullscreen" title="Tam ekran" aria-label="Tam ekran" aria-pressed="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
         </button>
@@ -203,20 +196,8 @@
         </label>
       </div>
 
-      <!-- Optik Büyüteç (Loupe) Katmanı -->
-      <div class="loupe-lens hidden" id="loupeLens" aria-hidden="true">
-        <canvas id="loupeCanvas" width="184" height="184"></canvas>
-        <div class="loupe-crosshair"></div>
-        <div class="loupe-tag" id="loupeTag">—</div>
-      </div>
-
-      <!-- Alt Bölgesel Keşif Rotaları + Canlı Telemetri -->
+      <!-- Alt Canlı Telemetri -->
       <div class="stage-bottom-bar">
-        <div class="tours-strip" id="toursStrip" aria-label="Bölgesel Keşif Rotaları">
-          <span class="tours-label">Keşif Rotaları</span>
-          <div class="tours-scroll" id="toursScroll"></div>
-        </div>
-
         <div class="telemetry-bar" id="telemetryBar">
           <div class="telemetry-group" id="telemetryGroup">
             <span class="swatch-dot" id="telemetrySwatch"></span>
@@ -294,7 +275,6 @@
               <h4>Klavye kısayolları</h4>
               <div class="shortcut-grid">
                 <div><kbd>/</kbd> Ara</div>
-                <div><kbd>L</kbd> Büyüteç</div>
                 <div><kbd>P</kbd> İl işaretçileri</div>
                 <div><kbd>+</kbd> / <kbd>-</kbd> Yakınlaştır</div>
                 <div><kbd>0</kbd> Görünümü sıfırla</div>
