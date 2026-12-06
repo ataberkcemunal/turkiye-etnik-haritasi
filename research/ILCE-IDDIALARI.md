@@ -1,6 +1,6 @@
 # Eski ilçe notlarındaki oran ve çoğunluk iddiaları
 
-21 sayısal not ve 6 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. İkinci tur sonunda kaynaklı yerel bulgu sayısı 304 ilçeye, kaynakça 227 kayda ulaştı.
+21 sayısal not ve 13 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde 427 ilçenin yerel kaydı ve kaynakçada 288 kayıt var.
 
 Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara sahiptir. Sayıların birbirine yakın olması eski iddianın kaynağını veya doğruluğunu göstermez. Örneğin Murgul’daki %74,27 kaynak görseldeki Gürcüler renginin alan payı, Kozluk’taki %25,16 ise Araplar renginin alan payıdır. Her iki oran da kaynak görselden okunur.
 
@@ -52,6 +52,46 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 [Yerel bulgular ve kaynakları](iller/17.md)
 
+## Diyarbakır / Çınar
+
+- **Arşiv iddiası:** Kurmanci konuşan Kürt köylerinin ağırlıkta olduğu.
+- **Ölçek:** köy sayısı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Şükürlü’de yapılan ocak araştırması tek yerleşimi, Zazaca çalışması ise dilin kayıtlı olduğu alanları ele alıyor. İlçedeki bütün köyleri aynı ölçütle sayan bir tablo bulunamadı. [Bülent Akın ve Metin Ekici, s. 241, Tablo 1, yerleşim ve ocak aidiyeti](https://dergipark.org.tr/tr/download/article-file/2580929#page=11) · [Ahmet Kırkan, s. 17, Zazacanın konuşulduğu ilçe listesi](https://dergipark.org.tr/en/download/article-file/1409305#page=5)
+
+[Yerel bulgular ve kaynakları](iller/21.md)
+
+## Diyarbakır / Bismil
+
+- **Arşiv iddiası:** Kurmanci konuşan Kürtlerin ağırlıkta olduğu.
+- **Ölçek:** ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Türkmen ağzı çalışması bir konuşur topluluğunu, ocak araştırması belirli yerleşimlerden örnekleri belgeliyor. İlçe nüfusundaki Kurmanci kullanımını veya etnik öz tanımı ölçen temsili bir dağılım bulunamadı. [İsmail Sökmen, Türkçe öz ve Bismil Türkmen ağzı incelemesi](https://dergipark.org.tr/en/pub/tdded/article/440317) · [Bülent Akın ve Metin Ekici, s. 241, Tablo 1, yerleşim ve ocak aidiyeti](https://dergipark.org.tr/tr/download/article-file/2580929#page=11)
+
+[Yerel bulgular ve kaynakları](iller/21.md)
+
+## Diyarbakır / Silvan
+
+- **Arşiv iddiası:** Nüfusun tamamına yakınının Kurmanci konuşan Kürtlerden oluştuğu.
+- **Ölçek:** ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. 1881–1882 tablosu tarihsel Silvan kazasındaki dini ve cemaatsel sınıfları kaydediyor. Bugünkü ilçe sınırlarında konuşulan dili veya etnik öz tanımı ölçen bir veri bulunamadı. [Mehmet Demirtaş, s. 307, Tablo VI, 1881–1882’de Silvan kazasının nüfusu](https://dergipark.org.tr/tr/download/article-file/33326#page=19)
+
+[Yerel bulgular ve kaynakları](iller/21.md)
+
+## Diyarbakır / Bağlar
+
+- **Arşiv iddiası:** Nüfusun büyük çoğunluğunu Kurmanci ve Zazaca konuşan Kürt ve Zaza ailelerin oluşturduğu.
+- **Ölçek:** ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Sözlü tarih ve yerinden edilme araştırmaları belirli mahalleleri ve göç deneyimlerini kapsıyor. Örneklemler Bağlar nüfusu için konuşur veya öz tanım oranı vermiyor. [Jiyan Andiç ve Francesco Pasta, Proje özeti, Bağlar saha anlatıları](https://www.hafizavegenclik.org/projeler/There%20Are%20Orchards%20Around%20Diyarbak%C4%B1r) · [Sosyo Politik Saha Araştırmaları Merkezi, Yöntem, ilçe sahaları ve 120 hanelik örneklem](https://sahamerkezi.org/wp-content/uploads/2023/10/SURICINDEN-DIYARBAKIR-MERKEZE-YERINDEN-EDILENLERE-DAIR-SAHA-ARASTIRMA-RAPORU-PDF-1.pdf#page=2)
+
+[Yerel bulgular ve kaynakları](iller/21.md)
+
+## Diyarbakır / Hazro
+
+- **Arşiv iddiası:** Köylerin büyük çoğunluğunun Kurmanci konuşan Kürt köyleri olduğu.
+- **Ölçek:** köy sayısı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Çitlibahçe ve Ormankaya için tarihsel Ermeni yerleşimi kaydı ve Hazro için Zazaca dil kaydı farklı dönem ve coğrafyaları kapsıyor. Bugünkü köylerin tamamı için ölçüm bulunamadı. [George Aghjayan, Halhal [Çitlibahçe] ve Şamşam [Ormankaya]](https://www.houshamadyan.org/tur/haritalar/diyarbakir-vilayeti/hayni/yerlesim-birimi/demografi.html) · [Ahmet Kırkan, s. 17, Zazacanın konuşulduğu ilçe listesi](https://dergipark.org.tr/en/download/article-file/1409305#page=5)
+
+[Yerel bulgular ve kaynakları](iller/21.md)
+
 ## Gaziantep / Nizip
 
 - **Arşiv iddiası:** Kırsalın yaklaşık dörtte birinde Kürt köyleri bulunduğu.
@@ -89,6 +129,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 - **Arşiv iddiası:** 1965 sayımında il genelindeki Türkçe anadil payının %99’un üzerinde olduğu.
 - **Ölçek:** 1965 il geneli anadil beyanı.
 - **Sonuç:** Tarihsel il ölçeğinde destekleniyor. 1965 aktarımındaki %99,12 dönemin Gümüşhane il tablosuna aittir. Modern merkez ilçenin demografik yapısını ölçmez. [Avital Livny (derleyen), Devlet İstatistik Enstitüsü (temel veri), Sheet1, satır 177; yıl 1965](https://drive.google.com/file/d/1Nj7Iiv2RY26OlNUn1pMTwILMYjoDTed6/view) · [Fuat Dündar, s. 218, anadil tablosu](https://kentstratejileri.com/wp-content/uploads/2023/10/fuad-dundar-turkiye-nufus-sayimlarinda-azinliklar-civi-yazilari.pdf#page=220)
+
+[Yerel bulgular ve kaynakları](iller/29.md)
+
+## Gümüşhane / Torul
+
+- **Arşiv iddiası:** Günümüzde nüfusun neredeyse tamamının yerli Türklerden oluştuğu.
+- **Ölçek:** ilçe nüfusu.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Tarih incelemesi eski Torul kazasındaki Rum yerleşimlerini belgeliyor. Kazanın sınırları bugünkü ilçeden farklı ve çalışma bugünkü etnik öz tanımı ölçmüyor. [Kemal Saylan, s. 35–36, Torul kazasının köyleri; s. 135, cemaatler](https://kutuphane.gumushane.edu.tr/media/uploads/kutuphane/files/kemal_saylan_gumushane_1850-1918.pdf#page=44)
 
 [Yerel bulgular ve kaynakları](iller/29.md)
 
@@ -180,6 +228,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 [Yerel bulgular ve kaynakları](iller/72.md)
 
+## Şırnak / Güçlükonak
+
+- **Arşiv iddiası:** Köylerin tamamına yakınının Kurmanci konuşan Kürt köyleri olduğu.
+- **Ölçek:** köy sayısı.
+- **Sonuç:** Eski çoğunluk ifadesi doğrulanamadı. Kürtçe edebiyat çalışması Fındık ile bağlantılı bir örneği belgeliyor. İlçenin kuruluş kaydı idari sınırı tarif ediyor. Kurmanci kullanımını tüm köyler için belgeleyen veri bulunamadı. [Güçlükonak Kaymakamlığı, Tarihçe, 3644 ve 3647 sayılı kanunlarla idari kuruluş](https://www.guclukonak.gov.tr/tarihce) · [Veli Yakışan, Biyografi ve Divan bölümleri, PDF s. 23 ve 40](https://openaccess.sirnak.edu.tr/server/api/core/bitstreams/d5ac77e1-875a-4f8c-a938-e666b2824961/content#page=23)
+
+[Yerel bulgular ve kaynakları](iller/73.md)
+
 ## Ardahan / Göle
 
 - **Arşiv iddiası:** Kürt köylerinin kırsalın yaklaşık üçte birini oluşturduğu.
@@ -222,7 +278,7 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 
 ## Sonraki inceleme kuyruğu
 
-229 kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.
+222 kayıt, çoğunluk veya benzeri ifadeler içerebilecek sözcüklere göre otomatik taramada işaretlendi. Liste ön elemedir ve tek tek doğrulama veya tamamlanma sayısı değildir.
 
 | İl | İlçe | Mevcut yerel bulgu |
 | --- | --- | ---: |
@@ -230,14 +286,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Adana](iller/01.md) | İmamoğlu | 0 |
 | [Adana](iller/01.md) | Kozan | 1 |
 | [Adana](iller/01.md) | Feke | 0 |
-| [Adana](iller/01.md) | Saimbeyli | 0 |
+| [Adana](iller/01.md) | Saimbeyli | 1 |
 | [Adana](iller/01.md) | Aladağ | 0 |
-| [Adıyaman](iller/02.md) | Gölbaşı | 0 |
-| [Adıyaman](iller/02.md) | Adıyaman | 0 |
-| [Adıyaman](iller/02.md) | Kahta | 0 |
+| [Adıyaman](iller/02.md) | Gölbaşı | 1 |
+| [Adıyaman](iller/02.md) | Adıyaman | 1 |
+| [Adıyaman](iller/02.md) | Kahta | 1 |
 | [Adıyaman](iller/02.md) | Sincik | 0 |
-| [Adıyaman](iller/02.md) | Tut | 0 |
-| [Adıyaman](iller/02.md) | Çelikhan | 0 |
+| [Adıyaman](iller/02.md) | Tut | 1 |
+| [Adıyaman](iller/02.md) | Çelikhan | 1 |
 | [Adıyaman](iller/02.md) | Samsat | 0 |
 | [Afyonkarahisar](iller/03.md) | Afyonkarahisar | 0 |
 | [Afyonkarahisar](iller/03.md) | Dinar | 0 |
@@ -256,14 +312,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Artvin](iller/08.md) | Ardanuç | 1 |
 | [Artvin](iller/08.md) | Kemalpaşa | 1 |
 | [Aydın](iller/09.md) | Germencik | 0 |
-| [Bingöl](iller/12.md) | Bingöl | 0 |
-| [Bingöl](iller/12.md) | Karlıova | 0 |
-| [Bingöl](iller/12.md) | Genç | 0 |
-| [Bingöl](iller/12.md) | Solhan | 1 |
+| [Bingöl](iller/12.md) | Bingöl | 2 |
+| [Bingöl](iller/12.md) | Karlıova | 2 |
+| [Bingöl](iller/12.md) | Genç | 2 |
+| [Bingöl](iller/12.md) | Solhan | 2 |
 | [Bitlis](iller/13.md) | Tatvan | 0 |
-| [Bitlis](iller/13.md) | Adilcevaz | 0 |
-| [Bitlis](iller/13.md) | Bitlis | 0 |
-| [Bitlis](iller/13.md) | Hizan | 0 |
+| [Bitlis](iller/13.md) | Adilcevaz | 1 |
+| [Bitlis](iller/13.md) | Bitlis | 1 |
+| [Bitlis](iller/13.md) | Hizan | 1 |
 | [Bitlis](iller/13.md) | Güroymak | 0 |
 | [Bolu](iller/14.md) | Bolu | 0 |
 | [Burdur](iller/15.md) | Burdur | 1 |
@@ -273,18 +329,13 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Çorum](iller/19.md) | İskilip | 1 |
 | [Çorum](iller/19.md) | Ortaköy | 1 |
 | [Denizli](iller/20.md) | Çivril | 1 |
-| [Diyarbakır](iller/21.md) | Çınar | 0 |
-| [Diyarbakır](iller/21.md) | Ergani | 0 |
-| [Diyarbakır](iller/21.md) | Bismil | 0 |
-| [Diyarbakır](iller/21.md) | Silvan | 0 |
-| [Diyarbakır](iller/21.md) | Çermik | 0 |
-| [Diyarbakır](iller/21.md) | Sur | 0 |
-| [Diyarbakır](iller/21.md) | Lice | 1 |
-| [Diyarbakır](iller/21.md) | Dicle | 0 |
-| [Diyarbakır](iller/21.md) | Kayapınar | 0 |
-| [Diyarbakır](iller/21.md) | Hani | 0 |
-| [Diyarbakır](iller/21.md) | Bağlar | 0 |
-| [Diyarbakır](iller/21.md) | Hazro | 0 |
+| [Diyarbakır](iller/21.md) | Ergani | 1 |
+| [Diyarbakır](iller/21.md) | Çermik | 1 |
+| [Diyarbakır](iller/21.md) | Sur | 1 |
+| [Diyarbakır](iller/21.md) | Lice | 2 |
+| [Diyarbakır](iller/21.md) | Dicle | 2 |
+| [Diyarbakır](iller/21.md) | Kayapınar | 1 |
+| [Diyarbakır](iller/21.md) | Hani | 2 |
 | [Elazığ](iller/23.md) | Elazığ | 0 |
 | [Elazığ](iller/23.md) | Maden | 1 |
 | [Elazığ](iller/23.md) | Sivrice | 1 |
@@ -293,47 +344,46 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Elazığ](iller/23.md) | Arıcak | 1 |
 | [Elazığ](iller/23.md) | Alacakaya | 1 |
 | [Elazığ](iller/23.md) | Ağın | 0 |
-| [Erzincan](iller/24.md) | Kemah | 0 |
-| [Erzincan](iller/24.md) | Refahiye | 0 |
-| [Erzincan](iller/24.md) | Erzincan | 0 |
-| [Erzincan](iller/24.md) | Çayırlı | 0 |
-| [Erzincan](iller/24.md) | Ilıç | 0 |
+| [Erzincan](iller/24.md) | Kemah | 2 |
+| [Erzincan](iller/24.md) | Refahiye | 1 |
+| [Erzincan](iller/24.md) | Erzincan | 1 |
+| [Erzincan](iller/24.md) | Çayırlı | 1 |
+| [Erzincan](iller/24.md) | Ilıç | 2 |
 | [Erzincan](iller/24.md) | Otlukbeli | 0 |
-| [Erzurum](iller/25.md) | Olur | 0 |
-| [Erzurum](iller/25.md) | İspir | 0 |
-| [Erzurum](iller/25.md) | Tekman | 0 |
-| [Erzurum](iller/25.md) | Karayazı | 0 |
-| [Erzurum](iller/25.md) | Aşkale | 0 |
-| [Erzurum](iller/25.md) | Tortum | 0 |
-| [Erzurum](iller/25.md) | Şenkaya | 0 |
-| [Erzurum](iller/25.md) | Oltu | 0 |
-| [Erzurum](iller/25.md) | Hınıs | 0 |
-| [Erzurum](iller/25.md) | Pasinler | 0 |
-| [Erzurum](iller/25.md) | Aziziye | 0 |
-| [Erzurum](iller/25.md) | Narman | 0 |
+| [Erzurum](iller/25.md) | Olur | 2 |
+| [Erzurum](iller/25.md) | İspir | 2 |
+| [Erzurum](iller/25.md) | Tekman | 1 |
+| [Erzurum](iller/25.md) | Karayazı | 1 |
+| [Erzurum](iller/25.md) | Aşkale | 1 |
+| [Erzurum](iller/25.md) | Tortum | 2 |
+| [Erzurum](iller/25.md) | Şenkaya | 1 |
+| [Erzurum](iller/25.md) | Oltu | 2 |
+| [Erzurum](iller/25.md) | Hınıs | 2 |
+| [Erzurum](iller/25.md) | Pasinler | 2 |
+| [Erzurum](iller/25.md) | Aziziye | 1 |
+| [Erzurum](iller/25.md) | Narman | 2 |
 | [Erzurum](iller/25.md) | Yakutiye | 0 |
 | [Erzurum](iller/25.md) | Pazaryolu | 0 |
 | [Erzurum](iller/25.md) | Palandöken | 0 |
-| [Erzurum](iller/25.md) | Karaçoban | 0 |
-| [Erzurum](iller/25.md) | Uzundere | 0 |
+| [Erzurum](iller/25.md) | Karaçoban | 1 |
+| [Erzurum](iller/25.md) | Uzundere | 1 |
 | [Gaziantep](iller/27.md) | Karkamış | 0 |
 | [Giresun](iller/28.md) | Şebinkarahisar | 0 |
 | [Giresun](iller/28.md) | Giresun | 0 |
 | [Giresun](iller/28.md) | Çamoluk | 0 |
-| [Gümüşhane](iller/29.md) | Kelkit | 0 |
-| [Gümüşhane](iller/29.md) | Torul | 0 |
+| [Gümüşhane](iller/29.md) | Kelkit | 2 |
 | [Hakkâri](iller/30.md) | Derecik | 0 |
-| [Hakkâri](iller/30.md) | Yüksekova | 0 |
-| [Hakkâri](iller/30.md) | Şemdinli | 0 |
-| [Hakkâri](iller/30.md) | Hakkâri | 0 |
-| [Hakkâri](iller/30.md) | Çukurca | 0 |
+| [Hakkâri](iller/30.md) | Yüksekova | 2 |
+| [Hakkâri](iller/30.md) | Şemdinli | 2 |
+| [Hakkâri](iller/30.md) | Hakkâri | 2 |
+| [Hakkâri](iller/30.md) | Çukurca | 1 |
 | [Hatay](iller/31.md) | Payas | 0 |
 | [Hatay](iller/31.md) | Kırıkhan | 0 |
 | [Hatay](iller/31.md) | Samandağ | 5 |
 | [Hatay](iller/31.md) | Dörtyol | 0 |
 | [Hatay](iller/31.md) | Erzin | 0 |
 | [Hatay](iller/31.md) | Belen | 0 |
-| [Hatay](iller/31.md) | Defne | 0 |
+| [Hatay](iller/31.md) | Defne | 1 |
 | [Hatay](iller/31.md) | Hassa | 0 |
 | [Isparta](iller/32.md) | Isparta | 1 |
 | [Isparta](iller/32.md) | Şarkikaraağaç | 1 |
@@ -344,8 +394,8 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Kastamonu](iller/37.md) | Kastamonu | 1 |
 | [Kastamonu](iller/37.md) | Araç | 1 |
 | [Kayseri](iller/38.md) | Develi | 1 |
-| [Kırşehir](iller/40.md) | Kırşehir | 0 |
-| [Kırşehir](iller/40.md) | Mucur | 0 |
+| [Kırşehir](iller/40.md) | Kırşehir | 1 |
+| [Kırşehir](iller/40.md) | Mucur | 2 |
 | [Kırşehir](iller/40.md) | Boztepe | 0 |
 | [Kocaeli](iller/41.md) | Dilovası | 0 |
 | [Konya](iller/42.md) | Ereğli | 0 |
@@ -360,17 +410,17 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Kahramanmaraş](iller/46.md) | Onikişubat | 0 |
 | [Kahramanmaraş](iller/46.md) | Andırın | 0 |
 | [Kahramanmaraş](iller/46.md) | Çağlayancerit | 0 |
-| [Mardin](iller/47.md) | Derik | 0 |
-| [Mardin](iller/47.md) | Kızıltepe | 0 |
-| [Mardin](iller/47.md) | Nusaybin | 0 |
-| [Mardin](iller/47.md) | Dargeçit | 0 |
-| [Mardin](iller/47.md) | Mazıdağı | 0 |
+| [Mardin](iller/47.md) | Derik | 2 |
+| [Mardin](iller/47.md) | Kızıltepe | 1 |
+| [Mardin](iller/47.md) | Nusaybin | 2 |
+| [Mardin](iller/47.md) | Dargeçit | 2 |
+| [Mardin](iller/47.md) | Mazıdağı | 2 |
 | [Muğla](iller/48.md) | Menteşe | 0 |
 | [Muş](iller/49.md) | Bulanık | 0 |
 | [Muş](iller/49.md) | Korkut | 0 |
 | [Muş](iller/49.md) | Malazgirt | 0 |
 | [Muş](iller/49.md) | Muş | 0 |
-| [Nevşehir](iller/50.md) | Nevşehir | 0 |
+| [Nevşehir](iller/50.md) | Nevşehir | 1 |
 | [Niğde](iller/51.md) | Ulukışla | 1 |
 | [Niğde](iller/51.md) | Niğde | 1 |
 | [Ordu](iller/52.md) | Altınordu | 0 |
@@ -383,14 +433,14 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Rize](iller/53.md) | Hemşin | 1 |
 | [Sakarya](iller/54.md) | Kaynarca | 0 |
 | [Siirt](iller/56.md) | Tillo | 1 |
-| [Siirt](iller/56.md) | Baykan | 0 |
+| [Siirt](iller/56.md) | Baykan | 1 |
 | [Siirt](iller/56.md) | Pervari | 1 |
-| [Siirt](iller/56.md) | Eruh | 0 |
-| [Siirt](iller/56.md) | Şirvan | 0 |
-| [Siirt](iller/56.md) | Kurtalan | 0 |
+| [Siirt](iller/56.md) | Eruh | 2 |
+| [Siirt](iller/56.md) | Şirvan | 2 |
+| [Siirt](iller/56.md) | Kurtalan | 2 |
 | [Siirt](iller/56.md) | Siirt | 1 |
-| [Sinop](iller/57.md) | Sinop | 0 |
-| [Sinop](iller/57.md) | Boyabat | 0 |
+| [Sinop](iller/57.md) | Sinop | 1 |
+| [Sinop](iller/57.md) | Boyabat | 1 |
 | [Sivas](iller/58.md) | Hafik | 0 |
 | [Sivas](iller/58.md) | Sivas | 0 |
 | [Tokat](iller/60.md) | Almus | 0 |
@@ -399,32 +449,32 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Trabzon](iller/61.md) | Yomra | 0 |
 | [Trabzon](iller/61.md) | Vakfıkebir | 0 |
 | [Trabzon](iller/61.md) | Of | 1 |
-| [Tunceli](iller/62.md) | Hozat | 0 |
-| [Tunceli](iller/62.md) | Ovacık | 0 |
-| [Tunceli](iller/62.md) | Pülümür | 0 |
+| [Tunceli](iller/62.md) | Hozat | 1 |
+| [Tunceli](iller/62.md) | Ovacık | 1 |
+| [Tunceli](iller/62.md) | Pülümür | 1 |
 | [Tunceli](iller/62.md) | Tunceli | 0 |
-| [Tunceli](iller/62.md) | Çemişgezek | 0 |
-| [Tunceli](iller/62.md) | Nazımiye | 1 |
+| [Tunceli](iller/62.md) | Çemişgezek | 2 |
+| [Tunceli](iller/62.md) | Nazımiye | 2 |
 | [Şanlıurfa](iller/63.md) | Karaköprü | 0 |
-| [Şanlıurfa](iller/63.md) | Viranşehir | 0 |
-| [Şanlıurfa](iller/63.md) | Akçakale | 0 |
+| [Şanlıurfa](iller/63.md) | Viranşehir | 1 |
+| [Şanlıurfa](iller/63.md) | Akçakale | 1 |
 | [Şanlıurfa](iller/63.md) | Suruç | 0 |
-| [Şanlıurfa](iller/63.md) | Ceylanpınar | 0 |
-| [Şanlıurfa](iller/63.md) | Harran | 0 |
+| [Şanlıurfa](iller/63.md) | Ceylanpınar | 1 |
+| [Şanlıurfa](iller/63.md) | Harran | 1 |
 | [Şanlıurfa](iller/63.md) | Bozova | 0 |
-| [Şanlıurfa](iller/63.md) | Birecik | 0 |
+| [Şanlıurfa](iller/63.md) | Birecik | 1 |
 | [Uşak](iller/64.md) | Uşak | 0 |
 | [Van](iller/65.md) | Muradiye | 0 |
-| [Van](iller/65.md) | Erciş | 2 |
-| [Van](iller/65.md) | Çatak | 0 |
+| [Van](iller/65.md) | Erciş | 3 |
+| [Van](iller/65.md) | Çatak | 1 |
 | [Van](iller/65.md) | Tuşba | 0 |
-| [Van](iller/65.md) | Gevaş | 0 |
-| [Van](iller/65.md) | Başkale | 0 |
+| [Van](iller/65.md) | Gevaş | 2 |
+| [Van](iller/65.md) | Başkale | 1 |
 | [Van](iller/65.md) | Çaldıran | 0 |
-| [Van](iller/65.md) | Gürpınar | 0 |
+| [Van](iller/65.md) | Gürpınar | 1 |
 | [Van](iller/65.md) | Özalp | 1 |
-| [Van](iller/65.md) | Bahçesaray | 0 |
-| [Van](iller/65.md) | İpekyolu | 0 |
+| [Van](iller/65.md) | Bahçesaray | 1 |
+| [Van](iller/65.md) | İpekyolu | 1 |
 | [Yozgat](iller/66.md) | Sorgun | 0 |
 | [Aksaray](iller/68.md) | Aksaray | 1 |
 | [Aksaray](iller/68.md) | Eskil | 0 |
@@ -436,22 +486,21 @@ Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara 
 | [Batman](iller/72.md) | Beşiri | 1 |
 | [Batman](iller/72.md) | Batman | 1 |
 | [Batman](iller/72.md) | Hasankeyf | 1 |
-| [Şırnak](iller/73.md) | Şırnak | 0 |
+| [Şırnak](iller/73.md) | Şırnak | 1 |
 | [Şırnak](iller/73.md) | Beytüşşebap | 1 |
 | [Şırnak](iller/73.md) | İdil | 1 |
 | [Şırnak](iller/73.md) | Silopi | 2 |
-| [Şırnak](iller/73.md) | Güçlükonak | 0 |
 | [Şırnak](iller/73.md) | Cizre | 1 |
 | [Şırnak](iller/73.md) | Uludere | 1 |
-| [Bartın](iller/74.md) | Bartın | 0 |
+| [Bartın](iller/74.md) | Bartın | 1 |
 | [Ardahan](iller/75.md) | Çıldır | 1 |
 | [Ardahan](iller/75.md) | Hanak | 1 |
 | [Ardahan](iller/75.md) | Ardahan | 0 |
 | [Iğdır](iller/76.md) | Iğdır | 1 |
 | [Iğdır](iller/76.md) | Karakoyunlu | 1 |
-| [Karabük](iller/78.md) | Safranbolu | 0 |
+| [Karabük](iller/78.md) | Safranbolu | 1 |
 | [Karabük](iller/78.md) | Karabük | 0 |
-| [Kilis](iller/79.md) | Polateli | 0 |
-| [Kilis](iller/79.md) | Kilis | 0 |
-| [Osmaniye](iller/80.md) | Osmaniye | 0 |
-| [Osmaniye](iller/80.md) | Düziçi | 0 |
+| [Kilis](iller/79.md) | Polateli | 1 |
+| [Kilis](iller/79.md) | Kilis | 1 |
+| [Osmaniye](iller/80.md) | Osmaniye | 1 |
+| [Osmaniye](iller/80.md) | Düziçi | 1 |

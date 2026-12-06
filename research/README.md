@@ -2,12 +2,12 @@
 
 Son kayıt tarihi 2026-12-06.
 
-[Genel rapor](RAPOR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)
+[Genel rapor](RAPOR.md) · [Üçüncü araştırma turu](UCUNCU-TUR.md) · [İlçe iddiaları denetimi](ILCE-IDDIALARI.md) · [Yöntem ve sınırlamalar](YONTEM.md) · [Kaynakça](KAYNAKLAR.md) · [Topluluklar](TOPLULUKLAR.md) · [Tam JSON](kayitlar.json)
 
 | İl | İlçe kaydı | Kayıtlı ilçe bulgusu |
 | --- | ---: | ---: |
-| [Adana](iller/01.md) | 15 | 3 |
-| [Adıyaman](iller/02.md) | 9 | 0 |
+| [Adana](iller/01.md) | 15 | 5 |
+| [Adıyaman](iller/02.md) | 9 | 6 |
 | [Afyonkarahisar](iller/03.md) | 18 | 0 |
 | [Ağrı](iller/04.md) | 8 | 1 |
 | [Amasya](iller/05.md) | 7 | 0 |
@@ -17,8 +17,8 @@ Son kayıt tarihi 2026-12-06.
 | [Aydın](iller/09.md) | 17 | 7 |
 | [Balıkesir](iller/10.md) | 20 | 7 |
 | [Bilecik](iller/11.md) | 8 | 2 |
-| [Bingöl](iller/12.md) | 8 | 1 |
-| [Bitlis](iller/13.md) | 7 | 1 |
+| [Bingöl](iller/12.md) | 8 | 8 |
+| [Bitlis](iller/13.md) | 7 | 5 |
 | [Bolu](iller/14.md) | 9 | 1 |
 | [Burdur](iller/15.md) | 11 | 3 |
 | [Bursa](iller/16.md) | 17 | 10 |
@@ -26,17 +26,17 @@ Son kayıt tarihi 2026-12-06.
 | [Çankırı](iller/18.md) | 12 | 3 |
 | [Çorum](iller/19.md) | 14 | 13 |
 | [Denizli](iller/20.md) | 19 | 4 |
-| [Diyarbakır](iller/21.md) | 17 | 1 |
+| [Diyarbakır](iller/21.md) | 17 | 17 |
 | [Edirne](iller/22.md) | 9 | 4 |
 | [Elazığ](iller/23.md) | 11 | 9 |
-| [Erzincan](iller/24.md) | 9 | 1 |
-| [Erzurum](iller/25.md) | 20 | 0 |
+| [Erzincan](iller/24.md) | 9 | 8 |
+| [Erzurum](iller/25.md) | 20 | 16 |
 | [Eskişehir](iller/26.md) | 14 | 0 |
 | [Gaziantep](iller/27.md) | 9 | 4 |
 | [Giresun](iller/28.md) | 16 | 11 |
-| [Gümüşhane](iller/29.md) | 6 | 2 |
-| [Hakkâri](iller/30.md) | 5 | 0 |
-| [Hatay](iller/31.md) | 15 | 6 |
+| [Gümüşhane](iller/29.md) | 6 | 5 |
+| [Hakkâri](iller/30.md) | 5 | 4 |
+| [Hatay](iller/31.md) | 15 | 7 |
 | [Isparta](iller/32.md) | 13 | 5 |
 | [Mersin](iller/33.md) | 13 | 1 |
 | [İstanbul](iller/34.md) | 39 | 16 |
@@ -45,45 +45,45 @@ Son kayıt tarihi 2026-12-06.
 | [Kastamonu](iller/37.md) | 20 | 8 |
 | [Kayseri](iller/38.md) | 16 | 3 |
 | [Kırklareli](iller/39.md) | 8 | 6 |
-| [Kırşehir](iller/40.md) | 7 | 0 |
+| [Kırşehir](iller/40.md) | 7 | 4 |
 | [Kocaeli](iller/41.md) | 12 | 9 |
 | [Konya](iller/42.md) | 31 | 7 |
 | [Kütahya](iller/43.md) | 13 | 3 |
 | [Malatya](iller/44.md) | 13 | 1 |
 | [Manisa](iller/45.md) | 17 | 3 |
 | [Kahramanmaraş](iller/46.md) | 11 | 3 |
-| [Mardin](iller/47.md) | 10 | 1 |
+| [Mardin](iller/47.md) | 10 | 10 |
 | [Muğla](iller/48.md) | 13 | 6 |
 | [Muş](iller/49.md) | 6 | 1 |
-| [Nevşehir](iller/50.md) | 8 | 4 |
+| [Nevşehir](iller/50.md) | 8 | 7 |
 | [Niğde](iller/51.md) | 6 | 3 |
 | [Ordu](iller/52.md) | 19 | 4 |
 | [Rize](iller/53.md) | 12 | 5 |
 | [Sakarya](iller/54.md) | 16 | 6 |
 | [Samsun](iller/55.md) | 17 | 2 |
-| [Siirt](iller/56.md) | 7 | 3 |
-| [Sinop](iller/57.md) | 9 | 0 |
+| [Siirt](iller/56.md) | 7 | 7 |
+| [Sinop](iller/57.md) | 9 | 5 |
 | [Sivas](iller/58.md) | 17 | 2 |
 | [Tekirdağ](iller/59.md) | 11 | 7 |
 | [Tokat](iller/60.md) | 12 | 6 |
 | [Trabzon](iller/61.md) | 18 | 8 |
-| [Tunceli](iller/62.md) | 8 | 1 |
-| [Şanlıurfa](iller/63.md) | 13 | 1 |
+| [Tunceli](iller/62.md) | 8 | 7 |
+| [Şanlıurfa](iller/63.md) | 13 | 8 |
 | [Uşak](iller/64.md) | 6 | 2 |
-| [Van](iller/65.md) | 13 | 2 |
+| [Van](iller/65.md) | 13 | 8 |
 | [Yozgat](iller/66.md) | 14 | 2 |
 | [Zonguldak](iller/67.md) | 8 | 0 |
-| [Aksaray](iller/68.md) | 8 | 3 |
+| [Aksaray](iller/68.md) | 8 | 5 |
 | [Bayburt](iller/69.md) | 3 | 0 |
 | [Karaman](iller/70.md) | 6 | 2 |
 | [Kırıkkale](iller/71.md) | 9 | 1 |
 | [Batman](iller/72.md) | 6 | 5 |
-| [Şırnak](iller/73.md) | 7 | 5 |
-| [Bartın](iller/74.md) | 4 | 0 |
+| [Şırnak](iller/73.md) | 7 | 7 |
+| [Bartın](iller/74.md) | 4 | 1 |
 | [Ardahan](iller/75.md) | 6 | 4 |
 | [Iğdır](iller/76.md) | 4 | 3 |
 | [Yalova](iller/77.md) | 6 | 6 |
-| [Karabük](iller/78.md) | 6 | 0 |
-| [Kilis](iller/79.md) | 4 | 1 |
-| [Osmaniye](iller/80.md) | 7 | 0 |
+| [Karabük](iller/78.md) | 6 | 1 |
+| [Kilis](iller/79.md) | 4 | 4 |
+| [Osmaniye](iller/80.md) | 7 | 4 |
 | [Düzce](iller/81.md) | 8 | 3 |

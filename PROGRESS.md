@@ -181,3 +181,10 @@ her karede çizilmeye devam ediyor. Büyüteç ve PNG dışa aktarma önbelleği
 - Kaynaklı yerel bulgu bulunan ilçe sayısı 282’den 304’e, merkezi kayıt sayısı 181’den 227’ye yükseldi. [İlçe bazlı gerekçeler ve kaynaklar](research/ILCE-IDDIALARI.md)
 - Denetim sonuçları ilçe profiline, JSON’a ve Markdown raporlarına işlendi. 18 test geçti. Chrome’da masaüstü ve 375 px görünümde harita, arama, bulgular ve ilçe denetim notu çalıştı.
 - Afyonkarahisar ve Artvin için kullanılan tarihsel aktarımlar arasındaki uyuşmazlık açık. Asıl cildin ilgili tablosunun erişilebilir bir kopyası bu turda bulunamadı.
+
+## 2026-12-06 — Yerel kaynak taramasının üçüncü turu
+
+- 3 il profili ve 123 ilçe için ilk yerel kayıt, 10 ilçe için ek bulgu girildi. Kaynakça 288 kayda ulaştı. İlk kaydı eklenen 5 ilçede düşük güvenli dilbilim derlemesi ön kayıt olarak işaretlendi. [Üçüncü tur kapsamı](research/UCUNCU-TUR.md)
+- 7 eski çoğunluk iddiası elle değerlendirildi. Dönem, sınır veya ölçüm birimi eşleşmediği için iddialar doğrulanamadı. Birikimli sonuç 21 sayısal ve 13 nitel iddia denetimi. [İddia denetimi](research/ILCE-IDDIALARI.md)
+- 18 test geçti. Chrome’da 1440 ve 375 piksel genişlikte 973 ilçelik dizin, Hazro’nun tarihsel bulgusu, denetim notu ve üçüncü tur rapor bağlantısı doğrulandı.
+- Yerel kayıt 54 il profili ve 546 ilçe için bekliyor. Sözcük taramasından kalan 222 eski notun elle incelenmesi gerekiyor. Toplu HTTP denetimi 207 bağlantı için 2xx yanıtı verdi.

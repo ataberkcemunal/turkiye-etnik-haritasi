@@ -51,7 +51,10 @@ test('denetlenen iddialarda harita alanı ve tarihsel il sayımı ayrı tutulur'
   const reviewed = districts.filter((d) => d.iddiaDenetimi);
   const historical = reviewed.filter((d) => d.iddiaDenetimi.tarihselIl);
   const explicitQuantifier = /[%‰]\s*\d|\d\s*[%‰]|yüzde|binde|(?:üçte|dörtte|beşte|altıda|yedide|sekizde|dokuzda|onda)\s|\byarı(?:sı|sına|sını|dan|mı)|\d+(?:[.,]\d+)?\s+(?:kişi|hane|köy|aile)|[¼½¾⅓⅔]|\d\s*\/\s*\d/iu;
-  assert.equal(reviewed.length, 27);
+  assert.equal(reviewed.length, 34);
+  const roundThree = reviewed.filter((d) => d.iddiaDenetimi.tur === 3);
+  assert.equal(roundThree.length, 7);
+  assert(roundThree.every((d) => d.iddiaDenetimi.durum === 'Eski çoğunluk ifadesi doğrulanamadı'));
   assert.deepEqual(reviewed.filter((d) => !d.iddiaDenetimi.nitel), districts.filter((d) => d.oncekiNot && explicitQuantifier.test(d.oncekiNot)));
   assert.deepEqual(historical.map((d) => d.ilce), ['Gümüşhane']);
   assert.equal(historical[0].iddiaDenetimi.haritaAlani, undefined);
