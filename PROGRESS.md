@@ -564,3 +564,15 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - **Açık sorun:** Yok.
 - **Sonraki adım:** Dalı gözden geçirip ana dala birleştir; istenirse `app.js` içindeki diğer ayrıştırılabilir
   parçalar (ör. arama dizini) ayrıca değerlendirilebilir.
+
+## 2026-12-07 — Veri & Yöntem penceresinin kaydırma alanı ayrıldı
+
+- **Değişiklik:** Pencerenin kaydırılan içeriğine `contain: paint` eklendi. Chrome izinde içerik ayrı bir
+  boyama bölgesi olarak görünüyor. CSS sürüm etiketi güncellendi.
+- **Doğrulama:** `node --test` 56/56 geçti. 1280×800 başsız Chrome'da 4× işlemci yavaşlatmasıyla,
+  ilk üç topluluk profili açıkken 30 tekerlek adımında en uzun kare aralığı iki eşleştirilmiş denemede
+  83 → 33 ms ve 67 → 17 ms oldu. 375×812 dokunmatik emülasyonda dört kaydırmalık denemede iki sürüm de
+  en çok 17 ms ölçüldü. Her iki boyutta bölüm kısayolları, profil açma ve kapatma, ilçe araması ve
+  pencereyi kapatıp yeniden açma `file://` üzerinden doğrulandı.
+- **Açık sorun ve sonraki adım:** Fiziksel telefon veya Safari ölçülmedi. Cihaza özgü takılma sürerse
+  aynı kaydırma akışı o tarayıcıda ölçülebilir.
