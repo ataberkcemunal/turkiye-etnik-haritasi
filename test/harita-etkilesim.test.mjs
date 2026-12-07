@@ -114,3 +114,20 @@ test('uzun telefon ekranında iki parmakla yakınlaştırma parmakların altınd
     touch('pointerup', 1, cx - 140, cy);
   }
 });
+
+test('il seçiliyken yakınlaştırma yalnızca o ilin ilçelerini seçilebilir kılar', () => {
+  const window = {};
+  runInNewContext(readFileSync(new URL('../js/mapEngine.js', import.meta.url), 'utf8'), {
+    window, document: {}, Path2D: class {}, performance: { now: () => 0 }, console,
+  });
+  const sivas = { name: 'Sivas' }, malatya = { name: 'Malatya' };
+  const engine = Object.assign(Object.create(window.AtlasMapEngine.prototype), {
+    layers: { districts: false }, manualZoom: true, activeProvince: null,
+  });
+  assert.equal(engine.isDistrictSelectable(malatya, 3), true, 'seçim yokken yakın görünümde tüm ilçeler');
+  engine.activeProvince = sivas;
+  assert.equal(engine.isDistrictSelectable(sivas, 3), true);
+  assert.equal(engine.isDistrictSelectable(malatya, 3), false, 'komşu ilin ilçeleri gizli kalır');
+  engine.layers.districts = true;
+  assert.equal(engine.isDistrictSelectable(malatya, 3), true, 'ilçe katmanı açıkken hepsi görünür');
+});

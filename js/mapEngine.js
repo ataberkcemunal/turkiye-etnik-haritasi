@@ -322,7 +322,10 @@
 
     setTheme(theme) { this.theme = theme === 'dark' ? 'dark' : 'light'; this.invalidate(); }
     /** Bütün ilçe sınırları: katman "her zaman" açıksa ya da görünüm yeterince yakınsa. */
-    _allDistrictsVisible(relZoom) { return this.layers.districts || (this.manualZoom && relZoom >= DISTRICT_ZOOM); }
+    // Bir il seçiliyken yakınlaştırma yalnızca o ilin ilçelerini gösterir; tüm ilçeler için katmanın açılması gerekir.
+    _allDistrictsVisible(relZoom) {
+      return this.layers.districts || (!this.activeProvince && this.manualZoom && relZoom >= DISTRICT_ZOOM);
+    }
     /** Bir ilin ilçe sınırlarını tek yol olarak verir (önbellekli). */
     _provinceDistrictPath(prov) {
       if (!this._provDistrictPaths) this._provDistrictPaths = new Map();

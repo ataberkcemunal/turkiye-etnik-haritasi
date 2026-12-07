@@ -476,3 +476,9 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - **Değişiklik:** `research/kanit.json` içinde İmranlı'ya Gökbel (2003) bulgusu eklendi: ilçenin 102 köyünün 90'ı Alevi, 10'u Sünni, 2'si karma; Cerit (136 kişi) Alevi köyleri listesinde. Kaynakçaya 1 kaynak eklendi (643). `node tools/build-research.mjs` ile çıktılar yeniden üretildi; `arastirma.js?v=` etiketi güncellendi.
 - **Doğrulama:** `node --test` 20/20; İmranlı panelinde bulgu tarayıcıda görüldü.
 - **Açık:** Andrews s. 347 doğrudan görülmedi; köyün Kurmanci mi Zazaca mı konuştuğuna dair doğrudan kaynak bulunamadı.
+
+## 2026-12-07 — Seçili ilde yalnızca o ilin ilçeleri (dal: `secili-il-ilceleri`)
+
+- **Sorun:** İl seçiliyken elle 2,5× üzerine yakınlaşınca bütün Türkiye'nin ilçe sınırları ve adları açılıyor, seçili il öne çıkmıyordu.
+- **Değişiklik:** `_allDistrictsVisible` artık il seçiliyken yakınlaştırmayla tüm ilçeleri açmaz; yalnızca seçili ilin ilçe sınırı/adı çizilir ve seçilebilir. Seçim yokken yakınlaştırma davranışı ve "İlçe sınırları" katmanı (her zaman tümü) değişmedi. Komşu ildeki ilçeye tıklama önce o ili seçer.
+- **Doğrulama:** `node --test` 21/21 (yeni test: seçili il / komşu il / katman açık). Masaüstünde Sivas seçiliyken %1119'da yalnızca Sivas ilçeleri, seçim yokken %243'te tüm ilçeler görüldü. Değişiklik yalnızca çizim mantığında olduğundan mobilde ayrıca denenmedi.
