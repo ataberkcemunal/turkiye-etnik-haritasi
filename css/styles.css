@@ -366,10 +366,6 @@ html, body {
   color: #FFF;
 }
 
-.mobile-only {
-  display: none;
-}
-
 /* ==========================================================================
    Main Workspace
    ========================================================================== */
@@ -393,6 +389,12 @@ html, body {
   flex-direction: column;
   height: 100%;
   z-index: 25;
+}
+
+@media (width > 860px) {
+  .legend-rail.desktop-collapsed {
+    display: none;
+  }
 }
 
 .rail-header {
@@ -1589,9 +1591,6 @@ html, body {
 }
 
 @media (max-width: 860px) {
-  .mobile-only {
-    display: inline-flex;
-  }
   .topbar {
     padding: 0 10px;
     gap: 8px;

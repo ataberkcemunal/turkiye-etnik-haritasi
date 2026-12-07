@@ -522,3 +522,19 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - **Ölçüm:** Topluluk profilleri bölgesinde 30 tekerlek adımı: boyama 62 olay / 94 ms → 8 olay / 14 ms; BeginMainFrame 106 → 59 ms.
 - **Doğrulama:** `node --test` 21/21; masaüstünde ince çubuk görünüyor. Mobilde tarayıcının kendi kaplama çubukları kullanılır.
 - **Not:** Ölçüm betiği depoya girmedi (CDP ile `Tracing` + `Input.dispatchMouseEvent`).
+
+## 2026-12-07 — PNG'de çevredeki iller soluk renkleriyle gösteriliyor
+
+- Seçili il veya ilçenin PNG'sinde, kadraja giren çevre kara alanları ekrandaki haritayla aynı oranda soldurulur.
+  Seçili yer tam renkli kalır ve lejant yerel alan paylarını gösterir.
+- Doğrulama: `node --test` 21/21. Chrome'da açık tema masaüstü Bilecik ve 375 px koyu tema Bilecik Merkez
+  PNG'leri indirildi. Seçimin içindeki ve başka ildeki örnek alanların renkleri ekran çizimiyle birebir eşleşti.
+- Açık sorun: Test edilen akışlarda açık sorun bulunmadı. Sonraki adım: PNG örnekleri yerelde incelenebilir.
+
+## 2026-12-07 — Masaüstünde lejant paneli açılıp kapanabiliyor
+
+- Sol üstteki lejant düğmesi masaüstünde de görünür. Panel her sayfa açılışında açık başlar. Kapandığında
+  harita alanı genişler ve grup seçimleri korunur. Mobilde tam lejant kapalı başlar ve mevcut çekmeceyi kullanır.
+- Doğrulama: `node --test` 21/21. Chrome'da 1280 px masaüstü, 859/861 px görünüm geçişi ve 375 px dokunmatik
+  görünümde açma, kapama, klavyeyle kullanım, kompakt lejant ve Kaynakça bağlantısı kontrol edildi.
+- Açık sorun: Test edilen görünümlerde açık sorun bulunmadı. Sonraki adım: GitHub Pages yayını doğrulanır.

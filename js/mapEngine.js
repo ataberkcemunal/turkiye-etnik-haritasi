@@ -846,12 +846,6 @@
       // Etnik gruplar (Türkiye sınırına kırpılır)
       ctx.save();
       ctx.clip(this.paths.turkeyLand, 'nonzero');
-      ctx.save();
-      if (focusPath) {
-        ctx.fillStyle = pal.turkeyDimFill;
-        ctx.fill(this.paths.turkeyLand, 'nonzero');
-        ctx.clip(focusPath, 'evenodd');
-      }
       if (!activeSet) {
         ctx.fillStyle = this._groupColor(this.groupById.get(1));
         ctx.fill(this.paths.turkeyLand, 'nonzero');
@@ -894,10 +888,9 @@
           ctx.restore();
         }
       }
-      ctx.restore();
-
-      // Seçili yerin dışındaki karayı soldur. Su, aşağıda kendi katmanında çizilir.
-      const selectedPath = !focusPath && this._selectedPath();
+      // Ekranda ve PNG'de seçili yerin dışındaki karayı aynı oranda soldur.
+      // Su, aşağıda kendi katmanında çizilir.
+      const selectedPath = focusPath || this._selectedPath();
       if (selectedPath) {
         const surround = new Path2D();
         surround.rect(-offsetX / scale, -offsetY / scale, viewW / scale, viewH / scale);
