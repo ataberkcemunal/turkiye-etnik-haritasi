@@ -503,3 +503,8 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 
 - Lejanttaki yığılmış alan çubuğunun parçalarına gelindiğinde haritada grubu vurgulama kaldırıldı. Tıklayarak seçme ve ad/yüzde ipucu korundu; satırlardaki hover vurgusu değişmedi.
 - Doğrulama: `node --test` 21/21; tarayıcıda parça üzerine gelmenin vurgu çağırmadığı, satırın çağırdığı denetlendi.
+
+## 2026-12-07 — PNG lejantında yalnızca bulunan gruplar (dal: `bar-hover-kaldir`)
+
+- İl/ilçe PNG'sinde payı sıfır olan gruplar lejanttan çıkarıldı; seçili bir grup o yerde %0 olsa da gösterilir. Türkiye görünümünde değişiklik yok (bütün gruplar > 0).
+- Doğrulama: `node --test` 21/21; Sivas PNG'sinde lejant 15 yerine 6 grup ve 2 satır.

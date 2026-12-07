@@ -882,7 +882,8 @@
         km2Text: formatKm2(st.km2),
         selected: state.selectedGroups.has(g.id)
       };
-    }).sort((a, b) => b.pct - a.pct);
+    }).filter((item) => item.pct > 0 || item.selected) // seçili yerde bulunmayan gruplar lejanta girmez
+      .sort((a, b) => b.pct - a.pct);
     const blob = await engine.exportViewPng({
       title: where || 'Türkiye Etnik Haritası',
       badge: province ? (district ? 'İlçe' : 'İl') : '',
