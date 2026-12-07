@@ -97,6 +97,7 @@
     telemetryCity: $('telemetryCity'),
     telemetryCoords: $('telemetryCoords'),
     telemetryZoom: $('telemetryZoom'),
+    telemetryBar: $('telemetryBar'),
     inspectorDrawer: $('inspectorDrawer'),
     drawerKicker: $('drawerKicker'),
     drawerBody: $('drawerBody'),
@@ -175,6 +176,8 @@
     // Açık kompakt lejanta ilk Türkiye görünümünde yer bırak.
     const keyVisible = els.mapKey.offsetParent !== null && !els.mapKey.classList.contains('collapsed');
     engine.fitLift = keyVisible ? Math.round(els.mapKey.offsetHeight / 3) : 0;
+    // Ölçek, dar ekranda durum kutusuyla çakışmasın diye onun üstüne alınır (dokunmatikte kutu gizli).
+    engine.scaleRaise = els.telemetryBar.offsetParent !== null && els.mapStage.clientWidth < 760;
     engine.resize(false);
   }
 
