@@ -729,16 +729,16 @@ html, body {
     bottom: 58px;
     z-index: 16;
     max-width: min(300px, calc(100% - 76px));
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-sans);
   }
   /* Açıkken alttan tam genişlikte kart: ölçeği yarım örtmek yerine tamamen kapatır */
   .map-key:not(.collapsed) {
     left: 10px;
     max-width: none;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
-    font-family: var(--font-sans);
   }
 }
 
