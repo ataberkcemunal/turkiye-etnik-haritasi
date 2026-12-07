@@ -124,7 +124,7 @@
     researchDirectoryList: $('researchDirectoryList'),
     btnExportPng: $('btnExportPng'),
     btnTheme: $('btnTheme'),
-    btnToggleLegendMobile: $('btnToggleLegendMobile'),
+    btnToggleLegend: $('btnToggleLegend'),
     mobileScrim: $('mobileScrim'),
     mapKey: $('mapKey'),
     mapKeyList: $('mapKeyList'),
@@ -949,14 +949,36 @@
   els.btnTheme.addEventListener('click', () => applyTheme(els.html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true));
   applyTheme(els.html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
 
-  function toggleMobileLegend(open) {
-    const next = typeof open === 'boolean' ? open : !els.legendRail.classList.contains('open');
-    els.legendRail.classList.toggle('open', next);
-    els.mobileScrim.classList.toggle('hidden', !next);
-    els.btnToggleLegendMobile.setAttribute('aria-expanded', String(next));
+  const mobileLegend = window.matchMedia('(max-width: 860px)');
+
+  function legendIsOpen() {
+    return mobileLegend.matches
+      ? els.legendRail.classList.contains('open')
+      : !els.legendRail.classList.contains('desktop-collapsed');
   }
-  els.btnToggleLegendMobile.addEventListener('click', () => toggleMobileLegend());
-  els.btnMapKeyMore.addEventListener('click', () => toggleMobileLegend(true));
+
+  function syncLegendPanel() {
+    const open = legendIsOpen();
+    if (!open && els.legendRail.contains(document.activeElement)) els.btnToggleLegend.focus();
+    els.legendRail.inert = !open;
+    els.mobileScrim.classList.toggle('hidden', !mobileLegend.matches || !open);
+    els.btnToggleLegend.setAttribute('aria-expanded', String(open));
+    els.btnToggleLegend.title = open ? 'Lejantı kapat' : 'Lejantı aç';
+  }
+
+  function setLegendOpen(open) {
+    if (mobileLegend.matches) els.legendRail.classList.toggle('open', open);
+    else els.legendRail.classList.toggle('desktop-collapsed', !open);
+    syncLegendPanel();
+  }
+
+  mobileLegend.addEventListener('change', () => {
+    els.legendRail.classList.remove('open');
+    syncLegendPanel();
+  });
+  syncLegendPanel();
+  els.btnToggleLegend.addEventListener('click', () => setLegendOpen(!legendIsOpen()));
+  els.btnMapKeyMore.addEventListener('click', () => setLegendOpen(true));
   function setMapKeyCollapsed(collapsed, persist = true) {
     els.mapKey.classList.toggle('collapsed', collapsed);
     els.btnMapKeyToggle.setAttribute('aria-expanded', String(!collapsed));
@@ -968,7 +990,7 @@
   let mapKeySaved = null;
   try { mapKeySaved = localStorage.getItem('atlas_mapkey'); } catch (_) {}
   if (mapKeySaved !== 'acik') setMapKeyCollapsed(true, false);
-  els.mobileScrim.addEventListener('click', () => toggleMobileLegend(false));
+  els.mobileScrim.addEventListener('click', () => setLegendOpen(false));
 
   // ------------------------------------------------------------------ analiz ve araştırma modalı
   const localSearchText = (findings = []) => findings.map((f) => `${f.text} ${(f.communities ?? []).join(' ')}`).join(' ');
@@ -1104,7 +1126,7 @@
   els.btnAnalytics.addEventListener('click', () => openModal());
   if (els.btnOpenSourcesModal) {
     els.btnOpenSourcesModal.addEventListener('click', () => {
-      toggleMobileLegend(false);
+      if (mobileLegend.matches) setLegendOpen(false);
       openModal('secSources');
     });
   }
@@ -1136,7 +1158,7 @@
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     if (!els.analyticsModal.classList.contains('hidden')) return;
     if (e.key === 'Escape') {
-      if (els.legendRail.classList.contains('open')) toggleMobileLegend(false);
+      if (mobileLegend.matches && legendIsOpen()) setLegendOpen(false);
       else if (!els.layersPopover.classList.contains('hidden')) setLayersOpen(false);
       else if (!els.inspectorDrawer.classList.contains('hidden')) dismissDrawer();
       else if (state.selectedGroups.size || state.activeProvince) clearAllFilters(false);

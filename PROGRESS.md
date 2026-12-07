@@ -514,3 +514,27 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - **Ölçek:** Dar ekranda koşulsuz yukarı alınması kaldırıldı. `syncScalePlacement` (app.js) durum kutusunun gerçek sol kenarını ölçer; kutu ölçeğe değerse ölçek üstüne alınır, değmezse alt kenarda kutuyla aynı hizada kalır. Açık kompakt lejant ölçeği örtüyorsa ölçek gizlenir (`engine.scaleHidden`). Motor son çizilen ölçeğin sağ kenarını `scaleRight` olarak tutar.
 - **Lejant:** Açık kompakt lejant tam genişlik yerine içeriği kadar (en çok 330 px).
 - **Doğrulama:** `node --test` 21/21. 800 px fare ile: ölçek alt kenarda, lejant ~250 px. 375 px dokunmatik: lejant açıkken ölçek gizli, kapalıyken alt kenarda. Konsolda hata yok.
+
+## 2026-12-07 — Veri & Yöntem kaydırma kasması: özel kaydırma çubuğu kaldırıldı (dal: `topluluk-kaydirma`)
+
+- **Neden:** Başsız Chrome 158 izleme kaydında (1280×800, dpr 1) pencere tekerlekle kaydırılırken her karede `#analyticsModal` katmanının tamamı (1280×713) yeniden boyanıyordu. Kaynak, global `::-webkit-scrollbar` özel çubuğu: Chrome bunu ana iş parçacığında çizip kaydırıcı katmanını geçersiz kılıyor. Ana iş parçacığında uzun kare yoktu; kasma boyama/raster yükünden.
+- **Değişiklik:** `::-webkit-scrollbar` kuralları silindi; yerine `* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }`.
+- **Ölçüm:** Topluluk profilleri bölgesinde 30 tekerlek adımı: boyama 62 olay / 94 ms → 8 olay / 14 ms; BeginMainFrame 106 → 59 ms.
+- **Doğrulama:** `node --test` 21/21; masaüstünde ince çubuk görünüyor. Mobilde tarayıcının kendi kaplama çubukları kullanılır.
+- **Not:** Ölçüm betiği depoya girmedi (CDP ile `Tracing` + `Input.dispatchMouseEvent`).
+
+## 2026-12-07 — PNG'de çevredeki iller soluk renkleriyle gösteriliyor
+
+- Seçili il veya ilçenin PNG'sinde, kadraja giren çevre kara alanları ekrandaki haritayla aynı oranda soldurulur.
+  Seçili yer tam renkli kalır ve lejant yerel alan paylarını gösterir.
+- Doğrulama: `node --test` 21/21. Chrome'da açık tema masaüstü Bilecik ve 375 px koyu tema Bilecik Merkez
+  PNG'leri indirildi. Seçimin içindeki ve başka ildeki örnek alanların renkleri ekran çizimiyle birebir eşleşti.
+- Açık sorun: Test edilen akışlarda açık sorun bulunmadı. Sonraki adım: PNG örnekleri yerelde incelenebilir.
+
+## 2026-12-07 — Masaüstünde lejant paneli açılıp kapanabiliyor
+
+- Sol üstteki lejant düğmesi masaüstünde de görünür. Panel her sayfa açılışında açık başlar. Kapandığında
+  harita alanı genişler ve grup seçimleri korunur. Mobilde tam lejant kapalı başlar ve mevcut çekmeceyi kullanır.
+- Doğrulama: `node --test` 21/21. Chrome'da 1280 px masaüstü, 859/861 px görünüm geçişi ve 375 px dokunmatik
+  görünümde açma, kapama, klavyeyle kullanım, kompakt lejant ve Kaynakça bağlantısı kontrol edildi.
+- Açık sorun: Test edilen görünümlerde açık sorun bulunmadı. Sonraki adım: GitHub Pages yayını doğrulanır.

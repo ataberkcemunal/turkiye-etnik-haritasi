@@ -97,20 +97,11 @@ html, body {
   display: none !important;
 }
 
-/* Custom subtle scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 99px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-muted);
+/* İnce kaydırma çubukları. Standart özellikler kullanılır: ::-webkit-scrollbar ile çizilen özel çubuk Chrome'da
+   kaydırmanın her karesinde kaydırıcının bütün katmanını yeniden boyatıyordu (Veri & Yöntem penceresinde kasma). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 /* ==========================================================================
@@ -375,10 +366,6 @@ html, body {
   color: #FFF;
 }
 
-.mobile-only {
-  display: none;
-}
-
 /* ==========================================================================
    Main Workspace
    ========================================================================== */
@@ -402,6 +389,12 @@ html, body {
   flex-direction: column;
   height: 100%;
   z-index: 25;
+}
+
+@media (width > 860px) {
+  .legend-rail.desktop-collapsed {
+    display: none;
+  }
 }
 
 .rail-header {
@@ -1598,9 +1591,6 @@ html, body {
 }
 
 @media (max-width: 860px) {
-  .mobile-only {
-    display: inline-flex;
-  }
   .topbar {
     padding: 0 10px;
     gap: 8px;
