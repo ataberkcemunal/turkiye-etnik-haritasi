@@ -115,7 +115,7 @@ test('uzun telefon ekranında iki parmakla yakınlaştırma parmakların altınd
   }
 });
 
-test('il seçiliyken yakınlaştırma yalnızca o ilin ilçelerini seçilebilir kılar', () => {
+test('ilçeler yalnızca seçili ilde ya da ilçe katmanı açıkken seçilebilir', () => {
   const window = {};
   runInNewContext(readFileSync(new URL('../js/mapEngine.js', import.meta.url), 'utf8'), {
     window, document: {}, Path2D: class {}, performance: { now: () => 0 }, console,
@@ -124,7 +124,7 @@ test('il seçiliyken yakınlaştırma yalnızca o ilin ilçelerini seçilebilir 
   const engine = Object.assign(Object.create(window.AtlasMapEngine.prototype), {
     layers: { districts: false }, manualZoom: true, activeProvince: null,
   });
-  assert.equal(engine.isDistrictSelectable(malatya, 3), true, 'seçim yokken yakın görünümde tüm ilçeler');
+  assert.equal(engine.isDistrictSelectable(malatya, 3), false, 'seçim yokken yakın görünümde de yalnızca iller');
   engine.activeProvince = sivas;
   assert.equal(engine.isDistrictSelectable(sivas, 3), true);
   assert.equal(engine.isDistrictSelectable(malatya, 3), false, 'komşu ilin ilçeleri gizli kalır');

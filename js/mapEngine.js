@@ -9,8 +9,6 @@
   const FONT_SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
   const FONT_SERIF = 'Georgia, "Times New Roman", serif';
   const FONT_MONO = 'ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace';
-  /** Bu yakınlıktan (Türkiye görünümünün katı) itibaren bütün ilçe sınırları çizilir. */
-  const DISTRICT_ZOOM = 2.5;
   const KM_PER_DEG = (Math.PI / 180) * 6371.0088;
   const districtMapLabel = (district) => district.m ? `${district.n} Merkez` : district.n;
 
@@ -218,7 +216,7 @@
       this.hoverGroupId = null;
       this.mode = 'highlight'; // 'highlight' | 'beacon' | 'original'
       this.showPins = false;
-      // districts: true → bütün ilçe sınırları her zaman; false → yalnızca seçili ilde ve yakın görünümde.
+      // districts: true → bütün ilçe sınırları her zaman; false → yalnızca seçili ilde.
       this.layers = { provinces: true, districts: false, graticule: true, labels: true };
       this.activeProvince = null;
       this.activeDistrict = null;
@@ -321,11 +319,9 @@
     }
 
     setTheme(theme) { this.theme = theme === 'dark' ? 'dark' : 'light'; this.invalidate(); }
-    /** Bütün ilçe sınırları: katman "her zaman" açıksa ya da görünüm yeterince yakınsa. */
-    // Bir il seçiliyken yakınlaştırma yalnızca o ilin ilçelerini gösterir; tüm ilçeler için katmanın açılması gerekir.
-    _allDistrictsVisible(relZoom) {
-      return this.layers.districts || (!this.activeProvince && this.manualZoom && relZoom >= DISTRICT_ZOOM);
-    }
+    /** Bütün ilçe sınırları yalnızca "İlçe sınırları" katmanı açıkken; aksi halde yakınlık ne olursa olsun
+     *  yalnızca seçili ilin ilçeleri çizilir. */
+    _allDistrictsVisible() { return this.layers.districts; }
     /** Bir ilin ilçe sınırlarını tek yol olarak verir (önbellekli). */
     _provinceDistrictPath(prov) {
       if (!this._provDistrictPaths) this._provDistrictPaths = new Map();
