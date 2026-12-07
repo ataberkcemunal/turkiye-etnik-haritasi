@@ -937,7 +937,10 @@
     if (persist) try { localStorage.setItem('atlas_mapkey', collapsed ? 'kapali' : 'acik'); } catch (_) {}
   }
   els.btnMapKeyToggle.addEventListener('click', () => setMapKeyCollapsed(!els.mapKey.classList.contains('collapsed')));
-  try { if (localStorage.getItem('atlas_mapkey') === 'kapali') setMapKeyCollapsed(true, false); } catch (_) {}
+  // Kompakt lejant kapalı başlar (açıkken Türkiye'nin altını örtüyordu); kullanıcı açtıysa açık hatırlanır.
+  let mapKeySaved = null;
+  try { mapKeySaved = localStorage.getItem('atlas_mapkey'); } catch (_) {}
+  if (mapKeySaved !== 'acik') setMapKeyCollapsed(true, false);
   els.mobileScrim.addEventListener('click', () => toggleMobileLegend(false));
 
   // ------------------------------------------------------------------ analiz ve araştırma modalı

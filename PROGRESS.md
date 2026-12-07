@@ -456,3 +456,15 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   genişlikte kart olur ve ölçeği tamamen örter.
 - Başlık logosu mobilde de görünüyor (28 px).
 - Doğrulama: `node --test` 20/20; 375 px mobilde açık/kapalı lejant, 1280 px masaüstünde durum kutusu denendi.
+
+## 2026-12-07 — Kompakt lejant arka planı, kenar geçişi geri alındı
+
+- Önceki değişiklikte lejantın arka plan/kenarlık/gölge kuralları yalnızca açık hâle kalmıştı; kapalı lejant saydam
+  görünüyordu. Kurallar yeniden ortak `.map-key` kuralına alındı (kenarlık `--border-strong`).
+- Altlık kenarındaki yumuşak geçiş kullanıcı isteğiyle kaldırıldı; kenar eskisi gibi düz.
+- Not: Aynı gün `Co-Authored-By: Claude` satırları dört depoda (bu depo dahil) geçmiş yeniden yazılarak silindi;
+  dosya içerikleri değişmedi, commit kimlikleri değişti.
+- Kompakt lejant artık kapalı başlar (açıkken Türkiye'nin altını örtüyordu); kullanıcı açarsa `atlas_mapkey=acik`
+  ile açık hatırlanır.
+- Doğrulama: `node --test` 20/20; 375 px mobilde kapalı lejant, ilk açılışta kapalı başlama ve açık tercihin
+  hatırlanması denendi.
