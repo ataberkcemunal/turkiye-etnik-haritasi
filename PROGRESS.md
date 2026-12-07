@@ -508,3 +508,9 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 
 - İl/ilçe PNG'sinde payı sıfır olan gruplar lejanttan çıkarıldı; seçili bir grup o yerde %0 olsa da gösterilir. Türkiye görünümünde değişiklik yok (bütün gruplar > 0).
 - Doğrulama: `node --test` 21/21; Sivas PNG'sinde lejant 15 yerine 6 grup ve 2 satır.
+
+## 2026-12-07 — Ölçek durum kutusuyla aynı hizada, açık lejant daraltıldı (dal: `olcek-lejant`)
+
+- **Ölçek:** Dar ekranda koşulsuz yukarı alınması kaldırıldı. `syncScalePlacement` (app.js) durum kutusunun gerçek sol kenarını ölçer; kutu ölçeğe değerse ölçek üstüne alınır, değmezse alt kenarda kutuyla aynı hizada kalır. Açık kompakt lejant ölçeği örtüyorsa ölçek gizlenir (`engine.scaleHidden`). Motor son çizilen ölçeğin sağ kenarını `scaleRight` olarak tutar.
+- **Lejant:** Açık kompakt lejant tam genişlik yerine içeriği kadar (en çok 330 px).
+- **Doğrulama:** `node --test` 21/21. 800 px fare ile: ölçek alt kenarda, lejant ~250 px. 375 px dokunmatik: lejant açıkken ölçek gizli, kapalıyken alt kenarda. Konsolda hata yok.
