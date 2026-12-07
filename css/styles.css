@@ -1376,6 +1376,8 @@ html, body {
 .modal-content {
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Kaydırılan içeriğin boyamasını pencere başlığı ve arka plandan ayır. */
+  contain: paint;
   padding: 20px 22px 24px;
 }
 
