@@ -707,9 +707,30 @@ html, body {
     box-shadow: var(--shadow-md);
     font-family: var(--font-sans);
   }
-  /* Açıkken içeriği kadar geniş kart; ölçeği örterse ölçek gizlenir (app.js syncScalePlacement) */
+  /* Açıkken haritanın tam genişliğinde, alçak bir şerit: grup adları içerik genişliğinde satır satır akar,
+     "Ayrıntılı lejant" akışın sonuna oturur. Ölçeği örterse ölçek gizlenir (app.js syncScalePlacement). */
   .map-key:not(.collapsed) {
-    max-width: min(330px, calc(100% - 20px));
+    left: 10px;
+    max-width: none;
+  }
+  .map-key:not(.collapsed) .map-key-head {
+    padding: 5px 10px 2px;
+  }
+  .map-key:not(.collapsed) .map-key-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1px 9px;
+    padding: 0 8px 6px;
+  }
+  .map-key:not(.collapsed) .map-key-list {
+    display: contents;
+  }
+  .map-key:not(.collapsed) .map-key-item {
+    white-space: nowrap;
+  }
+  .map-key:not(.collapsed) .map-key-more {
+    margin-top: 0;
   }
 }
 

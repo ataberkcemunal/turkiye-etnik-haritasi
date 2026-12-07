@@ -576,3 +576,13 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   pencereyi kapatıp yeniden açma `file://` üzerinden doğrulandı.
 - **Açık sorun ve sonraki adım:** Fiziksel telefon veya Safari ölçülmedi. Cihaza özgü takılma sürerse
   aynı kaydırma akışı o tarayıcıda ölçülebilir.
+
+## 2026-12-07 — Mobilde lejant tam genişlikte ve alçak (dal: `t3/mobil-lejant`)
+
+- **Değişiklik:** Dar ekranda (≤860 px) açık kompakt lejant artık haritanın tam genişliğini kaplıyor; grup adları
+  iki sabit sütun yerine içerik genişliğinde satır satır akıyor, "Ayrıntılı lejant" bağlantısı akışın sonuna oturuyor.
+  Kapalı lejant değişmedi. Yalnızca CSS değişti; `styles.css` önbellek etiketi `20261207-mobil-lejant` oldu.
+- **Doğrulama:** `node --test` geçti. Başsız Chrome'da açık lejant yüksekliği 375 px dokunmatikte 185 → 110 px,
+  412 px dokunmatikte ve 430 px farede 185 → 95 px; ad kırpılması, yatay taşma ve konsol hatası yok.
+- **Açık sorun:** Fiziksel telefonda ve Safari'de denenmedi. Lejant açıkken ölçek (önceki gibi) gizleniyor.
+- **Sonraki adım:** Onaydan sonra yayınla ve canlıda telefonla kontrol et.
