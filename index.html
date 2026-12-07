@@ -31,14 +31,14 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=20261207-yigili-bar" />
+  <link rel="stylesheet" href="css/styles.css?v=20261207-kume-halkalari" />
   <script defer src="js/generated/harita.js?v=20261206-sinir"></script>
   <script defer src="js/generated/raster.js?v=20261205-topo2"></script>
   <script defer src="js/generated/istatistik.js?v=20261205-topo2"></script>
   <script defer src="js/data.js?v=20261206-sade"></script>
   <script defer src="js/generated/arastirma.js?v=20261207-imranli-cerit"></script>
-  <script defer src="js/mapEngine.js?v=20261207-yalniz-il"></script>
-  <script defer src="js/app.js?v=20261207-yigili-bar"></script>
+  <script defer src="js/mapEngine.js?v=20261207-kume-halkalari"></script>
+  <script defer src="js/app.js?v=20261207-kume-halkalari"></script>
 </head>
 <body>
   <!-- Üst Başlık / Masthead -->
@@ -112,12 +112,11 @@
       <!-- Grupların alan payları: tek yığılmış çubuk -->
       <div class="legend-stack" id="legendStack" role="img"></div>
 
-      <!-- Görüntüleme Modu Seçici -->
-      <div class="mode-switcher" role="group" aria-label="Harita vurgulama modu">
-        <button type="button" class="mode-btn active" data-mode="highlight" aria-pressed="true" title="Seçili grupları renkli, diğerlerini soluk göster">Vurgula</button>
-        <button type="button" class="mode-btn" data-mode="beacon" aria-pressed="false" title="Seçili grupların kümelerini halkayla işaretle">Kümeler</button>
-        <button type="button" class="mode-btn" data-mode="original" aria-pressed="false" title="Filtresiz harita">Tümü</button>
-      </div>
+      <!-- Küme halkaları: kapalıyken yalnızca çok küçük grupların kümeleri halkalanır -->
+      <label class="layer-toggle ring-toggle" title="Seçili grupların dağınık kümelerini haritada halkayla işaretle">
+        <input type="checkbox" id="toggleRings" role="switch" />
+        <span>Küme halkaları</span>
+      </label>
 
       <p class="rail-hint">
         Bir gruba <strong>tıklayarak</strong> haritada ayırın; birden fazla grup seçerek karşılaştırın. Dağılımı görmek için haritada önce ili, ardından ilçeyi seçin.

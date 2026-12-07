@@ -492,3 +492,9 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 
 - **Değişiklik:** Lejant satırlarındaki tek tek alan çubukları kaldırıldı. Başlığın altına bütün grupların boyalı kara alanı payını kendi renkleriyle gösteren tek yığılmış çubuk eklendi (`#legendStack`). Parçalar üzerine gelince grubu vurgular, tıklayınca seçer; seçim varken seçili olmayan parçalar soluklaşır; ipucunda ad ve yüzde görünür; ekran okuyucu için `aria-label` tüm payları listeler. Tema değişiminde renkler `data-gid-bg` ile güncellenir.
 - **Doğrulama:** `node --test` 21/21. Masaüstünde açık/koyu tema ve seçim, 375 px mobilde lejant çekmecesi denendi.
+
+## 2026-12-07 — Vurgula/Kümeler/Tümü yerine "Küme halkaları" anahtarı (dal: `kume-halkalari`)
+
+- **Sorun:** "Tümü" seçim yokken hiçbir şey değiştirmiyordu ve "Tümünü göster" ile örtüşüyordu; "Kümeler" ayrı bir mod değil, Vurgula'ya halka ayarıydı.
+- **Değişiklik:** Üçlü mod seçici kaldırıldı. Vurgulama tek davranış; lejantta "Küme halkaları" anahtarı (`#toggleRings`, `role="switch"`) açıkken %20 altındaki seçili grupların en büyük 12 kümesi, kapalıyken yalnızca %1,2 altındaki grupların en büyük 6 kümesi halkalanır. Küçük bir grup aramadan/profilden açılınca anahtar kendiliğinden açılır. Motordaki `original` modu dalları silindi.
+- **Doğrulama:** `node --test` 21/21. Masaüstünde Kürtler seçiliyken halkalar açılıp kapatıldı; 375 px mobilde lejant çekmecesi denendi.

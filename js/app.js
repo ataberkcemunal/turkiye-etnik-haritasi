@@ -89,7 +89,7 @@
     legendStack: $('legendStack'),
     activeCountBadge: $('activeCountBadge'),
     btnResetSelection: $('btnResetSelection'),
-    modeBtns: Array.from(document.querySelectorAll('.mode-btn')),
+    toggleRings: $('toggleRings'),
     activeFiltersBar: $('activeFiltersBar'),
     filterChips: $('filterChips'),
     btnClearFiltersStage: $('btnClearFiltersStage'),
@@ -191,7 +191,7 @@
 
   // Vurgu satıra girince değişir, ancak listenin tamamından çıkınca kalkar: satırdan satıra geçerken
   // (aradaki boşluk dahil) vurgu doğrudan yeni gruba geçer, arada tüm harita görünmez.
-  const hoverLegendGroup = (id) => state.mode !== 'original' && engine.setHoverGroup(id);
+  const hoverLegendGroup = (id) => engine.setHoverGroup(id);
   els.legendList.addEventListener('mouseleave', () => engine.setHoverGroup(null));
   els.legendList.addEventListener('focusout', (e) => {
     if (!els.legendList.contains(e.relatedTarget)) engine.setHoverGroup(null);
@@ -273,7 +273,6 @@
     if (state.selectedGroups.has(id)) state.selectedGroups.delete(id);
     else {
       state.selectedGroups.add(id);
-      if (state.mode === 'original') setMode('highlight');
       openGroupDrawer(id);
     }
     engine.setSelectedGroups(state.selectedGroups);
@@ -283,7 +282,6 @@
   function setExactGroups(ids, modeOverride = null) {
     state.selectedGroups = new Set(ids);
     if (modeOverride) setMode(modeOverride);
-    else if (state.mode === 'original' && state.selectedGroups.size) setMode('highlight');
     engine.setSelectedGroups(state.selectedGroups);
     renderLegend();
   }
@@ -341,19 +339,14 @@
   function setMode(mode) {
     state.mode = mode;
     engine.setMode(mode);
-    els.modeBtns.forEach((b) => {
-      b.classList.toggle('active', b.dataset.mode === mode);
-      b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
-    });
+    els.toggleRings.checked = mode === 'beacon';
   }
-  els.modeBtns.forEach((b) =>
-    b.addEventListener('click', () => {
-      setMode(b.dataset.mode);
-      if (b.dataset.mode === 'beacon' && state.selectedGroups.size === 0) {
-        showToast('Küme halkalarını görmek için lejanttan bir grup seçin');
-      }
-    })
-  );
+  els.toggleRings.addEventListener('change', () => {
+    setMode(els.toggleRings.checked ? 'beacon' : 'highlight');
+    if (els.toggleRings.checked && state.selectedGroups.size === 0) {
+      showToast('Küme halkalarını görmek için lejanttan bir grup seçin');
+    }
+  });
   els.btnResetSelection.addEventListener('click', () => clearAllFilters(false));
   els.btnClearFiltersStage.addEventListener('click', () => clearAllFilters(true));
 
@@ -874,7 +867,7 @@
     const province = state.activeProvince;
     const district = districts[state.activeDistrict];
     const where = district ? districtLabel(district) : province?.name || '';
-    const hasFilter = state.selectedGroups.size > 0 && state.mode !== 'original';
+    const hasFilter = state.selectedGroups.size > 0;
     const names = hasFilter ? [...state.selectedGroups].map((id) => groupById.get(id).name) : [];
     const subtitle = names.length ? `Vurgulanan gruplar · ${names.join(', ')}` : 'Kaynak haritadaki alan dağılımı';
     const footer = `Etnik harita: ${SOURCES.map.short} · 3580×1504 kaynaktan uyarlanmıştır\nSınırlar: geoBoundaries · © OpenStreetMap katkıcıları (ODbL 1.0) · GitHub: github.com/ataberkcemunal/turkiye-etnik-haritasi`;

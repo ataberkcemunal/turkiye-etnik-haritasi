@@ -214,7 +214,7 @@
       this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.selectedGroups = new Set();
       this.hoverGroupId = null;
-      this.mode = 'highlight'; // 'highlight' | 'beacon' | 'original'
+      this.mode = 'highlight'; // 'highlight' | 'beacon' (küme halkaları açık)
       this.showPins = false;
       // districts: true → bütün ilçe sınırları her zaman; false → yalnızca seçili ilde.
       this.layers = { provinces: true, districts: false, graticule: true, labels: true };
@@ -362,7 +362,6 @@
     }
 
     _getActiveFilterSet() {
-      if (this.mode === 'original') return null;
       if (this.selectedGroups.size > 0) {
         if (this.hoverGroupId && !this.selectedGroups.has(this.hoverGroupId)) {
           return new Set([...this.selectedGroups, this.hoverGroupId]);
@@ -545,7 +544,7 @@
     }
 
     _beaconsVisible(activeSet) {
-      if (!activeSet || this.mode === 'original') return false;
+      if (!activeSet) return false;
       for (const cid of activeSet) {
         const st = this.meta.groupStats[String(cid)];
         if (st && st.clusters && st.clusters.length && (this.mode === 'beacon' ? st.pct < 20 : st.pct < 1.2)) return true;
@@ -634,7 +633,7 @@
       }
 
       // Küçük grupların kümelerini halka ile işaretle
-      if (activeSet && !focusPath && this.mode !== 'original') {
+      if (activeSet && !focusPath) {
         ctx.save();
         for (const cid of activeSet) {
           const st = this.meta.groupStats[String(cid)];
@@ -1462,7 +1461,7 @@
       ctx.beginPath();
       ctx.rect(0, 0, mw, mh);
       ctx.clip();
-      const activeSet = this.mode !== 'original' && this.selectedGroups.size ? this.selectedGroups : null;
+      const activeSet = this.selectedGroups.size ? this.selectedGroups : null;
       this._render(ctx, ex, ey, es, mw, mh, performance.now(), { isExport: true, fitScale: eFit, focusPath, activeSet });
       ctx.restore();
 

@@ -453,39 +453,11 @@ html, body {
   background: var(--accent-soft);
 }
 
-/* Segmented Mode Switcher */
-.mode-switcher {
-  margin: 0 14px 8px;
-  padding: 3px;
-  border-radius: 9px;
-  background: var(--bg-page);
-  border: 1px solid var(--border-hairline);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-}
-
-.mode-btn {
-  border: none;
-  border-radius: 6px;
-  background: transparent;
+/* Küme halkaları anahtarı */
+.ring-toggle {
+  margin: 0 14px 9px;
+  font-size: 0.76rem;
   color: var(--ink-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 6px 4px;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
-}
-
-.mode-btn:hover {
-  color: var(--ink-primary);
-}
-
-.mode-btn.active {
-  background: var(--bg-elevated);
-  color: var(--ink-primary);
-  box-shadow: var(--shadow-sm);
 }
 
 .rail-hint {
