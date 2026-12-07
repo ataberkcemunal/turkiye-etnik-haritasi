@@ -514,3 +514,11 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - **Ölçek:** Dar ekranda koşulsuz yukarı alınması kaldırıldı. `syncScalePlacement` (app.js) durum kutusunun gerçek sol kenarını ölçer; kutu ölçeğe değerse ölçek üstüne alınır, değmezse alt kenarda kutuyla aynı hizada kalır. Açık kompakt lejant ölçeği örtüyorsa ölçek gizlenir (`engine.scaleHidden`). Motor son çizilen ölçeğin sağ kenarını `scaleRight` olarak tutar.
 - **Lejant:** Açık kompakt lejant tam genişlik yerine içeriği kadar (en çok 330 px).
 - **Doğrulama:** `node --test` 21/21. 800 px fare ile: ölçek alt kenarda, lejant ~250 px. 375 px dokunmatik: lejant açıkken ölçek gizli, kapalıyken alt kenarda. Konsolda hata yok.
+
+## 2026-12-07 — Veri & Yöntem kaydırma kasması: özel kaydırma çubuğu kaldırıldı (dal: `topluluk-kaydirma`)
+
+- **Neden:** Başsız Chrome 158 izleme kaydında (1280×800, dpr 1) pencere tekerlekle kaydırılırken her karede `#analyticsModal` katmanının tamamı (1280×713) yeniden boyanıyordu. Kaynak, global `::-webkit-scrollbar` özel çubuğu: Chrome bunu ana iş parçacığında çizip kaydırıcı katmanını geçersiz kılıyor. Ana iş parçacığında uzun kare yoktu; kasma boyama/raster yükünden.
+- **Değişiklik:** `::-webkit-scrollbar` kuralları silindi; yerine `* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }`.
+- **Ölçüm:** Topluluk profilleri bölgesinde 30 tekerlek adımı: boyama 62 olay / 94 ms → 8 olay / 14 ms; BeginMainFrame 106 → 59 ms.
+- **Doğrulama:** `node --test` 21/21; masaüstünde ince çubuk görünüyor. Mobilde tarayıcının kendi kaplama çubukları kullanılır.
+- **Not:** Ölçüm betiği depoya girmedi (CDP ile `Tracing` + `Input.dispatchMouseEvent`).

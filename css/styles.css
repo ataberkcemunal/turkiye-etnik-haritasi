@@ -97,20 +97,11 @@ html, body {
   display: none !important;
 }
 
-/* Custom subtle scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 99px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-muted);
+/* İnce kaydırma çubukları. Standart özellikler kullanılır: ::-webkit-scrollbar ile çizilen özel çubuk Chrome'da
+   kaydırmanın her karesinde kaydırıcının bütün katmanını yeniden boyatıyordu (Veri & Yöntem penceresinde kasma). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 /* ==========================================================================
