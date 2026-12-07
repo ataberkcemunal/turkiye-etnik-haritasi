@@ -498,3 +498,8 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - **Sorun:** "Tümü" seçim yokken hiçbir şey değiştirmiyordu ve "Tümünü göster" ile örtüşüyordu; "Kümeler" ayrı bir mod değil, Vurgula'ya halka ayarıydı.
 - **Değişiklik:** Üçlü mod seçici kaldırıldı. Vurgulama tek davranış; lejantta "Küme halkaları" anahtarı (`#toggleRings`, `role="switch"`) açıkken %20 altındaki seçili grupların en büyük 12 kümesi, kapalıyken yalnızca %1,2 altındaki grupların en büyük 6 kümesi halkalanır. Küçük bir grup aramadan/profilden açılınca anahtar kendiliğinden açılır. Motordaki `original` modu dalları silindi.
 - **Doğrulama:** `node --test` 21/21. Masaüstünde Kürtler seçiliyken halkalar açılıp kapatıldı; 375 px mobilde lejant çekmecesi denendi.
+
+## 2026-12-07 — Yığılmış çubukta hover vurgusu kaldırıldı (dal: `bar-hover-kaldir`)
+
+- Lejanttaki yığılmış alan çubuğunun parçalarına gelindiğinde haritada grubu vurgulama kaldırıldı. Tıklayarak seçme ve ad/yüzde ipucu korundu; satırlardaki hover vurgusu değişmedi.
+- Doğrulama: `node --test` 21/21; tarayıcıda parça üzerine gelmenin vurgu çağırmadığı, satırın çağırdığı denetlendi.

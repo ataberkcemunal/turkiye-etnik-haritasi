@@ -213,8 +213,6 @@
         seg.style.flexGrow = st.pct;
         seg.style.background = groupColor(g);
         seg.title = `${g.name} · ${formatPct(st.pct)}`;
-        seg.addEventListener('mouseenter', () => hoverLegendGroup(g.id));
-        seg.addEventListener('mouseleave', () => engine.setHoverGroup(null));
         seg.addEventListener('click', () => toggleGroupSelection(g.id));
         els.legendStack.appendChild(seg);
       }
