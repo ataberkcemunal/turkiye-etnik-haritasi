@@ -408,3 +408,18 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - Doğrulama: `node --test` 18/18. Chrome'da 1280 px masaüstü ve 375 px mobilde 11 ile Bilecik araması,
   Bilecik Merkez ve Çumra seçimi ile PNG çıktısı kontrol edildi.
 - Açık sorun: Test edilen akışlarda açık sorun bulunmadı. Sonraki adım: etiketler yerelde incelenebilir.
+
+## 2026-12-07 — Mobil yakınlaştırmada kamera sıçraması düzeltildi
+
+- İki parmakla yakınlaştırmada harita parmakların orta noktasını izler. Bir parmak kalkınca kalan parmak
+  güncel kamera konumundan kaydırmaya devam eder. Bu hareket il veya ilçe seçimini tetiklemez.
+- Yakınlaştırma sırasında önbellekteki harita görünümü ekrana yetmiyorsa taban katmanı yeniden çizilir.
+- Dikey telefonda altlık kutusu en uzak görünümde ekrandan kısa kaldığı için `_clampView` görünümü dikeyde ortaya
+  kilitliyordu: iki parmakla yakınlaştırırken parmakların altındaki nokta 300 px'e kadar kayıyor, dikey kaydırma
+  çalışmıyordu. Kutu artık en uzak görünümde ilk Türkiye görünümünü (fitLift dahil) tam kaplayacak kadar
+  genişletiliyor; ilk görünüm aynı, yakınlaştırma parmak noktasında kalıyor (375 px'de ölçülen kayma 0 px).
+  `test/harita-etkilesim.test.mjs` dosyasına uzun ekran testi eklendi.
+- Doğrulama: `node --test` 20/20. Canlı sürümde 375 px dokunmatik Chrome testinde, bir parmak kaldıktan
+  sonraki ilk kaydırmada yaklaşık 582 px kamera sapması yeniden üretildi. Yerel sürümde aynı hareket 375 ve
+  430 px görünümlerde, üç parmağa geçiş ve hareket iptaliyle birlikte geçti. İl/ilçe seçimi ve PNG de denendi.
+- Açık sorun: Fiziksel telefonla doğrulama yapılmadı. Sonraki adım: yayın onayından sonra canlı sürümü doğrula.
