@@ -86,6 +86,7 @@
     mapCanvas: $('mapCanvas'),
     legendRail: $('legendRail'),
     legendList: $('legendList'),
+    legendStack: $('legendStack'),
     activeCountBadge: $('activeCountBadge'),
     btnResetSelection: $('btnResetSelection'),
     modeBtns: Array.from(document.querySelectorAll('.mode-btn')),
@@ -198,13 +199,25 @@
 
   function renderLegend() {
     els.legendList.innerHTML = '';
-    const maxPct = Math.max(...groupsByArea.map((g) => gstat(g.id).pct), 1);
+    els.legendStack.innerHTML = '';
     const hasSel = state.selectedGroups.size > 0;
+    els.legendStack.setAttribute('aria-label', 'Boyalı kara alanında grup payları: ' +
+      groupsByArea.filter((g) => gstat(g.id).pct > 0).map((g) => `${g.name} ${formatPct(gstat(g.id).pct)}`).join(', '));
     for (const g of groupsByArea) {
       const st = gstat(g.id);
       const sel = state.selectedGroups.has(g.id);
-      // Doğrusal ölçek: çubuk uzunlukları birbirleriyle doğrudan karşılaştırılabilir
-      const barW = st.pct > 0 ? Math.max(0.8, (st.pct / maxPct) * 100) : 0;
+      if (st.pct > 0) {
+        const seg = document.createElement('span');
+        seg.className = 'legend-stack-seg' + (hasSel && !sel ? ' dimmed' : '');
+        seg.dataset.gidBg = g.id;
+        seg.style.flexGrow = st.pct;
+        seg.style.background = groupColor(g);
+        seg.title = `${g.name} · ${formatPct(st.pct)}`;
+        seg.addEventListener('mouseenter', () => hoverLegendGroup(g.id));
+        seg.addEventListener('mouseleave', () => engine.setHoverGroup(null));
+        seg.addEventListener('click', () => toggleGroupSelection(g.id));
+        els.legendStack.appendChild(seg);
+      }
       const row = document.createElement('div');
       row.className = 'legend-row' + (sel ? ' selected' : hasSel ? ' dimmed' : '') + (st.km2 ? '' : ' empty');
       row.setAttribute('role', 'listitem');
@@ -215,9 +228,6 @@
             <span class="legend-top">
               <span class="legend-name">${esc(g.name)}</span>
               <span class="legend-pct">${formatPct(st.pct)}</span>
-            </span>
-            <span class="legend-bar-track" aria-hidden="true">
-              <span class="legend-bar-fill" data-gid-bg="${g.id}" style="width:${barW.toFixed(2)}%; background:${groupColor(g)}"></span>
             </span>
           </span>
         </button>

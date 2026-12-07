@@ -31,14 +31,14 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=20261207-lejant-arkaplan" />
+  <link rel="stylesheet" href="css/styles.css?v=20261207-yigili-bar" />
   <script defer src="js/generated/harita.js?v=20261206-sinir"></script>
   <script defer src="js/generated/raster.js?v=20261205-topo2"></script>
   <script defer src="js/generated/istatistik.js?v=20261205-topo2"></script>
   <script defer src="js/data.js?v=20261206-sade"></script>
   <script defer src="js/generated/arastirma.js?v=20261207-imranli-cerit"></script>
   <script defer src="js/mapEngine.js?v=20261207-yalniz-il"></script>
-  <script defer src="js/app.js?v=20261207-yalniz-il"></script>
+  <script defer src="js/app.js?v=20261207-yigili-bar"></script>
 </head>
 <body>
   <!-- Üst Başlık / Masthead -->
@@ -108,6 +108,9 @@
         </div>
         <button type="button" class="text-btn hidden" id="btnResetSelection" title="Tüm grupları göster (Esc)">Tümünü göster</button>
       </div>
+
+      <!-- Grupların alan payları: tek yığılmış çubuk -->
+      <div class="legend-stack" id="legendStack" role="img"></div>
 
       <!-- Görüntüleme Modu Seçici -->
       <div class="mode-switcher" role="group" aria-label="Harita vurgulama modu">
