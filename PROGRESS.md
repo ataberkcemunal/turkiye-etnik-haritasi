@@ -549,3 +549,18 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   Van seçimi ve PNG indirme denendi. Ayrı iki veri üretiminde çıktı hash'leri eşleşti.
 - Açık sorun: Yeni çevre katmanı yalnızca kara ve kıyı bağlamı sağlar. Sonraki adım: yayın onayından sonra
   aynı mobil görünümü canlı sitede doğrula.
+
+## 2026-12-07 — Saf yardımcı fonksiyonlar ayrı dosyaya çıkarıldı
+
+- **Değişiklik:** `js/app.js` içindeki DOM/motor/global durumdan bağımsız saf yardımcılar (`esc` ve `ESC` tablosu,
+  `normalizeTr`, `slugTr`, `formatPct`, `formatCensusPct`, `formatKm2`, `formatCoord`, `rankName`) klasik betik
+  olarak `js/yardimcilar.js` dosyasına taşındı ve `window.AtlasYardimci` üzerinden yayınlandı. `js/app.js` bu
+  işlevleri yerel `const` destructuring ile alır; `index.html` içinde `js/yardimcilar.js`, `js/app.js` öncesine
+  `defer` ve `?v=20261207-yardimcilar` etiketiyle eklendi (`app.js` etiketi de güncellendi). `test/yardimcilar.test.mjs`
+  eklendi.
+- **Doğrulama:** `node --test` 30/30 geçti; `for f in js/*.js; do node --check "$f"; done` hatasız. Yerel statik
+  sunucuda 1280×800 masaüstü (`İskenderun` araması ve ilçe paneli) ile 375×812 mobil (`33` plaka araması,
+  Mersin paneli ve 1965 anadil tablosu) konsol hatasız ve yatay taşmasız doğrulandı.
+- **Açık sorun:** Yok.
+- **Sonraki adım:** Dalı gözden geçirip ana dala birleştir; istenirse `app.js` içindeki diğer ayrıştırılabilir
+  parçalar (ör. arama dizini) ayrıca değerlendirilebilir.

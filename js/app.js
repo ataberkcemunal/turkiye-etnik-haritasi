@@ -14,40 +14,16 @@
   const gstat = (id) => meta.groupStats[String(id)] || { km2: 0, pct: 0, clusters: [], topProvinces: [], topDistricts: [] };
 
   // ------------------------------------------------------------------ yardımcılar
-  const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
-
-  function normalizeTr(str) {
-    return (str || '')
-      .toLocaleLowerCase('tr-TR')
-      .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
-      .replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/â/g, 'a').replace(/î/g, 'i').replace(/û/g, 'u')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  /** Dosya adları için ASCII'ye çevirme (Türkçe harfler korunarak okunur kalır). */
-  function slugTr(str) {
-    return normalizeTr(str).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  }
-
-  const nf2 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
-  const nf1 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
-  const nf0 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
-
-  /** Yüzde: en fazla 1 ondalık; 0,1'in altı "<%0,1". */
-  function formatPct(val) {
-    if (!val) return '%0';
-    if (val < 0.1) return '<%0,1';
-    return `%${nf1.format(val)}`;
-  }
-
-  /** Resmi 1965 sayımı yüzdesi: 2 ondalığa kadar kesin değer. */
-  function formatCensusPct(val) {
-    if (!val) return '%0';
-    if (val < 0.01) return '<%0,01';
-    return `%${nf2.format(val)}`;
-  }
+  const {
+    esc,
+    normalizeTr,
+    slugTr,
+    formatPct,
+    formatCensusPct,
+    formatKm2,
+    formatCoord,
+    rankName
+  } = window.AtlasYardimci;
 
   function isDarkTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark';
@@ -63,16 +39,6 @@
       const g = groupById.get(Number(el.dataset.gidBg));
       if (g) el.style.background = groupColor(g);
     });
-  }
-
-  function formatKm2(v) {
-    if (!v) return '0 km²';
-    if (v < 1) return '<1 km²';
-    return `${nf0.format(v)} km²`;
-  }
-
-  function formatCoord(lat, lon) {
-    return `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? 'K' : 'G'}, ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? 'D' : 'B'}`;
   }
 
   const districtLabel = (d) => (d.m ? `${d.p} (merkez)` : `${d.p} / ${d.n}`);
@@ -667,14 +633,6 @@
   }
 
   // ------------------------------------------------------------------ arama
-  function rankName(nq, q) {
-    if (nq === q) return 0;
-    if (nq.startsWith(q)) return 1;
-    if (nq.split(/[\s/()-]+/).some((w) => w.startsWith(q))) return 2;
-    if (nq.includes(q)) return 3;
-    return -1;
-  }
-
   const searchIndex = {
     groups: groups.map((g) => ({ g, n: normalizeTr(g.name), aliases: normalizeTr((profileByName.get(g.name)?.aliases ?? []).join(' ')) })),
     communityProfiles: research.groups.map((p) => ({ p, n: normalizeTr(p.name), aliases: normalizeTr((p.aliases ?? []).join(' ')) })),
