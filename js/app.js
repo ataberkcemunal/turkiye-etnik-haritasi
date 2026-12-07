@@ -160,7 +160,7 @@
     onMapClick: (hit) => {
       if (hit.districtIndex >= 0) {
         // Önce il, sonra ilçe: ilçe sınırları görünmüyorken tıklama ili seçip ona yakınlaşır; seçili ilin içinde
-        // ya da bütün ilçelerin göründüğü yakınlıkta tıklama ilçeyi seçer.
+        // ya da "İlçe sınırları" katmanı açıkken tıklama ilçeyi seçer.
         if (engine.isDistrictSelectable(hit.province)) selectDistrict(hit.districtIndex, { fly: false });
         else selectProvince(hit.province, { fly: true });
       }

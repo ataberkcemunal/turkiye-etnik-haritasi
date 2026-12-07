@@ -482,3 +482,8 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - **Sorun:** İl seçiliyken elle 2,5× üzerine yakınlaşınca bütün Türkiye'nin ilçe sınırları ve adları açılıyor, seçili il öne çıkmıyordu.
 - **Değişiklik:** `_allDistrictsVisible` artık il seçiliyken yakınlaştırmayla tüm ilçeleri açmaz; yalnızca seçili ilin ilçe sınırı/adı çizilir ve seçilebilir. Seçim yokken yakınlaştırma davranışı ve "İlçe sınırları" katmanı (her zaman tümü) değişmedi. Komşu ildeki ilçeye tıklama önce o ili seçer.
 - **Doğrulama:** `node --test` 21/21 (yeni test: seçili il / komşu il / katman açık). Masaüstünde Sivas seçiliyken %1119'da yalnızca Sivas ilçeleri, seçim yokken %243'te tüm ilçeler görüldü. Değişiklik yalnızca çizim mantığında olduğundan mobilde ayrıca denenmedi.
+
+## 2026-12-07 — Seçim yokken yalnızca iller (dal: `yalniz-il`)
+
+- **Değişiklik:** Yakınlaştırmayla bütün ilçelerin açılması tamamen kaldırıldı (`DISTRICT_ZOOM` silindi). İlçe sınırları/adları yalnızca seçili ilde ya da "İlçe sınırları" katmanı açıkken görünür ve seçilebilir; yakın görünümde ilçeye tıklama önce ili seçer.
+- **Doğrulama:** `node --test` 21/21 (test seçimsiz yakın görünüm için güncellendi). Masaüstünde seçim yokken %488'de yalnızca il sınırları görüldü. Mobilde ayrıca denenmedi (yalnızca çizim mantığı).
