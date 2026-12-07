@@ -15,6 +15,50 @@
   const districtMapLabel = (district) => district.m ? `${district.n} Merkez` : district.n;
 
   // Üretilen poligon yolları yalnızca mutlak M/L koordinat çiftlerinden oluşur.
+  /**
+   * Komşu şekillerin ortak kenarını bir kez içeren sınır yollarını ızgara parçaları hâlinde üretir.
+   * Şekiller tek tek birleştirilince her iç sınır iki kez çiziliyordu; tek parça yol da yakınlaşınca
+   * ekran dışındaki sınırları boşuna çizdiriyordu. Büyük ekranda tam yeniden çizimi bu ikisi uzatıyordu.
+   * Yalnızca M/L/Z komutlu yollar içindir (üretilen il/ilçe şekilleri böyledir).
+   */
+  function sharedEdgeTiles(list, w, h, nx = 8, ny = 4) {
+    const seen = new Set();
+    const tiles = new Map();
+    const tileOf = (x, y) => Math.min(nx - 1, Math.max(0, Math.floor((x / w) * nx)))
+      + nx * Math.min(ny - 1, Math.max(0, Math.floor((y / h) * ny)));
+    const grow = (r, x, y) => {
+      if (x < r.x0) r.x0 = x; if (x > r.x1) r.x1 = x;
+      if (y < r.y0) r.y0 = y; if (y > r.y1) r.y1 = y;
+    };
+    for (const d of list) {
+      if (!d) continue;
+      for (const ring of d.split(/(?=M)/)) {
+        const pts = ring.replace(/[MZ]/g, '').split('L').map((s) => s.trim()).filter(Boolean);
+        if (/Z\s*$/.test(ring) && pts.length > 1 && pts[0] !== pts[pts.length - 1]) pts.push(pts[0]);
+        let cur = null;
+        let lastEnd = null;
+        for (let i = 1; i < pts.length; i++) {
+          const a = pts[i - 1], b = pts[i];
+          if (a === b) continue;
+          const key = a < b ? `${a}|${b}` : `${b}|${a}`;
+          if (seen.has(key)) { cur = null; continue; }
+          seen.add(key);
+          const [ax, ay] = a.split(',').map(Number);
+          const [bx, by] = b.split(',').map(Number);
+          const t = tileOf(ax, ay);
+          let rec = tiles.get(t);
+          if (!rec) tiles.set(t, rec = { parts: [], x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
+          if (cur !== rec || lastEnd !== a) { rec.parts.push(`M${a}`); grow(rec, ax, ay); }
+          rec.parts.push(`L${b}`);
+          grow(rec, bx, by);
+          cur = rec;
+          lastEnd = b;
+        }
+      }
+    }
+    return [...tiles.values()].map((r) => ({ d: r.parts.join(''), x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 }));
+  }
+
   function polygonBounds(paths) {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const path of paths) {
@@ -198,17 +242,12 @@
 
     _buildVectorPaths() {
       const vd = this.vdata;
-      const combine = (list) => {
-        const p = new Path2D();
-        for (const d of list) if (d) p.addPath(new Path2D(d));
-        return p;
-      };
       this.paths = {
         turkeyLand: new Path2D(vd.turkeyLand),
         provinceShapes: vd.provinceShapes.map((d) => new Path2D(d)),
         districtShapes: vd.districtShapes.map((d) => new Path2D(d)),
-        provinceBorders: combine(vd.provinceShapes),
-        districtBorders: combine(vd.districtShapes),
+        provinceBorders: sharedEdgeTiles(vd.provinceShapes, this.mapW, this.mapH).map((t) => ({ ...t, path: new Path2D(t.d) })),
+        districtBorders: sharedEdgeTiles(vd.districtShapes, this.mapW, this.mapH).map((t) => ({ ...t, path: new Path2D(t.d) })),
         inlandLakes: new Path2D(vd.inlandLakes),
         extraLakes: vd.extraLakes.map((d) => new Path2D(d)),
         foreignLakes: vd.foreignLakes.map((d) => new Path2D(d)),
@@ -679,19 +718,33 @@
         // Önbellekteki tuvalin ekranda kapladığı alan (CSS pikseli)
         const x0 = this.offsetX - c.ox * k, y0 = this.offsetY - c.oy * k;
         const covers = x0 <= 0.5 && y0 <= 0.5 && x0 + (c.w * k) >= this.viewW - 0.5 && y0 + (c.h * k) >= this.viewH - 0.5;
-        if (Math.abs(k - 1) < 1e-6) usable = covers;
+        const scaled = Math.abs(k - 1) >= 1e-6;
+        // Hareket sırasında düşük çözünürlükte çizilmiş önbellek yalnızca hareket sürerken kullanılır.
+        const sharpEnough = c.q === dpr || zooming;
+        if (!scaled) usable = covers && sharpEnough;
         else usable = covers && zooming && k > 0.4 && k < 2.5;
         if (usable) {
+          // Önbellek tuvalinin (q ölçeğinde) yalnızca ekranda görünen bölümünü kopyala: büyük ekranda
+          // tuvalin tamamını her karede ölçeklemek yakınlaştırmayı kasıyordu.
+          const kq = (k * dpr) / c.q; // önbellek pikseli → ekran pikseli
+          const dx0 = x0 * dpr, dy0 = y0 * dpr;
+          const sx = Math.max(0, Math.floor(-dx0 / kq));
+          const sy = Math.max(0, Math.floor(-dy0 / kq));
+          const sw = Math.min(c.canvas.width - sx, Math.ceil(this.canvas.width / kq) + 2);
+          const sh = Math.min(c.canvas.height - sy, Math.ceil(this.canvas.height / kq) + 2);
           ctx.save();
           ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.imageSmoothingEnabled = Math.abs(k - 1) >= 1e-6;
-          ctx.setTransform(k, 0, 0, k, Math.round(x0 * dpr), Math.round(y0 * dpr));
-          ctx.drawImage(c.canvas, 0, 0);
+          ctx.imageSmoothingEnabled = scaled || c.q !== dpr;
+          if (!scaled && c.q === dpr) {
+            ctx.drawImage(c.canvas, sx, sy, sw, sh, Math.round(dx0) + sx, Math.round(dy0) + sy, sw, sh);
+          } else {
+            ctx.drawImage(c.canvas, sx, sy, sw, sh, dx0 + sx * kq, dy0 + sy * kq, sw * kq, sh * kq);
+          }
           ctx.restore();
-          if (Math.abs(k - 1) >= 1e-6) {
-            // Yakınlaştırma durunca keskin çizim
+          if (scaled || c.q !== dpr) {
+            // Hareket durunca keskin çizim
             clearTimeout(this._settleTimer);
-            this._settleTimer = setTimeout(() => this.invalidate(), 200);
+            this._settleTimer = setTimeout(() => this.invalidate(), 320);
           }
           return;
         }
@@ -699,21 +752,32 @@
       // Yeniden çiz: görünümün her yanında ekranın %40ı kadar kenar payı
       const padX = Math.round(this.viewW * 0.4), padY = Math.round(this.viewH * 0.4);
       const w = this.viewW + padX * 2, h = this.viewH + padY * 2;
+      // Hareket sürerken yeniden çizim yarı çözünürlükte yapılır (çizim süresi ~yarıya iner);
+      // hareket durunca tam çözünürlükte yeniden çizilir.
+      const q = zooming && dpr > 1 ? 1 : dpr;
       let cv = c && c.canvas;
       if (!cv) cv = document.createElement('canvas');
-      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
-        cv.width = Math.round(w * dpr);
-        cv.height = Math.round(h * dpr);
+      if (cv.width !== Math.round(w * q) || cv.height !== Math.round(h * q)) {
+        cv.width = Math.round(w * q);
+        cv.height = Math.round(h * q);
       }
       const cctx = cv.getContext('2d');
-      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cctx.setTransform(q, 0, 0, q, 0, 0);
       cctx.clearRect(0, 0, w, h);
       const ox = this.offsetX + padX, oy = this.offsetY + padY;
       this._renderBase(cctx, ox, oy, s, w, h, pal, activeSet, relZoom, false);
-      this._baseCache = { canvas: cv, key, s, ox, oy, w, h };
+      this._baseCache = { canvas: cv, key, s, ox, oy, w, h, q };
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(cv, -Math.round(padX * dpr), -Math.round(padY * dpr));
+      if (q === dpr) {
+        ctx.drawImage(cv, -Math.round(padX * dpr), -Math.round(padY * dpr));
+      } else {
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(cv, Math.round(padX * q), Math.round(padY * q), Math.round(this.viewW * q), Math.round(this.viewH * q),
+          0, 0, this.canvas.width, this.canvas.height);
+        clearTimeout(this._settleTimer);
+        this._settleTimer = setTimeout(() => this.invalidate(), 320);
+      }
       ctx.restore();
     }
 
@@ -844,10 +908,24 @@
         ctx.restore();
       }
 
+      // Yalnızca çizilen alana değen sınır parçalarını çiz
+      const vx0 = -offsetX / scale - 4, vy0 = -offsetY / scale - 4;
+      const vx1 = vx0 + viewW / scale + 8, vy1 = vy0 + viewH / scale + 8;
+      // 1–2 piksellik sınırlarda yuvarlak köşe birleşimi görünmez ama çizimi belirgin yavaşlatır.
+      const strokeTiles = (tiles) => {
+        ctx.save();
+        ctx.lineJoin = 'bevel';
+        ctx.lineCap = 'butt';
+        for (const t of tiles) {
+          if (t.x1 < vx0 || t.x0 > vx1 || t.y1 < vy0 || t.y0 > vy1) continue;
+          ctx.stroke(t.path);
+        }
+        ctx.restore();
+      };
       if (!focusPath && this._allDistrictsVisible(relZoom)) {
         ctx.strokeStyle = relZoom >= 1.65 || isExport ? pal.districtBorderHigh : pal.districtBorderLow;
         ctx.lineWidth = (relZoom >= 2 ? 0.78 : 0.56) / scale;
-        ctx.stroke(this.paths.districtBorders);
+        strokeTiles(this.paths.districtBorders);
       } else if (this.activeProvince) {
         ctx.strokeStyle = pal.districtBorderHigh;
         ctx.lineWidth = 0.78 / scale;
@@ -856,10 +934,10 @@
       if (this.layers.provinces) {
         ctx.strokeStyle = pal.provinceCasing;
         ctx.lineWidth = 2 / scale;
-        ctx.stroke(this.paths.provinceBorders);
+        strokeTiles(this.paths.provinceBorders);
         ctx.strokeStyle = pal.provinceBorder;
         ctx.lineWidth = 1.15 / scale;
-        ctx.stroke(this.paths.provinceBorders);
+        strokeTiles(this.paths.provinceBorders);
       }
       ctx.fillStyle = pal.lakeFill;
       ctx.strokeStyle = pal.lakeStroke;
