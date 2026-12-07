@@ -468,3 +468,11 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   ile açık hatırlanır.
 - Doğrulama: `node --test` 20/20; 375 px mobilde kapalı lejant, ilk açılışta kapalı başlama ve açık tercihin
   hatırlanması denendi.
+
+## 2026-12-07 — İmranlı/Cerit kaynak kontrolü (dal: `imranli-cerit`)
+
+- **Tetikleyici:** Cerit köyünden (İmranlı, Sivas) bir kişinin GEDmatch otozomal DNA sonucu paylaşıldı. Tek kişinin DNA'sı etnik/dil haritası için kanıt sayılmadığından haritaya kanıt olarak girmedi; köyün kendisi kaynaklarla kontrol edildi.
+- **Harita kontrolü:** Cerit'in OSM/Vikipedi koordinatı (39,769 K; 38,075 D) kaynak görselde "Kürtler" renginde (Türkler alanının sınırına yakın). Andrews & Benninghaus (1989, s. 347; en-wiki aktarımı) köyü Kürt köyü olarak sayar. Renk düzeltmesi gerekmedi.
+- **Değişiklik:** `research/kanit.json` içinde İmranlı'ya Gökbel (2003) bulgusu eklendi: ilçenin 102 köyünün 90'ı Alevi, 10'u Sünni, 2'si karma; Cerit (136 kişi) Alevi köyleri listesinde. Kaynakçaya 1 kaynak eklendi (643). `node tools/build-research.mjs` ile çıktılar yeniden üretildi; `arastirma.js?v=` etiketi güncellendi.
+- **Doğrulama:** `node --test` 20/20; İmranlı panelinde bulgu tarayıcıda görüldü.
+- **Açık:** Andrews s. 347 doğrudan görülmedi; köyün Kurmanci mi Zazaca mı konuştuğuna dair doğrudan kaynak bulunamadı.

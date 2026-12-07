@@ -6205,6 +6205,15 @@
       "kind": "Plan açıklaması, Şekil 10 il ve ilçe sınırları",
       "accessed": "2026-12-06",
       "tur": 7
+    },
+    {
+      "id": "imranli-gokbel-2003",
+      "author": "Ahmet Gökbel",
+      "title": "İmranlı’nın İnanç Coğrafyası ve İlçedeki Ziyaret Yerleri ile İlgili İnanç ve Uygulamalar",
+      "year": 2003,
+      "url": "https://dergipark.org.tr/tr/download/article-file/222994",
+      "accessed": "2026-12-07",
+      "kind": "Akademik makale, yerel inanç coğrafyası"
     }
   ],
   "groups": [
@@ -15707,6 +15716,22 @@
               "id": "imranli-ucar-2018",
               "locator": "Araştırmanın yöntemi ve saha seçimi, PDF s. 21",
               "page": 21
+            }
+          ]
+        },
+        {
+          "period": "historical",
+          "confidence": "orta",
+          "text": "2003 tarihli inanç coğrafyası makalesi, İmranlı’ya bağlı 102 köyün 90’ında Alevilerin, 10’unda Sünnilerin, 2’sinde iki topluluğun birlikte yaşadığını kaydeder. Alevi köyleri listesinde Cerit (136 kişi), Dağyurdu ve Boğazören de yer alır. Makale inanç aidiyetini sayar; anadil veya etnik kökeni ölçmez.",
+          "communities": [
+            "Alevi topluluklar",
+            "Sünni-Hanefi topluluklar"
+          ],
+          "refs": [
+            {
+              "id": "imranli-gokbel-2003",
+              "locator": "PDF s. 2–3, İmranlı köylerinin inanç dağılımı",
+              "page": 3
             }
           ]
         }
