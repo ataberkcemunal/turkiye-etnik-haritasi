@@ -423,3 +423,17 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   sonraki ilk kaydırmada yaklaşık 582 px kamera sapması yeniden üretildi. Yerel sürümde aynı hareket 375 ve
   430 px görünümlerde, üç parmağa geçiş ve hareket iptaliyle birlikte geçti. İl/ilçe seçimi ve PNG de denendi.
 - Açık sorun: Fiziksel telefonla doğrulama yapılmadı. Sonraki adım: yayın onayından sonra canlı sürümü doğrula.
+
+## 2026-12-07 — Yakınlaştırma/uzaklaştırmadaki kasma giderildi
+
+- Ölçüm (1920×1080, dpr 2): yakınlaştırırken her karede 21 megapiksellik önbellek tuvalinin tamamı ölçekleniyordu
+  (kare ortancası ~40 ms); hareket durunca tam yeniden çizim 150–180 ms sürüyordu. Maliyetin çoğu il/ilçe sınır
+  çizgilerinin yuvarlak köşe birleşimli çiziminden ve her ortak sınırın iki kez çizilmesinden geliyordu.
+- `_drawBaseCached`: önbelleğin yalnızca ekranda görünen bölümü kopyalanır; hareket sürerken gereken yeniden çizim
+  yarı çözünürlükte yapılır, hareket durduktan 320 ms sonra keskin çizilir.
+- Sınırlar (`sharedEdgeTiles`): komşu şekillerin ortak kenarı bir kez, 8×4 ızgara parçaları hâlinde tutulur; yalnızca
+  çizilen alana değen parçalar, düz (bevel) köşe birleşimiyle çizilir (1–2 px çizgide fark görünmez).
+- Sonuç: yakınlaştırma karesi ortancası 40 → 10 ms; keskin yeniden çizim Türkiye görünümünde 154 → ~25 ms,
+  3 kat yakınlıkta 177 → ~28 ms. 375 px mobilde iki parmak odağı kayması 0 px. PNG çıktısı denendi.
+  `node --test` 20/20.
+- Açık sorun: Fiziksel cihazlarda ölçülmedi.
