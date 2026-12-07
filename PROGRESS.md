@@ -445,3 +445,14 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   lejant grup filtreleri korunur.
 - Doğrulama: `node --test` 20/20. Masaüstünde Ankara seçip çarpı ve Esc, grup panelini kapatma; 375 px mobilde
   Kayseri seçip çarpı denendi.
+
+## 2026-12-07 — Mobil düzen: harita kenarı, durum kutusu, lejant, logo
+
+- Altlık haritanın kenarı (uzun telefon ekranında üstte/altta görünen) keskin çizgiyle kesilmiyor; kenardan içe
+  56 px'lik geçişle zemin rengine karışıyor (`_renderBase`).
+- Dokunmatik ekranda (`hover: none` ve `pointer: coarse`) imleç altını anlatan durum kutusu gizlendi; ölçek bu
+  durumda sol alt köşeye iner (`engine.scaleRaise`).
+- Kompakt lejant sağ alta taşındı. Kapalıyken renk noktaları iki satıra sarılıp kutu daralır; açıkken alttan tam
+  genişlikte kart olur ve ölçeği tamamen örter.
+- Başlık logosu mobilde de görünüyor (28 px).
+- Doğrulama: `node --test` 20/20; 375 px mobilde açık/kapalı lejant, 1280 px masaüstünde durum kutusu denendi.

@@ -210,6 +210,7 @@
       this.offsetY = 0;
       /** İlk sığdırmada haritanın yukarı kaydırılacağı piksel (alttaki katmanlar haritayı örtmesin). */
       this.fitLift = 0;
+      this.scaleRaise = false;
 
       this.theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -836,6 +837,22 @@
         outside.rect(e.x0 + inset, e.y0 + inset, e.x1 - e.x0 - inset * 2, e.y1 - e.y0 - inset * 2);
         ctx.fillStyle = pal.outside;
         ctx.fill(outside, 'evenodd');
+        // Altlığın kenarı keskin bir çizgiyle kesilmesin: kenardan içe doğru zemin rengine yumuşak geçiş
+        const fade = Math.min(56 / scale, (e.x1 - e.x0) / 6, (e.y1 - e.y0) / 6);
+        const hex = pal.outside.replace('#', '');
+        const rgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',');
+        const band = (x0, y0, x1, y1, rx, ry, rw, rh) => {
+          const g = ctx.createLinearGradient(x0, y0, x1, y1);
+          g.addColorStop(0, `rgba(${rgb},1)`);
+          g.addColorStop(1, `rgba(${rgb},0)`);
+          ctx.fillStyle = g;
+          ctx.fillRect(rx, ry, rw, rh);
+        };
+        const ix0 = e.x0 + inset, iy0 = e.y0 + inset, ix1 = e.x1 - inset, iy1 = e.y1 - inset;
+        band(ix0, 0, ix0 + fade, 0, ix0, iy0, fade, iy1 - iy0);
+        band(ix1, 0, ix1 - fade, 0, ix1 - fade, iy0, fade, iy1 - iy0);
+        band(0, iy0, 0, iy0 + fade, ix0, iy0, ix1 - ix0, fade);
+        band(0, iy1, 0, iy1 - fade, ix0, iy1 - fade, ix1 - ix0, fade);
       }
 
       ctx.strokeStyle = pal.coastHalo;
@@ -1109,7 +1126,7 @@
       const bx = 22;
       // Sol alt köşe, sağ alttaki durum kutusuyla aynı hizada. Dar ekranda kutu içeriğe göre sola doğru
       // genişleyebildiği için ölçek onun üstüne alınır.
-      const by = isExport ? viewH - 22 : viewW < 760 ? viewH - 62 : viewH - 25;
+      const by = isExport ? viewH - 22 : this.scaleRaise ? viewH - 62 : viewH - 25;
       if (by < 40) return;
       ctx.save();
       ctx.fillStyle = pal.scaleBg;
