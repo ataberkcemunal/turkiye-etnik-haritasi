@@ -464,4 +464,7 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - Altlık kenarındaki yumuşak geçiş kullanıcı isteğiyle kaldırıldı; kenar eskisi gibi düz.
 - Not: Aynı gün `Co-Authored-By: Claude` satırları dört depoda (bu depo dahil) geçmiş yeniden yazılarak silindi;
   dosya içerikleri değişmedi, commit kimlikleri değişti.
-- Doğrulama: `node --test` 20/20; 375 px mobilde kapalı lejant denendi.
+- Kompakt lejant artık kapalı başlar (açıkken Türkiye'nin altını örtüyordu); kullanıcı açarsa `atlas_mapkey=acik`
+  ile açık hatırlanır.
+- Doğrulama: `node --test` 20/20; 375 px mobilde kapalı lejant, ilk açılışta kapalı başlama ve açık tercihin
+  hatırlanması denendi.
