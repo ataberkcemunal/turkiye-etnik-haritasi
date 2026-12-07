@@ -1,6 +1,6 @@
 # Eski ilçe notlarındaki oran ve çoğunluk iddiaları
 
-21 sayısal not ve 237 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde 973 ilçenin yerel kaydı ve kaynakçada 642 kayıt var.
+21 sayısal not ve 237 çoğunluk iddiası elle değerlendirildi. 20 sayısal ilçe veya kırsal pay iddiası doğrulanamadı. Gümüşhane’deki anadil değeri yalnızca 1965 il tablosu için destekleniyor. Araştırma dizininde 973 ilçenin yerel kaydı ve kaynakçada 643 kayıt var.
 
 Boyalı alan, köy sayısı, kırsal nüfus ve anadil beyanı farklı paydalara sahiptir. Sayıların birbirine yakın olması eski iddianın kaynağını veya doğruluğunu göstermez. Örneğin Murgul’daki %74,27 kaynak görseldeki Gürcüler renginin alan payı, Kozluk’taki %25,16 ise Araplar renginin alan payıdır. Her iki oran da kaynak görselden okunur.
 
