@@ -410,7 +410,13 @@
     if (drawerReturnFocus && document.contains(drawerReturnFocus)) drawerReturnFocus.focus();
     drawerReturnFocus = null;
   }
-  els.btnCloseDrawer.addEventListener('click', closeDrawer);
+  // Paneli kapatmak seçili il/ilçeyi de bırakır ve Türkiye görünümüne döner (harita dışına tıklamayla aynı);
+  // grup paneli gibi yer seçimi olmayan durumlarda yalnızca panel kapanır.
+  function dismissDrawer() {
+    if (state.activeProvince) returnToCountry();
+    else closeDrawer();
+  }
+  els.btnCloseDrawer.addEventListener('click', dismissDrawer);
 
   function bindProvinceChips() {
     els.drawerBody.querySelectorAll('[data-prov-name]').forEach((b) =>
@@ -1099,7 +1105,7 @@
     if (e.key === 'Escape') {
       if (els.legendRail.classList.contains('open')) toggleMobileLegend(false);
       else if (!els.layersPopover.classList.contains('hidden')) setLayersOpen(false);
-      else if (!els.inspectorDrawer.classList.contains('hidden')) closeDrawer();
+      else if (!els.inspectorDrawer.classList.contains('hidden')) dismissDrawer();
       else if (state.selectedGroups.size || state.activeProvince) clearAllFilters(false);
       else return;
       e.preventDefault();

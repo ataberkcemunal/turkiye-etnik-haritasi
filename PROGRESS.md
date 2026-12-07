@@ -437,3 +437,11 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
   3 kat yakınlıkta 177 → ~28 ms. 375 px mobilde iki parmak odağı kayması 0 px. PNG çıktısı denendi.
   `node --test` 20/20.
 - Açık sorun: Fiziksel cihazlarda ölçülmedi.
+
+## 2026-12-07 — Sağ paneli kapatınca il/ilçe seçimi kalkar
+
+- Paneldeki çarpı ve Esc, seçili il/ilçe varsa seçimi bırakır ve Türkiye görünümüne döner (harita dışına
+  tıklamayla aynı, `dismissDrawer`). Yer seçimi olmayan panellerde (ör. grup bilgisi) yalnızca panel kapanır;
+  lejant grup filtreleri korunur.
+- Doğrulama: `node --test` 20/20. Masaüstünde Ankara seçip çarpı ve Esc, grup panelini kapatma; 375 px mobilde
+  Kayseri seçip çarpı denendi.
