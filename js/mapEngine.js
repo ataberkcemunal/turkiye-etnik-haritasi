@@ -209,6 +209,8 @@
       /** İlk sığdırmada haritanın yukarı kaydırılacağı piksel (alttaki katmanlar haritayı örtmesin). */
       this.fitLift = 0;
       this.scaleRaise = false;
+      this.scaleHidden = false;
+      this.scaleRight = 220; // son çizilen ölçek kutusunun sağ kenarı (css px)
 
       this.theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1106,10 +1108,12 @@
       for (const k of nice) if (k / kmPerPx >= 58) { km = k; break; }
       const barW = km / kmPerPx;
       const bx = 22;
-      // Sol alt köşe, sağ alttaki durum kutusuyla aynı hizada. Dar ekranda kutu içeriğe göre sola doğru
-      // genişleyebildiği için ölçek onun üstüne alınır.
+      // Sol alt köşe, sağ alttaki durum kutusuyla aynı hizada. Kutu sola doğru genişleyip ölçeğe
+      // değdiğinde ölçek onun üstüne alınır; açık kompakt lejant örttüğünde gizlenir (bkz. app.js).
+      if (!isExport && this.scaleHidden) return;
       const by = isExport ? viewH - 22 : this.scaleRaise ? viewH - 62 : viewH - 25;
       if (by < 40) return;
+      if (!isExport) this.scaleRight = bx - 8 + barW + 52;
       ctx.save();
       ctx.fillStyle = pal.scaleBg;
       ctx.beginPath();

@@ -714,10 +714,9 @@ html, body {
     box-shadow: var(--shadow-md);
     font-family: var(--font-sans);
   }
-  /* Açıkken alttan tam genişlikte kart: ölçeği yarım örtmek yerine tamamen kapatır */
+  /* Açıkken içeriği kadar geniş kart; ölçeği örterse ölçek gizlenir (app.js syncScalePlacement) */
   .map-key:not(.collapsed) {
-    left: 10px;
-    max-width: none;
+    max-width: min(330px, calc(100% - 20px));
   }
 }
 

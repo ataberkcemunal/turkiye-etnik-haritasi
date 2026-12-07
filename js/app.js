@@ -153,6 +153,7 @@
   }
 
   // ------------------------------------------------------------------ motor
+  let scaleSyncReady = false; // motor kurulurken gelen ilk telemetri çağrıları için
   const engine = new window.AtlasMapEngine({
     canvas: els.mapCanvas,
     stage: els.mapStage,
@@ -177,11 +178,32 @@
     // Açık kompakt lejanta ilk Türkiye görünümünde yer bırak.
     const keyVisible = els.mapKey.offsetParent !== null && !els.mapKey.classList.contains('collapsed');
     engine.fitLift = keyVisible ? Math.round(els.mapKey.offsetHeight / 3) : 0;
-    // Ölçek, dar ekranda durum kutusuyla çakışmasın diye onun üstüne alınır (dokunmatikte kutu gizli).
-    engine.scaleRaise = els.telemetryBar.offsetParent !== null && els.mapStage.clientWidth < 760;
+    syncScalePlacement(false);
     engine.resize(false);
   }
 
+  // Ölçek alt kenarda, durum kutusuyla aynı hizada durur. Kutu içeriğe göre sola genişleyip ölçeğe
+  // değerse ölçek kutunun üstüne alınır; açık kompakt lejant ölçeği örterse ölçek gizlenir.
+  function syncScalePlacement(redraw = true) {
+    if (!scaleSyncReady) return;
+    const stage = els.mapStage.getBoundingClientRect();
+    const h = stage.height;
+    const scaleR = engine.scaleRight + 8;
+    const tel = els.telemetryBar.offsetParent !== null ? els.telemetryBar.getBoundingClientRect() : null;
+    const raise = !!tel && tel.left - stage.left < scaleR;
+    const top = h - (raise ? 76 : 39), bottom = h - (raise ? 50 : 13);
+    let hidden = false;
+    if (els.mapKey.offsetParent !== null && !els.mapKey.classList.contains('collapsed')) {
+      const k = els.mapKey.getBoundingClientRect();
+      hidden = k.left - stage.left < scaleR && k.top - stage.top < bottom && k.bottom - stage.top > top;
+    }
+    if (raise === engine.scaleRaise && hidden === engine.scaleHidden) return;
+    engine.scaleRaise = raise;
+    engine.scaleHidden = hidden;
+    if (redraw) engine.invalidate();
+  }
+
+  scaleSyncReady = true;
   const mapResizeObserver = new ResizeObserver(resizeMap);
   mapResizeObserver.observe(els.mapStage);
   mapResizeObserver.observe(els.mapKey);
@@ -388,6 +410,7 @@
       els.telemetryName.textContent = info.lat === undefined ? 'Harita üzerinde gezinin' : 'Türkiye dışı / su';
       els.telemetryCity.textContent = '—';
       if (info.lat !== undefined) els.telemetryCoords.textContent = formatCoord(info.lat, info.lon);
+      syncScalePlacement();
       return;
     }
     els.telemetrySwatch.style.background = info.group ? groupColor(info.group) : 'transparent';
@@ -396,6 +419,7 @@
     els.telemetryName.textContent = info.group ? info.group.name : 'Göl / veri yok';
     els.telemetryCity.textContent = districtLabel(info.district);
     els.telemetryCoords.textContent = formatCoord(info.lat, info.lon);
+    syncScalePlacement();
   }
 
   // ------------------------------------------------------------------ çekmece
@@ -937,6 +961,7 @@
     els.mapKey.classList.toggle('collapsed', collapsed);
     els.btnMapKeyToggle.setAttribute('aria-expanded', String(!collapsed));
     if (persist) try { localStorage.setItem('atlas_mapkey', collapsed ? 'kapali' : 'acik'); } catch (_) {}
+    syncScalePlacement();
   }
   els.btnMapKeyToggle.addEventListener('click', () => setMapKeyCollapsed(!els.mapKey.classList.contains('collapsed')));
   // Kompakt lejant kapalı başlar (açıkken Türkiye'nin altını örtüyordu); kullanıcı açtıysa açık hatırlanır.
