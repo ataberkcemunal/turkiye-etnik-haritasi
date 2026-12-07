@@ -538,3 +538,14 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 - Doğrulama: `node --test` 21/21. Chrome'da 1280 px masaüstü, 859/861 px görünüm geçişi ve 375 px dokunmatik
   görünümde açma, kapama, klavyeyle kullanım, kompakt lejant ve Kaynakça bağlantısı kontrol edildi.
 - Açık sorun: Test edilen görünümlerde açık sorun bulunmadı. Sonraki adım: GitHub Pages yayını doğrulanır.
+
+## 2026-12-07 — Uzun mobil ekranlarda altlık genişletildi
+
+- Dik ekranda Türkiye ekrana sığdığında ayrıntılı altlık üstte ve altta yatay bir çizgiyle bitiyordu. Bu
+  alanlar Natural Earth 5.1.2 kara ve kıyı geometrisiyle tamamlandı. İki altlık birleşimde birkaç harita
+  birimi üst üste çizilir. İlk Türkiye kadrajı, idari sınırlar ve alan verileri korunur.
+- Doğrulama: `node --test` 21/21. Chrome'da 320×1000, 375×812, 575×1000 ve 1280×800 görünümleri kontrol
+  edildi. Eski canlı sürümdeki şeritler karşılaştırıldı, yeni birleşim örneklerinde düz kenar kalmadı.
+  Van seçimi ve PNG indirme denendi. Ayrı iki veri üretiminde çıktı hash'leri eşleşti.
+- Açık sorun: Yeni çevre katmanı yalnızca kara ve kıyı bağlamı sağlar. Sonraki adım: yayın onayından sonra
+  aynı mobil görünümü canlı sitede doğrula.

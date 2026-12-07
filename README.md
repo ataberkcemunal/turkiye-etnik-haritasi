@@ -77,6 +77,7 @@ Logo: `node tools/build-logo.mjs` siluetini haritanın kara sınırından üreti
 - İl ve ilçe sınırları: [geoBoundaries TUR ADM2 arşiv teslimi](https://github.com/wmgeolab/geoBoundaries/tree/9469f09/releaseData/gbOpen/TUR/ADM2) ile eşleşen 973 şekil adı. Arşiv metadatası kaynak olarak OpenStreetMap ve OSM Boundaries’i, lisans olarak ODbL 1.0’ı bildirir. Topolojik olarak sadeleştirilmiştir. [© OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright).
 - Logo ve favicon: Türkiye silueti yukarıdaki geoBoundaries/OSM kökenli kara sınırından sadeleştirilmiştir; işaret, kırmızı karo içinde beyaz siluettir. Kırmızı (`#C8102E`) haritadaki grup renklerinden ayrıdır; işaret hiçbir bölgeyi ya da grubu temsil etmez.
 - Komşu ülke kıyıları, uluslararası sınır çizgileri ve göl/baraj poligonları: [Natural Earth 10m](https://www.naturalearthdata.com/) (Public Domain / CC0).
+- Dar ekranlarda ayrıntılı altlığın dışına uzanan kara ve kıyı çizimi: [Natural Earth 10m Land 5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_land.geojson) (Public Domain). `data/genis-altlik.json` dosyasını yenilemek için bu GeoJSON'u indirip `node tools/build-surrounding-land.mjs ne_10m_land.geojson` çalıştırılabilir.
 - Sayım, saha ve arşiv çalışmalarının listesi [kaynakçada](research/KAYNAKLAR.md) yer alır. Bulguya özel sayfa, satır veya bölüm bilgileri [il raporlarında ve ilçelerin ayrı kayıtlarında](research/README.md) ve [topluluk profillerindedir](research/TOPLULUKLAR.md).
 
 ## Proje yapısı
