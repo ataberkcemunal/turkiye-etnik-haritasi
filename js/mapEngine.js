@@ -10,6 +10,7 @@
   const FONT_SERIF = 'Georgia, "Times New Roman", serif';
   const FONT_MONO = 'ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace';
   const KM_PER_DEG = (Math.PI / 180) * 6371.0088;
+  const BASEMAP_EDGE_INSET = 8;
   const districtMapLabel = (district) => district.m ? `${district.n} Merkez` : district.n;
 
   // Üretilen poligon yolları yalnızca mutlak M/L koordinat çiftlerinden oluşur.
@@ -263,6 +264,15 @@
       // Altlığın kapsadığı kutu: görünüm bunun dışına kaydırılmaz (dışarısı veri yok, deniz değil)
       this.extent = polygonBounds(vd.neighbors.map((n) => n.d));
       const { x0, y0, x1, y1 } = this.extent;
+      // Eski altlıkta veri kutusunun kenarı bir kıyı gibi çizilmesin.
+      const inset = BASEMAP_EDGE_INSET;
+      this.paths.detailedBasemap = new Path2D();
+      this.paths.detailedBasemap.rect(x0 + inset, y0 + inset, x1 - x0 - inset * 2, y1 - y0 - inset * 2);
+      const [west, north, east, south] = vd.surroundingBounds;
+      // Birkaç harita birimi bindirme, iki kırpma kenarı arasında ince bir çizgi kalmasını önler.
+      this.paths.surroundingArea = new Path2D();
+      this.paths.surroundingArea.rect(x0 + inset * 2, y0 + inset * 2, x1 - x0 - inset * 4, y1 - y0 - inset * 4);
+      this.paths.surroundingArea.rect(west, north, east - west, south - north);
       this.paths.outsideLakes = new Path2D();
       this.paths.outsideLakes.rect(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4);
       this.paths.outsideLakes.addPath(this.paths.inlandLakes);
@@ -809,9 +819,28 @@
         ctx.stroke();
       }
 
-      // Komşular
+      const left = -offsetX / scale, top = -offsetY / scale;
+      const right = left + viewW / scale, bottom = top + viewH / scale;
+      const { x0, y0, x1, y1 } = this.extent;
+      const inset = BASEMAP_EDGE_INSET;
+      const showSurrounding = left < x0 + inset || top < y0 + inset || right > x1 - inset || bottom > y1 - inset;
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
+      if (showSurrounding) {
+        if (!this.paths.surroundingLand) this.paths.surroundingLand = new Path2D(this.vdata.surroundingLand);
+        ctx.save();
+        ctx.clip(this.paths.surroundingArea, 'evenodd');
+        ctx.fillStyle = pal.neighborFill;
+        ctx.fill(this.paths.surroundingLand, 'evenodd');
+        ctx.strokeStyle = pal.neighborStroke;
+        ctx.lineWidth = 0.85 / scale;
+        ctx.stroke(this.paths.surroundingLand);
+        ctx.restore();
+        ctx.save();
+        ctx.clip(this.paths.detailedBasemap);
+      }
+
+      // Ayrıntılı komşu altlığı
       ctx.strokeStyle = pal.coastHalo;
       ctx.lineWidth = 5 / Math.sqrt(scale);
       for (const n of this.paths.neighbors) ctx.stroke(n);
@@ -828,13 +857,14 @@
       ctx.setLineDash([4 / scale, 3 / scale]);
       for (const b of this.paths.neighborBorders) ctx.stroke(b);
       ctx.setLineDash([]);
+      if (showSurrounding) ctx.restore();
 
-      // Altlığın dışı (çok geniş/dar ekranlarda görünebilir): deniz gibi değil, nötr zemin
-      {
-        const e = this.extent, inset = 1;
+      // Coğrafi kapsamanın dışına çıkılırsa deniz rengi ile karışmasın.
+      const [west, north, east, south] = this.vdata.surroundingBounds;
+      if (left < west || top < north || right > east || bottom > south) {
         const outside = new Path2D();
-        outside.rect(-offsetX / scale - 10, -offsetY / scale - 10, viewW / scale + 20, viewH / scale + 20);
-        outside.rect(e.x0 + inset, e.y0 + inset, e.x1 - e.x0 - inset * 2, e.y1 - e.y0 - inset * 2);
+        outside.rect(left, top, right - left, bottom - top);
+        outside.rect(west, north, east - west, south - north);
         ctx.fillStyle = pal.outside;
         ctx.fill(outside, 'evenodd');
       }

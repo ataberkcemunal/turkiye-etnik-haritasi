@@ -24,6 +24,7 @@ const rd = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const log = (...a) => console.log(...a);
 
 const basemap = rd('data/basemap.json');
+const surrounding = rd('data/genis-altlik.json');
 const provinces = rd('data/iller.json');
 const fixes = rd('data/ilce-duzeltmeleri.json');
 const palette = rd('data/renk-paleti.json');
@@ -32,6 +33,10 @@ const curation = rd('data/manuel-inceleme.json');
 const MAP_W = 1024, MAP_H = 430;
 const PROJ = { ax: 51.936551, bx: -1316.074890, cy: -52.027192, dy: 2422.620879 };
 const R_KM_PER_DEG = (Math.PI / 180) * 6371.0088;
+const project = ([lon, lat]) => {
+  const mercator = Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 180 / Math.PI;
+  return [PROJ.ax * lon + PROJ.bx, PROJ.cy * mercator + PROJ.dy];
+};
 
 // ---------------------------------------------------------------------------
 // 1) İdari birimler
@@ -239,6 +244,11 @@ const {
 writeJs('harita.js', {
   VECTOR_MAP_DATA: {
     ...baseRest,
+    surroundingLand: ringsToPath(parsePath(surrounding.land).map((ring) => ring.map(project))),
+    surroundingBounds: [
+      ...project([surrounding.bounds[0], surrounding.bounds[3]]),
+      ...project([surrounding.bounds[2], surrounding.bounds[1]])
+    ],
     turkeyLand: ringsToPath(landRings, 2),
     groups: groupPaths,
     provinceShapes: provinces.map((p, i) => ringsToPath(admin.provinceRings[i], 2)),
