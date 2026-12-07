@@ -587,19 +587,26 @@ html, body {
   flex-shrink: 0;
 }
 
-.legend-bar-track {
-  margin-top: 4px;
-  height: 3px;
+/* Bütün grupların alan payı: tek yığılmış çubuk */
+.legend-stack {
+  margin: 0 14px 10px;
+  height: 10px;
+  display: flex;
+  gap: 1px;
   border-radius: 99px;
-  background: var(--border-hairline);
   overflow: hidden;
+  background: var(--border-hairline);
 }
 
-.legend-bar-fill {
-  height: 100%;
-  border-radius: 99px;
-  transition: width 0.35s ease;
+.legend-stack-seg {
+  min-width: 2px;
+  flex-shrink: 0;
+  flex-basis: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
+
+.legend-stack-seg.dimmed { opacity: 0.25; }
 
 .legend-info-btn {
   width: 22px;
@@ -1756,7 +1763,7 @@ html, body {
   font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-sm);
 }
 .legend-row.empty .legend-name { font-style: italic; color: var(--ink-muted); }
-.legend-body, .legend-top, .legend-bar-track, .legend-bar-fill { display: block; }
+.legend-body, .legend-top { display: block; }
 .legend-top { display: flex; }
 .legend-info-btn { margin-right: 6px; }
 .legend-row:focus-within .legend-info-btn { opacity: 1; }

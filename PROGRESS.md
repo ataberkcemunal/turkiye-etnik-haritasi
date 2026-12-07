@@ -487,3 +487,8 @@ kaynak rasterle %97,6 örtüşüyor (fark kenar yumuşatmasından). `node --test
 
 - **Değişiklik:** Yakınlaştırmayla bütün ilçelerin açılması tamamen kaldırıldı (`DISTRICT_ZOOM` silindi). İlçe sınırları/adları yalnızca seçili ilde ya da "İlçe sınırları" katmanı açıkken görünür ve seçilebilir; yakın görünümde ilçeye tıklama önce ili seçer.
 - **Doğrulama:** `node --test` 21/21 (test seçimsiz yakın görünüm için güncellendi). Masaüstünde seçim yokken %488'de yalnızca il sınırları görüldü. Mobilde ayrıca denenmedi (yalnızca çizim mantığı).
+
+## 2026-12-07 — Lejantta tek yığılmış alan çubuğu (dal: `lejant-yigili-bar`)
+
+- **Değişiklik:** Lejant satırlarındaki tek tek alan çubukları kaldırıldı. Başlığın altına bütün grupların boyalı kara alanı payını kendi renkleriyle gösteren tek yığılmış çubuk eklendi (`#legendStack`). Parçalar üzerine gelince grubu vurgular, tıklayınca seçer; seçim varken seçili olmayan parçalar soluklaşır; ipucunda ad ve yüzde görünür; ekran okuyucu için `aria-label` tüm payları listeler. Tema değişiminde renkler `data-gid-bg` ile güncellenir.
+- **Doğrulama:** `node --test` 21/21. Masaüstünde açık/koyu tema ve seçim, 375 px mobilde lejant çekmecesi denendi.
