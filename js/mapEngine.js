@@ -182,7 +182,7 @@
 
       this.pointers = new Map();
       this.drag = null;
-      this.pinchDist = 0;
+      this.pinch = null;
       this.lastMouse = null;
       this.flight = null;
       this._clickTimer = null;
@@ -347,7 +347,7 @@
       const oldW = this.viewW || cw;
       const oldH = this.viewH || ch;
       const prevFit = this.fitScale;
-      const wasAtFit = this._initialized && this.scale <= prevFit * 1.08 && !this.flight;
+      const wasAtFit = this._initialized && this.scale <= prevFit * 1.08 && !this.flight && !this.pointers.size;
       const prevCenter = this._initialized ? this.screenToMap(oldW / 2, oldH / 2) : null;
 
       this.viewW = cw;
@@ -411,14 +411,14 @@
       this._goTo(this.viewW / 2 - ((x0 + x1) / 2) * s, this.viewH / 2 - ((y0 + y1) / 2) * s - 10, s, 560);
     }
 
-    zoomBy(factor, ax = this.viewW / 2, ay = this.viewH / 2) {
+    zoomBy(factor, ax = this.viewW / 2, ay = this.viewH / 2, fromX = ax, fromY = ay) {
       this.flight = null;
       this.manualZoom = true;
       this._lastZoomT = performance.now();
       const next = Math.min(this.maxScale, Math.max(this.minScale, this.scale * factor));
       const r = next / this.scale;
-      this.offsetX = ax - (ax - this.offsetX) * r;
-      this.offsetY = ay - (ay - this.offsetY) * r;
+      this.offsetX = ax - (fromX - this.offsetX) * r;
+      this.offsetY = ay - (fromY - this.offsetY) * r;
       this.scale = next;
       this._clampView();
       this._emitTelemetry(this.lastMouse);
@@ -449,17 +449,26 @@
     }
 
     _clampView() {
-      // Görünüm altlık kutusunun içinde kalır; kutu görünümden küçükse ortalanır
-      // (dikeyde fitLift kadar yukarıda, alttaki katmanlar haritayı örtmesin diye).
-      const { x0, y0, x1, y1 } = this.extent;
+      // Görünüm altlık kutusunun içinde kalır. Uzun telefon ekranında kutu en uzak görünümde bile
+      // ekrandan kısa kalır; eskiden görünüm ortaya kilitlendiği için iki parmakla yakınlaştırırken
+      // parmakların altındaki nokta kayıyor, harita sekiyordu. Kutu, en uzak görünümde ilk Türkiye
+      // görünümünü (fitLift dahil) tam kaplayacak kadar genişletilir: ilk görünüm aynı kalır,
+      // yakınlaştırma her zaman parmakların altındaki noktada kalabilir.
+      let { x0, y0, x1, y1 } = this.extent;
       const s = this.scale;
-      const clampAxis = (off, view, a, b, lift = 0) => {
+      const cover = (a, b, center, view) => {
+        const half = view / this.minScale / 2;
+        return [Math.min(a, center - half), Math.max(b, center + half)];
+      };
+      [x0, x1] = cover(x0, x1, this.mapW / 2, this.viewW);
+      [y0, y1] = cover(y0, y1, this.mapH / 2 + (10 + this.fitLift) / this.fitScale, this.viewH);
+      const clampAxis = (off, view, a, b) => {
         const lo = view - b * s; // b kenarı ekranın sağ/alt kenarına değer
         const hi = -a * s;       // a kenarı ekranın sol/üst kenarına değer
-        return lo > hi ? Math.max(hi, (lo + hi) / 2 - lift) : Math.min(hi, Math.max(lo, off));
+        return Math.min(Math.max(lo, hi), Math.max(Math.min(lo, hi), off));
       };
       this.offsetX = clampAxis(this.offsetX, this.viewW, x0, x1);
-      this.offsetY = clampAxis(this.offsetY, this.viewH, y0, y1, this.fitLift);
+      this.offsetY = clampAxis(this.offsetY, this.viewH, y0, y1);
     }
 
     // ---------------------------------------------------------------- telemetri
@@ -671,14 +680,10 @@
         const x0 = this.offsetX - c.ox * k, y0 = this.offsetY - c.oy * k;
         const covers = x0 <= 0.5 && y0 <= 0.5 && x0 + (c.w * k) >= this.viewW - 0.5 && y0 + (c.h * k) >= this.viewH - 0.5;
         if (Math.abs(k - 1) < 1e-6) usable = covers;
-        else usable = zooming && k > 0.4 && k < 2.5;
+        else usable = covers && zooming && k > 0.4 && k < 2.5;
         if (usable) {
           ctx.save();
           ctx.setTransform(1, 0, 0, 1, 0, 0);
-          if (!covers) {
-            ctx.fillStyle = pal.outside;
-            ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
-          }
           ctx.imageSmoothingEnabled = Math.abs(k - 1) >= 1e-6;
           ctx.setTransform(k, 0, 0, k, Math.round(x0 * dpr), Math.round(y0 * dpr));
           ctx.drawImage(c.canvas, 0, 0);
@@ -1087,6 +1092,14 @@
     _bindEvents() {
       const c = this.canvas;
       c.style.touchAction = 'none';
+      const pinchGeometry = () => {
+        const [a, b] = this.pointers.values();
+        return {
+          sx: (a.sx + b.sx) / 2,
+          sy: (a.sy + b.sy) / 2,
+          distance: Math.max(1, Math.hypot(a.sx - b.sx, a.sy - b.sy))
+        };
+      };
 
       c.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -1094,23 +1107,34 @@
         this.flight = null;
         const pt = this._localPoint(e);
         this.pointers.set(e.pointerId, pt);
+        if (e.pointerType === 'touch' && this.lastMouse) {
+          this.lastMouse = null;
+          this.hoverDistrictIdx = -1;
+          this.hoverProvince = null;
+          this.invalidate();
+        }
         if (this.pointers.size === 1) {
-          this.drag = { sx: pt.sx, sy: pt.sy, ox: this.offsetX, oy: this.offsetY, moved: false };
+          this.drag = { ...pt, moved: false };
         } else if (this.pointers.size === 2) {
-          const [a, b] = [...this.pointers.values()];
-          this.pinchDist = Math.hypot(a.sx - b.sx, a.sy - b.sy);
-          if (this.drag) this.drag.moved = true;
+          clearTimeout(this._clickTimer);
+          this.drag = null;
+          this.pinch = pinchGeometry();
         }
       });
 
       c.addEventListener('pointermove', (e) => {
         const pt = this._localPoint(e);
-        if (this.pointers.has(e.pointerId)) this.pointers.set(e.pointerId, pt);
+        if (!this.pointers.has(e.pointerId)) {
+          if (!this.pointers.size && e.pointerType !== 'touch') this._hover(pt.sx, pt.sy);
+          return;
+        }
+        this.pointers.set(e.pointerId, pt);
         if (this.pointers.size === 2) {
-          const [a, b] = [...this.pointers.values()];
-          const d = Math.hypot(a.sx - b.sx, a.sy - b.sy);
-          if (this.pinchDist > 0) this.zoomBy(d / this.pinchDist, (a.sx + b.sx) / 2, (a.sy + b.sy) / 2);
-          this.pinchDist = d;
+          const previous = this.pinch;
+          const next = pinchGeometry();
+          this.pinch = next;
+          // Önceki orta noktanın altındaki harita konumunu yeni orta noktaya taşı.
+          this.zoomBy(next.distance / previous.distance, next.sx, next.sy, previous.sx, previous.sy);
           return;
         }
         if (this.drag && this.pointers.size === 1) {
@@ -1118,22 +1142,33 @@
           const dy = pt.sy - this.drag.sy;
           if (Math.hypot(dx, dy) > 5) this.drag.moved = true;
           if (this.drag.moved) {
-            this.offsetX = this.drag.ox + dx;
-            this.offsetY = this.drag.oy + dy;
+            this.drag.sx = pt.sx;
+            this.drag.sy = pt.sy;
+            this.offsetX += dx;
+            this.offsetY += dy;
             this._clampView();
             this.invalidate();
           }
         }
-        if (e.pointerType === 'mouse' || this.pointers.size <= 1) this._hover(pt.sx, pt.sy);
+        if (this.pointers.size !== 1) return;
+        if (e.pointerType === 'touch') this._emitTelemetry(pt);
+        else this._hover(pt.sx, pt.sy);
       });
 
       const end = (e) => {
         if (!this.pointers.has(e.pointerId)) return;
         this.pointers.delete(e.pointerId);
-        if (this.pointers.size === 0) {
+        if (this.pointers.size === 2) {
+          this.pinch = pinchGeometry();
+        } else if (this.pointers.size === 1) {
+          this.pinch = null;
+          // Kalan parmağı mevcut konumdan sürükle. Hareket dokunarak seçim sayılmaz.
+          const [remaining] = this.pointers.values();
+          this.drag = { ...remaining, moved: true };
+        } else if (this.pointers.size === 0) {
           const d = this.drag;
           this.drag = null;
-          this.pinchDist = 0;
+          this.pinch = null;
           if (d && !d.moved && e.type === 'pointerup') {
             const pt = this._localPoint(e);
             // Çift tıklama yakınlaştırmayla çakışmasın diye tek tıklama kısa süre ertelenir
@@ -1144,6 +1179,7 @@
       };
       c.addEventListener('pointerup', end);
       c.addEventListener('pointercancel', end);
+      c.addEventListener('lostpointercapture', end);
 
       c.addEventListener('pointerleave', (e) => {
         if (e.pointerType !== 'mouse') return;
