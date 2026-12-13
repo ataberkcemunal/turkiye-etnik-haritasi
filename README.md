@@ -92,6 +92,7 @@ js/app.js             arayüz
 js/generated/         Harita ve araştırma üretim çıktıları (elle düzenlemeyin)
 data/                 altlık, il listesi, düzeltmeler, renk paleti, elle doğrulama kararları
 research/             kaynak ve bulgu kayıtları, kapsam, Markdown ve JSON raporları
+docs/                 devir özeti (HANDOFF.md) ve eski çalışma günlüğü
 tools/                veri hattı
 test/                 node --test
 ```
