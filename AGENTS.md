@@ -20,7 +20,10 @@ Statik, bağımlılıksız bir sayfa (`index.html`, `css/`, `js/`). Etnik veri t
 - Dış kaynaklı yazı tipi/CDN eklemeyin; sayfa `file://` ile de çalışmalıdır.
 - Her değişiklikten sonra: `node --test`. Arayüz değişikliklerini tarayıcıda (masaüstü + 375 px mobil) deneyin.
 - Kullanıcıya görünen metinler Türkçedir.
-- Anlamlı adımları PROGRESS.md'ye tarih, değişiklik, doğrulama, açık sorunlar ve sonraki adımla ekleyin.
+- Oturum başında `docs/HANDOFF.md` dosyasını okuyun. Anlamlı bir işten sonra veya iş yarım kaldığında güncelleyin:
+  durum, kararlar, açık sorunlar, doğrulama ve sıradaki adımlar. Kısa tutun (en çok ~1.000 token); eskiyen bilgiyi
+  silin, günlük biriktirmeyin.
+- `docs/progress-archive.md` eski günlüktür: yeni kayıt eklemeyin, baştan sona okumayın, gerektiğinde arayın.
 
 ## Git
 
